@@ -48,8 +48,8 @@ translations/              community translations, bundled into the extension:
                              <lang>.json            the game's string table, in its own format
                              <lang>.hardcoded.json  text hardcoded in the game: {"立直": "Riichi", …}
 data/raw/                  tables and game scripts exactly as the browser received them
-data/screenshots/          each screen in each language; annotated_* show the string IDs (not in git: step 1 recreates them)
-data/manifest*.json        source URLs, SHA-256 hashes, script versions, extraction time
+data/screenshots/          each screen in each language (not in git: step 1 recreates them)
+data/manifest.json         source URLs, SHA-256 hashes, script versions, extraction time
 output/                    generated spreadsheets and reports (see below)
 ```
 
@@ -96,22 +96,17 @@ It has two kinds of rows:
   by piece (東, 2, 局), so `Este ` with a trailing space reads "Este 2".
   Single characters (四, 鳳, 喰, 赤…) are pieces of compact labels such as 四鳳南喰赤
   (4-player, Phoenix table, South round, open tanyao, red fives); keep them short.
-- To see where a string appears, look at the `annotated_<lang>_*.png` screenshots
-  from step 1 of the workflow: every string from the tables appears there as
-  `⟦ID⟧text`. Text without a marker is hardcoded (an `h:` row) or comes from
-  somewhere neither covers (images, the start-up notice, player names).
+- To see a string in context, use its `area` column and the screenshots from step 1
+  of the workflow (each screen in each language), or take your own in the game.
 
 ## Workflow
 
 Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, and
 `npm install && npx playwright install chromium`.
 
-1. Capture the live tables, scripts and screenshots (about 1 minute per language per pass):
+1. Capture the live tables, scripts and screenshots (about 1–2 minutes per language):
    ```bash
    node tools/extract_browser.js data --log=2026112006gm-00a9-0000-692e9742
-   ```
-   ```bash
-   node tools/extract_browser.js data --annotate --log=2026112006gm-00a9-0000-692e9742
    ```
    `--log` adds replay-viewer screenshots of a real game (any public log ID from
    [tenhou.net/sc/raw](https://tenhou.net/sc/raw/) works; the viewer hides player
