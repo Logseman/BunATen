@@ -35,7 +35,8 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "tables/*"
+        "tables/*",
+        "fonts/*"
       ],
       "matches": [
         "https://tenhou.net/*"
@@ -61,6 +62,7 @@
         "https://tenhou.net/4/*"
       ],
       "js": [
+        "content/fonts.js",
         "content/bridge.js"
       ],
       "run_at": "document_start"

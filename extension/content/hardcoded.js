@@ -9,6 +9,9 @@
 //
 // It follows the language chosen with the game's own language button: the game
 // stores it in localStorage["lang"] and reloads the page.
+//
+// It also puts the bundled Noto fonts first on the table canvas when the bridge
+// says so (never for Japanese; page text fonts are set by content/bridge.js).
 (() => {
   'use strict';
   const DICTS = globalThis.__TENHOU_I18N_DICTS__;
@@ -109,6 +112,32 @@
     }
   }
 
+  // ---- canvas fonts: put the bundled Noto fonts in front of the game's own
+  // font list ("normal 30px cwTeX-Q-Kai-T,icons2,serif"). Size and weight are
+  // the game's. A font made of the icon font alone is left as it is.
+  let canvasFonts = null; // '"TB Noto Sans","TB Noto Sans JP"', set by the bridge (never for Japanese)
+  const fontCache = new Map();
+  function withFonts(v) {
+    if (!canvasFonts || typeof v !== 'string') return v;
+    let r = fontCache.get(v);
+    if (r === undefined) {
+      const m = /^(.*?\d(?:\.\d+)?(?:px|pt|em|rem|%|vh|vw)(?:\s*\/\s*\S+)?\s+)(\S[\s\S]*)$/.exec(v);
+      r = m && !/^["']?icons2["']?\s*(,|$)/i.test(m[2]) ? m[1] + canvasFonts + ',' + m[2] : v;
+      if (fontCache.size > 500) fontCache.clear();
+      fontCache.set(v, r);
+    }
+    return r;
+  }
+  const fontProp = C2D && Object.getOwnPropertyDescriptor(C2D, 'font');
+  if (fontProp && fontProp.set) {
+    Object.defineProperty(C2D, 'font', {
+      configurable: true,
+      enumerable: fontProp.enumerable,
+      get() { return fontProp.get.call(this); },
+      set(v) { fontProp.set.call(this, withFonts(v)); },
+    });
+  }
+
   // ---- alert() messages
   const origAlert = globalThis.alert;
   globalThis.alert = function (msg) { return origAlert.call(this, translate(msg, false)); };
@@ -139,10 +168,13 @@
     }).observe(document, { subtree: true, childList: true, characterData: true });
   }
 
-  // ---- mode, from the popup via content/bridge.js
-  function setMode(m) {
+  // ---- mode and fonts, from the popup via content/bridge.js
+  function setMode(detail) {
     if (mode !== null) return; // fixed for this page load; the popup reloads the tab
-    mode = m;
+    let d;
+    try { d = JSON.parse(detail); } catch (e) { return; }
+    mode = String(d.mode);
+    if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
     if ((mode === 'community' && dict.size) || mode === 'ids') startDom();
   }
   window.addEventListener('tenhou-i18n-mode', e => setMode(String(e.detail)));

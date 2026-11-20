@@ -1,9 +1,50 @@
-// Isolated-world helper: tells content/hardcoded.js (page context, which has
-// no access to extension storage) which mode the popup is set to.
+// Isolated-world helper (the page cannot see this script).
+//  - Tells content/hardcoded.js (page context, no access to extension storage)
+//    the popup's mode and which fonts to put first on the table canvas.
+//  - Applies the bundled Noto fonts to page text.
+// Fonts are only applied when the game language is not Japanese and the
+// extension is not off: Japanese players see the game exactly as it is.
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
-  let mode = null;
-  const send = () => mode && window.dispatchEvent(new CustomEvent('tenhou-i18n-mode', { detail: mode }));
+  const FONTS = globalThis.__TB_FONTS__;
+  let msg = null;
+  const send = () => msg && window.dispatchEvent(new CustomEvent('tenhou-i18n-mode', { detail: msg }));
   window.addEventListener('tenhou-i18n-hello', send);
-  api.storage.local.get({ mode: 'community' }).then(r => { mode = r.mode; send(); });
+
+  // Same rule as the game: localStorage.lang, else the browser language.
+  function gameLang() {
+    let l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
+    l = String(l || navigator.language || 'ja').split('-')[0];
+    return l === 'JP' ? 'ja' : l === 'EN' ? 'en' : l;
+  }
+
+  function applyFonts(families) {
+    const faces = Object.values(FONTS.faces).filter(f => families.includes(f.family)).map(f =>
+      `@font-face{font-family:"${f.family}";src:url("${api.runtime.getURL(f.file)}") format("woff2");` +
+      'font-weight:400 700;font-style:normal;font-display:block;}').join('');
+    const stack = families.map(f => `"${f}"`).join(',');
+    // Only the font family changes; sizes, weights and layout stay the game's.
+    // Elements whose font is the game's icon font alone are left as they are;
+    // elsewhere icons2 stays in the list so icons inside text still appear.
+    const rule = 'body,body *:not([style*="font-family:icons2"]):not([style*="font-family: icons2"])' +
+      `{font-family:${stack},icons2,sans-serif !important;}`;
+    const style = document.createElement('style');
+    style.id = 'tenhou-i18n-fonts';
+    style.textContent = faces + rule;
+    (document.head || document.documentElement).appendChild(style);
+    // Load both weights now: the canvas only uses fonts that are already loaded.
+    if (document.fonts) for (const f of families) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
+  }
+
+  api.storage.local.get({ mode: 'community' }).then(r => {
+    const lang = gameLang();
+    let families = null;
+    if (r.mode !== 'off' && lang !== 'ja' && FONTS) {
+      families = FONTS.stacks[lang] || FONTS.stacks.default;
+      applyFonts(families);
+    }
+    msg = JSON.stringify({ mode: r.mode, fonts: families });
+    send();
+  });
 })();

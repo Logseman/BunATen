@@ -8,6 +8,8 @@
 //      replay of a public game, without touching player names
 //   3. ids mode: table strings show ⟦ID⟧ and hardcoded text shows ⟪text⟫
 //   4. off mode: Tenhou's own text, nothing changed
+// Fonts: no change while the game is in Japanese or the extension is off;
+// otherwise page and canvas text use the bundled Noto fonts.
 // Modes are switched through the extension's popup page.
 //
 // Usage: node tools/test_extension.js [dist/extension] [--lang=es]
@@ -38,6 +40,20 @@ function extensionId(dir) {
 let failed = 0;
 const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failed++; };
 const text = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
+// Which fonts the page and the table canvas end up with.
+const GAME_CANVAS_FONT = 'normal 30px cwTeX-Q-Kai-T,icons2,serif';
+const fontState = page => page.evaluate(async f => {
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = f;
+  const b = [...document.querySelectorAll('button')].find(x => x.getBoundingClientRect().width > 0 && x.name !== 'lang');
+  await document.fonts.ready;
+  return {
+    style: !!document.getElementById('tenhou-i18n-fonts'),
+    button: b ? getComputedStyle(b).fontFamily : '',
+    canvas: ctx.font,
+    loaded: document.fonts.check('16px "TB Noto Sans"'),
+  };
+}, GAME_CANVAS_FONT);
 const shot = async (page, name) => {
   if (!shots) return;
   fs.mkdirSync(shots, { recursive: true });
@@ -134,6 +150,8 @@ async function replay(page, name) {
   await page.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });
   await dismissSplash(page);
   check(/お試しゲストログイン/.test(await text(page)), 'game starts in Japanese');
+  let fst = await fontState(page);
+  check(!fst.style && !/TB Noto/.test(fst.button + fst.canvas), `Japanese: no font change (canvas: ${fst.canvas})`);
 
   // The player picks the language with the game's own button; the game reloads.
   await page.locator('button[name=lang]:visible').click();
@@ -147,6 +165,12 @@ async function replay(page, name) {
   const login = await text(page);
   await shot(page, `community_${lang}_login`);
   check(!/お試しゲストログイン/.test(login), `after picking "${lang}" in the game, the login screen is no longer Japanese: ${JSON.stringify(login.slice(0, 50))}`);
+  if (Object.keys(info.fonts || {}).length && lang !== 'ja') {
+    fst = await fontState(page);
+    check(fst.style && /^"TB Noto Sans"/.test(fst.button), `page text in Noto: ${fst.button}`);
+    check(/^30px "TB Noto Sans".*cwTeX-Q-Kai-T, icons2, serif$/.test(fst.canvas), `canvas text in Noto, game's fonts kept after it: ${fst.canvas}`);
+    check(fst.loaded, 'Noto Sans loaded');
+  }
   check(!!table.url, `game requested the ${lang} table`);
   if (info.community.includes(lang)) {
     const want = fs.readFileSync(path.join(extDir, 'tables', 'community', `${lang}.json`), 'utf8');
@@ -192,6 +216,8 @@ async function replay(page, name) {
   await dismissSplash(p3);
   check(t3.url && t3.url.includes('cdn.tenhou.net'), `table comes from Tenhou (${t3.url})`);
   check(!/[⟦⟪]/.test(await text(p3)), 'no markers');
+  fst = await fontState(p3);
+  check(!fst.style && !/TB Noto/.test(fst.button + fst.canvas), 'off: no font change');
   await p3.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
   await dismissSplash(p3);
   await p3.waitForTimeout(3500);

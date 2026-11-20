@@ -39,9 +39,11 @@ instead (see [The extension](#the-extension)). The raw literals are in
 tools/extract_browser.js   load the game in headless Chromium, capture the tables and screenshots
 tools/build_tables.py      tables -> translator spreadsheets, issue list, coverage report
 tools/csv_to_json.py       filled-in spreadsheet -> <lang>.json (game table) + <lang>.hardcoded.json (validated)
-tools/build_extension.py   translations/ -> dist/extension/ and a .zip
+tools/build_extension.py   translations/ + fonts/ -> dist/extension/ and a .zip
+tools/build_fonts.py       cut the Noto fonts down to the text the extension serves (used by build_extension.py)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
+fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
 translations/              community translations, bundled into the extension:
                              <lang>.json            the game's string table, in its own format
                              <lang>.hardcoded.json  text hardcoded in the game: {"立直": "Riichi", …}
@@ -102,7 +104,7 @@ It has two kinds of rows:
 
 ## Workflow
 
-Requirements: Node 18+, Python 3.9+, `openpyxl` (`pip install openpyxl`), and
+Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, and
 `npm install && npx playwright install chromium`.
 
 1. Capture the live tables, scripts and screenshots (about 1 minute per language per pass):
@@ -144,9 +146,11 @@ Requirements: Node 18+, Python 3.9+, `openpyxl` (`pip install openpyxl`), and
    ```bash
    node tools/test_extension.js dist/extension --lang=es
    ```
+   The first build cuts the fonts (about 15 seconds); later builds reuse them from
+   `dist/.fontcache` unless the text changed. `--no-fonts` builds without fonts.
    The test starts the game in Japanese, presses the game's language button, picks the
    language, then checks the login screen, a replay's intro and first round result,
-   that player names are untouched, and all three popup modes.
+   that player names are untouched, the fonts, and all three popup modes.
 
 The same `translations/<lang>.json` files are what you would send to Tenhou if
 they agree to take the translations back.
@@ -157,7 +161,7 @@ Manifest V3. It follows the game's own language setting: the player presses the
 language button in the Tenhou UI, the game stores the choice and reloads, and
 the extension serves that language. There is no separate language setting.
 
-Two mechanisms:
+Three mechanisms:
 
 1. **String tables.** A `declarativeNetRequest` rule redirects the game's request
    for `string<date>_<lang>.json` to the community copy bundled in the extension.
@@ -176,6 +180,34 @@ Two mechanisms:
 
    As with the game's tables, a language without a translation for some text falls
    back to the English community translation, then to the original.
+
+3. **Fonts.** For every language except Japanese, text is drawn in Noto Sans, which
+   covers Latin, Vietnamese, Cyrillic and Greek consistently. Chinese and Korean add
+   Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. The touch is
+   deliberately light:
+   - **Japanese players see no change at all**, and neither does anyone in Off mode;
+   - only the font family changes, never sizes, weights or layout;
+   - the game's fonts stay in the list after Noto, so its icons (a private icon font)
+     still appear, and elements drawn in the icon font alone are left untouched;
+   - page text gets a style rule from `content/bridge.js`; on the table canvas, Noto is
+     put in front of the font list the game sets (`content/hardcoded.js`).
+
+   The sources in `fonts/` (38 MB) are cut at build time to weights 400–700 (the game
+   only uses normal and bold) and to the characters needed, then converted to WOFF2:
+
+   | Font | Characters kept | Size |
+   |---|---|---|
+   | Noto Sans | Latin, Vietnamese, Cyrillic, Greek: whole ranges | 141 KB |
+   | Noto Sans JP | all Japanese the game shows, plus all kana and full-width forms | 283 KB |
+   | Noto Sans SC | the Chinese text the extension serves | 164 KB |
+   | Noto Sans KR | the Korean text the extension serves | 87 KB |
+
+   Chinese and Korean are cut from the text actually served (community or Tenhou's), so
+   they grow a little as communities translate more; rebuild after each change. Text
+   not known at build time (player names, chat) falls back to the system font for any
+   character a cut-down font lacks. The fonts are under the SIL Open Font License;
+   `fonts/OFL.txt` ships inside the extension. The CJK fonts reserve only the name
+   "Source", which the cut-down fonts don't use.
 
 Popup modes (open Tenhou tabs reload automatically):
 
