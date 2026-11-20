@@ -1,0 +1,241 @@
+# Tenhou community translations
+
+Tools to pull the UI text out of the Tenhou web client
+([tenhou.net/3/](https://tenhou.net/3/) and the Desktop 4K client at
+[tenhou.net/4/](https://tenhou.net/4/)) in all 11 languages it ships, hand it to
+translators as spreadsheets, and deliver their work to players as a **browser
+extension**. With the extension installed, a player picks a language with the
+game's own language button and the whole UI appears in that community's
+translation: the game's text tables *and* the text the game hardcodes in
+Japanese (yaku, ranks, rule names, han/fu, seat winds…).
+
+Unofficial; not affiliated with C-EGG or Tenhou.
+
+## How the game's translations work
+
+Both clients download their UI text from three JSON tables at start-up:
+
+```
+https://cdn.tenhou.net/4/res/lang/string20220614_<lang>.json   for en, ja, and the selected language
+```
+
+`<lang>` is one of `ja en zh ko ru fr it es vi pt de` (the 11 entries of the
+in-game language menu). Each table maps a numeric string ID to a string, or to
+a list of strings. For each ID the game shows the selected language, else
+English, else Japanese, else `[str:<lang><id>]`. Japanese is the source; it has
+all 211 IDs.
+
+Much of what players see is **not** in these tables: yaku names, ranks
+(七段…), rule labels (東南, 喰赤…), seat winds, round names (東2局), han/fu/points,
+the dialog OK/CANCEL buttons and the start-up notice. That text is hardcoded in
+the game scripts and stays Japanese (or English) in every language; the game
+cannot load translations for it. The extension translates it on the page
+instead (see [The extension](#the-extension)). The raw literals are in
+`output/hardcoded_strings.csv`, for reporting to Tenhou.
+
+## What's here
+
+```
+tools/extract_browser.js   load the game in headless Chromium, capture the tables and screenshots
+tools/build_tables.py      tables -> translator spreadsheets, issue list, coverage report
+tools/csv_to_json.py       filled-in spreadsheet -> <lang>.json (game table) + <lang>.hardcoded.json (validated)
+tools/build_extension.py   translations/ -> dist/extension/ and a .zip
+tools/test_extension.js    load the built extension in Chromium and check it against the live game
+extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
+translations/              community translations, bundled into the extension:
+                             <lang>.json            the game's string table, in its own format
+                             <lang>.hardcoded.json  text hardcoded in the game: {"立直": "Riichi", …}
+data/raw/                  tables and game scripts exactly as the browser received them
+data/screenshots/          each screen in each language; annotated_* show the string IDs (not in git: step 1 recreates them)
+data/manifest*.json        source URLs, SHA-256 hashes, script versions, extraction time
+output/                    generated spreadsheets and reports (see below)
+```
+
+`output/`:
+
+| File | What it is |
+|---|---|
+| `tenhou_translations.xlsx` | Everything in one workbook: one sheet per language, all languages side by side, issues, hardcoded text |
+| `translate/<lang>.csv` | The per-language sheet as CSV (UTF-8) |
+| `master.csv` | All 11 languages side by side, with UI area and whether each client uses the ID |
+| `issues.csv` | Detected problems per language |
+| `hardcoded_strings.csv` | Japanese literals built into the scripts, with code context |
+| `hardcoded_keys.json` | Every hardcoded text unit (the `h:` rows), used by the extension build |
+| `coverage.md` | Summary per language |
+
+## For translators
+
+Open your language's sheet in `tenhou_translations.xlsx` (or `output/translate/<lang>.csv`).
+It has two kinds of rows:
+
+- **Numeric keys** (`10`, `15[0]`…, 277 rows): the game's string table.
+- **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 351 rows): text hardcoded in the game. Yaku come
+  first in the game's own order, then hand values, ranks, labels, single characters,
+  English labels and alert messages. Only players with the extension see these translations.
+
+| Column | Meaning |
+|---|---|
+| `key` | String ID. `15[0]`, `15[1]`… are items of one list (e.g. the three screen-orientation choices). `h:<text>` = hardcoded text |
+| `area` | Where in the UI the text appears |
+| `ja (source)` | The original Japanese |
+| `en (reference)` | The English text |
+| `current` | What your language's table has now (empty = missing) |
+| `shown_in_game_now` | What players actually see, after the fallback. `[en]` / `[ja]` means a fallback |
+| `status` | `translated`, `missing`, `same_as_en`, `same_as_ja`, `contains_japanese`, `empty`; `hardcoded` = an `h:` row with no translation yet |
+| `notes` | Placeholders and HTML tags to keep |
+| `new_translation` | **Write here.** Leave empty to keep `current` |
+| `comment` | Free notes for reviewers; ignored by the tools |
+
+- Keep placeholders exactly: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
+- Keep HTML tags (`<br>`, `<b>…</b>`, `<small>…</small>`, `<a href=…>…</a>`) and close what you open.
+- `same_as_en` is only a hint: many players keep terms like Pon, Chii and Riichi.
+- `h:` rows: write `<empty>` to make a piece disappear (e.g. 局 in "東2局" if your
+  language says "East 2"). Spaces you type are kept: the table centre is drawn piece
+  by piece (東, 2, 局), so `Este ` with a trailing space reads "Este 2".
+  Single characters (四, 鳳, 喰, 赤…) are pieces of compact labels such as 四鳳南喰赤
+  (4-player, Phoenix table, South round, open tanyao, red fives); keep them short.
+- To see where a string appears, look at the `annotated_<lang>_*.png` screenshots,
+  or use the extension's **Show string IDs** mode in the live game. Table strings
+  appear as `⟦ID⟧text`; hardcoded text as `⟪key⟫translation`, or `⟪⟫text` while it
+  has no translation (some fonts draw ⟪ ⟫ as 《 》). Text with no marker at all comes
+  from somewhere neither covers (images, the start-up notice, player names).
+
+## Workflow
+
+Requirements: Node 18+, Python 3.9+, `openpyxl` (`pip install openpyxl`), and
+`npm install && npx playwright install chromium`.
+
+1. Capture the live tables, scripts and screenshots (about 1 minute per language per pass):
+   ```bash
+   node tools/extract_browser.js data --log=2026112006gm-00a9-0000-692e9742
+   ```
+   ```bash
+   node tools/extract_browser.js data --annotate --log=2026112006gm-00a9-0000-692e9742
+   ```
+   `--log` adds replay-viewer screenshots of a real game (any public log ID from
+   [tenhou.net/sc/raw](https://tenhou.net/sc/raw/) works; the viewer hides player
+   names). `--langs=es,en` limits the languages. Nothing is ever submitted to the
+   game server.
+2. Build the spreadsheets and reports:
+   ```bash
+   python3 tools/build_tables.py data output
+   ```
+3. Translators fill in `new_translation`.
+4. Convert one language back. This writes `translations/<lang>.json` (the game table) and
+   `translations/<lang>.hardcoded.json` (the `h:` rows), and reports placeholder, HTML
+   and list-length problems (`--strict` makes warnings fail):
+   ```bash
+   python3 tools/csv_to_json.py output/translate/es.csv
+   ```
+   ```bash
+   python3 tools/csv_to_json.py output/tenhou_translations.xlsx --lang es
+   ```
+   With no edits, the table output is byte-identical to the one Tenhou serves.
+   Re-run step 2 afterwards so the sheets' `current` column shows the new text.
+5. Optional: check the new table in the real game before shipping (table only; for
+   the hardcoded text, load the built extension):
+   ```bash
+   node tools/extract_browser.js preview --langs=es --preview=translations/es.json --log=2026112006gm-00a9-0000-692e9742
+   ```
+6. Build and test the extension:
+   ```bash
+   python3 tools/build_extension.py
+   ```
+   ```bash
+   node tools/test_extension.js dist/extension --lang=es
+   ```
+   The test starts the game in Japanese, presses the game's language button, picks the
+   language, then checks the login screen, a replay's intro and first round result,
+   that player names are untouched, and all three popup modes.
+
+The same `translations/<lang>.json` files are what you would send to Tenhou if
+they agree to take the translations back.
+
+## The extension
+
+Manifest V3. It follows the game's own language setting: the player presses the
+language button in the Tenhou UI, the game stores the choice and reloads, and
+the extension serves that language. There is no separate language setting.
+
+Two mechanisms:
+
+1. **String tables.** A `declarativeNetRequest` rule redirects the game's request
+   for `string<date>_<lang>.json` to the community copy bundled in the extension.
+   The game itself loads it; nothing on the page is modified.
+2. **Hardcoded text.** A content script (`content/hardcoded.js`, in the page's
+   context from `document_start`) replaces hardcoded text with the
+   `<lang>.hardcoded.json` translation:
+   - page text, through a `MutationObserver`. A text node is translated when it is
+     exactly a known key, or when it is made only of known keys plus numbers and
+     punctuation (四鳳南喰赤 → "4J Fénix Sur Kuitan Rojos"). Any unknown Japanese,
+     such as a sentence or a player's name, leaves the node unchanged. Player-name
+     elements (`popup_un*`) and inputs are never touched;
+   - canvas text (table centre, name plates), by wrapping `fillText`,
+     `strokeText` and `measureText`. Exact matches only;
+   - `alert()` messages, exact matches only.
+
+   As with the game's tables, a language without a translation for some text falls
+   back to the English community translation, then to the original.
+
+Popup modes (open Tenhou tabs reload automatically):
+
+- **Community translations**: as above, for every language with files in `translations/`.
+- **Show string IDs**: `⟦ID⟧` before every table string, `⟪key⟫` before hardcoded text, for translators.
+- **Off**: Tenhou's own text.
+
+Permissions: `declarativeNetRequest`, `storage` (the popup mode), host access to
+`tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
+
+Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode →
+*Load unpacked* → `dist/extension`. Firefox → `about:debugging` → *This Firefox* →
+*Load Temporary Add-on* → `dist/extension/manifest.json`. Firefox asks for host
+permissions separately; grant them in the add-on's settings.
+
+Status: tested in Chromium with `tools/test_extension.js` against the live game, on
+both the `/3/` client and the Desktop 4K client (`/4/`). **Not yet tested in Firefox.**
+The manifest targets Firefox 128+, the first version with the APIs it uses
+(main-world content scripts, `declarativeNetRequest` redirects).
+
+What it cannot translate:
+- the start-up notice (news fetched from `/ads/eventinfo.js`, changes often) and
+  text inside images (banners, tile faces);
+- screens behind a login (lobby, rule lists, stats) were not exercised by the
+  automated test. The same mechanism applies there, and their hardcoded text is in
+  the sheets, but check them by hand after logging in.
+
+Known edge cases:
+- a chat message made only of game terms (e.g. "立直") would be translated too;
+- a real player name that is exactly a dictionary key (e.g. a player called "東")
+  would be translated where the game draws names on the canvas. Names in page
+  text are never touched.
+
+If Tenhou publishes a new table (a new date in the file name) or a new script,
+the rules still match, so a community table could hide new or changed strings.
+Re-run step 1 and compare `data/manifest.json` hashes before each release.
+
+## Findings (tables served on 2026-11-19, script `/3/1911.js`, `/4/1141.js`)
+
+211 string IDs, 277 items once lists are split. See `output/coverage.md` and `output/issues.csv`.
+
+| Language | IDs present | Items translated | Missing | Same as English | Japanese left in |
+|---|---|---|---|---|---|
+| English | 207/211 | 256/277 | 13 | 0 | 7 |
+| Chinese | 198/211 | 252/277 | 20 | 4 | 0 |
+| Korean | 199/211 | 240/277 | 19 | 6 | 12 |
+| Russian | 199/211 | 249/277 | 19 | 1 | 7 |
+| French | 199/211 | 210/277 | 21 | 38 | 7 |
+| Italian | 199/211 | 207/277 | 19 | 43 | 7 |
+| Spanish | 199/211 | 201/277 | 19 | 49 | 7 |
+| Vietnamese | 198/211 | 221/277 | 22 | 26 | 3 |
+| Portuguese | 198/211 | 223/277 | 22 | 24 | 7 |
+| German | 198/211 | 218/277 | 22 | 31 | 6 |
+
+Notable:
+- **Japanese only, in every language:** 214 (table ranks 一般/上級/特上/鳳凰…), 1029 (wrong ID or password), 1103 (特昇卓 hours).
+- **English is the fallback for everyone**, so its gaps spread: 20 (input-assist tap options) is missing from English, Vietnamese, Portuguese and German, so those four show Japanese.
+- **Desktop mouse/keyboard options 45–51, CHAT 290, TOOLS 291** exist only in English (plus 45 in Chinese), so every other language shows English. Only the 4K client uses them.
+- **French ID 15** (screen orientation) has its three options merged into one string, `"Pivot automatique, Vertical, Horizontal"`, instead of a list of 3.
+- **Broken HTML:** e.g. English 43 is `<span …>…<span>` instead of `…</span>`.
+- **Typos:** e.g. Spanish 225 starts "YNo cumples…".
+- **Unused IDs:** 34 and 39–41 (connection settings) are not referenced by either client.
+- **205 distinct Japanese literals are hardcoded** in the scripts (`hardcoded_strings.csv`): 325 display units once split, plus 26 English-only labels such as OK/CANCEL and the 4K client's Player/Round/Step (351 `h:` rows in all). The replay screenshots show the effect: without the extension, a Spanish round result shows only "Tsumo" from the tables; yaku, han/fu and points stay Japanese.

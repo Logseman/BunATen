@@ -1,0 +1,272 @@
+{
+  "source": "https://tenhou.net/3/",
+  "extractedAt": "2026-11-19T22:21:40.415Z",
+  "browser": "chromium 157.0.8103.78",
+  "annotate": true,
+  "languages": [
+    {
+      "lang": "ja",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_ja_01_splash.png",
+        "screenshots/annotated_ja_02_login.png",
+        "screenshots/annotated_ja_03_language_menu.png",
+        "screenshots/annotated_ja_04_new_id_dialog.png",
+        "screenshots/annotated_ja_05_existing_id_dialog.png",
+        "screenshots/annotated_ja_06_replay_intro.png",
+        "screenshots/annotated_ja_07_replay_menu.png",
+        "screenshots/annotated_ja_08_replay_help.png",
+        "screenshots/annotated_ja_09_replay_table.png",
+        "screenshots/annotated_ja_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧お試しゲストログイン\n⟦311⟧新規ID登録⟦312⟧IDで続きから\n\nja"
+    },
+    {
+      "lang": "en",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_en_01_splash.png",
+        "screenshots/annotated_en_02_login.png",
+        "screenshots/annotated_en_03_language_menu.png",
+        "screenshots/annotated_en_04_new_id_dialog.png",
+        "screenshots/annotated_en_05_existing_id_dialog.png",
+        "screenshots/annotated_en_06_replay_intro.png",
+        "screenshots/annotated_en_07_replay_menu.png",
+        "screenshots/annotated_en_08_replay_help.png",
+        "screenshots/annotated_en_09_replay_table.png",
+        "screenshots/annotated_en_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Guest Login\n⟦311⟧New ID⟦312⟧Existing ID\n\nen"
+    },
+    {
+      "lang": "zh",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_zh_01_splash.png",
+        "screenshots/annotated_zh_02_login.png",
+        "screenshots/annotated_zh_03_language_menu.png",
+        "screenshots/annotated_zh_04_new_id_dialog.png",
+        "screenshots/annotated_zh_05_existing_id_dialog.png",
+        "screenshots/annotated_zh_06_replay_intro.png",
+        "screenshots/annotated_zh_07_replay_menu.png",
+        "screenshots/annotated_zh_08_replay_help.png",
+        "screenshots/annotated_zh_09_replay_table.png",
+        "screenshots/annotated_zh_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧游客登录\n⟦311⟧注册新ID并登录⟦312⟧使用已有ID登录\n\nzh"
+    },
+    {
+      "lang": "ko",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_ko_01_splash.png",
+        "screenshots/annotated_ko_02_login.png",
+        "screenshots/annotated_ko_03_language_menu.png",
+        "screenshots/annotated_ko_04_new_id_dialog.png",
+        "screenshots/annotated_ko_05_existing_id_dialog.png",
+        "screenshots/annotated_ko_06_replay_intro.png",
+        "screenshots/annotated_ko_07_replay_menu.png",
+        "screenshots/annotated_ko_08_replay_help.png",
+        "screenshots/annotated_ko_09_replay_table.png",
+        "screenshots/annotated_ko_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧게스트 체험 로그인\n⟦311⟧신규ID 등록⟦312⟧ID로 로그인\n\nko"
+    },
+    {
+      "lang": "ru",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_ru_01_splash.png",
+        "screenshots/annotated_ru_02_login.png",
+        "screenshots/annotated_ru_03_language_menu.png",
+        "screenshots/annotated_ru_04_new_id_dialog.png",
+        "screenshots/annotated_ru_05_existing_id_dialog.png",
+        "screenshots/annotated_ru_06_replay_intro.png",
+        "screenshots/annotated_ru_07_replay_menu.png",
+        "screenshots/annotated_ru_08_replay_help.png",
+        "screenshots/annotated_ru_09_replay_table.png",
+        "screenshots/annotated_ru_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Войти как гость\n⟦311⟧Новый ID⟦312⟧У меня есть ID\n\nru"
+    },
+    {
+      "lang": "fr",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_fr_01_splash.png",
+        "screenshots/annotated_fr_02_login.png",
+        "screenshots/annotated_fr_03_language_menu.png",
+        "screenshots/annotated_fr_04_new_id_dialog.png",
+        "screenshots/annotated_fr_05_existing_id_dialog.png",
+        "screenshots/annotated_fr_06_replay_intro.png",
+        "screenshots/annotated_fr_07_replay_menu.png",
+        "screenshots/annotated_fr_08_replay_help.png",
+        "screenshots/annotated_fr_09_replay_table.png",
+        "screenshots/annotated_fr_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Mode Invité\n⟦311⟧Nouvel ID⟦312⟧ID existant\n\nfr"
+    },
+    {
+      "lang": "it",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_it_01_splash.png",
+        "screenshots/annotated_it_02_login.png",
+        "screenshots/annotated_it_03_language_menu.png",
+        "screenshots/annotated_it_04_new_id_dialog.png",
+        "screenshots/annotated_it_05_existing_id_dialog.png",
+        "screenshots/annotated_it_06_replay_intro.png",
+        "screenshots/annotated_it_07_replay_menu.png",
+        "screenshots/annotated_it_08_replay_help.png",
+        "screenshots/annotated_it_09_replay_table.png",
+        "screenshots/annotated_it_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Login Ospite\n⟦311⟧Nuovo ID⟦312⟧ID esistente\n\nit"
+    },
+    {
+      "lang": "es",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_es_01_splash.png",
+        "screenshots/annotated_es_02_login.png",
+        "screenshots/annotated_es_03_language_menu.png",
+        "screenshots/annotated_es_04_new_id_dialog.png",
+        "screenshots/annotated_es_05_existing_id_dialog.png",
+        "screenshots/annotated_es_06_replay_intro.png",
+        "screenshots/annotated_es_07_replay_menu.png",
+        "screenshots/annotated_es_08_replay_help.png",
+        "screenshots/annotated_es_09_replay_table.png",
+        "screenshots/annotated_es_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Modo Invitado\n⟦311⟧Nueva ID⟦312⟧ID Existente\n\nes"
+    },
+    {
+      "lang": "vi",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_vi_01_splash.png",
+        "screenshots/annotated_vi_02_login.png",
+        "screenshots/annotated_vi_03_language_menu.png",
+        "screenshots/annotated_vi_04_new_id_dialog.png",
+        "screenshots/annotated_vi_05_existing_id_dialog.png",
+        "screenshots/annotated_vi_06_replay_intro.png",
+        "screenshots/annotated_vi_07_replay_menu.png",
+        "screenshots/annotated_vi_08_replay_help.png",
+        "screenshots/annotated_vi_09_replay_table.png",
+        "screenshots/annotated_vi_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Khách\n⟦311⟧Tạo tài khoản⟦312⟧Đăng nhập\n\nvi"
+    },
+    {
+      "lang": "pt",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_pt_01_splash.png",
+        "screenshots/annotated_pt_02_login.png",
+        "screenshots/annotated_pt_03_language_menu.png",
+        "screenshots/annotated_pt_04_new_id_dialog.png",
+        "screenshots/annotated_pt_05_existing_id_dialog.png",
+        "screenshots/annotated_pt_06_replay_intro.png",
+        "screenshots/annotated_pt_07_replay_menu.png",
+        "screenshots/annotated_pt_08_replay_help.png",
+        "screenshots/annotated_pt_09_replay_table.png",
+        "screenshots/annotated_pt_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Login de convidado\n⟦311⟧Nova ID⟦312⟧ID Existente\n\npt"
+    },
+    {
+      "lang": "de",
+      "tables": {},
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/annotated_de_01_splash.png",
+        "screenshots/annotated_de_02_login.png",
+        "screenshots/annotated_de_03_language_menu.png",
+        "screenshots/annotated_de_04_new_id_dialog.png",
+        "screenshots/annotated_de_05_existing_id_dialog.png",
+        "screenshots/annotated_de_06_replay_intro.png",
+        "screenshots/annotated_de_07_replay_menu.png",
+        "screenshots/annotated_de_08_replay_help.png",
+        "screenshots/annotated_de_09_replay_table.png",
+        "screenshots/annotated_de_10_replay_round_result.png"
+      ],
+      "loginScreenText": "⟦310⟧Login Gast\n⟦311⟧Neue ID⟦312⟧Vorhandene ID\n\nde"
+    }
+  ]
+}

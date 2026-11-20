@@ -1,0 +1,445 @@
+{
+  "source": "https://tenhou.net/3/",
+  "extractedAt": "2026-11-19T22:12:28.454Z",
+  "browser": "chromium 157.0.8103.78",
+  "annotate": false,
+  "languages": [
+    {
+      "lang": "ja",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/ja_01_splash.png",
+        "screenshots/ja_02_login.png",
+        "screenshots/ja_03_language_menu.png",
+        "screenshots/ja_04_new_id_dialog.png",
+        "screenshots/ja_05_existing_id_dialog.png",
+        "screenshots/ja_06_replay_intro.png",
+        "screenshots/ja_07_replay_menu.png",
+        "screenshots/ja_08_replay_help.png",
+        "screenshots/ja_09_replay_table.png",
+        "screenshots/ja_10_replay_round_result.png"
+      ],
+      "loginScreenText": "お試しゲストログイン\n新規ID登録IDで続きから\n\nja"
+    },
+    {
+      "lang": "en",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/en_01_splash.png",
+        "screenshots/en_02_login.png",
+        "screenshots/en_03_language_menu.png",
+        "screenshots/en_04_new_id_dialog.png",
+        "screenshots/en_05_existing_id_dialog.png",
+        "screenshots/en_06_replay_intro.png",
+        "screenshots/en_07_replay_menu.png",
+        "screenshots/en_08_replay_help.png",
+        "screenshots/en_09_replay_table.png",
+        "screenshots/en_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Guest Login\nNew IDExisting ID\n\nen"
+    },
+    {
+      "lang": "zh",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "zh": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_zh.json",
+          "sha256": "124f143af9087fb888ac19fc138d3ad81ec798a029fdba3f0064ca4d3ca3d68d",
+          "bytes": 9258
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/zh_01_splash.png",
+        "screenshots/zh_02_login.png",
+        "screenshots/zh_03_language_menu.png",
+        "screenshots/zh_04_new_id_dialog.png",
+        "screenshots/zh_05_existing_id_dialog.png",
+        "screenshots/zh_06_replay_intro.png",
+        "screenshots/zh_07_replay_menu.png",
+        "screenshots/zh_08_replay_help.png",
+        "screenshots/zh_09_replay_table.png",
+        "screenshots/zh_10_replay_round_result.png"
+      ],
+      "loginScreenText": "游客登录\n注册新ID并登录使用已有ID登录\n\nzh"
+    },
+    {
+      "lang": "ko",
+      "tables": {
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ko": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ko.json",
+          "sha256": "9d02cb4f9a03c565fbf956eb783b9c08d2d26878f92aca33de6a8969142efcdc",
+          "bytes": 12286
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/ko_01_splash.png",
+        "screenshots/ko_02_login.png",
+        "screenshots/ko_03_language_menu.png",
+        "screenshots/ko_04_new_id_dialog.png",
+        "screenshots/ko_05_existing_id_dialog.png",
+        "screenshots/ko_06_replay_intro.png",
+        "screenshots/ko_07_replay_menu.png",
+        "screenshots/ko_08_replay_help.png",
+        "screenshots/ko_09_replay_table.png",
+        "screenshots/ko_10_replay_round_result.png"
+      ],
+      "loginScreenText": "게스트 체험 로그인\n신규ID 등록ID로 로그인\n\nko"
+    },
+    {
+      "lang": "ru",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "ru": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ru.json",
+          "sha256": "fa891063bbb560ad667dbb6325e42acd74a05424dd65de1e8e71f5b6b944901a",
+          "bytes": 16754
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/ru_01_splash.png",
+        "screenshots/ru_02_login.png",
+        "screenshots/ru_03_language_menu.png",
+        "screenshots/ru_04_new_id_dialog.png",
+        "screenshots/ru_05_existing_id_dialog.png",
+        "screenshots/ru_06_replay_intro.png",
+        "screenshots/ru_07_replay_menu.png",
+        "screenshots/ru_08_replay_help.png",
+        "screenshots/ru_09_replay_table.png",
+        "screenshots/ru_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Войти как гость\nНовый IDУ меня есть ID\n\nru"
+    },
+    {
+      "lang": "fr",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "fr": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_fr.json",
+          "sha256": "67fdfa7fd7c96291b6d1b8a88ab6ea9e0a22ee0bf587ef6a15db625a97af2d1d",
+          "bytes": 12148
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/fr_01_splash.png",
+        "screenshots/fr_02_login.png",
+        "screenshots/fr_03_language_menu.png",
+        "screenshots/fr_04_new_id_dialog.png",
+        "screenshots/fr_05_existing_id_dialog.png",
+        "screenshots/fr_06_replay_intro.png",
+        "screenshots/fr_07_replay_menu.png",
+        "screenshots/fr_08_replay_help.png",
+        "screenshots/fr_09_replay_table.png",
+        "screenshots/fr_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Mode Invité\nNouvel IDID existant\n\nfr"
+    },
+    {
+      "lang": "it",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "it": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_it.json",
+          "sha256": "3d4a062d2cfea347ee91ad3c59ab19529bbfd6d0f416efd8f59a779c42e77a4f",
+          "bytes": 10861
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/it_01_splash.png",
+        "screenshots/it_02_login.png",
+        "screenshots/it_03_language_menu.png",
+        "screenshots/it_04_new_id_dialog.png",
+        "screenshots/it_05_existing_id_dialog.png",
+        "screenshots/it_06_replay_intro.png",
+        "screenshots/it_07_replay_menu.png",
+        "screenshots/it_08_replay_help.png",
+        "screenshots/it_09_replay_table.png",
+        "screenshots/it_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Login Ospite\nNuovo IDID esistente\n\nit"
+    },
+    {
+      "lang": "es",
+      "tables": {
+        "es": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_es.json",
+          "sha256": "97a2516a9bcfb00274dcc6d654b31c7348a1f08ddc5630039aa9abf23cc7b9c9",
+          "bytes": 10953
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/es_01_splash.png",
+        "screenshots/es_02_login.png",
+        "screenshots/es_03_language_menu.png",
+        "screenshots/es_04_new_id_dialog.png",
+        "screenshots/es_05_existing_id_dialog.png",
+        "screenshots/es_06_replay_intro.png",
+        "screenshots/es_07_replay_menu.png",
+        "screenshots/es_08_replay_help.png",
+        "screenshots/es_09_replay_table.png",
+        "screenshots/es_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Modo Invitado\nNueva IDID Existente\n\nes"
+    },
+    {
+      "lang": "vi",
+      "tables": {
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "vi": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_vi.json",
+          "sha256": "0eb6a4cccc00a8ac76d6eade498ed481e3dfea027973decfa5e57ceb7636120d",
+          "bytes": 11872
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/vi_01_splash.png",
+        "screenshots/vi_02_login.png",
+        "screenshots/vi_03_language_menu.png",
+        "screenshots/vi_04_new_id_dialog.png",
+        "screenshots/vi_05_existing_id_dialog.png",
+        "screenshots/vi_06_replay_intro.png",
+        "screenshots/vi_07_replay_menu.png",
+        "screenshots/vi_08_replay_help.png",
+        "screenshots/vi_09_replay_table.png",
+        "screenshots/vi_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Khách\nTạo tài khoảnĐăng nhập\n\nvi"
+    },
+    {
+      "lang": "pt",
+      "tables": {
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "pt": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_pt.json",
+          "sha256": "6e4ab33c11af21e3eb7ebbd3dba1ae70e473b4cfd7f91c387d91212f768a5bed",
+          "bytes": 11343
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/pt_01_splash.png",
+        "screenshots/pt_02_login.png",
+        "screenshots/pt_03_language_menu.png",
+        "screenshots/pt_04_new_id_dialog.png",
+        "screenshots/pt_05_existing_id_dialog.png",
+        "screenshots/pt_06_replay_intro.png",
+        "screenshots/pt_07_replay_menu.png",
+        "screenshots/pt_08_replay_help.png",
+        "screenshots/pt_09_replay_table.png",
+        "screenshots/pt_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Login de convidado\nNova IDID Existente\n\npt"
+    },
+    {
+      "lang": "de",
+      "tables": {
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
+        },
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
+        },
+        "de": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_de.json",
+          "sha256": "15fa3ccf07f316abef3ef11119f00037d6bd86d4493fd2df90a18bc22e030c97",
+          "bytes": 10130
+        }
+      },
+      "scripts": [
+        {
+          "url": "https://tenhou.net/3/1911.js",
+          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
+          "bytes": 228240
+        }
+      ],
+      "screenshots": [
+        "screenshots/de_01_splash.png",
+        "screenshots/de_02_login.png",
+        "screenshots/de_03_language_menu.png",
+        "screenshots/de_04_new_id_dialog.png",
+        "screenshots/de_05_existing_id_dialog.png",
+        "screenshots/de_06_replay_intro.png",
+        "screenshots/de_07_replay_menu.png",
+        "screenshots/de_08_replay_help.png",
+        "screenshots/de_09_replay_table.png",
+        "screenshots/de_10_replay_round_result.png"
+      ],
+      "loginScreenText": "Login Gast\nNeue IDVorhandene ID\n\nde"
+    }
+  ],
+  "client4Scripts": [
+    {
+      "url": "https://tenhou.net/4/1141.js",
+      "sha256": "a2997e3553a101ec4b6648f62cf2a56b5d5dcb8a6fa7656d341c886176daebe1",
+      "bytes": 188301
+    }
+  ]
+}

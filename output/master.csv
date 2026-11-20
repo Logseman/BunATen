@@ -1,0 +1,862 @@
+﻿key,area,used_in_/3/ (client3_1911.js),used_in_/4/ (client4_1141.js),ja,en,zh,ko,ru,fr,it,es,vi,pt,de,notes
+0,Settings: audio,yes,no,AudioContextが使用できない環境では音声設定は使用できません。,Audio settings cannot be used in an environment where AudioContext cannot be used.,在AudioContext无法使用的环境下，音频设置无法应用,AudioContext를 사용할 수 없는 환경에서는 음성 설정을 사용하실 수 없습니다.,"Настройки аудио недоступны, если не используется AudioContext.",Les réglages audio ont besoin d'AudioContext pour fonctionner.,Le impostazioni audio non possono essere utilizzate in un ambiente in cui AudioContext non può essere utilizzato.,No se puede utilizar los ajustes de audio donde AudioContext no está habilitado.,Không thể tuỳ chỉnh âm thanh vì AudioContext không sử dụng được.,Não é possível usar as configurações de áudio quando o AudioContext não for compatível.,"Toneinstellungen nicht anwendbar, wenn AudioContext nicht verwendbar ist.",
+10,Settings dialog,yes,no,設定,Setting,设定,설정,Настройки,Réglages,Impostazioni,Configuración,Tuỳ chỉnh,Configurações,Einstellungen,
+11,Settings dialog,yes,yes,表示,View,游戏画面,표시,Показать,Vue,Visualizza,Vista,Hiển thị,Exibição,Ansicht,
+12,Settings dialog,yes,yes,入力,UI,UI,입력,Ввод,UI,UI,UI,Giao diện,Interface,UI,
+13,Settings dialog,yes,yes,SE,SE,SE,SE,Звук,SE,SE,SE,Âm thanh,Áudio,SE,
+14,Settings dialog,yes,no,画面方向,Screen Orientation,屏幕方向,화면방향,Ориентация экрана,Orientation de l'écran,Orientamento Schermo,Orientación,Xoay màn hình,Orientação da tela,Ausrichtung,
+15[0],Settings dialog,yes,no,回転,Auto Rotate,可旋转,회전,Авторотация,"Pivot automatique, Vertical, Horizontal",Ruota automaticamente,Rotar,Tự xoay,Girar,Auto Drehen,item 1 of 3 in a list
+15[1],Settings dialog,yes,no,縦画面,Vertical,竖屏,세로화면,Вертикально,,Verticale,Vertical,Dọc,Vertical,Vertikal,item 2 of 3 in a list
+15[2],Settings dialog,yes,no,横画面,Horizontal,横屏,가로화면,Горизонтально,,Orizzontale,Horizontal,Ngang,Horizontal,Horizontal,item 3 of 3 in a list
+16,Settings dialog,yes,no,※アプリ版でのみご利用いただけます,*Only available in the App version,*仅移动端可用,* 앱 버전에서만 이용 가능합니다.,*Доступно только в приложении,*Uniquement disponible dans la version mobile,*Solo disponibile nell'App,*Sólo disponible en la app,*Chỉ có hiệu lực ở bản App.,*Disponível somente no aplicativo,*Nur in App-Version,
+17,Settings dialog,yes,yes,配信ID保護,Hide ID,隐藏ID,ID 숨기기,Скрыть ID,Cacher l'ID,Nascondi ID,Ofuscar ID,Ẩn mã,Ocultar ID,ID ausbl.,
+18,Settings dialog,yes,yes,※ログイン画面のID入力を非表示にします,*Hides your ID in the login screen,*登录界面不显示ID,* 로그인 화면의 ID를 표시하지 않습니다.,*Скрывает ваш ID на экране входа,*Cacher l'ID dans la page de connexion,*Nascondi ID nella schermata login,*Esconde la ID en la pantalla de login,*Ẩn mã ở màn hình đăng nhập.,*Oculta sua ID na tela de login,*ID bei Login ausbl.,
+19,Settings dialog,yes,no,入力補助,Input Assistance,,입력서포트,Помощь при вводе,Aide à la saisie,Click assistito,Clic asistido,Hỗ trợ đánh,Controle auxiliar,Eingabehilfe,
+20[0],Settings dialog,yes,no,Default,,默认,Default,По умолчанию,Default,Default,Default,,,,item 1 of 3 in a list
+20[1],Settings dialog,yes,no,2 TAPs,,三击出牌,3 TAPs,3 нажатия,3 TAPs,3 TAP,3 TAPs,,,,item 2 of 3 in a list
+20[2],Settings dialog,yes,no,3 TAPs,,双击出牌,2 TAPs,2 нажатия,2 TAPs,2 TAP,2 TAPs,,,,item 3 of 3 in a list
+21,Settings dialog,yes,no,※縦画面のみで表示されます,*Only available in Vertical device view,※只在竖屏状态下显示,* 세로화면에서만 표시됩니다.,*Доступно только в вертикальной ориентации,*Uniquement pour le mode vertical,*Disponibile solo in vista verticale,*Sóolo para modo vertical,*Chỉ có hiệu lực khi để màn hình dọc.,*Disponível somente na exibição Vertical,*Nur in vertikaler Ansicht,
+22,Settings dialog,yes,no,Desktop入力,Desktop Input,快捷功能,Desktop모드,Ввод ПК,Mode bureau,Modalità Desktop,Modo Escritorio,Các nút hỗ trợ,Modo Desktop,Desktopeingabe,
+23,Settings dialog,yes,no,※「鳴きなし」他が常時手牌下に表示されます,*Shows options (e.g. AutoWin) below your hand,※在手牌下方显示[不吃碰杠]等功能,* 옵션 버튼(자동화료 등)이 항상 손패 아래쪽에 표시됩니다.,*Показывать варианты (напр. автопобеда) под рукой,*Afficher les options en jeu sous votre main,*Mostra opzioni sotto la tua mano,*Las opciones en juego se mostrarán debajo de la mano,*Hiện các nút hỗ trợ (vd Tự thắng) dưới bài bạn trên PC.,"*Mostra as opções (p. ex., Batida automática) abaixo da sua mão",*Optionen (bspw. AutoSieg) unterhalb anzeigen,
+24,Settings dialog,yes,yes,牌山表示,Show Wall,显示牌山,패산표시,Показать стену,Montrer la muraille,Mostra Muro,Mostrar muro,Tường thành,Mostrar muro,Mauer anzeigen,
+25[0],Settings dialog,yes,no,Default,Default,默认,Default,По умолчанию,Default,Default,Default,Mặc định,Padrão,Standard,item 1 of 3 in a list
+25[1],Settings dialog,yes,no,あり,ON,显示,ON, Вкл.,Oui,Sì,Sí,Bật,SIM,AN,item 2 of 3 in a list
+25[2],Settings dialog,yes,no,なし,OFF,不显示,OFF,Выкл., Non,No,No,Tắt,NÃO,AUS,item 3 of 3 in a list
+26,Settings dialog,yes,no,大きな手牌,Enlarged hand input,大号手牌,큰패로보기,Большая рука,Main élargie,Mano ingrandita,Mano amplificada,Quân bài to,Pedras grandes,Große Ziegel,
+27,Settings dialog,yes,no,※横画面対戦時で牌山表示:なし/Desktop入力:なしの場合,*Only available:'Show Wall'(off) and 'Desktop Input'(off),※需要在横屏模式下，关闭牌山和快捷功能才可使用,* 가로화면 / 패산표시:OFF / Desktop모드:OFF 인 경우,*Доступно:'Показать стену (выкл.) и ввод ПК (выкл.),*Montrer la muraille en mode paysage: Non/Mode Bureau: Non,*Disponibile solo:'Mostra muro'(on) and 'Modalità desktop'(no),*Mostrar el muro en modo horizontal: No/Modo Escritorio: para No,*Chỉ có hiệu lực khi tắt 'Tường thành' và tắt 'Các nút hỗ trợ',*Somente com as opções 'Mostrar muro' e 'Modo Desktop' desativadas,*Nur horiz.:'Mauer anz.'(aus) und 'Desktopeingabe'(aus),
+28,Settings dialog,yes,yes,音量,Vol,音量,음량,Громк.,Volume,Vol,Volúmen,Âm thanh,Vol.,Lautstärke,
+29,Settings dialog,yes,no,標準のSE,Default SE,默认SE,표준SE,Звук по умолчанию,Default SE,SFX Default,SE estándar,Âm thanh mặc định,Sons padrão,Standard SE,
+30,Settings dialog,yes,no,音声設定ファイルURL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,Sound setting file URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,音声设定文件URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,음성설정파일URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,"Ссылка на изображение( *.json): <a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>SAMPLE</a>","URL du fichier de réglage de la voie (*.json):<a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>EXEMPLE</a>","URL immagini (*.json): <a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>Esempio</a>","URL para archivos de sonido (*.json):<a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>SAMPLE</a>",File âm thanh(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,URL do arquivo de configuração de som (*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,Toneinstellung Datei URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,contains HTML: <a>
+31,Settings dialog,yes,yes,卓,Table,桌布,탁자,Стол,Table,Tavolo,Mesa,Bàn chơi,Mesa,Tisch,
+32,Settings dialog,yes,yes,標準の画像,Default Image,默认桌布,표준배경이미지,Вид по умолчанию,Image par défaut,Immagine Default,Fondo de Mesa,Nền mặc định,Imagem padrão,Standardlayout,
+33,Settings dialog,yes,yes,画像ファイルURL,Image file URL,桌布文件URL,배경이미지파일URL,Ссылка на изображение,URL de l'image,URL file immagine,URL de Foto,File hình nền,URL do arquivo de imagem,Layoutdatei URL,
+34,Settings dialog,no,no,※defaultのHSV画像は高速にダウンロードされます,*The default HSV image downloads fast.,※默认的HSV画像可以快速加载,* default HSV 이미지는 고속으로 다운로드됩니다.,*Стандартное HSV изображение загружается быстро.,*L'image HSV par défaut se télécharge rapidement.,*Il download dell'immagine di default HSV è veloce.,*Los HSV por defecto cargan a alta velocidad.,*Trò chơi tải nhanh nhất với HSV mặc định.,*O download da imagem HSV padrão é mais rápido.,*Standard HSV Layout downloaded schnell.,
+35,Settings dialog,yes,no,※defaultのRGB画像は高速にダウンロードされます,*The default RGB image downloads fast.,※默认的RGB画像可以快速加载,* default RGB 이미지는 고속으로 다운로드됩니다.,*Стандартное RGB изображение загружается быстро.,*L'image RGB par défaut se télécharge rapidement.,*Il download dell'immagine di default RGB è veloce.,*Los RGB por defecto cargan a alta velocidad.,*Trò chơi tải nhanh nhất với RGB mặc định.,*O download da imagem RGB padrão é mais rápido.,*Standard RGB Layout downloaded schnell.,
+36,Settings dialog,yes,no,標準的なURL(クエリーなし)を使用してください。,"Please, use a standard URL(no-query).",请使用标准的URL（URL中不要包含查询）。,표준 URL(Query가 없는)을 사용해 주십시오.,"Пожалуйста, используйте обычную ссылку ( без параметров).",Veuillez utiliser un URL standard (sans paramètres spécifiques).,Usa una URL standard (no-query).,Utiliza una URL sin parámetros especiales.,Bạn phải dùng URL đúng quy chuẩn(không query).,Use uma URL sem parâmetros especiais.,Bitte Standard URL verwenden (no-query).,
+37,Settings dialog,yes,yes,牌,Tiles,牌,패,Тайлы,Tuiles,Tessere,Fichas,Quân bài,Pedras,Ziegel,
+38,Settings dialog,yes,yes,牌背色,Tile back color,牌背颜色,뒷면색상,Рубашка тайла,Couleur des tuiles,Colore dorso tessere,Color de Fichas,Màu nền,Cor das pedras,Farbe,
+39,Settings dialog,no,no,回線,Connection,线路,회선,Соединение,Connexion,Connessione,Conexión,Kết nối,Conexão,Verbindung,
+40,Settings dialog,no,no,* 国際特別回線は性能を保証するものではありません。,*No performance guarantee for international special connections.,*无法保证国际特别线路的稳定。,"* 국제특별회선의 경우, 성능을 보증하지 않습니다.",*Нет гарантии функциональности для международного специального соединения.,* Utiliser une connexion internationale spéciale peut dégrader les performances.,*Nessuna garanzia di prestazione per collegamenti internazionali.,*No hay garantías al utilizar la conexión especial internacional.,*Chúng tôi không bảo đảm chất lượng kết nối nếu bạn không để mặc định,*O desempenho das conexões especiais internacionais não é garantido.,*Keine Performancegarantie für intern. gesonderte Verbindungen.,
+41[0],Settings dialog,no,no,標準回線 / default,Default Connection,默认线路 / default,표준회선 / default,Соединение по умолчанию,Connexion standard / par défaut,Connessione Default,Conexión Normal / default,Kết nối mặc định,Conexão padrão,Standardverbindung,item 1 of 2 in a list
+41[1],Settings dialog,no,no,中国(香港)特別回線 / CH(HK),China and HK Proxy Connection,中国(香港)特別线路 / CH(HK),중국(홍콩)특별회선 / CH(HK), специальное соединение для Китая и Гонконга, Connexion spéciale Chine et Hong-Kong / CH(HK),Cina e HK connessione proxy,Especial China y Hong Kong / CH(HK),Proxy HongKong và Trung Quốc,Conexão de proxy - China e HK,China und HK Proxy-Verbindung,item 2 of 2 in a list
+42,Settings dialog,yes,yes,その他,Other,其他,기타,Другое,Autres,Altro,Otro,Khác,Outros,Andere,
+43,Settings dialog,yes,yes,局開始時に自動和了をON,<span style='font-size:75%;'>Turn on AutoWin at round start<span>,每局开始时默认开启自动和了,국 시작 시 자동화료 ON,"<span style=""font-size:75%;"">Включать автопобеду (Автоагари) в начале раунда<span>","<span style=""font-size:75%;"">Activer la déclaration automatique de victoire au début de la main.<span>","<span style=""font-size:75%;"">Abilita opzione AutoVinci a inizio partita<span>",Opción de Ganar Automático encendida al comenzar,<span style='font-size:75%;'>Mặc định bật Tự thắng<span>,<span style='font-size:75%;'>Ativar Batida automática desde o início<span>,<span style='font-size:75%;'>AutoSieg bei Start aktiv<span>,contains HTML: <span>
+44,Settings dialog,yes,no,設定を有効にするには、再接続する必要があります。<br>再接続してもよろしいですか？,You have to reconnect for changes to take effect.<br>Reconnect now?,需要重启以应用设置。<br>是否现在重启？,변경된 설정을 적용하시려면 재접속이 필요합니다.<br>재접속하시겠습니까?,Нужна перезагрузка для использования новых настроек.<br>Продолжить сейчас?,Vous devez vous reconnecter pour que les changements prennent effet.<br>Voulez-vous vous reconnecter maintenant ?,Devi riconnetterti per rendere effettive le modifiche.<br>Riconnetti ora?,Para activar los cambios es necesario reconectar.<br>¿Reconectar ahora?,Bạn phải thoát ra vào lại để các thay đổi có hiệu lực.<br>Thoát luôn?,É preciso se reconectar para aplicar as alterações.<br>Deseja se reconectar agora?,Für Veränderungen erneut verbinden.<br>Jetzt verbinden?,contains HTML: <br>
+45,Settings dialog,no,yes,鳴き通知音,Naki Notify,,,,,,,,,,
+46,Settings dialog,no,yes,右クリックでパス,Right Click Pass,,,,,,,,,,
+47,Settings dialog,no,yes,右クリックでツモ切り,Right Click Tsumogiri,,,,,,,,,,
+48,Settings dialog,no,yes,左ダブルクリックでパス,Double Click(L) Pass,,,,,,,,,,
+49,Settings dialog,no,yes,左ダブルクリックでツモ切り,Double Click(L) Tsumogiri,,,,,,,,,,
+50,Settings dialog,no,yes,ESCでパス,ESC-key Pass,,,,,,,,,,
+51,Settings dialog,no,yes,ESCでツモ切り,ESC-key Tsumogiri,,,,,,,,,,
+150,In-game buttons and toggles,yes,no,鳴き,Call,鸣牌,울기,Объявить,Appeler,Chiama,Llamar,Gọi,Abrir,Ruf,
+151,In-game buttons and toggles,yes,yes,ツモ,<b>Tsumo</b>,自摸,쯔모,<b>Цумо</b>,<b>Tsumo</b>,<b>Tsumo</b>,<b>Tsumo</b>,<b>Tsumo</b>,<b>Tsumo</b>,<b>Tsumo</b>,contains HTML: <b>
+152,In-game buttons and toggles,yes,yes,ロン,<b>Ron</b>,荣,론,<b>Рон</b>,<b>Ron</b>,<b>Ron</b>,<b>Ron</b>,<b>Ron</b>,<b>Ron</b>,<b>Ron</b>,contains HTML: <b>
+153,In-game buttons and toggles,yes,yes,リーチ,Riichi,立直,리치,Риичи,Riichi,Riichi,Riichi,Riichi,Riichi,Rīchi,
+154,In-game buttons and toggles,yes,yes,流局,Redeal,流局,유국,Пересдать,Annuler,Ricomincia,Reiniciar,Xin hoà,Empate,Erneut,
+155,In-game buttons and toggles,yes,no,編集,Edit,导出,편집,Изменить,Editer,Modifica,Editar,Edit,Editar,Ändern,
+156,In-game buttons and toggles,yes,yes,終了,Exit,关闭,종료,Выход,Sortir,Esci,Salir,Thoát,Sair,Ende,
+157,In-game buttons and toggles,yes,yes,鳴きなし,NoCall,不吃碰杠,울지않음,Не объявлять,Muet,Chiuso,Cerrado,Bỏ gọi,Mão fechada,Ruf aus,
+158,In-game buttons and toggles,yes,yes,自動理牌,Sort,自动理牌,자동패정리,Сортировка,Trier,Ordina,Orden,Xếp bài,Organizar,Ordnen,
+159,In-game buttons and toggles,yes,no,不聴宣言,CallNoten,NO 听,노텐선언,Нотэн,Noten,Noten,Noten,Báo Noten,No-Ten,No-Ten,
+160,In-game buttons and toggles,yes,yes,自動和了,AutoWin,自动和了,자동화료,Автопобеда,Autogain,AutoVinci,Ganar,Tự thắng,Batida,AutoSieg,
+161,In-game buttons and toggles,yes,yes,ツモ切り,DropAll,自动摸切,츠모기리,Цумо гири,Jeter,Scarta tutto,Tirar,Bốc đánh,Descartar,Abwurf,
+162,In-game buttons and toggles,yes,yes,暗転,Gray,手摸切,암전,Серый,Gris,Grigio,Gris,Bốc đánh,Descartes,Grau,
+163,In-game buttons and toggles,yes,yes,待ち,Wait,铳牌提示,대기,Ждать,Attente,Aspetta,Esperar,Chờ,Espera,Wait,
+164,In-game buttons and toggles,yes,yes,手牌,Hand,手牌,손패,Рука,Main,Mano,Mano,Bài,Mãos,Hand,
+165,In-game buttons and toggles,yes,no,牌山,Wall,牌山,패산,Стена,Mur,Muro,Muro,Tường,Muro,Mauer,
+166,In-game buttons and toggles,yes,yes,匿名表示,Anonymous,匿名表示,익명표시,Аноним,Anonyme,Anonimo,Anónimo,Ẩn tên,Anônimo,Anonym,
+167,In-game buttons and toggles,yes,no,視,Player,视角,시점,Игрок,Joueur,Giocatore,Jugador,Người chơi,Jogador,Spieler,
+168,In-game buttons and toggles,yes,no,局,Round,局,국,сдача,Main,Round,Ronda,Vòng,Rodada,Runde,
+169,In-game buttons and toggles,yes,no,巡,Turn,巡,순,Ход,Tour,Turno,Turno,Lượt,Turno,Zug,
+180,Call (naki) labels,yes,no,槓,Kan,杠,깡,Кан,Kan,Kan,Kan,Kan,Kan,Kan,
+181,Call (naki) labels,yes,no,拔,Nuki,拔,빼기,Нуки,Nuki,Nuki,Nuki,Nuki,Nuki,Nuki,
+182,Call (naki) labels,yes,yes,ポン,Pon,碰,펑,Пон,Pon,Pon,Pon,Pon,Pon,Pon,
+183,Call (naki) labels,yes,yes,チー,Chii,吃,치,Чи,Chii,Chii,Chii,Chii,Chii,Chī,
+184,Call (naki) labels,yes,yes,カン,Kan,杠,깡,Кан,Kan,Kan,Kan,Kan,Kan,Kan,
+185,Call (naki) labels,yes,yes,拔き,Nuki,拔,빼기,Нуки,Nuki,Nuki,Nuki,Nuki,Nuki,Nuki,
+190[0],Call (naki) labels,yes,yes,,,,,,,,,,,,item 1 of 12 in a list
+190[1],Call (naki) labels,yes,yes,ポン,Pon,碰,펑,Пон,Pon,Pon,Pon,Pon,Pon,Pon,item 2 of 12 in a list
+190[2],Call (naki) labels,yes,yes,カン,Kan,杠,깡,Кан,Kan,Kan,Kan,Kan,Kan,Kan,item 3 of 12 in a list
+190[3],Call (naki) labels,yes,yes,チー,Chii,吃,치,Чи,Chii,Chii,Chii,Chii,Chii,Chī,item 4 of 12 in a list
+190[4],Call (naki) labels,yes,yes,カン,Kan,杠,깡,Кан,Kan,Kan,Kan,Kan,Kan,Kan,item 5 of 12 in a list
+190[5],Call (naki) labels,yes,yes,カン,Kan,杠,깡,Кан,Kan,Kan,Kan,Kan,Kan,Kan,item 6 of 12 in a list
+190[6],Call (naki) labels,yes,yes,ロン,Ron,荣,론,Рон,Ron,Ron,Ron,Ron,Ron,Ron,item 7 of 12 in a list
+190[7],Call (naki) labels,yes,yes,ツモ,Tsumo,自摸,쯔모,Цумо,Tsumo,Tsumo,Tsumo,Tsumo,Tsumo,Tsumo,item 8 of 12 in a list
+190[8],Call (naki) labels,yes,yes,リーチ,Riichi,立直,리치,Риичи,Riichi,Riichi,Riichi,Riichi,Riichi,Rīchi,item 9 of 12 in a list
+190[9],Call (naki) labels,yes,yes,,,,,,,,,,,,item 10 of 12 in a list
+190[10],Call (naki) labels,yes,yes,キタ,Kita,拔,키타,Кита,Kita,Kita,Kita,Kita,Kita,Kita,item 11 of 12 in a list
+190[11],Call (naki) labels,yes,yes,パオ,Pao,包牌,파오,Пао,Pao,Pao,Pao,Đền,Pao,Pao,item 12 of 12 in a list
+200,Game logs (牌譜),yes,yes,牌譜,LOG,牌谱,패보,LOG,LOG,LOG,LOG,REPLAY,REPLAY,LOG,
+201,Game logs (牌譜),yes,yes,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br><br>牌譜の検索やダウンロードはこちらから行えます<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,*You can copy URLs by long tapping or right-clicking.<br><br>You can also search and download game logs here<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,●[长按]或[右键单击]以获得牌谱链接<br><br>牌谱的搜索或下载请点击下面的链接<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,* 패보 항목을 마우스 우클릭하거나 터치 시 길게 누르면 패보 URL을 복사할 수 있습니다.<br><br>패보의 검색이나 다운로드는 아래 링크를 통해 가능합니다.<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,"*Ссылку можно скопировать удерживанием левой клавиши мыши или правым кликом.<br><br>Поиск и загрузка игровых логов здесь. <br><a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a><br>","*Vous pouvez copier l'URL en faisant un appui long ou un clic droit.<br><br>Vous pouvez également rechercher et télécharger les actions du jeu ici<br><a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a><br>","*Puoi copiare URL toccando a lungo o facendo clic con il pulsante destro del mouse.<br><br>Puoi anche cercare e scaricare log qui<br><a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a><br>","*Puedes copiar la URL manteniendo presionado o haciendo clic derecho y pegarla en otro navegador<br><br>Puedes buscar y bajar actas (logs) de partidas aquí<br><a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a><br>",*Bạn có thể lấy link bằng cách nhấn giữ trên điện thoại hoặc click phải trên PC.<br><br>Bạn cũng có thể tìm và download replay ở<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,"*Para copiar o link, clique com o botão direito no replay ou toque e segure.<br><br>Também é possível procurar e baixar replays aqui:<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>",*URL durch Tappen/Rechtsklick kopieren.<br><br>Verläufe können hier gesucht und heruntergeladen werden<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,"contains HTML: <a>,<br>"
+202,Game logs (牌譜),yes,yes,すべての端末の牌譜一覧を表示,Show all game logs for all devices,显示该账号的所有牌谱,전체 기기에서 플레이한 모든 패보 목록을 표시,Показать все игровые логи на всех устройствах,Montrer toutes les actions de la partie pour tous les appareils,Mostra log per tutti i dispositivi,Ver actas de todos los dispositivos,Tổng hợp replay từ tất cả các thiết bị,Exibir replays de todos os dispositivos,Alle Verläufe auf allen Geräten anzeigen,
+203,Game logs (牌譜),yes,yes,※有料会員の状態で打った牌譜のみ検索できます<br>※１０日前までの牌譜が検索可能です,*You can only search for matches played with a Premium Subscription<br>*You can search games played in the last 10 days,※只可搜索有料会员状态下的牌谱<br>※只能搜索10天以内的牌谱,* 유료회원 상태에서 플레이하신 패보만 검색할 수 있습니다.<br>* 최대 10일 전까지의 패보만 검색이 가능합니다.,"*Вы можете искать логи матчей, проведенных с Премиум аккаунта. <br>*Логи доступны только для матчей за последние 10 дней",*Vous ne pouvez rechercher que les parties jouées avec un abonnement Premium<br>*Vous pouvez rechercher les parties jouées au cours des 10 derniers jours,*Puoi cercare solo le partite giocate con abbonamento Premium<br>*Puoi cercare le partite degli ultimi 10 giorni,*Sólo puedes buscar actas de partidas jugadas con una cuenta Premium<br>*Puedes buscar actas de hasta hace 10 días,*Chỉ những trận chơi khi có Premium mới được tổng hợp.<br>*Chỉ những trận chơi trong vòng 10 ngày mới được tổng hợp.,*Você pode exibir somente partidas jogadas por assinantes<br>*É possível exibir as partidas jogadas nos últimos 10 dias,*Nur Matches von Premium-Mitgliedern suchbar<br>*Matches der letzten 10 Tage,contains HTML: <br>
+204,Game logs (牌譜),yes,yes,この端末に記録されている牌譜を表示,Show games logged in this device,显示此设备上的所有牌谱,현재 기기에 기록되어 있는 패보 목록만 표시,Показать игровые логи на этом устройстве,Montrer toutes les actions de la partie enregistrées sur cet appareil,Mostra log in questo dispositivo,Mostrar todas las actas de este dispositivo,Chỉ hiện các trận chơi bằng thiết bị này,Exibir replays deste dispositivo,Verläufe auf diesem Gerät anzeigen ,
+205,Game logs (牌譜),yes,no,- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,- 右/左击 … 前进/后退<br>- 长按 … 自动播放<br>- 中央计分板 … 显示点差<br>,- &laquo; / &raquo; : 이전 / 다음<br>- 길게누르기 : 자동반복<br>- 중앙패널 : 점수차표시<br>,- Левый/правый клик… Дальше/Назад<br>-Длительное нажатие … Автоповтор<br>- Центральная панель … Показать разницу в очках<br>,- Clic Gauche/Droit… Suivant/Retour<br>- Appui long … Répétition auto<br>- Panneau central… Montrer la différence de points<br>,- Click S/D… Prossimo/Indietro<br>- Tieni premuto … Auto Ripetizione<br>- Pannello centrale … Mostra differenza punteggio<br>,- Click Izq/Der … Seguir/Volver<br>- Presionar … Auto-Repetición<br>- Panel Central … Mostrar Diferencia de Pts<br>,- Chuột trái/phải … Tiến/Lùi<br>- Nhấn giữ … Tự động chạy<br>- Di vào giữa màn hình … Khoảng cách điểm<br>,- Clique D/E â€¦ Avançar/Voltar<br>- Manter pressionado â€¦ Avanço rápido<br>- Painel central â€¦ Diferença de pontos<br>,- L/R Klick … Vor/Zurück<br>- Lange drücken … AutoWdh.<br>- Zentralpanel … Punktediff. anzeigen<br>,contains HTML: <br>
+210,Spectating (観戦),yes,yes,観戦,WATCH,观战,관전,ПРОСМОТР,REGARDER,Osserva,MIRAR,XEM LIVE,ASSISTIR,Zuschauen,
+211,Spectating (観戦),yes,yes,観戦可能な対戦はありません,There are no games to spectate.,没有可以观看的对局,관전 가능한 대전이 존재하지 않습니다.,Игр для просмотра нет.,Aucun jeu à regarder.,Non ci sonon partite disponibili.,No hay partidas para mirar.,Không có trận nào để xem.,Não há partidas disponíveis para assistir.,Keine Matches zum Zuschauen.,
+212,Spectating (観戦),yes,yes,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br>●観戦は５分遅れ<br>,*You can long tap or right-click to copy the URL and open in a new tab<br>*Spectated games are delayed 5 minutes<br>,●[长按]或[右键单击]以获得观战链接<br>●观战有五分钟延迟<br>,* 관전 항목을 마우스 우클릭하거나 터치 시 길게 누르면 관전 URL을 복사할 수 있습니다.<br>* 관전은 5분 지연으로 재생됩니다.<br>,"*Ссылку можно скопировать удерживанием левой клавиши мыши, или правым кликом, и открыть в новом окне.<br>*Отставание игры 5 минут.<br>",* Vous pouvez faire un appui long ou un clic droit pour copier l'URL et l'ouvrir dans un nouvel onglet.<br>* Les parties observées sont retardées de 5 minutes.<br>,*Puoi toccare a lungo o fare clic con il tasto destro del mouse per copiare l'URL e aprirlo in una nuova scheda<br>*In ritardo di 5 minuti <br>,*Puedes copiar la URL manteniendo presionado o haciendo clic derecho y pegarla en otro navegador<br>*Hay un retraso de 5 minutos.<br>,*Nhấn giữ trên điện thoại hoặc click phải trên PC để lấy link và mở trong tab mới.<br>*Các trận đấu trễ 5 phút so với thời gian thực.<br>,*Você pode clicar com o botão direito na partida ou tocar e segurar para copiar o link e abri-lo em uma nova guia<br>*Os jogos são transmitidos com um atraso de 5 minutos<br>,*Durch langes Drücken/Rechtsklick URL kopieren und in neuem Tab öffnen<br>*Matches haben 5 Minuten Verzögerung<br>,contains HTML: <br>
+213,Spectating (観戦),yes,no,---- ご注意 ----<br><br>Android4.4より前の標準ブラウザでは、対戦を行うことはできますが、表示の乱れやダブルタップで意図しない拡大が発生することがあります。Android4.4以降にOSをアップデートするか<a href='https://play.google.com/store/apps/details?id=com.android.chrome'>Google Chrome Browser</a>を使用してください。,"---- ATTENTION ----<br><br>It is possible to play in Android versions older than 4.4, but you may face poor display quality and erratic behaviors when tapping. Please, update to Android4.4 or more, or <a href='https://play.google.com/store/apps/details?id=com.android.chrome'>use the Google Chrome Browser</a> to play.",---- 注意 ----<br><br>可在低于安卓4.4版本的设备上进行游戏，但可能会因花屏或误触等影响游戏体验。请升级到安卓4.4版本以上或通过<a href='https://play.google.com/store/apps/details?id=com.android.chrome'>Google Chrome Browser</a>下载并使用谷歌浏览器。,"---- 주의 ----<br><br>Android4.4 이전 버전의 표준 브라우저인 경우, 대전은 가능하지만 화면이 깨지거나 연속터치 시 의도하지 않은 화면 확대 현상이 발생할 수 있습니다.Android4.4 이후 버전으로 OS를 업데이트하시거나, <a href='https://play.google.com/store/apps/details?id=com.android.chrome'>Google Chrome Browser</a>를 사용해 주십시오.","---- ПРИМЕЧАНИЯ ----<br><br>Использование Android в версиях старше 4.4 возможно, но вы можете испытать плохое качество дисплея или неумышленное увеличение экрана при двойном клике.Пожалуйста, установите Android 4.4 или новее, или <a href=""https://play.google.com/store/apps/details?id=com.android.chrome"">используйте браузер Google Chrome</a> для игры.","---- ATTENTION ----<br><br>Il est possible de jouer dans des versions Android antérieures à 4.4, mais l'affichage peut-être dégradé et des erreurs peuvent survenir.Veuillez mettre à jour vers Android 4.4 ou plus, ou bien <a href=""https://play.google.com/store/apps/details?id=com.android.chrome"">utilisez le navigateur Google Chrome</a> pour jouer.","---- ATTENZIONE ----<br><br>È possibile giocare con versioni di Android precedenti alla 4.4, ma potresti riscontrare qualità di visualizzazione scadente e comportamenti irregolari.Aggiorna a Android4.4 o successivi, o <a href=""https://play.google.com/store/apps/details?id=com.android.chrome"">usa il browser Google Chrome</a> per giocare.","---- ATENCIÓN ----<br><br>Se puede jugar en versiones de Android anteriores a 4.4, pero puede haber errores al interactuar y en la calidad visual. Por favor, actualiza a la versió	on de Android 4.4 o superior, o <a href=""https://play.google.com/store/apps/details?id=com.android.chrome"">utiliza el navegador Chrome</a> para jugar.","---- ATTENTION ----<br><br>Nếu máy của bạn đang sử dụng các phiên bản Android cũ hơn 4.4, bạn có thể sẽ gặp một số lỗi trong quá trình chơi. Đề nghị bạn update lên Android 4.4 hoặc mới hơn, hoặc <a href='https://play.google.com/store/apps/details?id=com.android.chrome'>sử dụng Google Chrome browser</a> để chơi.","---- ATENÇÃO ----<br><br>É possível jogar em versões do Android anteriores à 4.4, mas pode haver baixa qualidade de exibição e problemas ao tocar na tela.Atualize para o Android 4.4 ou posterior ou <a href='https://play.google.com/store/apps/details?id=com.android.chrome'>use o Google Chrome</a> para jogar.","---- ACHTUNG ----<br><br>Android-Versionen älter als 4.4 werden unterstützt. Es können jedoch Anzeigeprobleme sowie unstete Reaktionen beim Berühren auftreten. Bitte auf Android 4.4 oder höher updaten, oder <a href='https://play.google.com/store/apps/details?id=com.android.chrome'> Google Chrome Browser</a> verwenden.","contains HTML: <a>,<br>"
+214[0],Lobby: tables and entry requirements,no,yes,一般,,,,,,,,,,,item 1 of 8 in a list
+214[1],Lobby: tables and entry requirements,no,yes,上級,,,,,,,,,,,item 2 of 8 in a list
+214[2],Lobby: tables and entry requirements,no,yes,特上,,,,,,,,,,,item 3 of 8 in a list
+214[3],Lobby: tables and entry requirements,no,yes,鳳凰,,,,,,,,,,,item 4 of 8 in a list
+214[4],Lobby: tables and entry requirements,no,yes,若葉,,,,,,,,,,,item 5 of 8 in a list
+214[5],Lobby: tables and entry requirements,no,yes,銀,,,,,,,,,,,item 6 of 8 in a list
+214[6],Lobby: tables and entry requirements,no,yes,琥珀,,,,,,,,,,,item 7 of 8 in a list
+214[7],Lobby: tables and entry requirements,no,yes,孔雀,,,,,,,,,,,item 8 of 8 in a list
+215,Lobby: tables and entry requirements,yes,no,必要な画像リソースの読み込みが完了していません,Still loading all necessary image resources...,正在加载必须的图片资源...,필요한 이미지정보의 로딩이 완료되지 않았습니다.,Загружаем изображения...,Chargement des images en cours...,Sto ancora caricando le immagini...,Cargando todos los recursos de imagen necesarios...,Đang load các file hình ảnh...,Carregando os recursos de imagem necessários...,Lädt alle nötigen Bildressourcen noch...,
+216,Lobby: tables and entry requirements,yes,yes,予約,Join,匹配,예약,Войти,Participer,Entra,Entrar,Tìm,Entrar,Los,
+217,Lobby: tables and entry requirements,yes,yes,テストプレイ,TEST PLAY,试玩,테스트플레이,ПРОБНАЯ ИГРА,TEST PLAY,TEST PLAY,TEST PLAY,Test với bot,JOGO-TESTE,TEST MATCH,
+218,Lobby: tables and entry requirements,yes,yes,有効期限,Expire,有效期限,유효기간,Время вышло,Expiré,Fai scadere,Expira,Hết Premium,Vence em:,Abgelaufen,
+219,Lobby: tables and entry requirements,yes,yes,段級位を取得するには<br>「新規ID」登録が必要です,To acquire a Rank<br>register a New ID,注册一个新的ID<br>以获取段位,단위/급위를 취득하기 위해서는<br>신규ID 등록이 필요합니다.,Для получения ранга <br>зарегистрируйте новый ID,Vous devez créer un compte <br>pour obtenir un rang.,Per ottenera un Rank <br>registra un Nuovo ID,Para tener Rank<br>registra una Nueva ID,Để được xếp hạng<br>bạn phải đăng kí tài khoản,"Para ser ranqueado,<br>registre uma nova ID",Für einen Rang<br>neue ID registrieren,contains HTML: <br>
+220,Lobby: tables and entry requirements,yes,yes,接続,Online,在线人数,접속,Онлайн,Connecté,Online,Conectados,Online,Online,Online,
+221,Lobby: tables and entry requirements,yes,yes,待機,Idle,待机人数,대기,Ждут,En attente,Inattiva,Espera,Chờ,Inativos,Warte,
+222,Lobby: tables and entry requirements,yes,yes,終局,Last,最终局人数,오라스,Посл.,Jeu final,Ultima,Últimas,Cuối,Última,All Last,
+223,Lobby: tables and entry requirements,yes,yes,上級卓の入場条件(１級以上または有効期限60日以上)を満たしていません※七段R2000以上は入場できません,"You don't meet the requirements for 上級 tables (1 Kyu or more, or 60 days left of Premium) *七段R2000 and above can't enter",不满足上级桌的入场条件(1级以上或有料会员余60天以上)※七段R2000以上不能入场,상급탁의 입장조건(1級이상 또는 유효기간 60일 이상)을 충족하지 않습니다. * 七段R2000이상은 입장하실 수 없습니다.,"Вы не достигли требований для 上級 столов (1 Kyu и выше, или более 60 дней Премиум доступа) *七段R2000 и выше не могут участвовать","Vous ne remplissez pas les conditions requises pour les tables 上級 (1 Kyu ou plus, ou 60 jours restants de Premium) * 七段R2000 et plus ne peuvent pas entrer","Non soddisfi i requisiti per i tavoli 上級 (1 Kyu o più, o 60 giornni rimanenti di Premium) *七段R2000 o più non possono entrare","No cumples los requisitos para jugar en 上級 (1 Kyu o más, o 60 días de Premium) *七段R2000 o más no pueden entrar","Bạn không đủ điều kiện để vào phòng Joukyuu (1 kyuu trở lên, hoặc còn 60 ngày Premium trở lên) *7 dan R2000 trở lên không thể vào.","Você não atende aos critérios para jogar na mesa 上級 (1 Kyu ou acima, ou assinatura com 60 dias restantes) *Jogadores a partir do 七段R2000 não podem entrar","Kein Zutritt zu Jōkyū (上級) Matches (min. 1. Kyū(1級), oder min. 60 Tage Premium) *Kein Zutritt für 7. Dan(七段) R2000 oder höher",
+224,Lobby: tables and entry requirements,yes,yes,特上卓の入場条件(四段R1800以上を満たしていません,You don't meet the requirements for 特上 tables (四段R1800 and above),不满足特上桌的入场条件(四段R1800以上),특상탁의 입장조건(四段R1800이상)을 충족하지 않습니다.,Вы не достигли требований для 特上 столов (四段R1800 и выше),Vous ne remplissez pas les conditions pour les tables 特上 (四段R1800 et plus),Non soddisfi i requisiti per i tavoli 特上 (四段R1800 o più),No cumples los requisitos para jugar en 特上 (四段R1800 o más),Bạn không đủ điều kiện để vào phòng Tokujou (4 dan R1800 trở lên),Você não atende aos critérios para jogar na mesa 特上 (a partir do 四段R1800),Kein Zutritt zu Tokujō (特上) Matches (min. 4. Dan(四段) R1800),
+225,Lobby: tables and entry requirements,yes,yes,鳳凰卓の入場条件(七段R2000以上の有料会員)を満たしていません,You don't meet the requirements for 鳳凰 tables (Premium+ 七段R2000 and above),不满足凤凰桌的入场条件(七段R2000以上的有料会员),봉황탁의 입장조건(七段R2000이상의 유료회원)을 충족하지 않습니다.,Вы не достигли требований для 鳳凰 столов (Премиум+ 七段R2000 и выше),Vous ne remplissez pas les conditions pour les tables 鳳凰 (Premium+ 七段R2000 et plus),Non soddisfi i requisiti per i tavoli 鳳凰 (Premium+ 七段R2000 o più),YNo cumples los requisitos para jugar en 鳳凰 (Premium+ 七段R2000 o más),Bạn không đủ điều kiện để vào phòng Houou (Premium và 7 dan R2000 trở lên),Você não atende aos critérios para jogar na mesa 鳳凰 (assinantes a partir do 七段R2000),Kein Zutritt zu Hōō (鳳凰) Matches (Premium u. min. 7. Dan(七段) R2000),
+226,Lobby: tables and entry requirements,yes,yes,雀荘戦の入場条件(四段R1800以上の有料会員)を満たしていません,You don't meet the requirements for 雀荘戦 tables (Premium+ 四段R1800 and above),不满足雀庄战的入场条件(四段R1800以上的有料会员),마장전의 입장조건(四段R1800이상의 유료회원)을 충족하지 않습니다.,Вы не достигли требований для 雀荘戦 столов (Премиум+ 四段R1800 и выше),Vous ne remplissez pas les conditions pour les tables 雀荘戦 (Premium+ 四段R1800 et plus),Non soddisfi i requisiti per i tavoli 雀荘戦 (Premium+ 四段R1800 o più),No cumples los requisitos para jugar en 雀荘戦 (Premium+ 四段R1800 o más),Bạn không đủ điều kiện để vào phòng Jansou (Premium và 4 dan R1800 trở lên),Você não atende aos critérios para jogar no modo 雀荘戦 (assinantes a partir do 四段R1800),Kein Zutritt zu Jansō (雀荘戦) Matches (Premium u. min. 4. Dan 四段 R1800),
+230,Help tips,yes,no,●アドレスバーを小さくするには下にスクロールしてからゆっくり上にスクロールします(機種依存あり),"*To minimize the address bar, scroll down and then scroll back up slowly (device dependant)",●要最小化地址栏，请先向下滑动，然后缓慢向上滑动(仅支持特定机型),* 주소바를 작게 하려면 아래로 스크롤 후 천천히 위로 스크롤하십시오.(기종마다 다를 수 있음),"*Чтобы уменьшить строку адреса, прокрутите экран вниз, а потом медленно вернитесь вверх (не на всех устройствах)","*Pour réduire la barre d'adresse, défilez vers le bas et remontez doucement (dépend de l'appareil utilisé)","*Per ridurre la barra degli indirizzi, scorrere verso il basso, quindi scorrere verso l'alto lentamente (in base al dispositivo)","*Para minimizar la barra de direcciones, arrastra hacia abajo y luego despacio hacia arriba (depende del dispositivo)","*Để làm mất thanh địa chỉ, cuộn xuống rồi cuộn lên từ từ. (tuỳ thiết bị)","*Para ocultar a barra de endereços, desça a tela e volte para cima devagar (varia em cada dispositivo)",*Herab und langsam hoch scrollen um Adressleiste zu minimieren. (Geräteabhängig),
+231,Help tips,yes,no,●OK/パス/ツモ切りは右クリックまたは余白をダブルタップ,"*To accept, pass or to discard the tile you just drew, double tap or right click an empty space of the screen.",●右击或双击空白处以确认/跳过/摸切,* OK/패스/쯔모기리는 마우스 우클릭 또는 빈 공간에 연속터치로도 가능합니다.,"*Для принятия, паса или сброса, используйте правый клик, или двойное нажатие по пустой области экрана.","*Pour accepter, passer ou défausser la tuile que vous venez de piocher, tapper deux fois ou faites un clic droit dans un espace vide de l'écran.","*Per accettare, passare o scartare la tessera che hai appena pescato, tocca due volte o fai clic con il pulsante destro del mouse su uno spazio vuoto dello schermo","*Para aceptar, pasar o descartar la última ficha robada, haz doble tap o clic derecho en una parte vacíia de la pantalla","*Để bỏ qua hoặc để đánh luôn quân vừa bốc, click đúp hoặc click phải vào một điểm bất kì ở ngoài bài bạn.","*Clique com o botão direito ou dê dois toques em uma área vazia para confirmar, ignorar ou descartar a pedra da compra.",*Sofortiger Abwurf/Passen durch Rechtsklick/Doppeltap auf eine leere Stelle.,
+232,Help tips,yes,no,※下の&laquo;&raquo;でタブを移動してください。,*Use the &laquo;&raquo; arrows below to move around tabs,※点击下面的&laquo;&raquo;以切换页面。,* 아래의 &laquo; &raquo;로 탭을 이동해 주십시오.,*Используйте стрелки ниже &laquo;&raquo; для перемещения по вкладкам,*Utilisez les flèches &laquo;&raquo; ci-dessous pour changer d'onglet,*Usa le &laquo;&raquo; frecce per spostarti tra le schede,*Utiliza las flechas &laquo;&raquo; para moverte entre solapas,*Dùng các nút &laquo;&raquo; mũi tên phía dưới để di chuyển giữa các phần.,*Use as setas &laquo;&raquo; abaixo para mudar de tela,*Tabs verschieben mit &laquo;&raquo; Pfeilen.,
+240,Stats,yes,yes,※段位戦４人打ち合算戦績,*4-Player Ranked Total Stats,※四麻段位战合算战绩,* 단위전 4인마작 합산성적,*Общий рейтинг (4 игрока),*Stats classement 4 joueurs,*Totale Statistiche 4-Player Rank,*4-Player Ranked Total Stats,*Thống kê Xếp hạng 4 người,*Dados totais no modo ranqueado de 4 pessoas,*Statistik 4-Spieler Ranking,
+241,Stats,yes,yes,※段位戦３人打ち合算戦績,*3-Player Ranked Total Stats,※三麻段位战合算战绩,* 단위전 3인마작 합산성적,*Общий рейтинг (3 игрока),*Stats classement 3 joueurs,*Totale statistiche 3-Player Rank,*3-Player Ranked Total Stats,*Thống kê Xếp hạng 3 người,*Dados totais no modo ranqueado de 3pessoas,*Statistik 3-Spieler Ranking,
+250[0],Tournaments and events,yes,yes,日,Sun,周日,日,Вс,Dim,Dom,Dom,CN,Dom,So.,item 1 of 7 in a list
+250[1],Tournaments and events,yes,yes,月,Mon,周一,月,Пн,Lun,Lun,Lun,T2,Seg,Mo.,item 2 of 7 in a list
+250[2],Tournaments and events,yes,yes,火,Tue,周二,火,Вт,Mar,Mar,Mar,T3,Ter,Di.,item 3 of 7 in a list
+250[3],Tournaments and events,yes,yes,水,Wed,周三,水,Ср,Mer,Mer,Mie,T4,Qua,Mi.,item 4 of 7 in a list
+250[4],Tournaments and events,yes,yes,木,Thr,周四,木,Чт,Jeu,Gio,Jue,T5,Qui,Do.,item 5 of 7 in a list
+250[5],Tournaments and events,yes,yes,金,Fri,周五,金,Пт,Ven,Ven,Vie,T6,Sex,Fr.,item 6 of 7 in a list
+250[6],Tournaments and events,yes,yes,土,Sat,周六,土,Сб,Sam,Sab,Sab,T7,Sáb,Sa.,item 7 of 7 in a list
+251,Tournaments and events,yes,yes,【開催期間】,【SCHEDULE】,【举办时间】,[개최기간],【РАСПИСАНИЕ】,【PROGRAMME】,【ORARIO】,【HORARIOS】,【Thời gian】,【HORÁRIO】,【VERLAUF】,
+252,Tournaments and events,yes,yes,開始,Start,开始,개시,Начало,Début,Inizio,Comienzo,Bắt đầu,Início,Start,
+253,Tournaments and events,yes,yes,終了,End,截止,종료,Конец,Fin,Fine,Fin,Kết thúc,Fim,Ende,
+254,Tournaments and events,yes,yes,【ルール】,【RULES】,【规则】,[룰],【ПРАВИЛА】,【REGLES】,【REGOLE】,【REGLAS】,【Luật】,【REGRAS】,【REGELN】,
+255,Tournaments and events,yes,yes,【ランキング】,【RANKING】,【排名】,[랭킹],【РЕЙТИНГ】,【CLASSEMENT】,【RANKING】,【RANKING】,【Hạng】,【RANKING】,【RANKING】,
+256,Tournaments and events,yes,yes,このロビーでは使用していません,Not used in this lobby,此大厅不可用,이 로비에서는 사용하지 않습니다.,Нельзя использовать в этом лобби,Non utilisé dans ce lobby,Non usato in questa lobby,Sin uso en este lobby,Không dùng trong phòng này,Não usado neste lobby,Nicht verwendet,
+257,Tournaments and events,yes,yes,連続3戦の最大合計得点,Best 3 Consecutive Matches Total,连续3战的最大合计得点,연속3경기의 최대합계점수,Всего за 3 лучших последовательных матча,Total des 3 meilleurs matchs consécutifs,Totale migliori 3 partite consecutive,Total de mejores 3 consecutivas,3 trận liên tiếp tốt nhất,Total dos 3 melhores jogos consecutivos,3 beste Folgematches,
+258,Tournaments and events,yes,yes,連続5戦の最大合計得点,Best 5 Consecutive Matches Total,连续5战的最大合计得点,연속5경기의 최대합계점수,Всего за 5 лучших последовательных матчей,Total des 5 meilleurs matchs consécutifs,Totale migliori 5 partite consecutive,Total de mejores 5 consecutivas,5 trận liên tiếp tốt nhất,Total dos 5 melhores jogos consecutivos,5 beste Folgematches,
+259,Tournaments and events,yes,yes,【最新3戦】,【LAST 3】,【最新3战】,[최근3경기],【ПОСЛЕДНИЕ 3】,【3 DERNIERS】,【ULTIME 3】,【LAST 3】,【3 trận cuối】,【ÚLTIMAS 3】,【LTZ. 3】,
+260,Tournaments and events,yes,yes,【最新5戦】,【LAST 5】,【最新5战】,[최근5경기],【ПОСЛЕДНИЕ 5】,【5 DERNIERS】,【ULTIME 5】,【LAST 5】,【5 trận cuối】,【ÚLTIMAS 5】,【LTZ. 5】,
+261,Tournaments and events,yes,yes,【最高得点】,【BEST SCORE】,【最高得点】,[최고득점],【ЛУЧШИЙ РЕЗУЛЬТАТ】,【MEILLEUR SCORE】,【BEST SCORE】,【MEJOR SCORE】,【Điểm tốt nhất】,【MELHOR PONTUAÇÃO】,【max. Punkte】,
+262,Tournaments and events,yes,yes,【祝儀】,【CHIP】,【祝仪】,[축의],【ФИШКИ】,【JETON】,【CHIP】,【CHIP】,【Chip】,【FICHAS】,【CHIPS】,
+263,Tournaments and events,yes,yes,なし,none,无,없음,нет,aucun,nulla,nada,không,não,keine,
+264,Tournaments and events,yes,yes,祝儀1枚2000点,2000 pts per chip,祝仪1枚2000点,축의1장2000점,2000 очков за фишку,2000 pts par jeton,2000 punti per chip,2000 pts por chip,2000 mỗi chip,2000 por ficha,2000 Pkt. pro Chip,
+265,Tournaments and events,yes,yes,祝儀1枚5000点,5000 pts per chip,祝仪1枚5000点,축의1장5000점,5000 очков за фишку,5000 pts par jeton,5000 punti per chip,5000 pts por chip,5000 mỗi chip,5000 por ficha,5000 Pkt. pro Chip,
+266,Tournaments and events,yes,yes,【参加費】,【JOIN FEE】,【报名费】,[참가비],【СТОИМОСТЬ УЧАСТИЯ】,【PARTICIPER】,【QUOTA PARTEC.】,【ENTRADA】,【Lệ phí】,【INSCRIÇÃO】,【GEBÜHR】,
+267,Tournaments and events,yes,yes,【参加対象】,【CONDITIONS】,【参加对象】,[참가대상],【УСЛОВИЯ】,【CONDITIONS】,【CONDIZIONI】,【CONDICIONES】,【Điều kiện】,【CONDIÇÕES】,【KONDITIONEN】,
+268,Tournaments and events,yes,yes,予約,WAIT ,匹配,예약,В ОЧЕРЕДЬ,ATTENDRE ,ASPETTA ,FILA ,Chờ ,ESPERA: ,WARTET,
+269,Tournaments and events,yes,yes,対戦,PLAY ,对战,대전,МАТЧ ,JOUER,GIOCA ,JUEGO ,Chơi ,EM JOGO: ,SPIELT,
+270,Tournaments and events,yes,yes,人,,人,명,,,,,,,LEUTE,
+271,Tournaments and events,yes,yes,有料会員向けの大会に参加するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,For Premium championships you need a registered ID. Go back to the login panel and create a New ID.,有参加有料会员向的比赛场需要登录ID。请点击登录界面的[注册ID]以获取ID,유료회원 한정 대회에 참가하시려면 ID 등록이 필요합니다. 로그인 화면에서 신규ID를 생성해 주시길 바랍니다.,"Зарегистрируйте ID, чтобы участвовать в Премиум турнирах. Вернитесь на экран регистрации и создайте новый ID.",Pour les championnats Premium vous devez avoir un ID enregistré. Revenez à la page de connexion et créez un nouvel ID.,Per i campionati Premium è necessario registrare un ID. Torna al pannello di accesso e crea un nuovo ID.,Para campeonatos Premium necesitas registrar una ID. Vuelve al panel de inicio de sesión y registra una Nueva ID.,Để chơi giải Premium bạn cần đăng kí tài khoản. Hãy quay trở lại màn hình đăng nhập để đăng kí tài khoản.,"Em torneios para assinantes, é preciso ter uma ID registrada. Volte para a tela de login e crie uma nova ID.",ID für Premium-Meisterschaften nötig. Bitte erstelle eine neue ID auf dem Login-Panel.,
+272,Tournaments and events,yes,yes,参加費が有料の大会に参加するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,For championships with an entry fee you need a registered ID. Go back to the login panel and create a New ID.,参加需要报名费的比赛场需要登录ID。请点击登录界面的[注册ID]以获取ID,참가비가 유료인 대회에 참가하시려면 ID 등록이 필요합니다. 로그인 화면에서 신규ID를 생성해 주시길 바랍니다.,"Зарегистрируйте ID, чтобы участвовать в платных турнирах. Вернитесь на экран регистрации и создайте новый ID.","Pour les championnats avec une entrée payante, vous devez avoir un ID enregistré. Revenez à la page de connexion et créez un nouvel ID.",Per i campionanti con una quota di iscrizione serve registrare un ID. Torna al pannello di accesso e crea un nuovo ID.,Para campeonatos con costo de entrada necesitas registrar una ID. Vuelve al panel de inicio de sesión y registra una Nueva ID.,Để chơi các giải có lệ phí bạn cần đăng kí tài khoản. Hãy quay trở lại màn hình đăng nhập để đăng kí tài khoản.,"Em torneios para assinantes, é preciso ter uma ID registrada. Volte para a tela de login e crie uma nova ID.",Für Meisterschaften mit Gebühren ist eine ID nötig. Bitte erstelle eine neue ID auf dem Login-Panel.,
+273,Tournaments and events,yes,yes,"大会への参加費として
+
+有効期限###日分
+
+を支払います。よろしいですか？","You will pay 
+
+ Premium ### days
+
+to enter this championship. Proceed?","比赛的报名费请在
+
+截止日期###日分
+
+前支付。可以吗？","대회 참가비용으로
+
+유효기간###일분
+
+이 차감됩니다. 참가하시겠습니까?","Участие в этом турнире стоит 
+
+ Премиум ### дней
+
+to. Продолжить?","Vous allez payer
+
+### jours Premium
+
+pour participer à ce championnat. Continuer ?","Stai pagando per 
+
+ ### giorni Premium
+
+per accedere a questo campionato. Procedere?","Pagarás 
+
+ ### días de Premium
+
+para entrar a este campeonato. ¿Proseguir?","Bạn sẽ mua 
+
+### ngày Premium
+
+ để được chơi giải này. Tiếp tục?","Você pagará uma 
+
+ assinatura de ### dias
+
+para entrar no torneio. Deseja continuar?","Es werden 
+
+ Premium ### Tage
+
+ bezahlt um dieser Meisterschaft beizutreten. Fortfahren?",keep placeholders ###
+274,Tournaments and events,yes,yes,参加登録,Entry,报名注册,참가등록,Войти,Entrer,Entra,Entrar,Đăng kí,Entrar,Beitreten,
+275,Tournaments and events,yes,yes,参加予約,Entry,参加,참가예약,Войти,Entrer,Entra,Entrar,Đăng kí,Entrar,Los,
+276,Tournaments and events,yes,yes,参加不可,CAN'T ENTER,无法参加,참가불가,Нельзя войти,ENTRÉE IMPOSSIBLE,IMPOSSIBILE ENTRARE,NO PUEDES ENTRAR,Không thể,AGUARDE,Kein Beitritt,
+277,Tournaments and events,yes,yes,終了,End,结束,종료,Завершено,Fin,Fine,Fin,End,Fim,Ende,
+278[0],Tournaments and events,yes,yes,あと,WAIT ,剩余,앞으로,ОСТАЛОСЬ ,PATIENTER ,ATTESA ,ESPERA ,Chờ ,EM ,Noch,item 1 of 5 in a list
+278[1],Tournaments and events,yes,yes,日,DAYs,日,일,ДНИ,JOURs,GIORNI,DIAs,Ngày,DIA(S),Tage,item 2 of 5 in a list
+278[2],Tournaments and events,yes,yes,時間,HOURs,时,시간,ЧАСЫ,HEUREs,ORE,HORAs,Giờ,H,Std.,item 3 of 5 in a list
+278[3],Tournaments and events,yes,yes,分,MINs,分,분,МИН,MINs,MIN,MINs,Phút,MIN,Min.,item 4 of 5 in a list
+278[4],Tournaments and events,yes,yes,秒,SECs,秒,초,СЕК,SECs,SEC,SEGs,Giây,S,Sek.,item 5 of 5 in a list
+280,"Lobby menus, stats and tools",yes,yes,※表示する対戦ルールを選択してください,*Select the rules you want to Display,※选择想要公示的规则,* 표시할 대전 룰을 선택해 주십시오.,*Выберите правила,*Sélectionnez les règles que vous souhaitez afficher,*Selezione le regole che vuoi visualizzare,*Elige las reglas para mostrar,*Chọn chế độ bạn muốn xem thống kê,*Selecione as regras a serem exibidas,*Angezeigte Regeln auswählen,
+281[0],"Lobby menus, stats and tools",yes,yes,位,st,位,위,-й,er,°,´,,º,.,item 1 of 4 in a list
+281[1],"Lobby menus, stats and tools",yes,yes,位,nd,位,위,-й,ème,°,´,,º,.,item 2 of 4 in a list
+281[2],"Lobby menus, stats and tools",yes,yes,位,rd,位,위,-й,ème,°,´,,º,.,item 3 of 4 in a list
+281[3],"Lobby menus, stats and tools",yes,yes,位,th,位,위,-й,ème,°,´,,º,.,item 4 of 4 in a list
+282,"Lobby menus, stats and tools",yes,yes,月間戦績,MonthlyStats,当月战绩,월간전적,Статистика за месяц,Stats du Mois,Stats mensili,Stats Mes,Thống kê tháng,Dados mensais,Monatsstatistik,
+283[0],"Lobby menus, stats and tools",yes,yes,通算,Sum,通算,통산,Всего,Somme,Somma,Suma,Tổng,Soma,Summe,item 1 of 15 in a list
+283[1],"Lobby menus, stats and tools",yes,yes,,Rank,,,Ранг,Rang,Rank,Rank,Thứ,Pos.,Rang,item 2 of 15 in a list
+283[2],"Lobby menus, stats and tools",yes,yes,得点,Pts,得点,득점,Очки,Pts,Pti,Pts,Điểm,Pontos,Pkt.,item 3 of 15 in a list
+283[3],"Lobby menus, stats and tools",yes,yes,順位,Placing,顺位,순위,Место,Placement,Posizione,Puesto,Hạng,Posição,Platz,item 4 of 15 in a list
+283[4],"Lobby menus, stats and tools",yes,yes,収支,Gains,收支,수익,Выигрыш,Gains,Aumenti,Ingreso,Tiền,Lucro,Gewinn,item 5 of 15 in a list
+283[5],"Lobby menus, stats and tools",yes,yes,祝儀,Chips,祝仪,축의,Фишки,Jetons,Chips,Chips,Chip,Fichas,Chips,item 6 of 15 in a list
+283[6],"Lobby menus, stats and tools",yes,yes,平均,Avg.,平均,평균,Среднее.,Moyenne,Media.,Prom.,TB,Méd.,Mittel,item 7 of 15 in a list
+283[7],"Lobby menus, stats and tools",yes,yes,,Rank,,,Топ,Rang,Rank,Rank,Thứ,Pos.,Rang,item 8 of 15 in a list
+283[8],"Lobby menus, stats and tools",yes,yes,トップ,1st<small>%</small>,一位率,1위율,1-е место<small>%</small>,<small>%</small> 1er,1°<small>%</small>,<small>%</small>de 1´,Nhất,<small>% de</small> 1º,1.<small>%</small>,item 9 of 15 in a list; contains HTML: <small>
+283[9],"Lobby menus, stats and tools",yes,yes,連対率,Half<small>%</small>,连对率,1/2위율,Топ 4<small>%</small>,<small>%</small> 1+2ème,1°/2°<small>%</small>,<small>%</small>de 1+2,1+2,<small>% de</small> 1º + 2º,2.-3.<small>%</small>,item 10 of 15 in a list; contains HTML: <small>
+283[10],"Lobby menus, stats and tools",yes,yes,ラス率,Last<small>%</small>,末位率,4위율,Посл.<small>%</small>,<small>%</small> 4ème,4°<small>%</small>,<small>%</small>de 4´,Bét,<small>% de</small> 4º,4.<small>%</small>,item 11 of 15 in a list; contains HTML: <small>
+283[11],"Lobby menus, stats and tools",yes,yes,,,,,,,,,,,,item 12 of 15 in a list
+283[12],"Lobby menus, stats and tools",yes,yes,Rate,Rate,Rate,Rate,Рейт,Taux,Rate,Rate,Rate,Rating,Rate,item 13 of 15 in a list
+283[13],"Lobby menus, stats and tools",yes,yes,総合,Total,综合,총합,Всего,Total,Totale,Total,Total,Total,Total,item 14 of 15 in a list
+283[14],"Lobby menus, stats and tools",yes,yes,対戦数,Matches,对战数,대전수,матчей,Matchs,Partite,Juegos,Số trận,Partidas,Matches,item 15 of 15 in a list
+284,"Lobby menus, stats and tools",yes,yes,通算戦績,TotalStats,通算战绩,통산전적,Общая статистика,Stats Total,TotalStats,TotalStats,Thống kê tổng,Dados totais,TotalStat,
+285[0],"Lobby menus, stats and tools",yes,yes,１位率,1st<small>%</small>,１位率,1위율,1-е место<small>%</small>,<small>%</small> 1er,1°<small>%</small>,<small>%</small>de 1´,Nhất,<small>% de</small> 1º,1.<small>%</small>,item 1 of 15 in a list; contains HTML: <small>
+285[1],"Lobby menus, stats and tools",yes,yes,２位率,2nd<small>%</small>,２位率,2위율,2-е место<small>%</small>,<small>%</small> 2ème,2°<small>%</small>,<small>%</small>de 2´,Nhì,<small>% de</small> 2º,2.<small>%</small>,item 2 of 15 in a list; contains HTML: <small>
+285[2],"Lobby menus, stats and tools",yes,yes,３位率,3rd<small>%</small>,３位率,3위율,3-е место<small>%</small>,<small>%</small> 3ème,3°<small>%</small>,<small>%</small>de 3´,Ba,<small>% de</small> 3º,3.<small>%</small>,item 3 of 15 in a list; contains HTML: <small>
+285[3],"Lobby menus, stats and tools",yes,yes,４位率,4th<small>%</small>,４位率,4위율,4-е место<small>%</small>,<small>%</small> 4ème,4°<small>%</small>,<small>%</small>de 4´,Bét,<small>% de</small> 4º,4.<small>%</small>,item 4 of 15 in a list; contains HTML: <small>
+285[4],"Lobby menus, stats and tools",yes,yes,飛び率,Tobi<small>%</small>,被飞率,들통률,Минус<small>%</small>,<small>%</small> Banqueroute,Tobi<small>%</small>,Tobi<small>%</small>,Âm điểm,<small>%</small> Neg.,Bankrott<small>%</small>,item 5 of 15 in a list; contains HTML: <small>
+285[5],"Lobby menus, stats and tools",yes,yes,対戦数,Games,对战数,대전수,Матчей,Jeux,Partite,Juegos,Số trận,Partidas,Spiele,item 6 of 15 in a list
+285[6],"Lobby menus, stats and tools",yes,yes,平均得点,<small>Avg.</small>Pts,平均得点,평균득점,<small>Ср.</small>Очки,<small>Moyenne</small> Pts,<small>Media.</small>Pti,<small>Prom.</small>Pts,Điểm TB,Pontos<small>(méd.)</small>,<small>Mittel</small>Pkt.,item 7 of 15 in a list; contains HTML: <small>
+285[7],"Lobby menus, stats and tools",yes,yes,平均順位,<small>Avg.</small>Place,平均顺位,평균순위,<small>Ср.</small>Место,<small>Moyenne</small> Place,<small>Media</small>Posizione,<small>Prom.</small>Puesto,Hạng TB,Posição<small>(méd.)</small>,<small>Mittel</small>Platz,item 8 of 15 in a list; contains HTML: <small>
+285[8],"Lobby menus, stats and tools",yes,yes,平均収支,<small>Avg.</small>Gain,平均收支,평균수익,<small>Ср.</small>Выигрыш,<small>Moyenne</small> Gain,<small>Media</small>Aumenti,<small>Prom.</small>Ingreso,Tiền TB,Lucro<small>(méd.)</small>,<small>Mittel</small>Gewinn,item 9 of 15 in a list; contains HTML: <small>
+285[9],"Lobby menus, stats and tools",yes,yes,平均祝儀,<small>Avg.</small>Chips,平均祝仪,평균축의,<small>Ср.</small>Фишки,<small>Moyenne</small> Jetons,<small>Media</small>Chips,<small>Prom.</small>Chips,Chip TB,Fichas<small>(méd.)</small>,<small>Mittel</small>Chips,item 10 of 15 in a list; contains HTML: <small>
+285[10],"Lobby menus, stats and tools",yes,yes,和了率,Win<small>%</small>,和了率,화료율,Побед<small>%</small>, <small>%</small> Victoires,Vitt<small>%</small>,Win<small>%</small>,Thắng ván<small>%</small>,<small>%</small> Batida,Siege<small>%</small>,item 11 of 15 in a list; contains HTML: <small>
+285[11],"Lobby menus, stats and tools",yes,yes,放銃率,DealIn<small>%</small>,放铳率,쏘임률,Рон<small>%</small>,<small>%</small> Victoires données,DealIn<small>%</small>,DealIn<small>%</small>,Dính Ron<small>%</small>,<small>%</small> Pagas,DealIn<small>%</small>,item 12 of 15 in a list; contains HTML: <small>
+285[12],"Lobby menus, stats and tools",yes,yes,副露率,Call<small>%</small>,副露率,울기율,Фуро<small>%</small>,<small>%</small> Appels,Call<small>%</small>,Naki<small>%</small>,Mở<small>%</small>,<small>%</small> Abertas,Rufe<small>%</small>,item 13 of 15 in a list; contains HTML: <small>
+285[13],"Lobby menus, stats and tools",yes,yes,立直率,Riichi<small>%</small>,立直率,리치율,Риичи<small>%</small>,<small>%</small> Riichi,Riichi<small>%</small>,Riichi<small>%</small>,Riichi<small>%</small>,<small>%</small> Riichi,Rīchi<small>%</small>,item 14 of 15 in a list; contains HTML: <small>
+285[14],"Lobby menus, stats and tools",yes,yes,Rate,Rate,Rate,Rate,Рейт,Taux,Rate,Rate,Rate,Rating,Rate,item 15 of 15 in a list
+286,"Lobby menus, stats and tools",yes,yes,マニュアル,Documents,使用说明,매뉴얼,Инструкция,Documents,Documenti,Documentos,HDSD,Manual,Dokumente,
+287,"Lobby menus, stats and tools",yes,yes,牌理,TileEfficiency,牌理,패효율,Эффективность,Efficacité,Efficienza,Eficiencia,Phân tích,Eficiência,Effizienz,
+288,"Lobby menus, stats and tools",yes,yes,料金のお支払い,Pay membership fee,有料会员充值,요금 결제,Купить Премиум,Payer les frais de membre,Paga quota associativa,Pagar Membrecía,Nạp Premium,Pagar assinatura,Mitgliedsbeitrag zahlen,
+289,"Lobby menus, stats and tools",yes,yes,牌譜/観戦URLを入力してください,Enter the URL of the log/game,请输入牌谱/观战的URL,패보/관전 URL을 입력해 주십시오.,Вставьте ссылку лога/игры,Entrer l'URL du log/jeu,Inserisci URL del log,Ingresa URL del acta/partido,Nhập link replay/link xem trận,Insira o link do replay/partida,URL des Verlaufs/Matches eingeben,
+290,"Lobby menus, stats and tools",no,yes,チャット,CHAT,,,,,,,,,,
+291,"Lobby menus, stats and tools",no,yes,ツール,TOOLS,,,,,,,,,,
+300,Lobby: room / tournament labels,yes,yes,個室,個室,个室,개인,個室,個室,個室,個室,個室,個室,個室,
+301,Lobby: room / tournament labels,yes,yes,大会,大会,比赛场,대회,大会,大会,大会,大会,大会,大会,大会,
+310,Login and player ID,yes,yes,お試しゲストログイン,Guest Login,游客登录,게스트 체험 로그인,Войти как гость,Mode Invité,Login Ospite,Modo Invitado,Khách,Login de convidado,Login Gast,
+311,Login and player ID,yes,yes,新規ID登録,New ID,注册新ID并登录,신규ID 등록,Новый ID,Nouvel ID,Nuovo ID,Nueva ID,Tạo tài khoản,Nova ID,Neue ID,
+312,Login and player ID,yes,yes,IDで続きから,Existing ID,使用已有ID登录,ID로 로그인,У меня есть ID,ID existant,ID esistente,ID Existente,Đăng nhập,ID Existente,Vorhandene ID,
+313,Login and player ID,yes,yes,プレーヤ名を8文字以内で入力してください,Enter player name in 8 characters or less.,请输入8个字以内的昵称,플레이어 이름은 8글자까지 가능합니다.,Ввести имя игрока (до 8 знаков).,Entrez le nom du joueur en 8 caractères ou moins.,Inserisci nome con 8 caratteri o meno.,Ingresa un nombre de 8 caracteres o menos.,Chọn tên đăng nhập (8 kí tự trở xuống),Insira um nome de jogador com até 8 caracteres.,Spielername (max. 8 Zeichen).,
+314,Login and player ID,yes,yes,このプレーヤ名で新しいIDを作成しますか？,Register this player name?,是否以此昵称创建新的ID？,이 플레이어 이름으로 생성하시겠습니까?,Зарегистрировать это имя игрока?,S'inscrire avec ce nom ?,Registra questo nome?,¿Registrar este nombre?,Chọn tên đăng nhập này?,Deseja registrar este nome de jogador?,Diesen Namen registrieren?,
+320,Login and player ID,yes,yes,ID変更,Change ID,切换ID,ID 변경,Изменить ID,Changer d'ID,Cambia ID,Cambiar ID,Đổi tài khoản,Trocar ID,ID wechseln,
+321,Login and player ID,yes,yes,男,M,男,남,М,M,M,M,♂,M,m,
+322,Login and player ID,yes,yes,女,F,女,여,Ж,F,F,F,♀,F,w,
+323,Login and player ID,yes,yes,男,<b>M</b>ale,男,남,<b>М</b>ужской,<b>M</b>asculin,<b>M</b>aschio,<b>M</b>asculino,Nam,<b>M</b>asculino,<b>m</b>ännlich,contains HTML: <b>
+324,Login and player ID,yes,yes,女,<b>F</b>emale,女,여,<b>Ж</b>енский,<b>F</b>éminin,<b>F</b>emmina,<b>F</b>emenino,Nữ,<b>F</b>eminino,<b>w</b>eiblich,contains HTML: <b>
+325,Login and player ID,yes,yes,大会·個室,Lobby/Room,比赛·个室,로비 이동,Лобби/Комната,Lobby/Salle,Lobby/Room,Lobby/Cuarto,Danh sách phòng,Lobby/Sala,Lobby/Raum,
+326,Login and player ID,yes,yes,段位·個室,Lobby/Room,段位·个室,로비 이동,Лобби/Комната,Lobby/Salle,Lobby/Room,Lobby/Cuarto,Danh sách phòng,Lobby/Sala,Lobby/Raum,
+327,Login and player ID,yes,yes,プレーヤID(半角19文字)を入力してください,Enter your 19-characters Player ID,请输入玩家ID（19位半角字符）,플레이어ID(19자리)를 입력해 주십시오.,Введите ID игрока (19 знаков),Entrez votre ID de joueur (19 caractères),Inserisci il tuo ID di 19 caratteri,Ingresa tu ID de 19 caracteres,Nhập mã đăng nhập 19 kí tự,Insira sua ID de jogador com 19 caracteres,ID aus 19 Zeichen eingeben,
+328,Login and player ID,yes,yes,※アプリ版以外で作成したIDも使用可能です。,*IDs created outside of this APP are also accepted,※可以使用任意终端创建的账号。,* 앱 버전 이외에서 생성하신 ID도 사용가능합니다.,"*ID, созданные не в этом APP, тоже разрешены",*Les ID créés en dehors de cette application sont également acceptés,*Sono accettati anche ID creati esternamennte a questa APP,*Se acepta IDs registradas fuera de este APP,*Tài khoản dù lập ở đâu cũng có thể vào được.,*Também é possível usar IDs criadas fora deste app,*IDs außerhalb dieser App werden akzeptiert.,
+329,Login and player ID,yes,yes,IDの書式が正しくありません,The entered ID is wrong format.,ID格式不正确,ID의 형식이 올바르지 않습니다.,Неверный формат ID.,Le format de l'ID saisie est incorrect.,Formato errato.,La ID ingresada tiene un formato incorrecto.,Mã đăng nhập sai format.,O formato da ID está incorreto.,Falsches ID-Format.,
+330,Login and player ID,yes,yes,部屋番号の数字部分を入力してください。,Enter the number of the lobby.,请输入大厅的数字编号。,로비 번호의 숫자부분을 입력해 주십시오.,Введите номер комнаты.,Entrez le numéro du lobby.,Inserisci numero Lobby.,Ingresa el numero de Lobby.,Vui lòng nhập số phòng.,Insira o número do lobby.,Lobby-Nummer eingeben.,
+331,Login and player ID,yes,yes,入力してあるIDをクリアしますがよろしいですか？IDを紛失しないようにコピーしてください。,Clear the entered ID?<br>Make a copy your ID not to lose it.,是否退出已登录的账号？请及时保存该账号以防丢失。,입력된 ID가 지워집니다. 클리어하시겠습니까? ID 분실방지를 위해 미리 복사해 주십시오.,"Очистить ID?<br>Скопируйте ID, чтобы не потерять.",Effacer l'ID saisi ?<br>Noter votre ID pour éviter de le perdre.,Cancella ID inserito?<br>Fai una copia del tuo ID per nonn perderlo.,¿Borrar la ID ingresada?<br>Copia tu ID para no perderla.,Bạn muốn đổi mã đăng nhập?<br>Hãy chắc chắn rằng bạn đã lưu mã hiện tại.,Deseja limpar a ID inserida?<br>Copie-a para não perdê-la.,ID löschen?<br>Notiere deine ID!.,contains HTML: <br>
+340,Lobby selection,yes,yes,ランキング戦,Ranked Match,段位战,랭킹전,Рейтинговые игры,Match classé,Partita (Ranked),Clasificatorias (Ranked),Xếp hạng,Partida ranqueada,Rang-Match,
+341,Lobby selection,yes,yes,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位战·雀庄战)</div>,<div class=desc>(단위전/마장전)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(段位戦·雀荘戦)</div>,<div class=desc>(Dan·Jansō)</div>,contains HTML: <div>
+342,Lobby selection,yes,yes,イベント会場１,Event Venue 1,活动会场１,이벤트로비1,Место сбора 1,Place de l'événement 1,Sede evento 1,Sede Eventos 1,Phòng giải 1,Lobby de eventos 1,Austragungsort 1,
+343,Lobby selection,yes,yes,<div class=desc>(公式イベントで使用します)</div>,<div class=desc>(official events)</div>,<div class=desc>(官方活动用)</div>,<div class=desc>(공식 이벤트에서 사용합니다.)</div>,<div class=desc>(официальные события)</div>,<div class=desc>(official events)</div>,<div class=desc>(eventi ufficiali)</div>,<div class=desc>(official events)</div>,<div class=desc>(chính thức)</div>,<div class=desc>(eventos oficiais)</div>,<div class=desc>(Offizielle Events)</div>,contains HTML: <div>
+344,Lobby selection,yes,yes,イベント会場２,Event Venue 2,活动会场２,이벤트로비2,Место сбора 2,Place de l'événement 2,Sede evento 2,Sede Eventos 2,Phòng giải 2,Lobby de eventos 2,Austragungsort 2,
+345,Lobby selection,yes,yes,<div class=desc>(公式イベントで使用します)</div>,<div class=desc>(official events)</div>,<div class=desc>(官方活动用)</div>,<div class=desc>(공식 이벤트에서 사용합니다.)</div>,<div class=desc>(официальные события)</div>,<div class=desc>(official events)</div>,<div class=desc>(eventi ufficiali)</div>,<div class=desc>(official events)</div>,<div class=desc>(chính thức)</div>,<div class=desc>(eventos oficiais)</div>,<div class=desc>(Offizielle Events)</div>,contains HTML: <div>
+346,Lobby selection,yes,yes,イベント会場３,Event Venue 3,活动会场３,이벤트로비3,Место сбора 3,Place de l'événement 3,Sede evento 3,Sede Eventos 3,Phòng giải 3,Lobby de eventos 3,Austragungsort 3,
+347,Lobby selection,yes,yes,<div class=desc>(公式イベントで使用します)</div>,<div class=desc>(official events)</div>,<div class=desc>(官方活动用)</div>,<div class=desc>(공식 이벤트에서 사용합니다.)</div>,<div class=desc>(официальные события)</div>,<div class=desc>(official events)</div>,<div class=desc>(eventi ufficiali)</div>,<div class=desc>(official events)</div>,<div class=desc>(chính thức)</div>,<div class=desc>(eventos oficiais)</div>,<div class=desc>(Offizielle Events)</div>,contains HTML: <div>
+348,Lobby selection,yes,yes,個室番号指定,Custom Lobby,指定个室编号,로비번호지정,Личная комната,Lobby personnalisé,Lobby Personalizzata,Lobby Personal,Chọn phòng,Lobby personalizado,Eigene Lobby,
+349,Lobby selection,yes,yes,<div class=desc>(L0123やC01234567などの部屋番号)</div>,<div class=desc>(e.g. L0123 or C01234567)</div>,<div class=desc>(格式为L0123或C01234567的个室编号)</div>,"<div class=desc>(L0123, C01234567 등의 로비 번호)</div>",<div class=desc>(напр. L0123 или C01234567)</div>,<div class=desc>(e.g. L0123 or C01234567)</div>,<div class=desc>(es. L0123 o C01234567)</div>,<div class=desc>(ejem. L0123 o C01234567)</div>,<div class=desc>(vd L0123 hay C01234567)</div>,<div class=desc>(ex.: L0123 ou C01234567)</div>,<div class=desc>(bspw. L0123 o. C01234567)</div>,contains HTML: <div>
+350,Lobby selection,yes,yes,新規作成,New Lobby,新建个室,신규생성,Создать новую,Nouveau Lobby,Nuova Lobby,Lobby Nuevo,Tạo phòng,Novo lobby,Neue Lobby,
+351,Lobby selection,yes,yes,<div class=desc>(個室作成ページを開きます)</div>,<div class=desc>(opens a new browser page)</div>,<div class=desc>(点击打开新建个室页面)</div>,<div class=desc>(로비 생성 페이지를 엽니다.)</div>,<div class=desc>(комната откроется в новом окне)</div>,<div class=desc>(ouvre une nouvelle fenêtre)</div>,<div class=desc>(apre in una nuova finestra)</div>,<div class=desc>(abre una ventana en el navegador)</div>,<div class=desc>(mở sang tab mới)</div>,<div class=desc>(abre em uma nova página do navegador)</div>,<div class=desc>(Öffnet neues Browserfenster)</div>,contains HTML: <div>
+360,"Promotion certificate, shop, furiten, reconnect",yes,yes,"認定段位/級位 : $DAN
+
+$UNAME 殿
+
+貴殿は天鳳において卓越した技能を遺憾なく発揮され優秀な
+成績をおさめられました。今後もさらなる雀力向上に精進され
+ますようここに段位/級位を認定し栄誉を称えます。
+
+$YYYY年$MM月$DD日
+天鳳段位認定協会
+","You have been promoted to: $DAN
+
+Dear $UNAME
+
+Tenhou recognizes your superior display of expertise and mastery of the game. In consideration of your outstanding game records, we hereby grant you the rank of $DAN in expectation that you will continue to brush up your mahjong abilities to achieve new heights.
+
+$YYYY-$MM-$DD
+The Tenhou Rank Committee
+","认定段位/级位 : $DAN
+
+$UNAME 雀士
+
+您在天凤上发挥了卓越的技术并取得了优异的成绩。
+希望您今后继续精进雀力，
+我们在此祝贺并授予您段位/级位的成绩。
+
+$YYYY年$MM月$DD日
+天凤段位认定协会
+","인정단위/급위 : $DAN
+
+$UNAME 님
+
+귀하는 천봉에서 탁월한 능력으로 좋은 성적을 거뒀습니다.
+앞으로도 작력향상을 위하여 정진할 수 있도록 단위/급위를
+인정하고 이에 그 영예를 기리는 바입니다.
+
+$YYYY년$MM월$DD일
+천봉 단위인정협회
+","Ваш ранг повышен до: $DAN
+
+$UNAME
+
+Вы показали непревзойденную компетентность и мастерство. Принимая во внимание ваши достижения в игре, мы присваиваем вам ранг $DAN. Надеемся, что вы продолжите оттачивать свои навыки и достигните новых высот в маджонге.
+
+$YYYY-$MM-$DD
+Ассоциация рангов Тенхо
+","Vous avez été promu: $DAN
+
+Cher $UNAME,
+
+Tenhou reconnait que vous avez démontré une expertise et maîtrise du jeu supérieure. En considération de vos résultats exceptionnels, nous vous accordons par la présente le rang de $DAN, dans l'espoir que vous continuerez à perfectionner vos compétences de mahjong pour atteindre de nouveaux sommets. 
+
+$YYYY-$MM-$DD
+Le Comité de Classement de Tenhou
+","Sei stato promosso a: $DAN
+
+Spettabile $UNAME
+
+Tenhou riconosce la tua superiore dimostrazione di competenza e padronanza del gioco. In considerazione dei tuoi risultati eccezionali, ti proclamiamo il rango di $DAN aspettandoci che tu continui a migliorare le tue abilità di mahjong per raggiungere nuovi traguardi.
+
+$DD-$MM-$YYYY
+Il comitato di Tenhou
+","Has sido ascendido a: $DAN
+
+Estimado $UNAME
+
+Tenhou reconoce tu muestra superior de dominio y maestría en el juego. Como reconocimiento de estos resultados excepcionales, te otorgamos aquí en más el título de $DAN y esperamos que continúes perfeccionando tus habilidades para alcanzar nuevas alturas.
+
+$YYYY-$MM-$DD
+Comisión de Ranking de Tenhou
+","Bạn đã được thăng cấp lên: $DAN
+
+Chúc mừng $UNAME
+
+Bạn đã cho thấy kĩ năng chơi mạt chược xuất sắc của mình. Đây là phần thưởng xứng đáng cho nỗ lực của bạn.
+Mong bạn tiếp tục cố gắng để đạt được những thành tích cao hơn nữa trong tương lai!
+
+$DD/$MM/$YYYY
+Ban quản trị Tenhou
+","Você atingiu o nível de: $DAN
+
+Prezado $UNAME
+
+O Tenhou reconhece que você demonstrou ter experiência e domínio do jogo. Em virtude dos seus excelentes resultados, conferimos a você o título de $DAN. Esperamos que continue evoluindo no Mahjong e superando novas barreiras.
+
+$DD/$MM/$YYYY
+Comitê de Certificação de Níveis do Tenhou
+","Du bist aufgestiegen zum: $DAN
+
+Lieber/Liebe $UNAME
+
+Tenhō erkennt Deine überragende Leistung und Expertise in diesem Spiel an. Unter Berücksichtigung deiner hervorragenden Spielstatistiken verleihen wir Dir deshalb hiermit den Rang eines $DAN. Wir wünschen uns, dass Du dich in Zukunft noch weiter entwickeln wirst und neue Höhen erreichst.
+
+$YYYY-$MM-$DD
+Das Tenhō Ranking Komitee
+",keep placeholders $DAN $DD $MM $UNAME $YYYY
+361,"Promotion certificate, shop, furiten, reconnect",yes,yes,"認定段位/級位 : $DAN
+
+$UNAME 殿
+
+貴殿は天鳳において卓越した技能を遺憾なく発揮され優秀な
+成績をおさめられました。今後もさらなる雀力向上に精進され
+ますようここに段位/級位を認定し栄誉を称えます。
+
+$YYYY年$MM月$DD日
+天鳳サンマ漁業協会
+","You have been promoted to: SANMA $DAN
+
+Dear $UNAME
+
+Tenhou recognizes your superior display of expertise and mastery of the game. In consideration of your outstanding game records, we hereby grant you the rank of $DAN in expectation that you will continue to brush up your mahjong abilities to achieve new heights.
+
+$YYYY-$MM-$DD
+The Tenhou Saury Committee
+","认定段位/级位 : $DAN
+
+$UNAME 雀士
+
+您在天凤上发挥了卓越的技术并取得了优异的成绩。
+希望您今后继续精进雀力，
+我们在此祝贺并授予您段位/级位的成绩。
+
+$YYYY年$MM月$DD日
+天凤三麻渔业协会
+","인정단위/급위 : $DAN
+
+$UNAME 님
+
+귀하는 천봉에서 탁월한 능력으로 좋은 성적을 거뒀습니다.
+앞으로도 작력향상을 위하여 정진할 수 있도록 단위/급위를
+인정하고 이에 그 영예를 기리는 바입니다.
+
+$YYYY년$MM월$DD일
+천봉 꽁치조업협회
+","Ваш ранг повышен до: $DAN
+
+$UNAME
+
+Вы показали непревзойденную компетентность и мастерство. Принимая во внимание ваши достижения в игре, мы присваиваем вам ранг $DAN. Надеемся, что вы продолжите оттачивать свои навыки и достигните новых высот в маджонге.
+
+$YYYY-$MM-$DD
+Ассоциация Тенхо Сайра
+","Vous avez été promu: SANMA $DAN
+
+Cher $UNAME,
+
+Tenhou reconnait que vous avez démontré une expertise et maîtrise du jeu supérieure. En considération de vos résultats exceptionnels, nous vous accordons par la présente le rang de $DAN, dans l'espoir que vous continuerez à perfectionner vos compétences de mahjong pour atteindre de nouveaux sommets. 
+
+$YYYY-$MM-$DD
+Le Comité de poisson balauré de Tenhou
+","Sei stato promosso a: SANMA $DAN
+
+Spettabile $UNAME
+
+Tenhou riconosce la tua superiore dimostrazione di competenza e padronanza del gioco. In considerazione dei tuoi risultati eccezionali, ti proclamiamo il rango di $DAN aspettandoci che tu continui a migliorare le tue abilità di mahjong per raggiungere nuovi traguardi.
+
+$DD-$MM-$YYYY
+Il comitato Costardella di Tenhou
+","Has sido ascendido a: SANMA $DAN
+
+Estimado $UNAME
+
+Tenhou reconoce tu muestra superior de dominio y maestría en el juego. Como reconocimiento de estos resultados excepcionales, te otorgamos aquí en más el título de $DAN y esperamos que continúes perfeccionando tus habilidades para alcanzar nuevas alturas.
+
+$YYYY-$MM-$DD
+Comisión Paparda de Ranking de Tenhou
+","Bạn đã được thăng cấp lên: $DAN
+
+Chúc mừng $UNAME
+
+Bạn đã cho thấy kĩ năng chơi mạt chược xuất sắc của mình. Đây là phần thưởng xứng đáng cho nỗ lực của bạn.
+Mong bạn tiếp tục cố gắng để đạt được những thành tích cao hơn nữa trong tương lai!
+
+$DD/$MM/$YYYY
+Ban quản trị Tenhou
+","Você atingiu o nível de: $DAN no SANMA
+
+Prezado $UNAME
+
+O Tenhou reconhece que você demonstrou ter experiência e domínio do jogo. Em virtude dos seus excelentes resultados, conferimos a você o título de $DAN. Esperamos que continue evoluindo no Mahjong e superando novas barreiras.
+
+$DD/$MM/$YYYY
+Comitê de pesca de Sanma do Tenhou
+","Du bist aufgestiegen zum: SANMA $DAN
+
+Lieber/Liebe $UNAME
+Tenhō erkennt Deine überragende Leistung und Expertise in diesem Spiel an. Unter Berücksichtigung deiner hervorragenden Spielstatistiken verleihen wir Dir deshalb hiermit den Rang eines $DAN. Wir wünschen uns, dass Du dich in Zukunft noch weiter entwickeln wirst und neue Höhen erreichst.
+
+$YYYY-$MM-$DD
+Das Tenhō Ranking Komitee
+",keep placeholders $DAN $DD $MM $UNAME $YYYY
+362,"Promotion certificate, shop, furiten, reconnect",yes,no,商品を選択して「購入」ボタンを押してください。<br>金額は通貨によっては変動する場合があります。,Choose your product and press the Buy button.<br>The final price may be affected by currency fluctuation.,选择完商品后请点击[购买按钮]。<br>金额根据货币的不同会有所变动。,상품을 선택하신 후 구매 버튼을 눌러주십시오.<br>결제 금액은 통화 및 환율에 따라 변동될 가능성이 있습니다.,"Выберите продукт и нажмите ""Купить"".<br>Окончательная стоимость может отличаться в зависимости от курса валют.",Choisissez votre produit et cliquez sur le bouton Acheter.<br>Le prix final peut varier en fonction de la fluctuation des taux de change.,Scegli il prodotto e premi il pulsante Acquista.<br>Il prezzo finale potrebbe essere influenzato dalle fluttuazioni valutarie.,Elige tu producto y presiona el botón de Comprar.<br>El valor final puede variar debido al precio cambiario.,Chọn thứ bạn muốn mua và bấm nút Mua.<br>Giá trị có thể biến động tuỳ theo tỉ giá.,Escolha sua assinatura e pressione o botão Comprar.<br>O preço final pode variar em virtude das oscilações na taxa de câmbio.,Wähle ein Produkt und drücke Kaufen.<br>Der Endpreis kann Währungsschwankungen unterliegen.,contains HTML: <br>
+363,"Promotion certificate, shop, furiten, reconnect",yes,no,購入,BUY,购买,구매,КУПИТЬ,ACHETER,ACQUISTA,COMPRAR,Mua,COMPRAR,KAUFEN,
+364,"Promotion certificate, shop, furiten, reconnect",yes,yes,フリテン,Furiten,,후리텐,Фуритен,Furiten,Furiten,Furiten,Furiten,Furiten,Furiten,
+365,"Promotion certificate, shop, furiten, reconnect",yes,yes,"再接続しますか？<hr><small>Wi-Fi(無線LAN)やbluetoothは電子レンジや近隣利用者の影響を受け接続が切れる場合があります。""設定""から国際高速回線が使用できる場合があります。International high-speed connection(回線) may be available from 設定(Config).</small><hr>",Reconnect?<hr><small>Wi-Fi (wireless LAN) and Bluetooth conditions may sometimes be interrupted by microwaves or other nearby users.You can also select an International Special Connection through Settings.</small><hr>,您要重新连接吗？<hr><small>Wi-Fi(无线LAN)或者蓝牙连接可能会受到微波炉或附近使用者的干扰。您可以在设置中开启国际高速线路。International high-speed connection(回線) may be available from Config.</small><hr>,재접속하시겠습니까?<hr><small>Wi-Fi(무선LAN)이나 bluetooth는 전자렌지나 근처 사용자의 영향으로 접속이 끊기는 경우가 있습니다.설정 메뉴에서 국제고속회선을 사용하실 수도 있습니다.(중국/홍콩에만 해당)</small><hr>,"Подключиться?<hr><small>Соединение Wi-Fi (беспроводной LAN) и Bluetooth может прерываться из-за микроволн или других пользователей поблизости.В ""Настройках"" можно выбрать Международное скоростное соединение.</small><hr>",Reconnecter ?<hr><small>Les connexions Wifi et Bluetooth peuvent parfois être interrompues par des micro-ondes ou des utilisateurs à proximité.Vous pouvez également sélectionner une Connexion Internationale Spécifique à travers le menu Réglages.</small><hr>,Riconnessione?<hr><small>Le prestazioni Wi-Fi (LAN wireless) e Bluetooth possono talvolta essere influenzate da microonde o altri utenti vicini.È inoltre possibile selezionare una connessione internazionale tramite Impostazioni.</small><hr>,¿Reconectar?<hr><small>Las conecciones Wi-Fi (o wireless LAN) y Bluetooth pueden a veces ser interrumpidas por microondas u otros usuarios en la proximidad.Puedes además seleccionar la conección especial internacional yendo a la configuración.</small><hr>,Kết nối lại?<hr><small>Kết nối không dây như wifi hay bluetooth có thể bị ảnh hưởng bởi vi sóng hoặc bởi những người dùng khác.Bạn cũng có thể chọn đường kết nối đặc biệt trong phần Tuỳ chỉnh.</small><hr>,Deseja reconectar?<hr><small>As conexões de Wi-Fi (rede sem fio) e Bluetooth podem sofrer interferências de micro-ondas ou de outros usuários próximos.É possível selecionar uma conexão especial internacional nas Configurações.</small><hr>,"Erneut verbinden?<hr><small>Wi-Fi (wireless LAN) und Bluetooth können u. U. durch Mikrowellen oder andere Nutzer in der Nähe gestört werden.Es kann eine gesonderte, intern. Verbindung in den Einstellungen ausgewählt werden.</small><hr>","contains HTML: <hr>,<small>"
+1001,"Server messages: login, registration, reports",yes (server message code),yes (server message code),プレーヤ名が正しくありません。プレーヤ名には使用できない文字があります。,Invalid player name. You can't use some of the characters in this name.,玩家昵称格式错误。昵称中包含非法文字或字符。,플레이어 이름이 올바르지 않습니다. 사용할 수 없는 문자가 포함되어 있습니다.,Неверное имя игрока. Имя игрока содержит недопустимые символы.,Nom d'utilisateur invalide. Contient des caractères non autorisés.,Nome utente non valido. Contiene caratteri non permessi.,Nombre de usuario incorrecto. Contiene caracteres no permitidos.,Tên tài khoản chứa các kí tự không hợp lệ. Vui lòng thử lại.,O nome do jogador é inválido. Não é possível usar alguns dos caracteres deste nome.,Ungültiger Name. Einige Zeichen können nicht verwendet werden.,
+1002,"Server messages: login, registration, reports",yes (server message code),yes (server message code),このプレーヤ名を使用するにはIDで入場する必要があります<br>■IDの再発行方法は以下を参照してください<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>,"This name is already registered, you must enter an ID to use it.<br>■ To recover a lost ID go here<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>",该昵称已被使用<br>■请点击下面的链接以找回ID<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>,이미 등록된 플레이어 이름입니다. ID로 입장해 주십시오.<br>* ID 재발급 방법은 다음을 참조해 주십시오.<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>,"Данное имя уже зарегистрировано. Введите ID, чтобы использовать это имя.<br>■ Нажмите сюда для восстановления потерянного ID<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a>","Ce nom existe déjà, vous devez saisir un ID pour l'utiliser.<br>■ Pour restaurer un ID perdu, allez ici<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a>","Nome utente già registrato, Inserisci ID per usarlo.<br>■ Recupera ID qui<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a>","Debes utilizar la ID registrada para entrar con este nombre de usuario.<br>■Puedes encontrar cómo registrar una ID aquí:<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a>","Tên tài khoản này đã được đăng kí. Nếu bạn là người đã đăng kí tài khoản này, vui lòng đăng nhập bằng mã đăng nhập.<br>■ Tham khảo link để biết cách lấy lại tài khoản.<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>","Esse nome já está registrado. Insira uma ID para usá-lo.<br>â–  Para recuperar uma ID perdida, acesse<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>",Name bereits registriert. Bitte zur Verwendung eine ID eingeben.<br>■ Wiederherstellung der ID hier<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a>,"contains HTML: <a>,<br>"
+1003,"Server messages: login, registration, reports",yes (server message code),yes (server message code),IDが正しくありません<br>■IDの再発行方法は以下を参照してください<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>180日以上対戦を行っていないIDは停止または削除されている場合があります。七段以上で有料版の決済情報が確認できる場合にはIDの復元が可能です。お早めにお問い合わせください。,"This is not a valid ID.<br>■ To recover a lost ID go here<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>If you haven't played a match in the last 180 days, your ID might have been deactivated. Only Premium accounts with a rank of 7 Dan and above may be reactivated. Please, enquire as soon as possible.",ID错误<br>■请点击下面的链接以找回ID<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>180天以上没有进行过对战的ID将会被回收。只有七段以上的有料账号可被找回，可以通过付款信息，找回ID。如有疑惑请与我们联系。,ID가 올바르지 않습니다.<br>* ID 재발급 방법은 다음을 참조해 주십시오.<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>180일 이상 대전을 하지 않은 ID는 삭제되거나 사용 정지되는 경우가 있습니다.七段 이상이며 결제 정보가 확인 가능한 경우에는 ID를 복원할 수 있습니다. 즉시 문의해 주시길 바랍니다.,"Неверный ID.<br>■ Нажмите сюда для восстановления потерянного ID<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a><br>Если вы не участвовали в матчах последние 180 дней, ваш ID мог быть деактивирован.Только Премиум аккаунты ранга 7 дан и выше могут быть реактивированы. Пожалуйста, сделайте запрос как можно быстрее.","L'ID entré est incorrect.<br>■ Pour restaurer un ID perdu, allez ici<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a><br>Si vous n'avez joué à aucune partie dans les 180 derniers jours, votre ID a peut-être été désactivé.Uniquement les comptes premium avec un rang de 7 dan ou supérieur peuvent être réactivés. Veuillez nous contecter dès que possible.","ID inserito non corretto.<br>■ Recupera ID qui<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a><br>Se non hai giocato una partita negli ultimi 180 giorni, il tuo ID potrebbe essere stato disattivato.Solo account Premium di 7 Dan o più possono essere riattivati. Fai richiesta al più presto.","La ID es incorrecta.<br>■Para registrar una ID nuevamente puedes consultar aquí<br><a href=""https://tenhou.net/support.html"" target=_blank>https://tenhou.net/support.html</a><br>Si no juegas en una ID por más de 180 días será eliminada.Sólo si has tenido una cuenta Premium 7 Dan o superior puedes recuperar su ID. Por favor contacta con soporte lo más pronto posible.",Mã đăng nhập không đúng.<br>■ Tham khảo link để biết cách lấy lại tài khoản.<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>Tài khoản không được sử dụng trong 180 ngày sẽ bị xoá. Tài khoản từ 7 dan trở lên có thể được phục hồi sau khi bạn xác nhận thông tin các lần nạp Premium. Liên hệ với chúng tôi càng sớm càng tốt.,"A ID inserida está incorreta.<br>â–  Para recuperar uma ID perdida, acesse<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>Caso não tenha jogado uma partida nos últimos 180 dias, sua ID pode ter sido desativada. É possível reativar somente contas de assinantes com nível a partir do 7º Dan. Entre em contato conosco assim que possível.","Eingegebene ID inkorrekt.<br>■ Wiederherstellung der ID hier<br><a href='https://tenhou.net/support.html' target=_blank>https://tenhou.net/support.html</a><br>Falls in den letzten 180 Tagen kein Match gespielt wurde, wurde die ID deaktiviert. Nur Premium-Mitglieder mit 7. Dan oder höher können ihre ID auf Anfrage reaktivieren lassen.","contains HTML: <a>,<br>"
+1004,"Server messages: login, registration, reports",yes (server message code),yes (server message code),このプレーヤは既に接続済みです。しばらく経ってから接続してください。,This account is currently connected to the server. Try to reconnect later.,此账号已经登录，请稍后再试。,이 플레이어는 이미 접속 중입니다. 잠시 후에 접속해 주십시오.,Этот игрок уже подключен к серверу. Повторите попытку позже.,Ce joueur est déjà connecté au serveur. Veuillez réessayer ultérieurement.,Questo giocatore è già connesso al server. Riprova più tardi.,Este jugador se encuentra conectado. Espera un poco y vuelve a intentar conectar.,Tài khoản hiện tại đang đăng nhập. Vui lòng thử lại sau.,Esse jogador já está conectado. Tente se reconectar mais tarde.,Dieser Spieler ist bereits mit dem Server verbunden. Versuche es später noch einmal.,
+1005,"Server messages: login, registration, reports",yes (server message code),yes (server message code),このプレーヤは既に登録済みです。同じプレーヤ名は使用できません。,This player is already registered. You can't register this name.,该昵称已被占用，请尝试其他昵称。,이 플레이어는 이미 등록되어 있습니다. 동일한 플레이어 이름은 사용하실 수 없습니다.,Такой игрок уже существует. Вы не можете использовать это имя.,Ce joueur est déjà enregistré. Vous ne pouvez pas utiliser le même nom.,Questo giocatore è già registrato. Non puoi usare questo nome.,Este jugador ya se ha registrado. No es posible utilizar el mismo nombre.,Tên tài khoản này đã được đăng kí. Vui lòng chọn tên tài khoản khác.,Esse jogador já está registrado. Não é possível registrar este nome.,Dieser Spieler existiert bereits. Der Name kann nicht verwendet werden.,
+1006,"Server messages: login, registration, reports",yes (server message code),yes (server message code),この接続元IPからの新規登録は約７日間行なえません,You can't register any new IDs from this IP location this week.,您7天内无法在此IP地址下注册新的账号,이 접속지(IP)에서는 약 7일 동안 신규 등록을 다시 하실 수 없습니다.,Вы не можете зарегистрировать новый ID из этой локации (IP) на протяжении 7 дней.,Vous ne pouvez pas vous inscrire depuis cet endroit (IP) cette semaine.,Non è possibile registrare nuovi ID da questa posizione (IP) per questa settimana.,No puedes registrar nuevas cuentas desde esta IP durante 7 días.,Bạn không thể tạo nhiều hơn 1 tài khoản trong vòng 7 ngày.,"Durante uma semana, não será possível registrar novas IDs usando este IP.",Keine neuen Registrierungen von diesem Ort (IP) für diese Woche möglich.,
+1007,"Server messages: login, registration, reports",yes (server message code),yes (server message code),登録に失敗しました,Error during registration,注册失败,등록에 실패했습니다.,Ошибка регистрации.,Erreur survenue durant l'inscription,Errore durante la registrazione,Error al registrar.,Đăng kí thất bại.,Erro ao registrar,Fehler bei Registrierung,
+1008,"Server messages: login, registration, reports",yes (server message code),yes (server message code),この接続元からは一定期間アクセスできません<br><br>多くのプレーヤから不正/迷惑行為の通報が寄せられた可能性があります。<br>アクセス解除は問い合わせを頂いても行なえない場合があります。<br>健全なコミュニティの運営に何卒ご理解ご協力をいただきますよう<br>よろしくお願い申し上げます。,Access from this location is temporarily restricted.<br><br>You may have been reported by other players for obstructive behavior.<br>We may not be able to help you regain access.<br>We appreciate your understanding of our community policies.<br>We're sorry for any inconveniences caused.,此账号暂时被封禁。<br><br>可能是由于较多玩家举报您的不正打或迷惑行为。<br>我们无法帮您解除封禁。<br>请理解并配合我们的规则，非常抱歉。,이 접속지에서는 일정 기간동안 접속하실 수 없습니다.<br><br>많은 플레이어로부터 부정/비매너 행위의 신고가 접수되었을 가능성이 있습니다.<br>문의하시더라도 접속차단의 해제는 불가능할 수 있습니다.<br>건전한 커뮤니티의 운영을 위한 조치이니 아무쪼록 이해와 협력을 부탁드립니다.,"Доступ из этой локации временно недоступен.<br><br>Возможно, другие игроки сообщили о спаме/нарушении правил с вашей стороны.<br>В восстановлении доступа может быть отказано.<br>Спасибо за уважение наших правил и других игроков.<br>Надеемся на ваше понимание.",La connexion depuis cet emplacement est temporairement bloquée.<br><br>Vous avez peut-être été signalé par d'autres joueurs pour un comportement non approprié.<br>Nous risquons d'être dans l'impossibilité de vous redonner accès. <br>Nous vous remercions de votre compréhension à propos des règles de notre communauté.<br>Nous nous excusons pour tout gêne occasionnée.,L'accesso da questa posizione è temporaneamente limitato <br>Potresti essere stato segnalato per comportamento ostruttivo.<br>Potremmo non essere in grado a recuperare il tuo accesso.<br>Ti ringraziamo per la comprensione delle regole della nostra community.<br>Spiacenti per qualsiasi inconveniente.,No es posible conectar desde esta ubicación durante un tiempo.<br><br>Es posible que otros usuarios te hayan reportado por malas conductas.<br>Quizás no se pueda restablecer el acceso incluso contactando a soporte.<br>Agradecemos tu colaboración para lograr una comunidad positiva.<br>Muchas gracias.,Bạn không thể kết nối đến server.<br><br>Chúng tôi cho rằng bạn đã có hành vi vi phạm quy định nghiêm trọng.<br>Khiếu nại của bạn có thể sẽ không được giải quyết.<br>Kính mong bạn chấp hành các quy định và tôn trọng tính công bằng của trò chơi.<br>Xin trân trọng cảm ơn.,O acesso neste local está restrito temporariamente.<br><br>Você pode ter sido denunciado por outros usuários por mau comportamento.<br>Talvez não seja possível recuperar o seu acesso.<br>Contamos com a sua colaboração para manter o respeito em nossa comunidade.<br>Lamentamos o inconveniente.,Zeitweise eingeschränkter Zugriff von diesem Ort (IP).<br><br>Eventuell bestehen Beschwerden von anderen Spielern wegen Fehlverhaltens.<br>Wir können keinen erneuten Zugriff ermöglichen.<br>Wir schätzen das Einhalten unserer Richtlinien sehr.<br>Wir bitten die Unannehmlichkeiten zu entschuldigen,contains HTML: <br>
+1009,"Server messages: login, registration, reports",yes (server message code),yes (server message code),通報が完了しました,Report sent,通报完毕,신고가 완료되었습니다.,Сообщение отправлено.,Rapport envoyé,Report inviato,Reporte completado.,Report thành công.,Denúncia enviada.,Bericht gesendet,
+1010,"Server messages: login, registration, reports",yes (server message code),yes (server message code),この機能は個室では利用できません<br>ランキング戦ロビーに移動してください,"You can't use this in a private room.<br>Please, go back to the Ranking Lobby.",该功能无法在个室中使用<br>请移步至段位场等待大厅,개인실에서는 사용하실 수 없는 기능입니다.<br> 랭킹전 로비로 이동해 주십시오.,"Эта опция недоступна в приватной комнате.<br>Пожалуйста, вернитесь в Рейтинг лобби.",Vous ne pouvez pas utiliser ceci dans un salon privé.<br>Veuillez revenir au Lobby de Classement.,Non puoi usare questo in una room privata.<br>Torna indietro alla Lobby Classifica.,"No es posible utilizar esta opción en un cuarto privado.<br>Por favor, regresa al Lobby de Ranking.",Không thể sử dụng tính năng này ở phòng riêng.<br>Vui lòng quay lại phòng chơi Xếp hạng.,Não é possível usar essa opção em um lobby particular.<br>Volte para o lobby ranqueado.,Nutzung in priv. Raum nicht möglich.<br>Bitte zur Ranking Lobby zurückkehren.,contains HTML: <br>
+1011,"Server messages: login, registration, reports",yes (server message code),yes (server message code),通報に失敗しました,Couldn't send report,通报失败,신고에 실패했습니다.,Ошибка отправки сообщения,Le rapport n'a pas pu être envoyé,Impossibile inviare report,Error al reportar.,Report thất bại.,Não foi possível enviar a denúncia,Bericht senden nicht möglich,
+1012,"Server messages: login, registration, reports",yes,yes,登録が完了しました。IDを紛失しないようにコピーしてください。<small class=gray>(※180日以上対戦を行っていないIDは削除されますのでご注意ください)</small>,"Registration completed. Please, copy your ID and do not lose it. <small class=gray>(*If you don't play a match for over 180 days your ID will be subject to deletion)</small>",已登录。请备份ID以防丢失。<small class=gray>(※请注意，180天不进行对战的账号将会被回收)</small>,등록이 완료되었습니다. ID는 분실되지 않도록 복사해 주십시오.<small class=gray>(※180일 이상 대전을 하지 않은 ID는 삭제되므로 주의해 주시길 바랍니다.)</small>,"Регистрация завершена. Пожалуйста, скопируйте и сохраните ID, чтобы не потерять.<small class=gray>(*Если вы не будете участвовать в матчах более 180 дней, ваш ID может быть деактивирован.</small>","Inscription complétée. Veuillez noter votre ID et ne pas le perdre. <small class=gray>(*Si vous ne jouez pas pendant 180 jours, votre ID peut être désactivé.)</small>",Registrazione completata. Copia il tuo ID e non perderlo. <small class=gray>(*Se non giochi una partita per 180 giorni il tuo ID potrà venire cancellato)</small>,"Registro completado. Guarda una copia de tu ID para no perderla. <small class=gray>(De no jugar por 180 días, la ID será eliminada)</small>","Đăng kí thành công. Hãy lưu lại mã đăng nhập của bạn để tránh bị mất. <small class=gray>(*Nếu bạn không chơi trận nào trong vòng 180 ngày, mã đăng nhập của bạn sẽ bị xoá khỏi hệ thống.)</small>","Registro concluído. Copie sua ID para não perdê-la. <small class=gray>(*Se você não jogar uma partida por mais de 180 dias, sua ID poderá ser excluída)</small>",Registrierung erfolgreich. Bitte notiere die ID. <small class=gray>(*Nach 180 Tagen Inaktivität wird die ID gelöscht)</small>,contains HTML: <small>
+1013,"Server messages: login, registration, reports",yes (server message code),yes (server message code),観戦可能な対戦は現在ありません,There are no matches available to spectate.,现在没有可以观战的对局,현재 관전하실 수 있는 대전이 없습니다.,Доступных для просмотра матчей нет.,Il n'y aucune partie disponible à observer.,Non ci sono partite disponibili.,No hay partidas disponibles para observar.,Không có trận đấu nào để xem.,Não há partidas disponíveis para assistir.,Keine Zuschauer-Matches verfügbar.,
+1014,"Server messages: login, registration, reports",yes (server message code),yes (server message code),観戦情報が見つかりませんでした<br>この対戦は既に終了している可能性があります,We couldn't find any spectator data.<br>This match is likely already over.,无法获得观战信息<br>可能该对局已经结束,관전 정보를 찾을 수 없습니다.<br>이 대전은 이미 종료되었을 수도 있습니다.,"Данные матча не найдены.<br>Похоже, что матч уже закончен.",Nous avons trouvé aucune information sur cette partie.<br>Elle est probablement terminée.,Impossibile trovare dati spettatore.<br>Probabilmente la partita è già finita.,No se encontraron datos para observar.<br>Es posible que esta partida ya haya finalizado.,Không xem được trận đấu này.<br>Nhiều khả năng trận đấu đã kết thúc.,"Não foi possível encontrar os dados da transmissão.<br>Provavelmente, essa partida já terminou.",Keine Zuschauerdaten.<br>Match bereits beendet.,contains HTML: <br>
+1015,"Server messages: login, registration, reports",yes (server message code),yes (server message code),大会ロビーの作成が完了しました,Tournament Lobby created successfully,比赛场大厅创建成功,대회 로비 생성이 완료되었습니다.,Турнирное лобби успешно создано.,Le lobby de tournoi a été créé avec succès,Lobby Torneo creata con successo,Lobby de Torneo creado exitosamente.,Đã tạo phòng giải thành công.,Lobby do torneio criado com êxito,Turnier-Lobby erfolgreich erstellt,
+1016,"Server messages: login, registration, reports",yes (server message code),yes (server message code),大会ロビーの作成に失敗しました,Tournament Lobby could not be created,比赛场大厅创建失败,대회 로비 생성에 실패했습니다.,Ошибка в создании турнирного лобби,Le lobby de tournoi n'a pas pu être créé,Impossibile creare Lobby Torneo,Error al crear Lobby de Torneo.,Tạo phòng giải thất bại.,Não foi possível criar o lobby do torneio,Turnier-Lobby konnte nicht erstellt werden,
+1017,"Server messages: login, registration, reports",yes (server message code),yes (server message code),予約中は牌譜を閲覧できません,You can't view logs while queueing for a match.,匹配时无法观看牌谱,예약 중에는 패보를 볼 수 없습니다.,"Вы не можете посмотреть лог игры, пока находитесь в очереди.",Vous ne pouvez pas voir les parties lorsque vous faites la queue pour une partie.,Non puoi vedere i log mentre sei in coda per una partita.,No se puede revisar partidas estando en cola para jugar.,Không thể xem replay khi đang tìm trận đấu.,Não é possível ver replays durante a espera para jogar.,Wartende können keine Spielverläufe einsehen.,
+1018,"Server messages: login, registration, reports",yes (server message code),yes (server message code),予約中は観戦できません,You can't spectate while queueing for a match.,匹配时无法观战,예약 중에는 관전이 불가능합니다.,"Вы не можете просматривать матчи, пока находитесь в очереди.",Vous ne pouvez pas observer de partie lorsque vous faite la queue pour une partie.,Non puoi assistere mentre sei in coda per una partita.,No se puede observar paritdas estando en cola para jugar.,Không thể xem các trận đấu khác khi đang tìm trận đấu.,Não é possível assistir a partidas durante a espera para jogar.,Wartende können nicht zuschauen.,
+1019,"Server messages: login, registration, reports",yes (server message code),yes (server message code),大会ロビーが見つかりませんでした。,Tournament Lobby could not be found,未查询到该比赛大厅。,대회 로비를 찾을 수 없습니다.,Турнирное лобби не найдено.,Le lobby de tournoi n'a pas été trouvé,Impossibile trovare la Lobby del Torneo,No se pudo encontrar ese Lobby de Torneo.,Không tìm được phòng giải này.,Não foi possível encontrar o lobby do torneio,Turnier-Lobby nicht gefunden,
+1020,"Server messages: login, registration, reports",yes (server message code),yes (server message code),必要な有効期限が不足しています<br><br>今すぐ購入しますか？,You don't have enough Premium Days left<br><br>Would you like to purchase some?,您的有料余额不足<br><br>现在是否续费？,필요한 유효기간이 부족합니다.<br><br>바로 결제하시겠습니까?,Нехватает Премиум дней.<br><br>Приобрести больше?,Vous n'avez pas assez de Jours Premium<br><br>Souhaitez-vous en acheter ?,Non hai abbastanza giorni Premium rimanenti<br><br>Vuoi acquistarli?,No tienes suficientes días de Premium.<br><br>¿Comprar más ahora？,Không có hoặc không đủ tài khoản Premium.<br><br>Bạn có muốn mua thêm không?,Sua assinatura venceu<br><br>Deseja renovar?,Nicht genug Premium-Tage<br><br>Premium-Tage kaufen?,contains HTML: <br>
+1021,"Server messages: login, registration, reports",yes (server message code),yes (server message code),外部ログインサーバからの応答がありません,No response from external login server,外部登录服务无响应,외부 로그인 서버에서 응답이 없습니다.,Внешний логин сервер не отвечает.,Aucune réponse de notre serveur externe,Nessuna risposta dal server di login esterno,No hay respuesta del servidor de inicio de sesión externo.,Không có phản hồi từ server.,O servidor de login externo não está respondendo,Keine Antwort von ext. Login-Server,
+1022,"Server messages: login, registration, reports",yes (server message code),yes (server message code),ID互換のないロビーへは移動できません,You can't enter an incompatible lobby.,您不能移动到没有ID兼容性的大厅,ID 호환이 되지 않는 로비로는 이동하실 수 없습니다.,Вы не можете войти в несовместимое лобби.,Vous ne pouvez pas entrer dans un lobby avec cet ID.,Non puoi entrare in una Lobby incompatibile.,No puedes entrar a un Lobby no compatible con esta ID.,Phòng chơi không hợp lệ.,Não é possível entrar em um lobby incompatível com esta ID.,Kein Beitritt zu einer inkompatiblen Lobby.,
+1023,"Server messages: login, registration, reports",yes (server message code),yes (server message code),一時的に使用している外部IDの有効期限が切れました,This ID has reached its expiration date.,临时使用的外部ID已到期,임시로 사용하고 계신 외부 ID의 유효기간이 만료되었습니다.,Период действия внешнего ID истек.,La période valide pour cet ID externe est expirée.,Il periodo di validità dell'ID esterno è scaduto.,El periodo válido de uso para la ID externa ha caducado.,ID này đã hết hạn.,O período válido de uso da ID externa terminou.,Die Gültigkeit der ext. ID ist abgelaufen.,
+1024,"Server messages: login, registration, reports",yes (server message code),yes (server message code),参加に必要な条件を満たしていません,You don't meet the requirements to join.,您不符合参加条件,참가에 필요한 조건을 충족하지 않습니다.,Условия для участия не выполнены.,Vous ne remplissez pas les conditions pour participer.,Non hai i requisiti per partecipare.,No cumples con los requisitos para participar.,Bạn không đủ điều kiện tham gia.,Você não atende aos critérios para participar.,Vorraussetzungen zur Teilnahme nicht erfüllt.,
+1025,"Server messages: login, registration, reports",yes (server message code),yes (server message code),外部IDでは利用できません,You can't use an external ID.,您不能使用外部ID,외부 ID로는 이용하실 수 없습니다.,Вы не можете использовать внешний ID.,Vous ne pouvez pas utiliser d'ID externe.,Non puoi usare ID esterno.,No puede utilizarse una ID externa.,ID không hợp lệ.,Não é possível usar uma ID externa.,Externe ID nicht nutzbar.,
+1026,"Server messages: login, registration, reports",yes (server message code),yes (server message code),このロビーでは参加登録は行えません,You can't register to participate in this lobby.,您无法注册此大厅,이 로비에서는 참가 등록을 하실 수 없습니다.,Вы не можете зарегистрировать участие в этом лобби.,Vous ne pouvez pas vous inscrire pour participer à ce lobby.,Non puoi registrarti in questa Lobby.,No puedes registrarte desde este Lobby.,Không đăng kí được ở phòng này.,Não é possível se inscrever neste lobby.,Teilnahme in dieser Lobby nicht möglich.,
+1027,"Server messages: login, registration, reports",yes (server message code),yes (server message code),参加登録が完了しました,Participation registered successfully,注册完成,참가 등록이 완료되었습니다.,Участник успешно зарегистрирован.,Inscription effectuée avec succès,Partecipazione registrata,Participación registrada.,Đăng kí thành công.,Inscrição realizada com êxito,Anmeldung zur Teilnahme erfolgreich,
+1028,"Server messages: login, registration, reports",yes (server message code),yes (server message code),すでに参加登録が完了しています,You are already registered to participate.,注册已经完成,이미 참가 등록을 완료하셨습니다.,Участник уже зарегистрирован,Vous avez déjà été inscrit(e) pour participer.,Sei già registrato a partecipare.,Ya te has registrado para participar.,Bạn đã đăng kí thành công từ trước.,Você já está inscrito.,Bereits zur Teilnahme angemeldet.,
+1029,"Server messages: login, registration, reports",yes (server message code),yes (server message code),IDまたはパスワードが正しくありません。パスワードの再設定は以下の会員ページで行えます。<br><a href='https://ron2.jp/3/member/' target=_blank>https://ron2.jp/3/member/</a><br>お問い合わせ support@ron2.jp ,,,,,,,,,,,"contains HTML: <a>,<br>"
+1100,Server messages: queueing restrictions,yes (server message code),yes (server message code),このルールへの予約は許可されていません,These rules don't allow you to queue.,该规则禁止您匹配,이 룰의 예약은 허용되지 않습니다.,"Согласно этим правилам, вы не можете стать в очередь.",Ces règles ne vous permettent pas de faire la queue.,Queste regole non permettono di inserirti in attesa.,Estas reglas no te permiten entrar en cola.,Không thể chơi được chế độ này.,As regras não permitem entrar na espera.,Diese Regeln erlauben keinen Beitritt.,
+1101,Server messages: queueing restrictions,yes (server message code),yes (server message code),段位戦の上級/特上卓では、不正防止のため対戦人数が100人未満のルールを予約するには有料会員の有効期限の残りが91日以上必要です,"To prevent cheating, only users with 91 days of Premium access or more can queue in Joukyuu or Tokujou tables with less than 100 active players.",为防止作弊，当上级或特上的对战人数不足100人时，只允许有料会员期限大于91天的玩家进行匹配,"단위전의 상급/특상탁에서는 대전 인원이 100명 미만인 룰인 경우, 부정행위 방지를 위해 유료회원의 유효기간이 91일 이상 남아있어야만 예약을 할 수 있습니다.","Для предотвращения мошенничества, только пользователи, у которых есть 91 и более дней Премиум доступа, могут стать в очередь на столы Joukyuu или Tokujou с менее чем 100 активных участников.","Pour éviter les abus, uniquement les utilisateurs avec un accès de 91 jours Premium ou plus peuvent être dans la file d'attente dans les tables Joukyuu ou Tokujou avec moins de 100 joueurs actifs.","Per prevenire abusi, solo utenti con più di 90 giorni di accesso Premium possono accodarsi ai tavoli Joukyuu o Tokujou con meno di 100 giocatori attivi.","Para prevenir abusos, para participar en mesas de Tokujou y Joukyuu con menos de 100 usuarios activos, es necesario tener una cuenta Premium con 91 días o más restantes.","Để đề phòng gian lận, bạn chỉ có thể chơi ở phòng Joukyuu và Tokujou khi phòng có dưới 100 người nếu còn ít nhất 91 ngày Premium.","Para evitar trapaças, é preciso ter pelo menos 91 dias restantes na assinatura para entrar nas mesas Joukyuu ou Tokujou se houver menos de 100 jogadores ativos.",Zur Vermeidung von Betrug: Nur Spieler mit &ge;91 Premium-Tagen können Jōkyū/Tokujō-Matches mit &le;100 aktiven Spielern beitreten.,
+1102,Server messages: queueing restrictions,yes (server message code),yes (server message code),接続数が8000人以下の場合のみ予約が許可されています,You can queue only when there are less than 8000 players connected.,您只可在在线人数低于8000时进行匹配,접속자 수가 8000명 이하인 경우에만 예약이 가능합니다.,"Вы можете стать в очередь, только если число активных игроков не превышает 8000.",Vous pouvez être dans la file d'attente uniquement lorsque qu'il y a moins de 8000 joueurs connectés.,Puoi inserirti in coda solo quando ci sono meno di 8000 giocatori connessi.,Sólo puedes entrar en cola si hay menos de 8000 usuarios conectados.,Bạn chỉ có thể tìm trận được khi server có dưới 8000 người chơi.,É possível entrar somente quando houver menos de 8000 jogadores conectados.,Beitritt nur bei weniger als 8000 aktiven Spielern möglich.,
+1103,Server messages: queueing restrictions,yes (server message code),yes (server message code),特昇卓の対戦可能時間は毎日21:00～25:00(JST)、参加条件は100戦R1800以上となります。,,,,,,,,,,,
+1200,Server messages: training,yes (server message code),yes (server message code),トレーニングを使用するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,"You need to register an ID to use Training Mode. Please, go back to the Login Panel and register a New ID.",您需要注册ID以使用训练模式。请移至登录界面获取ID,트레이닝 메뉴를 사용하시려면 ID 등록이 필요합니다. 로그인 화면에서 신규 ID를 생성해 주십시오.,"Для использования тренировочного режима, необходима регистрация ID. Пожалуйста, вернитесь в окно регистрации и создайте новый ID.",Vous devez vous enregistrer pour utiliser le mode Entrainement. Veuillez revenir à la page de connexion pour créer un ID.,Devi registrare un ID per usare modalità allenamento. Torna indietro e registra un nuovo ID.,"Es necesario tener una ID registrada para utilizar el entrenamiento. Por favor, registra una ID desde el panel de inicio de sesión.",Tính năng này yêu cầu bạn phải đăng kí tài khoản.,É preciso registrar uma ID para usar o modo de treinamento. Volte para a tela de login e registre uma nova ID.,Registrierung einer ID für Trainingsmodus nötig. Registriere eine neue ID auf dem Login-Panel.,
+2003,Game log loading,yes,yes,牌譜の読み込みに失敗しました。<br>プレイ中の牌譜はゲーム終了後に閲覧可能になります,Failed to load game log data.<br>You can view the log after this match is over.,牌谱读取失败。<br>正在对局中的牌谱需要在结束后才可查看。,패보를 읽어오는 데 실패했습니다.<br>진행 중인 경기의 패보는 경기 종료 후에 볼 수 있습니다.,Не удалось загрузить данные игры.<br>Вы сможете посмотреть лог игры после завершения этого матча.,Echec du chargement des données de la partie.<br>Vous pourrez revoir les actions de la partie une fois qu'elle sera terminée.,Impossibile caricare il log della partita<br>Puoi visualizzarlo al termine della partita.,No se pudo leer este acta de partida.<br>Se puede acceder al acta luego de que finalice la partida.,Không thể xem được replay.<br>Bạn chỉ có thể xem replay khi trận đấu đã kết thúc.,Falha ao carregar os dados do replay.<br>Será possível ver o replay quando a partida acabar.,Fehler beim Laden des Spielverlaufs.<br>Ansehen nach Beenden des Matches möglich.,contains HTML: <br>
+h:門前,Hardcoded: yaku and dora,yes,yes,門前,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:門前清自摸和,Hardcoded: yaku and dora,yes,yes,門前清自摸和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:立直,Hardcoded: yaku and dora,yes,yes,立直,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:一發,Hardcoded: yaku and dora,yes,yes,一發,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:槍槓,Hardcoded: yaku and dora,yes,yes,槍槓,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:嶺上開花,Hardcoded: yaku and dora,yes,yes,嶺上開花,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:海底摸月,Hardcoded: yaku and dora,yes,yes,海底摸月,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:河底撈魚,Hardcoded: yaku and dora,yes,yes,河底撈魚,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:平和,Hardcoded: yaku and dora,yes,yes,平和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:斷么九,Hardcoded: yaku and dora,yes,yes,斷么九,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:一盃口,Hardcoded: yaku and dora,yes,yes,一盃口,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:自風 東,Hardcoded: yaku and dora,yes,yes,自風 東,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:自風 南,Hardcoded: yaku and dora,yes,yes,自風 南,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:自風 西,Hardcoded: yaku and dora,yes,yes,自風 西,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:自風 北,Hardcoded: yaku and dora,yes,yes,自風 北,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:場風 東,Hardcoded: yaku and dora,yes,yes,場風 東,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:場風 南,Hardcoded: yaku and dora,yes,yes,場風 南,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:場風 西,Hardcoded: yaku and dora,yes,yes,場風 西,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:場風 北,Hardcoded: yaku and dora,yes,yes,場風 北,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:役牌 白,Hardcoded: yaku and dora,yes,yes,役牌 白,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:役牌 發,Hardcoded: yaku and dora,yes,yes,役牌 發,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:役牌 中,Hardcoded: yaku and dora,yes,yes,役牌 中,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:兩立直,Hardcoded: yaku and dora,yes,yes,兩立直,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:七對子,Hardcoded: yaku and dora,yes,yes,七對子,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:混全帶么九,Hardcoded: yaku and dora,yes,yes,混全帶么九,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:一氣通貫,Hardcoded: yaku and dora,yes,yes,一氣通貫,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:三色同順,Hardcoded: yaku and dora,yes,yes,三色同順,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:三色同刻,Hardcoded: yaku and dora,yes,yes,三色同刻,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:三槓子,Hardcoded: yaku and dora,yes,yes,三槓子,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:對對和,Hardcoded: yaku and dora,yes,yes,對對和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:三暗刻,Hardcoded: yaku and dora,yes,yes,三暗刻,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:小三元,Hardcoded: yaku and dora,yes,yes,小三元,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:混老頭,Hardcoded: yaku and dora,yes,yes,混老頭,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:二盃口,Hardcoded: yaku and dora,yes,yes,二盃口,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:純全帶么九,Hardcoded: yaku and dora,yes,yes,純全帶么九,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:混一色,Hardcoded: yaku and dora,yes,yes,混一色,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:清一色,Hardcoded: yaku and dora,yes,yes,清一色,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:人和,Hardcoded: yaku and dora,yes,yes,人和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:天和,Hardcoded: yaku and dora,yes,yes,天和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:地和,Hardcoded: yaku and dora,yes,yes,地和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:大三元,Hardcoded: yaku and dora,yes,yes,大三元,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:四暗刻,Hardcoded: yaku and dora,yes,yes,四暗刻,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:四暗刻單騎,Hardcoded: yaku and dora,yes,yes,四暗刻單騎,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:字一色,Hardcoded: yaku and dora,yes,yes,字一色,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:綠一色,Hardcoded: yaku and dora,yes,yes,綠一色,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:清老頭,Hardcoded: yaku and dora,yes,yes,清老頭,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:九蓮寶燈,Hardcoded: yaku and dora,yes,yes,九蓮寶燈,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:純正九蓮寶燈,Hardcoded: yaku and dora,yes,yes,純正九蓮寶燈,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:國士無雙,Hardcoded: yaku and dora,yes,yes,國士無雙,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:國士無雙13面,Hardcoded: yaku and dora,yes,yes,國士無雙13面,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:大四喜,Hardcoded: yaku and dora,yes,yes,大四喜,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:小四喜,Hardcoded: yaku and dora,yes,yes,小四喜,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:四槓子,Hardcoded: yaku and dora,yes,yes,四槓子,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:ドラ,Hardcoded: yaku and dora,yes,yes,ドラ,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:裏ドラ,Hardcoded: yaku and dora,yes,yes,裏ドラ,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:赤ドラ,Hardcoded: yaku and dora,yes,yes,赤ドラ,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:親,Hardcoded: yaku and dora,yes,yes,親,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing"
+h:榮和,Hardcoded: yaku and dora,yes,yes,榮和,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:本場,Hardcoded: yaku and dora,yes,yes,本場,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:明槓,Hardcoded: yaku and dora,yes,yes,明槓,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:暗槓,Hardcoded: yaku and dora,yes,yes,暗槓,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:ガリ,Hardcoded: yaku and dora,yes,yes,ガリ,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:セット,Hardcoded: yaku and dora,yes,yes,セット,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:カラス,Hardcoded: yaku and dora,yes,yes,カラス,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:全ガリ,Hardcoded: yaku and dora,yes,yes,全ガリ,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:バンバン,Hardcoded: yaku and dora,yes,yes,バンバン,,,,,,,,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:滿貫,Hardcoded: hand values,yes,yes,滿貫,,,,,,,,,,,source:  滿貫 跳滿 倍滿 三倍滿 役滿; <empty> = show nothing
+h:跳滿,Hardcoded: hand values,yes,yes,跳滿,,,,,,,,,,,source:  滿貫 跳滿 倍滿 三倍滿 役滿; <empty> = show nothing
+h:倍滿,Hardcoded: hand values,yes,yes,倍滿,,,,,,,,,,,source:  滿貫 跳滿 倍滿 三倍滿 役滿; <empty> = show nothing
+h:三倍滿,Hardcoded: hand values,yes,yes,三倍滿,,,,,,,,,,,source:  滿貫 跳滿 倍滿 三倍滿 役滿; <empty> = show nothing
+h:役滿,Hardcoded: hand values,yes,yes,役滿,,,,,,,,,,,source:  滿貫 跳滿 倍滿 三倍滿 役滿; <empty> = show nothing
+h:新人,Hardcoded: ranks,yes,yes,新人,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:９級,Hardcoded: ranks,yes,yes,９級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:８級,Hardcoded: ranks,yes,yes,８級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:７級,Hardcoded: ranks,yes,yes,７級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:６級,Hardcoded: ranks,yes,yes,６級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:５級,Hardcoded: ranks,yes,yes,５級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:４級,Hardcoded: ranks,yes,yes,４級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:３級,Hardcoded: ranks,yes,yes,３級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:２級,Hardcoded: ranks,yes,yes,２級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:１級,Hardcoded: ranks,yes,yes,１級,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:初段,Hardcoded: ranks,yes,yes,初段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:二段,Hardcoded: ranks,yes,yes,二段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:三段,Hardcoded: ranks,yes,yes,三段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:四段,Hardcoded: ranks,yes,yes,四段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:五段,Hardcoded: ranks,yes,yes,五段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:六段,Hardcoded: ranks,yes,yes,六段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:七段,Hardcoded: ranks,yes,yes,七段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:八段,Hardcoded: ranks,yes,yes,八段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:九段,Hardcoded: ranks,yes,yes,九段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:十段,Hardcoded: ranks,yes,yes,十段,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:天鳳,Hardcoded: ranks,yes,yes,天鳳,,,,,,,,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
+h:(３人打,Hardcoded: labels,yes,no,(３人打,,,,,,,,,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(３人打 東天紅),Hardcoded: labels,yes,no,(３人打 東天紅),,,,,,,,,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
+h:(３人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,,,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(３人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ),,,,,,,,,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(４人打,Hardcoded: labels,yes,no,(４人打,,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:(４人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(４人打 東風 喰断アリ 赤アリ 速),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 速),,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:(４人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ),,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:+3局サドンデス,Hardcoded: labels,yes,no,+3局サドンデス,,,,,,,,,,,<empty> = show nothing
+h:+4局サドンデス,Hardcoded: labels,yes,no,+4局サドンデス,,,,,,,,,,,<empty> = show nothing
+h:0:東1局,Hardcoded: labels,yes,no,0:東1局,,,,,,,,,,,source: 0:東1局 ... 7:南4局; <empty> = show nothing
+h:0:東1局 ... 7:南4局,Hardcoded: labels,yes,no,0:東1局 ... 7:南4局,,,,,,,,,,,<empty> = show nothing
+h:0:自家,Hardcoded: labels,yes,no,0:自家,,,,,,,,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
+h:0:自家 1:下家 2:対面 3:上家,Hardcoded: labels,yes,no,0:自家 1:下家 2:対面 3:上家,,,,,,,,,,,<empty> = show nothing
+h:1:下家,Hardcoded: labels,yes,no,1:下家,,,,,,,,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
+h:1日間,Hardcoded: labels,yes,no,1日間,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:1日間 - 有効期限7日分,Hardcoded: labels,yes,no,1日間 - 有効期限7日分,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:1本場,Hardcoded: labels,yes,no,1本場,,,,,,,,,,,<empty> = show nothing
+h:1枚2000点,Hardcoded: labels,yes,no,1枚2000点,,,,,,,,,,,<empty> = show nothing
+h:1枚5000点,Hardcoded: labels,yes,no,1枚5000点,,,,,,,,,,,<empty> = show nothing
+h:21日間,Hardcoded: labels,yes,no,21日間,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:21日間 - 有効期限9日分,Hardcoded: labels,yes,no,21日間 - 有効期限9日分,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:2:対面,Hardcoded: labels,yes,no,2:対面,,,,,,,,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
+h:3:上家,Hardcoded: labels,yes,no,3:上家,,,,,,,,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
+h:7:南4局,Hardcoded: labels,yes,no,7:南4局,,,,,,,,,,,source: 0:東1局 ... 7:南4局; <empty> = show nothing
+h:7日間,Hardcoded: labels,yes,no,7日間,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:7日間 - 有効期限8日分,Hardcoded: labels,yes,no,7日間 - 有効期限8日分,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Chromeなどのモダンブラウザを使用してください。,,,,,,,,,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
+h:Desktop4K版で開く,Hardcoded: labels,yes,no,Desktop4K版で開く,,,,,,,,,,,source: ' style='border:1px solid #444;border-radius:0.2em;padding:0.5em;color:#888;'>De; <empty> = show nothing
+h:Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,,,,,,,,,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
+h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,Hardcoded: labels,yes,yes,Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,,,,,,,,,,,<empty> = show nothing
+h:※三麻上級卓,Hardcoded: labels,yes,yes,※三麻上級卓,,,,,,,,,,,source: '>※三麻上級卓</div>; <empty> = show nothing
+h:※三麻特上卓,Hardcoded: labels,yes,yes,※三麻特上卓,,,,,,,,,,,source: '>※三麻特上卓</div>; <empty> = show nothing
+h:※三麻雀荘戦,Hardcoded: labels,yes,yes,※三麻雀荘戦,,,,,,,,,,,source: '>※三麻雀荘戦</div>; <empty> = show nothing
+h:※三麻鳳凰卓,Hardcoded: labels,yes,yes,※三麻鳳凰卓,,,,,,,,,,,source: '>※三麻鳳凰卓</div>; <empty> = show nothing
+h:※予告なく仕様が変更される場合があります,Hardcoded: labels,yes,no,※予告なく仕様が変更される場合があります,,,,,,,,,,,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing
+h:※喰断ナシON/OFF,Hardcoded: labels,yes,yes,※喰断ナシON/OFF,,,,,,,,,,,source: -showall'>※喰断ナシON/OFF</div>; <empty> = show nothing
+h:※四麻上級卓,Hardcoded: labels,yes,yes,※四麻上級卓,,,,,,,,,,,source: '>※四麻上級卓</div>; <empty> = show nothing
+h:※四麻特上卓,Hardcoded: labels,yes,yes,※四麻特上卓,,,,,,,,,,,source: '>※四麻特上卓</div>; <empty> = show nothing
+h:※四麻雀荘戦,Hardcoded: labels,yes,yes,※四麻雀荘戦,,,,,,,,,,,source: '>※四麻雀荘戦</div>; <empty> = show nothing
+h:※四麻鳳凰卓,Hardcoded: labels,yes,yes,※四麻鳳凰卓,,,,,,,,,,,source: '>※四麻鳳凰卓</div>; <empty> = show nothing
+h:■使用枚数,Hardcoded: labels,yes,no,■使用枚数,,,,,,,,,,,source: ■使用枚数<br>; <empty> = show nothing
+h:■合計得点,Hardcoded: labels,yes,no,■合計得点,,,,,,,,,,,source: ■合計得点<br>'; <empty> = show nothing
+h:●「長押し」または「右クリック」から別タブで開く/URLのコピーなどが行えます,Hardcoded: labels,yes,no,●「長押し」または「右クリック」から別タブで開く/URLのコピーなどが行えます,,,,,,,,,,,<empty> = show nothing
+h:【会員無料】,Hardcoded: labels,yes,no,【会員無料】,,,,,,,,,,,source: <span style='color:#088;font-weight:bold;'>【会員無料】</span>; <empty> = show nothing
+h:【無料】,Hardcoded: labels,yes,no,【無料】,,,,,,,,,,,source: <span style='color:#088;font-weight:bold;'>【無料】</span>; <empty> = show nothing
+h:【購読中】,Hardcoded: labels,yes,no,【購読中】,,,,,,,,,,,source: <span style='color:#880;font-weight:bold;'>【購読中】</span>; <empty> = show nothing
+h:このブラウザ環境(プライベートブラウズなど)では、牌譜の記録やIDの保存などが行えません。,Hardcoded: labels,yes,yes,このブラウザ環境(プライベートブラウズなど)では、牌譜の記録やIDの保存などが行えません。,,,,,,,,,,,<empty> = show nothing
+h:この問題は有料会員に公開されています。,Hardcoded: labels,yes,no,この問題は有料会員に公開されています。,,,,,,,,,,,source: この問題は有料会員に公開されています。<br><br>会費のお支払いをお願いいたします。; <empty> = show nothing
+h:さん,Hardcoded: labels,yes,yes,さん,,,,,,,,,,,<empty> = show nothing
+h:だれでもOK,Hardcoded: labels,yes,yes,だれでもOK,,,,,,,,,,,<empty> = show nothing
+h:なし,Hardcoded: labels,yes,yes,なし,,,,,,,,,,,same Japanese as table key 25[2]; source: <div class=A id='#skin-none'>なし</div><div class=A id='#skin-takamiya20221224'>高宮; <empty> = show nothing
+h:もう一度開いてください。,Hardcoded: labels,yes,no,もう一度開いてください。,,,,,,,,,,,source: <center>左下のメニューからトレーニングを終了して<br><br>もう一度開いてください。</center>; <empty> = show nothing
+h:アプリで開く,Hardcoded: labels,yes,no,アプリで開く,,,,,,,,,,,source: ' style='position:absolute;border:1px solid #444;border-radius: 0.2em;top:0.75em; <empty> = show nothing
+h:イベントA,Hardcoded: labels,yes,no,イベントA,,,,,,,,,,,source: <div data-pane=d5 class='nohdr' style='display:none;'><span style='display:none;; <empty> = show nothing
+h:イベントB,Hardcoded: labels,yes,no,イベントB,,,,,,,,,,,source: <div data-pane=d6 class='nohdr' style='display:none;'><span style='display:none;; <empty> = show nothing
+h:イベント卓,Hardcoded: labels,yes,no,イベント卓,,,,,,,,,,,<empty> = show nothing
+h:ウマ,Hardcoded: labels,yes,no,ウマ,,,,,,,,,,,<empty> = show nothing
+h:カンマ区切,Hardcoded: labels,yes,no,カンマ区切,,,,,,,,,,,"source: カンマ区切 例)8m,8p,r2p(リーチ2p); <empty> = show nothing"
+"h:カンマ区切 例)8m,8p,r2p(リーチ2p)",Hardcoded: labels,yes,no,"カンマ区切 例)8m,8p,r2p(リーチ2p)",,,,,,,,,,,<empty> = show nothing
+h:サンマ,Hardcoded: labels,yes,yes,サンマ,,,,,,,,,,,<empty> = show nothing
+h:スキンβ,Hardcoded: labels,yes,no,スキンβ,,,,,,,,,,,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing
+h:ツモ,Hardcoded: labels,no,yes,ツモ,,,,,,,,,,,same Japanese as table key 151; <empty> = show nothing
+h:ツモ:,Hardcoded: labels,yes,no,ツモ:,,,,,,,,,,,<empty> = show nothing
+h:トレーニング終了,Hardcoded: labels,yes,no,トレーニング終了,,,,,,,,,,,source: <div class=A id='#trmenu-0'>他の問題に移動</div><div class=A id='#trmenu-1'>トレーニング終了</d; <empty> = show nothing
+h:ナシ,Hardcoded: labels,yes,no,ナシ,,,,,,,,,,,<empty> = show nothing
+h:プロ情報,Hardcoded: labels,yes,no,プロ情報,,,,,,,,,,,source: <div data-pane=d1 style='display:none;height:13rem;'><span style='display:none;'; <empty> = show nothing
+h:ランキング,Hardcoded: labels,yes,no,ランキング,,,,,,,,,,,source: <div data-pane=d12 style='display:none;padding-top:2em;'><span style='display:no; <empty> = show nothing
+h:レベル:,Hardcoded: labels,yes,no,レベル:,,,,,,,,,,,source: <span style='color:#000;background-color:#666;'>レベル:; <empty> = show nothing
+h:ログイン画面の「新規ID」からIDを取得してください,Hardcoded: labels,yes,yes,ログイン画面の「新規ID」からIDを取得してください,,,,,,,,,,,<empty> = show nothing
+h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,,,,,same Japanese as table key 152; <empty> = show nothing
+h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,,,,,<empty> = show nothing
+h:三,Hardcoded: labels,yes,yes,三,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:三家和了,Hardcoded: labels,yes,yes,三家和了,,,,,,,,,,,<empty> = show nothing
+h:三麻:,Hardcoded: labels,yes,yes,三麻:,,,,,,,,,,,source: </td><td class=gray>pt</td></tr><tr><td class=gray>三麻:</td><td>; <empty> = show nothing
+h:三麻R,Hardcoded: labels,yes,no,三麻R,,,,,,,,,,,<empty> = show nothing
+h:三麻β,Hardcoded: labels,yes,no,三麻β,,,,,,,,,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
+h:上にゆっくりスクロールしてください,Hardcoded: labels,yes,no,上にゆっくりスクロールしてください,,,,,,,,,,,source: <div style='width:100%;height:100%;display:table;pointer-events:none;'><div styl; <empty> = show nothing
+h:上家,Hardcoded: labels,yes,no,上家,,,,,,,,,,,<empty> = show nothing
+h:下家,Hardcoded: labels,yes,no,下家,,,,,,,,,,,<empty> = show nothing
+h:九種九牌,Hardcoded: labels,yes,yes,九種九牌,,,,,,,,,,,<empty> = show nothing
+h:他の問題に移動,Hardcoded: labels,yes,no,他の問題に移動,,,,,,,,,,,source: <div class=A id='#trmenu-0'>他の問題に移動</div><div class=A id='#trmenu-1'>トレーニング終了</d; <empty> = show nothing
+h:以上,Hardcoded: labels,yes,yes,以上,,,,,,,,,,,<empty> = show nothing
+h:以下,Hardcoded: labels,yes,yes,以下,,,,,,,,,,,<empty> = show nothing
+h:会員ページ,Hardcoded: labels,yes,no,会員ページ,,,,,,,,,,,source: <div data-pane=d12 style='display:none;padding-top:2em;'><span style='display:no; <empty> = show nothing
+h:会費のお支払いをお願いいたします。,Hardcoded: labels,yes,no,会費のお支払いをお願いいたします。,,,,,,,,,,,source: この問題は有料会員に公開されています。<br><br>会費のお支払いをお願いいたします。; <empty> = show nothing
+h:位,Hardcoded: labels,yes,no,位,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; same Japanese as table key 281[0]; source: 位 ; <empty> = show nothing"
+"h:例)8m,8p,r2p(リーチ2p)",Hardcoded: labels,yes,no,"例)8m,8p,r2p(リーチ2p)",,,,,,,,,,,"source: カンマ区切 例)8m,8p,r2p(リーチ2p); <empty> = show nothing"
+h:供託,Hardcoded: labels,yes,no,供託,,,,,,,,,,,source: </td></tr><tr><td class=bth width=1>本場</td><td><input name=honba></td></tr><tr><; <empty> = show nothing
+h:個室,Hardcoded: labels,no,yes,個室,,,,,,,,,,,same Japanese as table key 300; source: 0>個室; <empty> = show nothing
+h:個室L,Hardcoded: labels,yes,no,個室L,,,,,,,,,,,<empty> = show nothing
+h:先,Hardcoded: labels,yes,no,先,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:光,Hardcoded: labels,yes,yes,光,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:公式ルール,Hardcoded: labels,yes,no,公式ルール,,,,,,,,,,,source: '>４人打 東風戦 公式ルール</div>; <empty> = show nothing
+h:公式卓,Hardcoded: labels,yes,no,公式卓,,,,,,,,,,,<empty> = show nothing
+h:再開,Hardcoded: labels,yes,yes,再開,,,,,,,,,,,<empty> = show nothing
+h:初中,Hardcoded: labels,yes,no,初中,,,,,,,,,,,<empty> = show nothing
+h:副露,Hardcoded: labels,yes,no,副露,,,,,,,,,,,source: <tr><td class=bth width=1>副露</td><td width=100%><input name=m; <empty> = show nothing
+h:卓表示,Hardcoded: labels,yes,no,卓表示,,,,,,,,,,,source: </div><div class=sblink style='visibility:hidden;'>▼</div></div><hr><table width; <empty> = show nothing
+h:南,Hardcoded: labels,yes,yes,南,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:同意する,Hardcoded: labels,yes,no,同意する,,,,,,,,,,,<empty> = show nothing
+h:名,Hardcoded: labels,yes,yes,名,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source:  名; <empty> = show nothing"
+h:名(有効期限3日以上),Hardcoded: labels,yes,yes,名(有効期限3日以上),,,,,,,,,,,source:  名(有効期限3日以上); <empty> = show nothing
+h:和了止め,Hardcoded: labels,yes,no,和了止め,,,,,,,,,,,<empty> = show nothing
+h:問題,Hardcoded: labels,yes,no,問題,,,,,,,,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
+h:問題数:,Hardcoded: labels,yes,no,問題数:,,,,,,,,,,,<empty> = show nothing
+h:喰,Hardcoded: labels,yes,yes,喰,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:喰あり,Hardcoded: labels,yes,yes,喰あり,,,,,,,,,,,<empty> = show nothing
+h:喰ナシ,Hardcoded: labels,yes,yes,喰ナシ,,,,,,,,,,,<empty> = show nothing
+h:喰断,Hardcoded: labels,yes,no,喰断,,,,,,,,,,,<empty> = show nothing
+h:喰断アリ,Hardcoded: labels,yes,no,喰断アリ,,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:四,Hardcoded: labels,yes,yes,四,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:四家立直,Hardcoded: labels,yes,yes,四家立直,,,,,,,,,,,<empty> = show nothing
+h:四槓散了,Hardcoded: labels,yes,yes,四槓散了,,,,,,,,,,,<empty> = show nothing
+h:四風連打,Hardcoded: labels,yes,yes,四風連打,,,,,,,,,,,<empty> = show nothing
+h:四麻:,Hardcoded: labels,yes,yes,四麻:,,,,,,,,,,,source: <table cellpadding=0 cellspacing=0 align=right><tr><td class=gray>四麻:</td><td>; <empty> = show nothing
+h:四麻R,Hardcoded: labels,yes,no,四麻R,,,,,,,,,,,<empty> = show nothing
+h:回答,Hardcoded: labels,yes,no,回答,,,,,,,,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
+h:固定,Hardcoded: labels,yes,yes,固定,,,,,,,,,,,source: 固定 ; <empty> = show nothing
+h:大会C,Hardcoded: labels,yes,no,大会C,,,,,,,,,,,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing
+h:天鳳トレーニング,Hardcoded: labels,yes,no,天鳳トレーニング,,,,,,,,,,,<empty> = show nothing
+h:対戦,Hardcoded: labels,yes,no,対戦,,,,,,,,,,,same Japanese as table key 269; <empty> = show nothing
+h:対戦中,Hardcoded: labels,yes,no,対戦中,,,,,,,,,,,<empty> = show nothing
+h:対面,Hardcoded: labels,yes,no,対面,,,,,,,,,,,<empty> = show nothing
+h:對局,Hardcoded: labels,yes,yes,對局,,,,,,,,,,,<empty> = show nothing
+h:局,Hardcoded: labels,yes,yes,局,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; same Japanese as table key 168; <empty> = show nothing"
+h:巡目,Hardcoded: labels,yes,yes,巡目,,,,,,,,,,,source: 巡目</div>; <empty> = show nothing
+h:左下のメニューからトレーニングを終了して,Hardcoded: labels,yes,no,左下のメニューからトレーニングを終了して,,,,,,,,,,,source: <center>左下のメニューからトレーニングを終了して<br><br>もう一度開いてください。</center>; <empty> = show nothing
+h:待機中,Hardcoded: labels,yes,no,待機中,,,,,,,,,,,<empty> = show nothing
+h:後,Hardcoded: labels,yes,no,後,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:戦,Hardcoded: labels,yes,yes,戦,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:手牌,Hardcoded: labels,yes,no,手牌,,,,,,,,,,,same Japanese as table key 164; source: <tr><td class=bth width=1>手牌</td><td width=100%><input name=hai; <empty> = show nothing
+h:打ち切り,Hardcoded: labels,yes,no,打ち切り,,,,,,,,,,,<empty> = show nothing
+h:拡張,Hardcoded: labels,yes,yes,拡張,,,,,,,,,,,<empty> = show nothing
+h:放銃,Hardcoded: labels,no,yes,放銃,,,,,,,,,,,<empty> = show nothing
+h:放銃:,Hardcoded: labels,yes,no,放銃:,,,,,,,,,,,<empty> = show nothing
+h:日分,Hardcoded: labels,yes,yes,日分,,,,,,,,,,,<empty> = show nothing
+h:明槓ドラ,Hardcoded: labels,yes,no,明槓ドラ,,,,,,,,,,,<empty> = show nothing
+h:暗,Hardcoded: labels,yes,yes,暗,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:有効期限,Hardcoded: labels,yes,yes,有効期限,,,,,,,,,,,same Japanese as table key 218; <empty> = show nothing
+h:有効期限3日以上,Hardcoded: labels,yes,yes,有効期限3日以上,,,,,,,,,,,<empty> = show nothing
+h:有効期限7日分,Hardcoded: labels,yes,no,有効期限7日分,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:有効期限8日分,Hardcoded: labels,yes,no,有効期限8日分,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:有効期限9日分,Hardcoded: labels,yes,no,有効期限9日分,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:東,Hardcoded: labels,yes,yes,東,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:東南,Hardcoded: labels,yes,yes,東南,,,,,,,,,,,<empty> = show nothing
+h:東南公式ルール,Hardcoded: labels,yes,no,東南公式ルール,,,,,,,,,,,<empty> = show nothing
+h:東南戦,Hardcoded: labels,yes,yes,東南戦,,,,,,,,,,,<empty> = show nothing
+h:東天紅,Hardcoded: labels,yes,yes,東天紅,,,,,,,,,,,<empty> = show nothing
+h:東天紅 三麻β,Hardcoded: labels,yes,no,東天紅 三麻β,,,,,,,,,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
+h:東天紅),Hardcoded: labels,yes,no,東天紅),,,,,,,,,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
+h:東西場,Hardcoded: labels,yes,no,東西場,,,,,,,,,,,<empty> = show nothing
+h:東風,Hardcoded: labels,yes,yes,東風,,,,,,,,,,,<empty> = show nothing
+h:東風公式ルール,Hardcoded: labels,yes,no,東風公式ルール,,,,,,,,,,,<empty> = show nothing
+h:東風戦,Hardcoded: labels,yes,yes,東風戦,,,,,,,,,,,<empty> = show nothing
+h:枚,Hardcoded: labels,yes,yes,枚,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:枚∀,Hardcoded: labels,yes,yes,枚∀,,,,,,,,,,,<empty> = show nothing
+h:段位R指定なし,Hardcoded: labels,yes,yes,段位R指定なし,,,,,,,,,,,<empty> = show nothing
+h:段位変動,Hardcoded: labels,yes,no,段位変動,,,,,,,,,,,<empty> = show nothing
+h:毎月２～３回更新,Hardcoded: labels,yes,no,毎月２～３回更新,,,,,,,,,,,source: 毎月２～３回更新 ; <empty> = show nothing
+h:河,Hardcoded: labels,yes,no,河,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source:  style='width:100%;'></td></tr><tr><td class=bth width=1>河</td><td width=100%><i; <empty> = show nothing"
+h:流局,Hardcoded: labels,yes,yes,流局,,,,,,,,,,,same Japanese as table key 154; source: <br>流局; <empty> = show nothing
+h:流局滿貫,Hardcoded: labels,yes,yes,流局滿貫,,,,,,,,,,,<empty> = show nothing
+h:準備中,Hardcoded: labels,yes,yes,準備中,,,,,,,,,,,<empty> = show nothing
+h:点,Hardcoded: labels,yes,yes,点,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:点∀,Hardcoded: labels,yes,yes,点∀,,,,,,,,,,,<empty> = show nothing
+h:点数,Hardcoded: labels,yes,no,点数,,,,,,,,,,,source: </span><br><table class=trtab width=100%><tr><td class=bth width=1>点数</td><td wi; <empty> = show nothing
+h:無料,Hardcoded: labels,yes,yes,無料,,,,,,,,,,,<empty> = show nothing
+h:祝,Hardcoded: labels,yes,yes,祝,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:祝儀,Hardcoded: labels,yes,no,祝儀,,,,,,,,,,,same Japanese as table key 283[5]; <empty> = show nothing
+h:祝儀),Hardcoded: labels,yes,no,祝儀),,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:祝０,Hardcoded: labels,yes,yes,祝０,,,,,,,,,,,<empty> = show nothing
+h:祝２,Hardcoded: labels,yes,yes,祝２,,,,,,,,,,,<empty> = show nothing
+h:祝５,Hardcoded: labels,yes,yes,祝５,,,,,,,,,,,<empty> = show nothing
+h:私,Hardcoded: labels,yes,yes,私,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:符,Hardcoded: labels,yes,yes,符,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:終局,Hardcoded: labels,yes,yes,終局,,,,,,,,,,,"same Japanese as table key 222; source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>終局</div><tab; <empty> = show nothing"
+h:聴牌止め,Hardcoded: labels,yes,no,聴牌止め,,,,,,,,,,,<empty> = show nothing
+h:自家,Hardcoded: labels,yes,no,自家,,,,,,,,,,,<empty> = show nothing
+h:表題,Hardcoded: labels,yes,no,表題,,,,,,,,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
+h:補足,Hardcoded: labels,yes,no,補足,,,,,,,,,,,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing
+h:觀戰,Hardcoded: labels,yes,yes,觀戰,,,,,,,,,,,<empty> = show nothing
+h:解説,Hardcoded: labels,yes,no,解説,,,,,,,,,,,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing
+h:詳細,Hardcoded: labels,yes,no,詳細,,,,,,,,,,,source: <div data-pane=d5 class='nohdr' style='display:none;'><span style='display:none;; <empty> = show nothing
+h:認定,Hardcoded: labels,yes,yes,認定,,,,,,,,,,,"source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>認定</div><div; <empty> = show nothing"
+h:購読期間と料金を選択してください。,Hardcoded: labels,yes,no,購読期間と料金を選択してください。,,,,,,,,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:購読終了:,Hardcoded: labels,yes,no,購読終了:,,,,,,,,,,,<empty> = show nothing
+h:赤,Hardcoded: labels,yes,yes,赤,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:赤あり,Hardcoded: labels,yes,yes,赤あり,,,,,,,,,,,<empty> = show nothing
+h:赤アリ,Hardcoded: labels,yes,no,赤アリ,,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:赤アリ),Hardcoded: labels,yes,no,赤アリ),,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:赤ナシ,Hardcoded: labels,yes,yes,赤ナシ,,,,,,,,,,,<empty> = show nothing
+h:速,Hardcoded: labels,yes,yes,速,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:速),Hardcoded: labels,yes,no,速),,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:限定,Hardcoded: labels,yes,yes,限定,,,,,,,,,,,<empty> = show nothing
+h:雀,Hardcoded: labels,yes,yes,雀,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:飜,Hardcoded: labels,yes,yes,飜,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:高宮プロ(βテスト版),Hardcoded: labels,yes,no,高宮プロ(βテスト版),,,,,,,,,,,source: <div class=A id='#skin-none'>なし</div><div class=A id='#skin-takamiya20221224'>高宮; <empty> = show nothing
+h: 問題,Hardcoded: labels,yes,no, 問題,,,,,,,,,,,<empty> = show nothing
+h:１局,Hardcoded: labels,yes,no,１局,,,,,,,,,,,<empty> = show nothing
+h:３人,Hardcoded: labels,yes,no,３人,,,,,,,,,,,<empty> = show nothing
+h:３人打,Hardcoded: labels,yes,no,３人打,,,,,,,,,,,source: '>３人打 東風戦</div><div class=A id='#testplay-; <empty> = show nothing
+h:３人打 東風戦,Hardcoded: labels,yes,no,３人打 東風戦,,,,,,,,,,,source: '>３人打 東風戦</div><div class=A id='#testplay-; <empty> = show nothing
+h:４人,Hardcoded: labels,yes,no,４人,,,,,,,,,,,<empty> = show nothing
+h:４人打,Hardcoded: labels,yes,no,４人打,,,,,,,,,,,source: '>４人打 東風戦</div><div class=A id='#testplay-; <empty> = show nothing
+h:４人打 東風戦,Hardcoded: labels,yes,no,４人打 東風戦,,,,,,,,,,,source: '>４人打 東風戦</div><div class=A id='#testplay-; <empty> = show nothing
+h:４人打 東風戦 公式ルール,Hardcoded: labels,yes,no,４人打 東風戦 公式ルール,,,,,,,,,,,source: '>４人打 東風戦 公式ルール</div>; <empty> = show nothing
+h:一,Hardcoded: single characters,yes,yes,一,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:七,Hardcoded: single characters,yes,yes,七,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:上,Hardcoded: single characters,yes,yes,上,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:中,Hardcoded: single characters,yes,yes,中,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:九,Hardcoded: single characters,yes,yes,九,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:二,Hardcoded: single characters,yes,yes,二,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:五,Hardcoded: single characters,yes,yes,五,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:八,Hardcoded: single characters,yes,yes,八,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:六,Hardcoded: single characters,yes,yes,六,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:北,Hardcoded: single characters,yes,yes,北,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:孔,Hardcoded: single characters,yes,yes,孔,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:特,Hardcoded: single characters,yes,yes,特,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:琥,Hardcoded: single characters,yes,yes,琥,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:發,Hardcoded: single characters,yes,yes,發,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:白,Hardcoded: single characters,yes,yes,白,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:般,Hardcoded: single characters,yes,yes,般,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:若,Hardcoded: single characters,yes,yes,若,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:西,Hardcoded: single characters,yes,yes,西,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:銀,Hardcoded: single characters,yes,yes,銀,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; same Japanese as table key 214[5]; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:鳳,Hardcoded: single characters,yes,yes,鳳,,,,,,,,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:AGREE,Hardcoded: English labels,yes,no,AGREE,,,,,,,,,,,<empty> = show nothing
+h:Analyze/AI,Hardcoded: English labels,yes,yes,Analyze/AI,,,,,,,,,,,<empty> = show nothing
+h:Analyzer URL:,Hardcoded: English labels,yes,yes,Analyzer URL:,,,,,,,,,,,<empty> = show nothing
+h:CANCEL,Hardcoded: English labels,yes,yes,CANCEL,,,,,,,,,,,<empty> = show nothing
+h:CLOSE,Hardcoded: English labels,yes,no,CLOSE,,,,,,,,,,,<empty> = show nothing
+h:CONNECTION CLOSED,Hardcoded: English labels,yes,yes,CONNECTION CLOSED,,,,,,,,,,,<empty> = show nothing
+h:Caution,Hardcoded: English labels,yes,no,Caution,,,,,,,,,,,<empty> = show nothing
+h:Custom URL,Hardcoded: English labels,yes,yes,Custom URL,,,,,,,,,,,<empty> = show nothing
+h:DOWNLOAD ERROR,Hardcoded: English labels,yes,yes,DOWNLOAD ERROR,,,,,,,,,,,<empty> = show nothing
+h:Email:,Hardcoded: English labels,yes,no,Email:,,,,,,,,,,,<empty> = show nothing
+h:FullScreen on/off,Hardcoded: English labels,no,yes,FullScreen on/off,,,,,,,,,,,<empty> = show nothing
+h:LOGIN,Hardcoded: English labels,yes,no,LOGIN,,,,,,,,,,,<empty> = show nothing
+h:LOGOUT,Hardcoded: English labels,yes,yes,LOGOUT,,,,,,,,,,,<empty> = show nothing
+h:Loading ...,Hardcoded: English labels,yes,no,Loading ...,,,,,,,,,,,<empty> = show nothing
+h:NEW!,Hardcoded: English labels,yes,no,NEW!,,,,,,,,,,,<empty> = show nothing
+h:NEXT,Hardcoded: English labels,yes,no,NEXT,,,,,,,,,,,<empty> = show nothing
+h:OK,Hardcoded: English labels,yes,yes,OK,,,,,,,,,,,<empty> = show nothing
+h:OpenURL,Hardcoded: English labels,yes,yes,OpenURL,,,,,,,,,,,<empty> = show nothing
+h:Password:,Hardcoded: English labels,yes,no,Password:,,,,,,,,,,,<empty> = show nothing
+h:Player,Hardcoded: English labels,no,yes,Player,,,,,,,,,,,<empty> = show nothing
+h:Round,Hardcoded: English labels,no,yes,Round,,,,,,,,,,,<empty> = show nothing
+h:SELECT GAME,Hardcoded: English labels,yes,yes,SELECT GAME,,,,,,,,,,,<empty> = show nothing
+h:SELECT PRODUCT,Hardcoded: English labels,yes,no,SELECT PRODUCT,,,,,,,,,,,<empty> = show nothing
+h:Step,Hardcoded: English labels,no,yes,Step,,,,,,,,,,,<empty> = show nothing
+h:Tools,Hardcoded: English labels,yes,no,Tools,,,,,,,,,,,<empty> = show nothing
+h:Voice:,Hardcoded: English labels,yes,no,Voice:,,,,,,,,,,,<empty> = show nothing
+h:JSONに不具合があるため読み込めませんでした,Hardcoded: alert messages,yes,no,JSONに不具合があるため読み込めませんでした,,,,,,,,,,,source: JSONに不具合があるため読み込めませんでした  ; <empty> = show nothing
+h:パスワードをもう一度確認してください,Hardcoded: alert messages,yes,no,パスワードをもう一度確認してください,,,,,,,,,,,<empty> = show nothing
+h:メールアドレスを確認してください。+記号や大文字は使用できません。,Hardcoded: alert messages,yes,no,メールアドレスを確認してください。+記号や大文字は使用できません。,,,,,,,,,,,<empty> = show nothing
+h:問題ファイルを読み込めませんでした,Hardcoded: alert messages,yes,no,問題ファイルを読み込めませんでした,,,,,,,,,,,<empty> = show nothing
+h:本機能はクローズド公開中のため使用できません,Hardcoded: alert messages,yes,no,本機能はクローズド公開中のため使用できません,,,,,,,,,,,<empty> = show nothing
+h:編集機能を利用するには有効期限の残り日数が90日以上必要です。,Hardcoded: alert messages,yes,no,編集機能を利用するには有効期限の残り日数が90日以上必要です。,,,,,,,,,,,<empty> = show nothing
