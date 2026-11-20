@@ -38,13 +38,14 @@
   }
 
   api.storage.local.get({ mode: 'community' }).then(r => {
+    const mode = r.mode === 'off' ? 'off' : 'community'; // "ids" was removed after 0.1.0
     const lang = gameLang();
     let families = null;
-    if (r.mode !== 'off' && lang !== 'ja' && FONTS) {
+    if (mode !== 'off' && lang !== 'ja' && FONTS) {
       families = FONTS.stacks[lang] || FONTS.stacks.default;
       applyFonts(families);
     }
-    msg = JSON.stringify({ mode: r.mode, fonts: families });
+    msg = JSON.stringify({ mode, fonts: families });
     send();
   });
 })();

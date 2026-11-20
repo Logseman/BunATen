@@ -96,11 +96,10 @@ It has two kinds of rows:
   by piece (東, 2, 局), so `Este ` with a trailing space reads "Este 2".
   Single characters (四, 鳳, 喰, 赤…) are pieces of compact labels such as 四鳳南喰赤
   (4-player, Phoenix table, South round, open tanyao, red fives); keep them short.
-- To see where a string appears, look at the `annotated_<lang>_*.png` screenshots,
-  or use the extension's **Show string IDs** mode in the live game. Table strings
-  appear as `⟦ID⟧text`; hardcoded text as `⟪key⟫translation`, or `⟪⟫text` while it
-  has no translation (some fonts draw ⟪ ⟫ as 《 》). Text with no marker at all comes
-  from somewhere neither covers (images, the start-up notice, player names).
+- To see where a string appears, look at the `annotated_<lang>_*.png` screenshots
+  from step 1 of the workflow: every string from the tables appears there as
+  `⟦ID⟧text`. Text without a marker is hardcoded (an `h:` row) or comes from
+  somewhere neither covers (images, the start-up notice, player names).
 
 ## Workflow
 
@@ -150,7 +149,7 @@ Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, an
    `dist/.fontcache` unless the text changed. `--no-fonts` builds without fonts.
    The test starts the game in Japanese, presses the game's language button, picks the
    language, then checks the login screen, a replay's intro and first round result,
-   that player names are untouched, the fonts, and all three popup modes.
+   that player names are untouched, the fonts, and both popup modes.
 
 The same `translations/<lang>.json` files are what you would send to Tenhou if
 they agree to take the translations back.
@@ -212,7 +211,6 @@ Three mechanisms:
 Popup modes (open Tenhou tabs reload automatically):
 
 - **Community translations**: as above, for every language with files in `translations/`.
-- **Show string IDs**: `⟦ID⟧` before every table string, `⟪key⟫` before hardcoded text, for translators.
 - **Off**: Tenhou's own text.
 
 Permissions: `declarativeNetRequest`, `storage` (the popup mode), host access to

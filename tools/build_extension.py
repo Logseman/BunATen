@@ -7,7 +7,7 @@ Input:
   translations/<lang>.hardcoded.json   translations of text hardcoded in the game
   output/hardcoded_keys.json every hardcoded text unit (from build_tables.py)
   data/raw/<lang>.json       live tables captured by extract_browser.js
-                             (used for "Show string IDs" and as a base check)
+                             (base check, and the text the fonts are cut to)
   fonts/                     Noto source fonts + OFL.txt (cut down by build_fonts.py;
                              needs pip install fonttools brotli, or pass --no-fonts)
 Output:
@@ -33,11 +33,6 @@ from build_tables import LANGS  # noqa: E402
 import build_fonts  # noqa: E402
 
 URL_RE = r"^https://cdn\.tenhou\.net/4/res/lang/string[0-9]+_{lang}\.json([?#].*)?$"
-
-
-def annotate(table):
-    return {k: [f"⟦{k}.{i}⟧{s}" for i, s in enumerate(v)] if isinstance(v, list) else f"⟦{k}⟧{v}"
-            for k, v in table.items()}
 
 
 def rule(rule_id, lang, path):
@@ -129,19 +124,11 @@ def main():
                   ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
 
-    community_rules, id_rules = [], []
+    community_rules = []
     for n, (l, (t, _)) in enumerate(sorted(community.items()), start=1):
         dump(os.path.join(ext, "tables", "community", f"{l}.json"), t)
         community_rules.append(rule(n, l, f"/tables/community/{l}.json"))
-    # "Show string IDs" covers every language, on top of the community text where there is one.
-    for n, l in enumerate(LANGS, start=1):
-        base = community[l][0] if l in community else live.get(l)
-        if base is None:
-            continue
-        dump(os.path.join(ext, "tables", "ids", f"{l}.json"), annotate(base))
-        id_rules.append(rule(n, l, f"/tables/ids/{l}.json"))
     dump(os.path.join(ext, "rules", "community.json"), community_rules)
-    dump(os.path.join(ext, "rules", "ids.json"), id_rules)
     dump(os.path.join(ext, "build-info.json"), {
         "version": manifest["version"],
         "community": sorted(community),
@@ -160,7 +147,6 @@ def main():
                 z.write(full, os.path.relpath(full, ext))
     print(f"community translations: {', '.join(sorted(community)) or 'none'}")
     print(f"hardcoded-text translations: {', '.join(f'{l} ({len(d)})' for l, d in sorted(hard.items())) or 'none'}")
-    print(f"string-ID tables: {len(id_rules)} languages")
     print(f"unpacked: {ext}\nzip:      {zpath}")
 
 
