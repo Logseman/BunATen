@@ -40,7 +40,7 @@
 41[0],Settings dialog,標準回線 / default,Default Connection,Conexión por defecto,Conexión por defecto,translated,item 1 of 2 in a list,,
 41[1],Settings dialog,中国(香港)特別回線 / CH(HK),China and HK Proxy Connection,Conexión especial (China),Conexión especial (China),translated,item 2 of 2 in a list,,
 42,Settings dialog,その他,Other,Otros ajustes,Otros ajustes,translated,,,
-43,Settings dialog,局開始時に自動和了をON,<span style='font-size:75%;'>Turn on AutoWin at round start<span>,Activar GanarLance al arrancar la partida,Activar GanarLance al arrancar la partida,translated,contains HTML: <span>,,
+43,Settings dialog,局開始時に自動和了をON,<span style='font-size:75%;'>Turn on AutoWin at round start<span>,Activar AutoGanar al arrancar la partida,Activar AutoGanar al arrancar la partida,translated,contains HTML: <span>,,
 44,Settings dialog,設定を有効にするには、再接続する必要があります。<br>再接続してもよろしいですか？,You have to reconnect for changes to take effect.<br>Reconnect now?,Es necesario volver a conectar para aplicar los cambios. ¿Quieres hacerlo ahora?,Es necesario volver a conectar para aplicar los cambios. ¿Quieres hacerlo ahora?,translated,contains HTML: <br>,,
 45,Settings dialog,鳴き通知音,Naki Notify,Notificar para llamadas,Notificar para llamadas,translated,,,
 46,Settings dialog,右クリックでパス,Right Click Pass,Pasar con clic derecho,Pasar con clic derecho,translated,,,
