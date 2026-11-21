@@ -89,6 +89,12 @@ It has two kinds of rows:
 | `comment` | Free notes for reviewers; ignored by the tools |
 
 - Keep placeholders exactly: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
+- Don't edit the `key` column, and don't copy the `[ja]` / `[en]` / `[original]`
+  prefixes from `shown_in_game_now`: they mark a fallback and would show in the game.
+  Columns may be reordered; the tools find them by header.
+- Some keys contain the game's icon (`h:\ue800 問題`, an invisible private-use
+  character). Keep it at the start of the translation, or the icon disappears.
+- Save as `.xlsx` or `.csv` (from Numbers: File → Export To → Excel).
 - Keep HTML tags (`<br>`, `<b>…</b>`, `<small>…</small>`, `<a href=…>…</a>`) and close what you open.
 - `same_as_en` is only a hint: many players keep terms like Pon, Chii and Riichi.
 - `h:` rows: write `<empty>` to make a piece disappear (e.g. 局 in "東2局" if your
@@ -175,11 +181,13 @@ Three mechanisms:
    As with the game's tables, a language without a translation for some text falls
    back to the English community translation, then to the original.
 
-3. **Fonts.** For every language except Japanese, text is drawn in Noto Sans, which
-   covers Latin, Vietnamese, Cyrillic and Greek consistently. Chinese and Korean add
+3. **Fonts.** For every language the build brings translations for (Spanish in
+   0.2.0), text is drawn in Noto Sans, which covers Latin, Vietnamese, Cyrillic and
+   Greek consistently. Chinese and Korean add
    Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. The touch is
    deliberately light:
-   - **Japanese players see no change at all**, and neither does anyone in Off mode;
+   - **Japanese players see no change at all**, nor do languages without community
+     translations in the build, nor anyone in Off mode;
    - only the font family changes, never sizes, weights or layout;
    - the game's fonts stay in the list after Noto, so its icons (a private icon font)
      still appear, and elements drawn in the icon font alone are left untouched;
@@ -187,7 +195,9 @@ Three mechanisms:
      put in front of the font list the game sets (`content/hardcoded.js`).
 
    The sources in `fonts/` (38 MB) are cut at build time to weights 400–700 (the game
-   only uses normal and bold) and to the characters needed, then converted to WOFF2:
+   only uses normal and bold) and to the characters needed, then converted to WOFF2.
+   Only the fonts the bundled languages use go in (0.2.0, Spanish: Noto Sans and
+   Noto Sans JP, 424 KB). With all four:
 
    | Font | Characters kept | Size |
    |---|---|---|

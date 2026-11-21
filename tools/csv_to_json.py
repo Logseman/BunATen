@@ -87,6 +87,8 @@ def main():
             # Kept exactly as typed: a trailing space can matter (canvas text is
             # drawn piece by piece, e.g. "東" + "2" + "局").
             value = text if text and text.strip() else (r.get("current") or "")
+            if re.match(r"\s*\[(ja|en|original)\]\s", value):
+                warnings.append(f"{key}: starts with a fallback marker copied from shown_in_game_now: {value[:30]!r}")
             if value.strip():
                 hard[key[2:]] = value
             continue
@@ -103,6 +105,8 @@ def main():
         if (idx is None) == isinstance(ja[id_], list):
             errors.append(f"{key}: ID {id_} is {'a list' if isinstance(ja[id_], list) else 'a single string'} in the Japanese table")
             continue
+        if re.match(r"\s*\[(ja|en|original)\]\s", text):
+            warnings.append(f"{key}: starts with a fallback marker copied from shown_in_game_now: {text[:30]!r}")
         src = ja[id_][int(idx)] if idx is not None else ja[id_]
         if sorted(PLACEHOLDER.findall(src)) != sorted(PLACEHOLDER.findall(text)):
             warnings.append(f"{key}: placeholders {PLACEHOLDER.findall(src)} in Japanese, {PLACEHOLDER.findall(text)} in the translation")

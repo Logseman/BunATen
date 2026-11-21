@@ -15,6 +15,9 @@ Output (output/):
 Array-valued entries are split into one row per item, keyed "15[0]", "15[1]"...
 tools/csv_to_json.py reassembles them.
 
+For a language with a community table in translations/<lang>.json, the
+"current" column and the statuses come from that table instead of Tenhou's.
+
 Rows keyed "h:<text>" are text hardcoded in the game scripts (yaku, ranks, rule
 labels...). The game cannot load translations for these; the browser extension
 replaces them on the page. Their translations live in
@@ -261,6 +264,15 @@ def main():
     for l in LANGS:
         with open(os.path.join(raw, f"{l}.json"), encoding="utf-8") as f:
             tables[l] = json.load(f)
+    # Where the community has a table, the sheets show it: it is what the
+    # extension serves, and what the next round of translation starts from.
+    community = set()
+    for l in TARGETS:
+        p = os.path.join(tr_dir, f"{l}.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                tables[l] = json.load(f)
+            community.add(l)
     flat, lengths = {}, {}
     for l in LANGS:
         flat[l], lengths[l] = flatten(tables[l])
@@ -494,7 +506,8 @@ def main():
         st = list(status[l].values())
         jp = sum(s in ("same_as_ja", "contains_japanese", "contains_kana") for s in st)
         other = sum(1 for i in issues if i[0] == l and i[2] in ("broken_html", "placeholder", "array_length", "lost_link", "empty"))
-        cov.append(f"| {LANG_NAMES[l]} (`{l}`) | {len(tables[l])}/{len(all_ids)} | {st.count('translated')}/{n_keys} | "
+        src = ", community" if l in community else ""
+        cov.append(f"| {LANG_NAMES[l]} (`{l}`{src}) | {len(tables[l])}/{len(all_ids)} | {st.count('translated')}/{n_keys} | "
                    f"{st.count('missing')} | {st.count('same_as_en')} | {jp} | {other} |")
     counts = {}
     for i in issues:

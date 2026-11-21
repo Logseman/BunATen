@@ -1,7 +1,4 @@
 ﻿lang,key,issue,detail
-all,214,japanese_only,only the Japanese table has this ID; every language shows Japanese
-all,1029,japanese_only,only the Japanese table has this ID; every language shows Japanese
-all,1103,japanese_only,only the Japanese table has this ID; every language shows Japanese
 en,20,missing,not in the English table; the game shows the Japanese text instead
 en,43,broken_html,unclosed <span>
 en,214,missing,not in the English table; the game shows the Japanese text instead
@@ -125,28 +122,8 @@ it,360,placeholder,"Japanese has ['$DAN', '$DD', '$MM', '$UNAME', '$YYYY'], Ital
 it,361,placeholder,"Japanese has ['$DAN', '$DD', '$MM', '$UNAME', '$YYYY'], Italian has ['$DAN', '$DAN', '$DD', '$MM', '$UNAME', '$YYYY']"
 it,1029,missing,not in the Italian table; the game shows the Japanese text instead
 it,1103,missing,not in the Italian table; the game shows the Japanese text instead
-es,45,missing,not in the Spanish table; the game shows the English text instead
-es,46,missing,not in the Spanish table; the game shows the English text instead
-es,47,missing,not in the Spanish table; the game shows the English text instead
-es,48,missing,not in the Spanish table; the game shows the English text instead
-es,49,missing,not in the Spanish table; the game shows the English text instead
-es,50,missing,not in the Spanish table; the game shows the English text instead
-es,51,missing,not in the Spanish table; the game shows the English text instead
-es,214,missing,not in the Spanish table; the game shows the Japanese text instead
-es,223,contains_japanese,"value: No cumples los requisitos para jugar en 上級 (1 Kyu o más, o 60 días de Premium) *"
-es,224,contains_japanese,value: No cumples los requisitos para jugar en 特上 (四段R1800 o más)
-es,225,contains_japanese,value: YNo cumples los requisitos para jugar en 鳳凰 (Premium+ 七段R2000 o más)
-es,226,contains_japanese,value: No cumples los requisitos para jugar en 雀荘戦 (Premium+ 四段R1800 o más)
-es,270,empty,value: 
-es,290,missing,not in the Spanish table; the game shows the English text instead
-es,291,missing,not in the Spanish table; the game shows the English text instead
-es,300,same_as_ja,value: 個室
-es,301,same_as_ja,value: 大会
-es,341,same_as_ja,value: <div class=desc>(段位戦·雀荘戦)</div>
 es,360,placeholder,"Japanese has ['$DAN', '$DD', '$MM', '$UNAME', '$YYYY'], Spanish has ['$DAN', '$DAN', '$DD', '$MM', '$UNAME', '$YYYY']"
 es,361,placeholder,"Japanese has ['$DAN', '$DD', '$MM', '$UNAME', '$YYYY'], Spanish has ['$DAN', '$DAN', '$DD', '$MM', '$UNAME', '$YYYY']"
-es,1029,missing,not in the Spanish table; the game shows the Japanese text instead
-es,1103,missing,not in the Spanish table; the game shows the Japanese text instead
 vi,20,missing,not in the Vietnamese table; the game shows the Japanese text instead
 vi,43,broken_html,unclosed <span>
 vi,45,missing,not in the Vietnamese table; the game shows the English text instead
