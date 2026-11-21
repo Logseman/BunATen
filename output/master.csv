@@ -211,43 +211,43 @@ para entrar no torneio. Deseja continuar?","Es werden
 278[2],Tournaments and events,yes,yes,時間,HOURs,时,시간,ЧАСЫ,HEUREs,ORE,HORAs,Giờ,H,Std.,item 3 of 5 in a list
 278[3],Tournaments and events,yes,yes,分,MINs,分,분,МИН,MINs,MIN,MINs,Phút,MIN,Min.,item 4 of 5 in a list
 278[4],Tournaments and events,yes,yes,秒,SECs,秒,초,СЕК,SECs,SEC,SEGs,Giây,S,Sek.,item 5 of 5 in a list
-280,"Lobby menus, stats and tools",yes,yes,※表示する対戦ルールを選択してください,*Select the rules you want to Display,※选择想要公示的规则,* 표시할 대전 룰을 선택해 주십시오.,*Выберите правила,*Sélectionnez les règles que vous souhaitez afficher,*Selezione le regole che vuoi visualizzare,*Elige las reglas para mostrar,*Chọn chế độ bạn muốn xem thống kê,*Selecione as regras a serem exibidas,*Angezeigte Regeln auswählen,
+280,"Lobby menus, stats and tools",yes,yes,※表示する対戦ルールを選択してください,*Select the rules you want to Display,※选择想要公示的规则,* 표시할 대전 룰을 선택해 주십시오.,*Выберите правила,*Sélectionnez les règles que vous souhaitez afficher,*Selezione le regole che vuoi visualizzare,*Elige las reglas para mostrar,*Chọn chế độ bạn muốn xem thống kê,*Selecione as regras a serem exibidas,*Angezeigte Regeln auswählen,"stats table: , | ( ) are fine here, they are escaped for the game automatically"
 281[0],"Lobby menus, stats and tools",yes,yes,位,st,位,위,-й,er,°,º,,º,.,item 1 of 4 in a list
 281[1],"Lobby menus, stats and tools",yes,yes,位,nd,位,위,-й,ème,°,º,,º,.,item 2 of 4 in a list
 281[2],"Lobby menus, stats and tools",yes,yes,位,rd,位,위,-й,ème,°,º,,º,.,item 3 of 4 in a list
 281[3],"Lobby menus, stats and tools",yes,yes,位,th,位,위,-й,ème,°,º,,º,.,item 4 of 4 in a list
-282,"Lobby menus, stats and tools",yes,yes,月間戦績,MonthlyStats,当月战绩,월간전적,Статистика за месяц,Stats du Mois,Stats mensili,Mensuales,Thống kê tháng,Dados mensais,Monatsstatistik,
-283[0],"Lobby menus, stats and tools",yes,yes,通算,Sum,通算,통산,Всего,Somme,Somma,Suma,Tổng,Soma,Summe,item 1 of 15 in a list
-283[1],"Lobby menus, stats and tools",yes,yes,,Rank,,,Ранг,Rang,Rank,Pos. Tot.,Thứ,Pos.,Rang,item 2 of 15 in a list
-283[2],"Lobby menus, stats and tools",yes,yes,得点,Pts,得点,득점,Очки,Pts,Pti,Puntos,Điểm,Pontos,Pkt.,item 3 of 15 in a list
-283[3],"Lobby menus, stats and tools",yes,yes,順位,Placing,顺位,순위,Место,Placement,Posizione,Pos. Total,Hạng,Posição,Platz,item 4 of 15 in a list
-283[4],"Lobby menus, stats and tools",yes,yes,収支,Gains,收支,수익,Выигрыш,Gains,Aumenti,Saldo (P),Tiền,Lucro,Gewinn,item 5 of 15 in a list
-283[5],"Lobby menus, stats and tools",yes,yes,祝儀,Chips,祝仪,축의,Фишки,Jetons,Chips,Fichas (P),Chip,Fichas,Chips,item 6 of 15 in a list
-283[6],"Lobby menus, stats and tools",yes,yes,平均,Avg.,平均,평균,Среднее.,Moyenne,Media.,Media,TB,Méd.,Mittel,item 7 of 15 in a list
-283[7],"Lobby menus, stats and tools",yes,yes,,Rank,,,Топ,Rang,Rank,Pos. Media,Thứ,Pos.,Rang,item 8 of 15 in a list
-283[8],"Lobby menus, stats and tools",yes,yes,トップ,1st<small>%</small>,一位率,1위율,1-е место<small>%</small>,<small>%</small> 1er,1°<small>%</small>,% de 1º,Nhất,<small>% de</small> 1º,1.<small>%</small>,item 9 of 15 in a list; contains HTML: <small>
-283[9],"Lobby menus, stats and tools",yes,yes,連対率,Half<small>%</small>,连对率,1/2위율,Топ 4<small>%</small>,<small>%</small> 1+2ème,1°/2°<small>%</small>,% de 1º y 2º,1+2,<small>% de</small> 1º + 2º,2.-3.<small>%</small>,item 10 of 15 in a list; contains HTML: <small>
-283[10],"Lobby menus, stats and tools",yes,yes,ラス率,Last<small>%</small>,末位率,4위율,Посл.<small>%</small>,<small>%</small> 4ème,4°<small>%</small>,% de 4º,Bét,<small>% de</small> 4º,4.<small>%</small>,item 11 of 15 in a list; contains HTML: <small>
-283[11],"Lobby menus, stats and tools",yes,yes,,,,,,,,,,,,item 12 of 15 in a list
-283[12],"Lobby menus, stats and tools",yes,yes,Rate,Rate,Rate,Rate,Рейт,Taux,Rate,R,Rate,Rating,Rate,item 13 of 15 in a list
-283[13],"Lobby menus, stats and tools",yes,yes,総合,Total,综合,총합,Всего,Total,Totale,Suma Pos.,Total,Total,Total,item 14 of 15 in a list
-283[14],"Lobby menus, stats and tools",yes,yes,対戦数,Matches,对战数,대전수,матчей,Matchs,Partite,Partidas,Số trận,Partidas,Matches,item 15 of 15 in a list
-284,"Lobby menus, stats and tools",yes,yes,通算戦績,TotalStats,通算战绩,통산전적,Общая статистика,Stats Total,TotalStats,Totales,Thống kê tổng,Dados totais,TotalStat,
-285[0],"Lobby menus, stats and tools",yes,yes,１位率,1st<small>%</small>,１位率,1위율,1-е место<small>%</small>,<small>%</small> 1er,1°<small>%</small>,% de 1º,Nhất,<small>% de</small> 1º,1.<small>%</small>,item 1 of 15 in a list; contains HTML: <small>
-285[1],"Lobby menus, stats and tools",yes,yes,２位率,2nd<small>%</small>,２位率,2위율,2-е место<small>%</small>,<small>%</small> 2ème,2°<small>%</small>,% de 2º,Nhì,<small>% de</small> 2º,2.<small>%</small>,item 2 of 15 in a list; contains HTML: <small>
-285[2],"Lobby menus, stats and tools",yes,yes,３位率,3rd<small>%</small>,３位率,3위율,3-е место<small>%</small>,<small>%</small> 3ème,3°<small>%</small>,% de 3º,Ba,<small>% de</small> 3º,3.<small>%</small>,item 3 of 15 in a list; contains HTML: <small>
-285[3],"Lobby menus, stats and tools",yes,yes,４位率,4th<small>%</small>,４位率,4위율,4-е место<small>%</small>,<small>%</small> 4ème,4°<small>%</small>,% de 4º,Bét,<small>% de</small> 4º,4.<small>%</small>,item 4 of 15 in a list; contains HTML: <small>
-285[4],"Lobby menus, stats and tools",yes,yes,飛び率,Tobi<small>%</small>,被飞率,들통률,Минус<small>%</small>,<small>%</small> Banqueroute,Tobi<small>%</small>,Quiebra,Âm điểm,<small>%</small> Neg.,Bankrott<small>%</small>,item 5 of 15 in a list; contains HTML: <small>
-285[5],"Lobby menus, stats and tools",yes,yes,対戦数,Games,对战数,대전수,Матчей,Jeux,Partite,Partidas,Số trận,Partidas,Spiele,item 6 of 15 in a list
-285[6],"Lobby menus, stats and tools",yes,yes,平均得点,<small>Avg.</small>Pts,平均得点,평균득점,<small>Ср.</small>Очки,<small>Moyenne</small> Pts,<small>Media.</small>Pti,Media Pts.,Điểm TB,Pontos<small>(méd.)</small>,<small>Mittel</small>Pkt.,item 7 of 15 in a list; contains HTML: <small>
-285[7],"Lobby menus, stats and tools",yes,yes,平均順位,<small>Avg.</small>Place,平均顺位,평균순위,<small>Ср.</small>Место,<small>Moyenne</small> Place,<small>Media</small>Posizione,Media Pos.,Hạng TB,Posição<small>(méd.)</small>,<small>Mittel</small>Platz,item 8 of 15 in a list; contains HTML: <small>
-285[8],"Lobby menus, stats and tools",yes,yes,平均収支,<small>Avg.</small>Gain,平均收支,평균수익,<small>Ср.</small>Выигрыш,<small>Moyenne</small> Gain,<small>Media</small>Aumenti,Media Saldo (P),Tiền TB,Lucro<small>(méd.)</small>,<small>Mittel</small>Gewinn,item 9 of 15 in a list; contains HTML: <small>
-285[9],"Lobby menus, stats and tools",yes,yes,平均祝儀,<small>Avg.</small>Chips,平均祝仪,평균축의,<small>Ср.</small>Фишки,<small>Moyenne</small> Jetons,<small>Media</small>Chips,Media Fichas (P),Chip TB,Fichas<small>(méd.)</small>,<small>Mittel</small>Chips,item 10 of 15 in a list; contains HTML: <small>
-285[10],"Lobby menus, stats and tools",yes,yes,和了率,Win<small>%</small>,和了率,화료율,Побед<small>%</small>, <small>%</small> Victoires,Vitt<small>%</small>,%Victorias,Thắng ván<small>%</small>,<small>%</small> Batida,Siege<small>%</small>,item 11 of 15 in a list; contains HTML: <small>
-285[11],"Lobby menus, stats and tools",yes,yes,放銃率,DealIn<small>%</small>,放铳率,쏘임률,Рон<small>%</small>,<small>%</small> Victoires données,DealIn<small>%</small>,%Ron,Dính Ron<small>%</small>,<small>%</small> Pagas,DealIn<small>%</small>,item 12 of 15 in a list; contains HTML: <small>
-285[12],"Lobby menus, stats and tools",yes,yes,副露率,Call<small>%</small>,副露率,울기율,Фуро<small>%</small>,<small>%</small> Appels,Call<small>%</small>,%Llamadas,Mở<small>%</small>,<small>%</small> Abertas,Rufe<small>%</small>,item 13 of 15 in a list; contains HTML: <small>
-285[13],"Lobby menus, stats and tools",yes,yes,立直率,Riichi<small>%</small>,立直率,리치율,Риичи<small>%</small>,<small>%</small> Riichi,Riichi<small>%</small>,%Riichi,Riichi<small>%</small>,<small>%</small> Riichi,Rīchi<small>%</small>,item 14 of 15 in a list; contains HTML: <small>
-285[14],"Lobby menus, stats and tools",yes,yes,Rate,Rate,Rate,Rate,Рейт,Taux,Rate,R,Rate,Rating,Rate,item 15 of 15 in a list
+282,"Lobby menus, stats and tools",yes,yes,月間戦績,MonthlyStats,当月战绩,월간전적,Статистика за месяц,Stats du Mois,Stats mensili,Mensuales,Thống kê tháng,Dados mensais,Monatsstatistik,"stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[0],"Lobby menus, stats and tools",yes,yes,通算,Sum,通算,통산,Всего,Somme,Somma,Suma,Tổng,Soma,Summe,"item 1 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[1],"Lobby menus, stats and tools",yes,yes,,Rank,,,Ранг,Rang,Rank,Pos. Tot.,Thứ,Pos.,Rang,"item 2 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[2],"Lobby menus, stats and tools",yes,yes,得点,Pts,得点,득점,Очки,Pts,Pti,Puntos,Điểm,Pontos,Pkt.,"item 3 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[3],"Lobby menus, stats and tools",yes,yes,順位,Placing,顺位,순위,Место,Placement,Posizione,Pos. Total,Hạng,Posição,Platz,"item 4 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[4],"Lobby menus, stats and tools",yes,yes,収支,Gains,收支,수익,Выигрыш,Gains,Aumenti,Saldo (P),Tiền,Lucro,Gewinn,"item 5 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[5],"Lobby menus, stats and tools",yes,yes,祝儀,Chips,祝仪,축의,Фишки,Jetons,Chips,Fichas (P),Chip,Fichas,Chips,"item 6 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[6],"Lobby menus, stats and tools",yes,yes,平均,Avg.,平均,평균,Среднее.,Moyenne,Media.,Media,TB,Méd.,Mittel,"item 7 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[7],"Lobby menus, stats and tools",yes,yes,,Rank,,,Топ,Rang,Rank,Pos. Media,Thứ,Pos.,Rang,"item 8 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[8],"Lobby menus, stats and tools",yes,yes,トップ,1st<small>%</small>,一位率,1위율,1-е место<small>%</small>,<small>%</small> 1er,1°<small>%</small>,% de 1º,Nhất,<small>% de</small> 1º,1.<small>%</small>,"item 9 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[9],"Lobby menus, stats and tools",yes,yes,連対率,Half<small>%</small>,连对率,1/2위율,Топ 4<small>%</small>,<small>%</small> 1+2ème,1°/2°<small>%</small>,% de 1º y 2º,1+2,<small>% de</small> 1º + 2º,2.-3.<small>%</small>,"item 10 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[10],"Lobby menus, stats and tools",yes,yes,ラス率,Last<small>%</small>,末位率,4위율,Посл.<small>%</small>,<small>%</small> 4ème,4°<small>%</small>,% de 4º,Bét,<small>% de</small> 4º,4.<small>%</small>,"item 11 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[11],"Lobby menus, stats and tools",yes,yes,,,,,,,,,,,,"item 12 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[12],"Lobby menus, stats and tools",yes,yes,Rate,Rate,Rate,Rate,Рейт,Taux,Rate,R,Rate,Rating,Rate,"item 13 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[13],"Lobby menus, stats and tools",yes,yes,総合,Total,综合,총합,Всего,Total,Totale,Suma Pos.,Total,Total,Total,"item 14 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+283[14],"Lobby menus, stats and tools",yes,yes,対戦数,Matches,对战数,대전수,матчей,Matchs,Partite,Partidas,Số trận,Partidas,Matches,"item 15 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+284,"Lobby menus, stats and tools",yes,yes,通算戦績,TotalStats,通算战绩,통산전적,Общая статистика,Stats Total,TotalStats,Totales,Thống kê tổng,Dados totais,TotalStat,"stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[0],"Lobby menus, stats and tools",yes,yes,１位率,1st<small>%</small>,１位率,1위율,1-е место<small>%</small>,<small>%</small> 1er,1°<small>%</small>,% de 1º,Nhất,<small>% de</small> 1º,1.<small>%</small>,"item 1 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[1],"Lobby menus, stats and tools",yes,yes,２位率,2nd<small>%</small>,２位率,2위율,2-е место<small>%</small>,<small>%</small> 2ème,2°<small>%</small>,% de 2º,Nhì,<small>% de</small> 2º,2.<small>%</small>,"item 2 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[2],"Lobby menus, stats and tools",yes,yes,３位率,3rd<small>%</small>,３位率,3위율,3-е место<small>%</small>,<small>%</small> 3ème,3°<small>%</small>,% de 3º,Ba,<small>% de</small> 3º,3.<small>%</small>,"item 3 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[3],"Lobby menus, stats and tools",yes,yes,４位率,4th<small>%</small>,４位率,4위율,4-е место<small>%</small>,<small>%</small> 4ème,4°<small>%</small>,% de 4º,Bét,<small>% de</small> 4º,4.<small>%</small>,"item 4 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[4],"Lobby menus, stats and tools",yes,yes,飛び率,Tobi<small>%</small>,被飞率,들통률,Минус<small>%</small>,<small>%</small> Banqueroute,Tobi<small>%</small>,Quiebra,Âm điểm,<small>%</small> Neg.,Bankrott<small>%</small>,"item 5 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[5],"Lobby menus, stats and tools",yes,yes,対戦数,Games,对战数,대전수,Матчей,Jeux,Partite,Partidas,Số trận,Partidas,Spiele,"item 6 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[6],"Lobby menus, stats and tools",yes,yes,平均得点,<small>Avg.</small>Pts,平均得点,평균득점,<small>Ср.</small>Очки,<small>Moyenne</small> Pts,<small>Media.</small>Pti,Media Pts.,Điểm TB,Pontos<small>(méd.)</small>,<small>Mittel</small>Pkt.,"item 7 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[7],"Lobby menus, stats and tools",yes,yes,平均順位,<small>Avg.</small>Place,平均顺位,평균순위,<small>Ср.</small>Место,<small>Moyenne</small> Place,<small>Media</small>Posizione,Media Pos.,Hạng TB,Posição<small>(méd.)</small>,<small>Mittel</small>Platz,"item 8 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[8],"Lobby menus, stats and tools",yes,yes,平均収支,<small>Avg.</small>Gain,平均收支,평균수익,<small>Ср.</small>Выигрыш,<small>Moyenne</small> Gain,<small>Media</small>Aumenti,Media Saldo (P),Tiền TB,Lucro<small>(méd.)</small>,<small>Mittel</small>Gewinn,"item 9 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[9],"Lobby menus, stats and tools",yes,yes,平均祝儀,<small>Avg.</small>Chips,平均祝仪,평균축의,<small>Ср.</small>Фишки,<small>Moyenne</small> Jetons,<small>Media</small>Chips,Media Fichas (P),Chip TB,Fichas<small>(méd.)</small>,<small>Mittel</small>Chips,"item 10 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[10],"Lobby menus, stats and tools",yes,yes,和了率,Win<small>%</small>,和了率,화료율,Побед<small>%</small>, <small>%</small> Victoires,Vitt<small>%</small>,%Victorias,Thắng ván<small>%</small>,<small>%</small> Batida,Siege<small>%</small>,"item 11 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[11],"Lobby menus, stats and tools",yes,yes,放銃率,DealIn<small>%</small>,放铳率,쏘임률,Рон<small>%</small>,<small>%</small> Victoires données,DealIn<small>%</small>,%Ron,Dính Ron<small>%</small>,<small>%</small> Pagas,DealIn<small>%</small>,"item 12 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[12],"Lobby menus, stats and tools",yes,yes,副露率,Call<small>%</small>,副露率,울기율,Фуро<small>%</small>,<small>%</small> Appels,Call<small>%</small>,%Llamadas,Mở<small>%</small>,<small>%</small> Abertas,Rufe<small>%</small>,"item 13 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[13],"Lobby menus, stats and tools",yes,yes,立直率,Riichi<small>%</small>,立直率,리치율,Риичи<small>%</small>,<small>%</small> Riichi,Riichi<small>%</small>,%Riichi,Riichi<small>%</small>,<small>%</small> Riichi,Rīchi<small>%</small>,"item 14 of 15 in a list; contains HTML: <small>; stats table: , | ( ) are fine here, they are escaped for the game automatically"
+285[14],"Lobby menus, stats and tools",yes,yes,Rate,Rate,Rate,Rate,Рейт,Taux,Rate,R,Rate,Rating,Rate,"item 15 of 15 in a list; stats table: , | ( ) are fine here, they are escaped for the game automatically"
 286,"Lobby menus, stats and tools",yes,yes,マニュアル,Documents,使用说明,매뉴얼,Инструкция,Documents,Documenti,Manual,HDSD,Manual,Dokumente,
 287,"Lobby menus, stats and tools",yes,yes,牌理,TileEfficiency,牌理,패효율,Эффективность,Efficacité,Efficienza,Entrenador,Phân tích,Eficiência,Effizienz,
 288,"Lobby menus, stats and tools",yes,yes,料金のお支払い,Pay membership fee,有料会员充值,요금 결제,Купить Премиум,Payer les frais de membre,Paga quota associativa,Pagar suscripción,Nạp Premium,Pagar assinatura,Mitgliedsbeitrag zahlen,
@@ -679,7 +679,10 @@ h:レベル:,Hardcoded: labels,yes,no,レベル:,,,,,,,Nivel:,,,,source: <span s
 h:ログイン画面の「新規ID」からIDを取得してください,Hardcoded: labels,yes,yes,ログイン画面の「新規ID」からIDを取得してください,,,,,,,"Por favor, crea una nueva ID en la pantalla de inicio.",,,,<empty> = show nothing
 h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,Ron,,,,same Japanese as table key 152; <empty> = show nothing
 h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron:,,,,<empty> = show nothing
+h:ーーーー,Hardcoded: labels,no,yes,ーーーー,,,,,,,,,,,source: ーーーー+|; <empty> = show nothing
 h:三,Hardcoded: labels,yes,yes,三,,,,,,,3P,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,,,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
+h:三喰赤速,Hardcoded: labels,no,yes,三喰赤速,,,,,,,,,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
 h:三家和了,Hardcoded: labels,yes,yes,三家和了,,,,,,,Triple Ron,,,,<empty> = show nothing
 h:三麻:,Hardcoded: labels,yes,yes,三麻:,,,,,,,3J:,,,,source: </td><td class=gray>pt</td></tr><tr><td class=gray>三麻:</td><td>; <empty> = show nothing
 h:三麻R,Hardcoded: labels,yes,no,三麻R,,,,,,,R de 3J:,,,,<empty> = show nothing
@@ -715,9 +718,13 @@ h:問題,Hardcoded: labels,yes,no,問題,,,,,,,Ejercicio,,,,source: <br><hr><br>
 h:問題数:,Hardcoded: labels,yes,no,問題数:,,,,,,,Número de ejercicios,,,,<empty> = show nothing
 h:喰,Hardcoded: labels,yes,yes,喰,,,,,,,Mano expuesta,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:喰あり,Hardcoded: labels,yes,yes,喰あり,,,,,,,Permitir robos,,,,<empty> = show nothing
+h:喰アリ赤,Hardcoded: labels,no,yes,喰アリ赤,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
+h:喰アリ赤光,Hardcoded: labels,no,yes,喰アリ赤光,,,,,,,,,,,source: 喰アリ赤光+|; <empty> = show nothing
+h:喰アリ赤速,Hardcoded: labels,no,yes,喰アリ赤速,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:喰ナシ,Hardcoded: labels,yes,yes,喰ナシ,,,,,,,No permitir robos,,,,<empty> = show nothing
 h:喰断,Hardcoded: labels,yes,no,喰断,,,,,,,Kuitan,,,,<empty> = show nothing
 h:喰断アリ,Hardcoded: labels,yes,no,喰断アリ,,,,,,,Permitir Kuitan,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:喰断ナシ,Hardcoded: labels,no,yes,喰断ナシ,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:四,Hardcoded: labels,yes,yes,四,,,,,,,4J,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:四家立直,Hardcoded: labels,yes,yes,四家立直,,,,,,,4 Riichi,,,,<empty> = show nothing
 h:四槓散了,Hardcoded: labels,yes,yes,四槓散了,,,,,,,4 Kan,,,,<empty> = show nothing
