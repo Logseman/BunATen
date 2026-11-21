@@ -203,7 +203,11 @@ Three mechanisms:
      (四鳳南喰赤) use the translation. On the canvas the round name is drawn piece
      by piece, so give winds a trailing space (`"Este "`) to read "Este 1".
    - **Two numbers are never glued together.** A piece translated to `<empty>`
-     between two numbers (局 in 東1局0本場) leaves a space instead ("Este 1 0 Bis").
+     between two numbers (局 in 東1局0本場) leaves a space instead.
+   - **`{n}` moves a number after a word.** In a translation, `{n}` stands for the
+     number just before the piece: 本場 = `Honba {n}` turns 東1局0本場 into
+     "Este 1 Honba 0" (with 局 = `<empty>`). Where no number precedes it, `{n}`
+     is dropped.
 
    The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
    own, so a language can put the letter where it belongs ("Jugador B").

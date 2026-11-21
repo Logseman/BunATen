@@ -249,7 +249,7 @@
  "有効期限7日分": "Caducidad: 7 días",
  "有効期限8日分": "Caducidad: 8 días",
  "有効期限9日分": "Caducidad: 9 días",
- "本場": " Honba",
+ "本場": "Honba {n}",
  "本機能はクローズド公開中のため使用できません": "Esta función tiene acceso limitado y no está disponible.",
  "東": "Este ",
  "東南": "Partida Este",
