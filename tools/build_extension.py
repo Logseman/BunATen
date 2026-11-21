@@ -29,7 +29,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_tables import LANGS  # noqa: E402
+from build_tables import LANGS, escape_template  # noqa: E402
 import build_fonts  # noqa: E402
 
 URL_RE = r"^https://cdn\.tenhou\.net/4/res/lang/string[0-9]+_{lang}\.json([?#].*)?$"
@@ -87,6 +87,11 @@ def main():
             if isinstance(live["ja"][k], list) != isinstance(v, list) or (
                     isinstance(v, list) and len(v) != len(live["ja"][k])):
                 sys.exit(f"error: translations/{l}.json: ID {k} does not match the Japanese list shape")
+        # csv_to_json.py already does this; a hand-edited table may not have.
+        escaped = escape_template(t)
+        if escaped:
+            print(f"note: translations/{l}.json: escaped , | ( ) for the stats tables in ID {', '.join(escaped)}; "
+                  "rerun csv_to_json.py to store it that way")
 
     # Hardcoded text: dictionaries for content/hardcoded.js
     if not os.path.exists(a.keys):
