@@ -59,12 +59,12 @@
 157,In-game buttons and toggles,yes,yes,鳴きなし,NoCall,不吃碰杠,울지않음,Не объявлять,Muet,Chiuso,NoLlamar,Bỏ gọi,Mão fechada,Ruf aus,
 158,In-game buttons and toggles,yes,yes,自動理牌,Sort,自动理牌,자동패정리,Сортировка,Trier,Ordina,Ordenar,Xếp bài,Organizar,Ordnen,
 159,In-game buttons and toggles,yes,no,不聴宣言,CallNoten,NO 听,노텐선언,Нотэн,Noten,Noten,CantarNoten,Báo Noten,No-Ten,No-Ten,
-160,In-game buttons and toggles,yes,yes,自動和了,AutoWin,自动和了,자동화료,Автопобеда,Autogain,AutoVinci,GanarLance,Tự thắng,Batida,AutoSieg,
+160,In-game buttons and toggles,yes,yes,自動和了,AutoWin,自动和了,자동화료,Автопобеда,Autogain,AutoVinci,AutoGanar,Tự thắng,Batida,AutoSieg,
 161,In-game buttons and toggles,yes,yes,ツモ切り,DropAll,自动摸切,츠모기리,Цумо гири,Jeter,Scarta tutto,AutoDescarte,Bốc đánh,Descartar,Abwurf,
-162,In-game buttons and toggles,yes,yes,暗転,Gray,手摸切,암전,Серый,Gris,Grigio,Oscurecer,Bốc đánh,Descartes,Grau,
-163,In-game buttons and toggles,yes,yes,待ち,Wait,铳牌提示,대기,Ждать,Attente,Aspetta,MostrarEsperas,Chờ,Espera,Wait,
-164,In-game buttons and toggles,yes,yes,手牌,Hand,手牌,손패,Рука,Main,Mano,MostrarMano,Bài,Mãos,Hand,
-165,In-game buttons and toggles,yes,no,牌山,Wall,牌山,패산,Стена,Mur,Muro,MostrarMuro,Tường,Muro,Mauer,
+162,In-game buttons and toggles,yes,yes,暗転,Gray,手摸切,암전,Серый,Gris,Grigio,Tsumogiri,Bốc đánh,Descartes,Grau,
+163,In-game buttons and toggles,yes,yes,待ち,Wait,铳牌提示,대기,Ждать,Attente,Aspetta,Salidas,Chờ,Espera,Wait,
+164,In-game buttons and toggles,yes,yes,手牌,Hand,手牌,손패,Рука,Main,Mano,VerMano,Bài,Mãos,Hand,
+165,In-game buttons and toggles,yes,no,牌山,Wall,牌山,패산,Стена,Mur,Muro,VerMuro,Tường,Muro,Mauer,
 166,In-game buttons and toggles,yes,yes,匿名表示,Anonymous,匿名表示,익명표시,Аноним,Anonyme,Anonimo,Anonimizar,Ẩn tên,Anônimo,Anonym,
 167,In-game buttons and toggles,yes,no,視,Player,视角,시점,Игрок,Joueur,Giocatore,Jugador,Người chơi,Jogador,Spieler,
 168,In-game buttons and toggles,yes,no,局,Round,局,국,сдача,Main,Round,Lance,Vòng,Rodada,Runde,
@@ -124,7 +124,7 @@ La versión mínima recomendada de Android es 4.4. Por favor, actualiza tu dispo
 225,Lobby: tables and entry requirements,yes,yes,鳳凰卓の入場条件(七段R2000以上の有料会員)を満たしていません,You don't meet the requirements for 鳳凰 tables (Premium+ 七段R2000 and above),不满足凤凰桌的入场条件(七段R2000以上的有料会员),봉황탁의 입장조건(七段R2000이상의 유료회원)을 충족하지 않습니다.,Вы не достигли требований для 鳳凰 столов (Премиум+ 七段R2000 и выше),Vous ne remplissez pas les conditions pour les tables 鳳凰 (Premium+ 七段R2000 et plus),Non soddisfi i requisiti per i tavoli 鳳凰 (Premium+ 七段R2000 o più),"No cumples los requisitos para jugar en Fénix (suscripción Premium activa, R>2000).",Bạn không đủ điều kiện để vào phòng Houou (Premium và 7 dan R2000 trở lên),Você não atende aos critérios para jogar na mesa 鳳凰 (assinantes a partir do 七段R2000),Kein Zutritt zu Hōō (鳳凰) Matches (Premium u. min. 7. Dan(七段) R2000),
 226,Lobby: tables and entry requirements,yes,yes,雀荘戦の入場条件(四段R1800以上の有料会員)を満たしていません,You don't meet the requirements for 雀荘戦 tables (Premium+ 四段R1800 and above),不满足雀庄战的入场条件(四段R1800以上的有料会员),마장전의 입장조건(四段R1800이상의 유료회원)을 충족하지 않습니다.,Вы не достигли требований для 雀荘戦 столов (Премиум+ 四段R1800 и выше),Vous ne remplissez pas les conditions pour les tables 雀荘戦 (Premium+ 四段R1800 et plus),Non soddisfi i requisiti per i tavoli 雀荘戦 (Premium+ 四段R1800 o più),"No cumples los requisitos para jugar partidas de pago (suscripción premium activa, R>1800).",Bạn không đủ điều kiện để vào phòng Jansou (Premium và 4 dan R1800 trở lên),Você não atende aos critérios para jogar no modo 雀荘戦 (assinantes a partir do 四段R1800),Kein Zutritt zu Jansō (雀荘戦) Matches (Premium u. min. 4. Dan 四段 R1800),
 230,Help tips,yes,no,●アドレスバーを小さくするには下にスクロールしてからゆっくり上にスクロールします(機種依存あり),"*To minimize the address bar, scroll down and then scroll back up slowly (device dependant)",●要最小化地址栏，请先向下滑动，然后缓慢向上滑动(仅支持特定机型),* 주소바를 작게 하려면 아래로 스크롤 후 천천히 위로 스크롤하십시오.(기종마다 다를 수 있음),"*Чтобы уменьшить строку адреса, прокрутите экран вниз, а потом медленно вернитесь вверх (не на всех устройствах)","*Pour réduire la barre d'adresse, défilez vers le bas et remontez doucement (dépend de l'appareil utilisé)","*Per ridurre la barra degli indirizzi, scorrere verso il basso, quindi scorrere verso l'alto lentamente (in base al dispositivo)",Para minimizar la barra de direcciones consulta las opciones de tu navegador.,"*Để làm mất thanh địa chỉ, cuộn xuống rồi cuộn lên từ từ. (tuỳ thiết bị)","*Para ocultar a barra de endereços, desça a tela e volte para cima devagar (varia em cada dispositivo)",*Herab und langsam hoch scrollen um Adressleiste zu minimieren. (Geräteabhängig),
-231,Help tips,yes,no,●OK/パス/ツモ切りは右クリックまたは余白をダブルタップ,"*To accept, pass or to discard the tile you just drew, double tap or right click an empty space of the screen.",●右击或双击空白处以确认/跳过/摸切,* OK/패스/쯔모기리는 마우스 우클릭 또는 빈 공간에 연속터치로도 가능합니다.,"*Для принятия, паса или сброса, используйте правый клик, или двойное нажатие по пустой области экрана.","*Pour accepter, passer ou défausser la tuile que vous venez de piocher, tapper deux fois ou faites un clic droit dans un espace vide de l'écran.","*Per accettare, passare o scartare la tessera che hai appena pescato, tocca due volte o fai clic con il pulsante destro del mouse su uno spazio vuoto dello schermo","*Para aceptar, pasar o descartar la última ficha robada, haz doble tap o clic derecho en una parte vacía de la pantalla.","*Để bỏ qua hoặc để đánh luôn quân vừa bốc, click đúp hoặc click phải vào một điểm bất kì ở ngoài bài bạn.","*Clique com o botão direito ou dê dois toques em uma área vazia para confirmar, ignorar ou descartar a pedra da compra.",*Sofortiger Abwurf/Passen durch Rechtsklick/Doppeltap auf eine leere Stelle.,
+231,Help tips,yes,no,●OK/パス/ツモ切りは右クリックまたは余白をダブルタップ,"*To accept, pass or to discard the tile you just drew, double tap or right click an empty space of the screen.",●右击或双击空白处以确认/跳过/摸切,* OK/패스/쯔모기리는 마우스 우클릭 또는 빈 공간에 연속터치로도 가능합니다.,"*Для принятия, паса или сброса, используйте правый клик, или двойное нажатие по пустой области экрана.","*Pour accepter, passer ou défausser la tuile que vous venez de piocher, tapper deux fois ou faites un clic droit dans un espace vide de l'écran.","*Per accettare, passare o scartare la tessera che hai appena pescato, tocca due volte o fai clic con il pulsante destro del mouse su uno spazio vuoto dello schermo","<br>Para aceptar, pasar o descartar la última ficha robada, haz clic derecho en una parte vacía de la pantalla.","*Để bỏ qua hoặc để đánh luôn quân vừa bốc, click đúp hoặc click phải vào một điểm bất kì ở ngoài bài bạn.","*Clique com o botão direito ou dê dois toques em uma área vazia para confirmar, ignorar ou descartar a pedra da compra.",*Sofortiger Abwurf/Passen durch Rechtsklick/Doppeltap auf eine leere Stelle.,
 232,Help tips,yes,no,※下の&laquo;&raquo;でタブを移動してください。,*Use the &laquo;&raquo; arrows below to move around tabs,※点击下面的&laquo;&raquo;以切换页面。,* 아래의 &laquo; &raquo;로 탭을 이동해 주십시오.,*Используйте стрелки ниже &laquo;&raquo; для перемещения по вкладкам,*Utilisez les flèches &laquo;&raquo; ci-dessous pour changer d'onglet,*Usa le &laquo;&raquo; frecce per spostarti tra le schede,*Utiliza los cursores de dirección &laquo;&raquo; para moverte entre pestañas,*Dùng các nút &laquo;&raquo; mũi tên phía dưới để di chuyển giữa các phần.,*Use as setas &laquo;&raquo; abaixo para mudar de tela,*Tabs verschieben mit &laquo;&raquo; Pfeilen.,
 240,Stats,yes,yes,※段位戦４人打ち合算戦績,*4-Player Ranked Total Stats,※四麻段位战合算战绩,* 단위전 4인마작 합산성적,*Общий рейтинг (4 игрока),*Stats classement 4 joueurs,*Totale Statistiche 4-Player Rank,Estadísticas para 4J Competitivo,*Thống kê Xếp hạng 4 người,*Dados totais no modo ranqueado de 4 pessoas,*Statistik 4-Spieler Ranking,
 241,Stats,yes,yes,※段位戦３人打ち合算戦績,*3-Player Ranked Total Stats,※三麻段位战合算战绩,* 단위전 3인마작 합산성적,*Общий рейтинг (3 игрока),*Stats classement 3 joueurs,*Totale statistiche 3-Player Rank,Estadísticas para 3J Competitivo,*Thống kê Xếp hạng 3 người,*Dados totais no modo ranqueado de 3pessoas,*Statistik 3-Spieler Ranking,
@@ -252,8 +252,8 @@ para entrar no torneio. Deseja continuar?","Es werden
 287,"Lobby menus, stats and tools",yes,yes,牌理,TileEfficiency,牌理,패효율,Эффективность,Efficacité,Efficienza,Entrenador,Phân tích,Eficiência,Effizienz,
 288,"Lobby menus, stats and tools",yes,yes,料金のお支払い,Pay membership fee,有料会员充值,요금 결제,Купить Премиум,Payer les frais de membre,Paga quota associativa,Pagar suscripción,Nạp Premium,Pagar assinatura,Mitgliedsbeitrag zahlen,
 289,"Lobby menus, stats and tools",yes,yes,牌譜/観戦URLを入力してください,Enter the URL of the log/game,请输入牌谱/观战的URL,패보/관전 URL을 입력해 주십시오.,Вставьте ссылку лога/игры,Entrer l'URL du log/jeu,Inserisci URL del log,Ingresa la dirección URL de la partida o registro:,Nhập link replay/link xem trận,Insira o link do replay/partida,URL des Verlaufs/Matches eingeben,
-290,"Lobby menus, stats and tools",no,yes,チャット,CHAT,,,,,,CHAT,,,,
-291,"Lobby menus, stats and tools",no,yes,ツール,TOOLS,,,,,,HERRAMIENTAS,,,,
+290,"Lobby menus, stats and tools",no,yes,チャット,CHAT,,,,,,Chat,,,,
+291,"Lobby menus, stats and tools",no,yes,ツール,TOOLS,,,,,,Herramientas,,,,
 300,Lobby: room / tournament labels,yes,yes,個室,個室,个室,개인,個室,個室,個室,Sala privada ,個室,個室,個室,
 301,Lobby: room / tournament labels,yes,yes,大会,大会,比赛场,대회,大会,大会,大会,Torneo ,大会,大会,大会,
 310,Login and player ID,yes,yes,お試しゲストログイン,Guest Login,游客登录,게스트 체험 로그인,Войти как гость,Mode Invité,Login Ospite,Entrar como invitado,Khách,Login de convidado,Login Gast,
@@ -610,9 +610,9 @@ h:天鳳,Hardcoded: ranks,yes,yes,天鳳,,,,,,,Celestial,,,,source: 新人 ９�
 h:(３人打,Hardcoded: labels,yes,no,(３人打,,,,,,,(3J),,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(３人打 東天紅),Hardcoded: labels,yes,no,(３人打 東天紅),,,,,,,"(3J, Este, Fichas de pago)",,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
 h:(３人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(3J, Este, Kuitan, Aka, Fichas de pago) ",,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
-h:(３人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ),,,,,,,"(3J, Este, Kuitan., Aka) ",,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(３人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ),,,,,,,"(3J, Este, Kuitan, Aka) ",,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(４人打,Hardcoded: labels,yes,no,(４人打,,,,,,,(4J),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
-h:(４人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(4J, Este, Kuitan., Aka, Fichas de pago) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(４人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(4J, Este, Kuitan, Aka, Fichas de pago) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(４人打 東風 喰断アリ 赤アリ 速),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 速),,,,,,,"(4J, Este, Kuitan, Aka, Blitz) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
 h:(４人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ),,,,,,,"(4J, Este, Kuitan, Aka) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:+3局サドンデス,Hardcoded: labels,yes,no,+3局サドンデス,,,,,,,"(3 manos extra, muerte súbita)",,,,<empty> = show nothing
@@ -656,7 +656,7 @@ h:【無料】,Hardcoded: labels,yes,no,【無料】,,,,,,,【Gratuito para todo
 h:【購読中】,Hardcoded: labels,yes,no,【購読中】,,,,,,,【Usuarios suscritos】,,,,source: <span style='color:#880;font-weight:bold;'>【購読中】</span>; <empty> = show nothing
 h:このブラウザ環境(プライベートブラウズなど)では、牌譜の記録やIDの保存などが行えません。,Hardcoded: labels,yes,yes,このブラウザ環境(プライベートブラウズなど)では、牌譜の記録やIDの保存などが行えません。,,,,,,,"Los detalles de una partida (registros, ID de jugador, etc.) no se pueden guardar en esta instancia del navegador. Recuerda no usar el modo privado.",,,,<empty> = show nothing
 h:この問題は有料会員に公開されています。,Hardcoded: labels,yes,no,この問題は有料会員に公開されています。,,,,,,,Este ejercicio está disponible para suscriptores Premium.,,,,source: この問題は有料会員に公開されています。<br><br>会費のお支払いをお願いいたします。; <empty> = show nothing
-h:さん,Hardcoded: labels,yes,yes,さん,,,,,,,<span></span>,,,,<empty> = show nothing
+h:さん,Hardcoded: labels,yes,yes,さん,,,,,,,Jugador,,,,<empty> = show nothing
 h:だれでもOK,Hardcoded: labels,yes,yes,だれでもOK,,,,,,,Cualquiera se puede unir,,,,<empty> = show nothing
 h:なし,Hardcoded: labels,yes,yes,なし,,,,,,,Ninguno,,,,same Japanese as table key 25[2]; source: <div class=A id='#skin-none'>なし</div><div class=A id='#skin-takamiya20221224'>高宮; <empty> = show nothing
 h:もう一度開いてください。,Hardcoded: labels,yes,no,もう一度開いてください。,,,,,,,"Por favor, abre la ventana de nuevo.",,,,source: <center>左下のメニューからトレーニングを終了して<br><br>もう一度開いてください。</center>; <empty> = show nothing
@@ -718,9 +718,9 @@ h:問題,Hardcoded: labels,yes,no,問題,,,,,,,Ejercicio,,,,source: <br><hr><br>
 h:問題数:,Hardcoded: labels,yes,no,問題数:,,,,,,,Número de ejercicios,,,,<empty> = show nothing
 h:喰,Hardcoded: labels,yes,yes,喰,,,,,,,Mano expuesta,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:喰あり,Hardcoded: labels,yes,yes,喰あり,,,,,,,Permitir robos,,,,<empty> = show nothing
-h:喰アリ赤,Hardcoded: labels,no,yes,喰アリ赤,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
-h:喰アリ赤光,Hardcoded: labels,no,yes,喰アリ赤光,,,,,,,,,,,source: 喰アリ赤光+|; <empty> = show nothing
-h:喰アリ赤速,Hardcoded: labels,no,yes,喰アリ赤速,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
+h:喰アリ赤,Hardcoded: labels,no,yes,喰アリ赤,,,,,,,"Kuitan, Aka",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
+h:喰アリ赤光,Hardcoded: labels,no,yes,喰アリ赤光,,,,,,,"Kuitan, Aka, Claro",,,,source: 喰アリ赤光+|; <empty> = show nothing
+h:喰アリ赤速,Hardcoded: labels,no,yes,喰アリ赤速,,,,,,,"Kuitan, Aka, Blitz",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:喰ナシ,Hardcoded: labels,yes,yes,喰ナシ,,,,,,,No permitir robos,,,,<empty> = show nothing
 h:喰断,Hardcoded: labels,yes,no,喰断,,,,,,,Kuitan,,,,<empty> = show nothing
 h:喰断アリ,Hardcoded: labels,yes,no,喰断アリ,,,,,,,Permitir Kuitan,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
@@ -758,7 +758,7 @@ h:有効期限3日以上,Hardcoded: labels,yes,yes,有効期限3日以上,,,,,,,
 h:有効期限7日分,Hardcoded: labels,yes,no,有効期限7日分,,,,,,,Caducidad: 7 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:有効期限8日分,Hardcoded: labels,yes,no,有効期限8日分,,,,,,,Caducidad: 8 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:有効期限9日分,Hardcoded: labels,yes,no,有効期限9日分,,,,,,,Caducidad: 9 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
-h:東,Hardcoded: labels,yes,yes,東,,,,,,,Este,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:東,Hardcoded: labels,yes,yes,東,,,,,,,E,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:東南,Hardcoded: labels,yes,yes,東南,,,,,,,Partida Este,,,,<empty> = show nothing
 h:東南公式ルール,Hardcoded: labels,yes,no,東南公式ルール,,,,,,,Reglas oficiales (Este-Sur),,,,<empty> = show nothing
 h:東南戦,Hardcoded: labels,yes,yes,東南戦,,,,,,,Partida Este-Sur,,,,<empty> = show nothing
@@ -823,14 +823,14 @@ h:４人打 東風戦,Hardcoded: labels,yes,no,４人打 東風戦,,,,,,,"4J, So
 h:４人打 東風戦 公式ルール,Hardcoded: labels,yes,no,４人打 東風戦 公式ルール,,,,,,,"4J, Solo Este, Reglas oficiales",,,,source: '>４人打 東風戦 公式ルール</div>; <empty> = show nothing
 h:一,Hardcoded: single characters,yes,yes,一,,,,,,,一,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:七,Hardcoded: single characters,yes,yes,七,,,,,,,七,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
-h:上,Hardcoded: single characters,yes,yes,上,,,,,,,上,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
+h:上,Hardcoded: single characters,yes,yes,上,,,,,,,Intermedio,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:中,Hardcoded: single characters,yes,yes,中,,,,,,,中,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:九,Hardcoded: single characters,yes,yes,九,,,,,,,九,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:二,Hardcoded: single characters,yes,yes,二,,,,,,,二,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:五,Hardcoded: single characters,yes,yes,五,,,,,,,五,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:八,Hardcoded: single characters,yes,yes,八,,,,,,,八,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:六,Hardcoded: single characters,yes,yes,六,,,,,,,六,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
-h:北,Hardcoded: single characters,yes,yes,北,,,,,,,北,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:北,Hardcoded: single characters,yes,yes,北,,,,,,,N,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:孔,Hardcoded: single characters,yes,yes,孔,,,,,,,Pavo real,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:特,Hardcoded: single characters,yes,yes,特,,,,,,,Experto,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:琥,Hardcoded: single characters,yes,yes,琥,,,,,,,Ámbar,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
@@ -838,32 +838,32 @@ h:發,Hardcoded: single characters,yes,yes,發,,,,,,,發,,,,single character use
 h:白,Hardcoded: single characters,yes,yes,白,,,,,,,白,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:般,Hardcoded: single characters,yes,yes,般,,,,,,,Novato,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:若,Hardcoded: single characters,yes,yes,若,,,,,,,Brote verde,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
-h:西,Hardcoded: single characters,yes,yes,西,,,,,,,西,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:西,Hardcoded: single characters,yes,yes,西,,,,,,,O,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:銀,Hardcoded: single characters,yes,yes,銀,,,,,,,Plata,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; same Japanese as table key 214[5]; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:鳳,Hardcoded: single characters,yes,yes,鳳,,,,,,,Fénix,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
-h:AGREE,Hardcoded: English labels,yes,no,AGREE,,,,,,,ACEPTAR,,,,<empty> = show nothing
+h:AGREE,Hardcoded: English labels,yes,no,AGREE,,,,,,,Aceptar,,,,<empty> = show nothing
 h:Analyze/AI,Hardcoded: English labels,yes,yes,Analyze/AI,,,,,,,Analizar con IA,,,,<empty> = show nothing
 h:Analyzer URL:,Hardcoded: English labels,yes,yes,Analyzer URL:,,,,,,,URL de análosos,,,,<empty> = show nothing
-h:CANCEL,Hardcoded: English labels,yes,yes,CANCEL,,,,,,,CANCELAR,,,,<empty> = show nothing
-h:CLOSE,Hardcoded: English labels,yes,no,CLOSE,,,,,,,CERRAR,,,,<empty> = show nothing
+h:CANCEL,Hardcoded: English labels,yes,yes,CANCEL,,,,,,,Cancelar,,,,<empty> = show nothing
+h:CLOSE,Hardcoded: English labels,yes,no,CLOSE,,,,,,,Cerrar,,,,<empty> = show nothing
 h:CONNECTION CLOSED,Hardcoded: English labels,yes,yes,CONNECTION CLOSED,,,,,,,CONEXIÓN CERRADA,,,,<empty> = show nothing
 h:Caution,Hardcoded: English labels,yes,no,Caution,,,,,,,Atención,,,,<empty> = show nothing
 h:Custom URL,Hardcoded: English labels,yes,yes,Custom URL,,,,,,,URL personalizada,,,,<empty> = show nothing
-h:DOWNLOAD ERROR,Hardcoded: English labels,yes,yes,DOWNLOAD ERROR,,,,,,,ERROR DE DESCARGA,,,,<empty> = show nothing
+h:DOWNLOAD ERROR,Hardcoded: English labels,yes,yes,DOWNLOAD ERROR,,,,,,,Error de descarga,,,,<empty> = show nothing
 h:Email:,Hardcoded: English labels,yes,no,Email:,,,,,,,Email:,,,,<empty> = show nothing
 h:FullScreen on/off,Hardcoded: English labels,no,yes,FullScreen on/off,,,,,,,Pantalla completa Sí/No,,,,<empty> = show nothing
-h:LOGIN,Hardcoded: English labels,yes,no,LOGIN,,,,,,,INICIAR SESIÓN,,,,<empty> = show nothing
-h:LOGOUT,Hardcoded: English labels,yes,yes,LOGOUT,,,,,,,CERRAR SESIÓN,,,,<empty> = show nothing
+h:LOGIN,Hardcoded: English labels,yes,no,LOGIN,,,,,,,Iniciar sesión,,,,<empty> = show nothing
+h:LOGOUT,Hardcoded: English labels,yes,yes,LOGOUT,,,,,,,Cerrar sesión,,,,<empty> = show nothing
 h:Loading ...,Hardcoded: English labels,yes,no,Loading ...,,,,,,,Cargando…,,,,<empty> = show nothing
-h:NEW!,Hardcoded: English labels,yes,no,NEW!,,,,,,,¡NOVEDAD!,,,,<empty> = show nothing
-h:NEXT,Hardcoded: English labels,yes,no,NEXT,,,,,,,SIGUIENTE,,,,<empty> = show nothing
-h:OK,Hardcoded: English labels,yes,yes,OK,,,,,,,ACEPTAR,,,,<empty> = show nothing
-h:OpenURL,Hardcoded: English labels,yes,yes,OpenURL,,,,,,,Abrir URL:,,,,<empty> = show nothing
+h:NEW!,Hardcoded: English labels,yes,no,NEW!,,,,,,,¡Novedad!,,,,<empty> = show nothing
+h:NEXT,Hardcoded: English labels,yes,no,NEXT,,,,,,,Siguiente,,,,<empty> = show nothing
+h:OK,Hardcoded: English labels,yes,yes,OK,,,,,,,Aceptar,,,,<empty> = show nothing
+h:OpenURL,Hardcoded: English labels,yes,yes,OpenURL,,,,,,,Abrir URL,,,,<empty> = show nothing
 h:Password:,Hardcoded: English labels,yes,no,Password:,,,,,,,Contraseña:,,,,<empty> = show nothing
 h:Player,Hardcoded: English labels,no,yes,Player,,,,,,,Jugador,,,,<empty> = show nothing
 h:Round,Hardcoded: English labels,no,yes,Round,,,,,,,Ronda,,,,<empty> = show nothing
-h:SELECT GAME,Hardcoded: English labels,yes,yes,SELECT GAME,,,,,,,SELECCIONAR PARTIDA,,,,<empty> = show nothing
-h:SELECT PRODUCT,Hardcoded: English labels,yes,no,SELECT PRODUCT,,,,,,,SELECCIONAR PRODUCTO,,,,<empty> = show nothing
+h:SELECT GAME,Hardcoded: English labels,yes,yes,SELECT GAME,,,,,,,Seleccionar partida,,,,<empty> = show nothing
+h:SELECT PRODUCT,Hardcoded: English labels,yes,no,SELECT PRODUCT,,,,,,,Seleccionar producto,,,,<empty> = show nothing
 h:Step,Hardcoded: English labels,no,yes,Step,,,,,,,Paso,,,,<empty> = show nothing
 h:Tools,Hardcoded: English labels,yes,no,Tools,,,,,,,Herramientas,,,,<empty> = show nothing
 h:Voice:,Hardcoded: English labels,yes,no,Voice:,,,,,,,Voz:,,,,<empty> = show nothing
