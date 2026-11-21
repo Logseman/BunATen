@@ -212,10 +212,25 @@
       if (l.textContent !== full) l.textContent = full;
     }
   }
+  // Dialog buttons written as <input type=button value="CANCEL"> /
+  // <input type=submit value="OK">: the label is an attribute, not a text node.
+  const BUTTON_INPUTS = 'input[type=button],input[type=submit]';
+  function fixInputs(root) {
+    const list = root.matches && root.matches(BUTTON_INPUTS) ? [root] : [];
+    if (root.querySelectorAll) list.push(...root.querySelectorAll(BUTTON_INPUTS));
+    for (const el of list) {
+      const v = el.value;
+      if (!v || written.get(el) === v) continue;
+      let t = translate(v, false);
+      if (typeof t === 'string') t = t.replace(NUM, '').trim();
+      if (t && t !== v) { written.set(el, t); el.value = t; }
+    }
+  }
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) return fixNode(root);
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
+    fixInputs(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
   }
