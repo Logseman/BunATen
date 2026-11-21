@@ -41,6 +41,8 @@ tools/build_tables.py      tables -> translator spreadsheets, issue list, covera
 tools/csv_to_json.py       filled-in spreadsheet -> <lang>.json (game table) + <lang>.hardcoded.json (validated)
 tools/build_extension.py   translations/ + fonts/ -> dist/extension/ and a .zip
 tools/build_fonts.py       cut the Noto fonts down to the text the extension serves (used by build_extension.py)
+tools/release_notes.py     release notes for a build (used by the release workflow)
+.github/workflows/         release.yml: builds and publishes a release for each new version
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -154,6 +156,22 @@ Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, an
 
 The same `translations/<lang>.json` files are what you would send to Tenhou if
 they agree to take the translations back.
+
+## Releases
+
+Every build gets a downloadable release on GitHub automatically
+(`.github/workflows/release.yml`). When `main` receives a commit whose
+`extension/manifest.json` has a version that has no release yet, GitHub builds
+the extension and publishes release `v<version>` with
+`tenhou-i18n-<version>.zip` attached; the notes (from `tools/release_notes.py`)
+list the languages included, install steps and the commits since the last
+release. Pushes that keep the version are skipped.
+
+To release a new build: raise `"version"` in `extension/manifest.json` and push.
+Versions 0.x are marked as pre-releases. The repository is private, so only
+people with access can download releases. The workflow can also be started by
+hand (*Actions → Release extension → Run workflow*). Release notes can be edited
+on GitHub afterwards, e.g. to add known issues.
 
 ## The extension
 
