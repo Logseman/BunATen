@@ -213,6 +213,8 @@ Three mechanisms:
      extension drops «…» marks (wanted around section names on `/3/`), and the
      lobby tabs, which the game cuts to two characters ("Me" for "Mensuales"),
      show the whole name. The settings tabs keep the game's two characters.
+     On `/3/`, «» stay on the pane titles but are dropped from the row prefixes
+     of the log and watch lists ("Registros | 11/20 | …").
 
    The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
    own, so a language can put the letter where it belongs ("Jugador B").
