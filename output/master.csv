@@ -266,7 +266,7 @@ para entrar no torneio. Deseja continuar?","Es werden
 322,Login and player ID,yes,yes,女,F,女,여,Ж,F,F,♀,♀,F,w,
 323,Login and player ID,yes,yes,男,<b>M</b>ale,男,남,<b>М</b>ужской,<b>M</b>asculin,<b>M</b>aschio,♂ Voz masculina,Nam,<b>M</b>asculino,<b>m</b>ännlich,contains HTML: <b>
 324,Login and player ID,yes,yes,女,<b>F</b>emale,女,여,<b>Ж</b>енский,<b>F</b>éminin,<b>F</b>emmina,♀ Voz femenina,Nữ,<b>F</b>eminino,<b>w</b>eiblich,contains HTML: <b>
-325,Login and player ID,yes,yes,大会·個室,Lobby/Room,比赛·个室,로비 이동,Лобби/Комната,Lobby/Salle,Lobby/Room,Ir a torneo privado,Danh sách phòng,Lobby/Sala,Lobby/Raum,
+325,Login and player ID,yes,yes,大会·個室,Lobby/Room,比赛·个室,로비 이동,Лобби/Комната,Lobby/Salle,Lobby/Room,Sala,Danh sách phòng,Lobby/Sala,Lobby/Raum,
 326,Login and player ID,yes,yes,段位·個室,Lobby/Room,段位·个室,로비 이동,Лобби/Комната,Lobby/Salle,Lobby/Room,Ir a sala privada,Danh sách phòng,Lobby/Sala,Lobby/Raum,
 327,Login and player ID,yes,yes,プレーヤID(半角19文字)を入力してください,Enter your 19-characters Player ID,请输入玩家ID（19位半角字符）,플레이어ID(19자리)를 입력해 주십시오.,Введите ID игрока (19 знаков),Entrez votre ID de joueur (19 caractères),Inserisci il tuo ID di 19 caratteri,Ingresa tu ID de 19 caracteres,Nhập mã đăng nhập 19 kí tự,Insira sua ID de jogador com 19 caracteres,ID aus 19 Zeichen eingeben,
 328,Login and player ID,yes,yes,※アプリ版以外で作成したIDも使用可能です。,*IDs created outside of this APP are also accepted,※可以使用任意终端创建的账号。,* 앱 버전 이외에서 생성하신 ID도 사용가능합니다.,"*ID, созданные не в этом APP, тоже разрешены",*Les ID créés en dehors de cette application sont également acceptés,*Sono accettati anche ID creati esternamennte a questa APP,Puedes ingresar IDs creadas fuera de esta aplicación,*Tài khoản dù lập ở đâu cũng có thể vào được.,*Também é possível usar IDs criadas fora deste app,*IDs außerhalb dieser App werden akzeptiert.,
@@ -685,8 +685,8 @@ h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,Ron,,,,same Japanese as table key
 h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron:,,,,<empty> = show nothing
 h:ーーーー,Hardcoded: labels,no,yes,ーーーー,,,,,,,,,,,source: ーーーー+|; <empty> = show nothing
 h:三,Hardcoded: labels,yes,yes,三,,,,,,,3P,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,,,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
-h:三喰赤速,Hardcoded: labels,no,yes,三喰赤速,,,,,,,,,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
+h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,"3J, Kuitan, Aka",,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
+h:三喰赤速,Hardcoded: labels,no,yes,三喰赤速,,,,,,,"3J, Kuitan, Aka, Blitz",,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
 h:三家和了,Hardcoded: labels,yes,yes,三家和了,,,,,,,Triple Ron,,,,<empty> = show nothing
 h:三麻:,Hardcoded: labels,yes,yes,三麻:,,,,,,,3J:,,,,source: </td><td class=gray>pt</td></tr><tr><td class=gray>三麻:</td><td>; <empty> = show nothing
 h:三麻R,Hardcoded: labels,yes,no,三麻R,,,,,,,R de 3J:,,,,<empty> = show nothing
