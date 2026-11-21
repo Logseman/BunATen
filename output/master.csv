@@ -728,7 +728,7 @@ h:喰アリ赤速,Hardcoded: labels,no,yes,喰アリ赤速,,,,,,,"Kuitan, Aka, B
 h:喰ナシ,Hardcoded: labels,yes,yes,喰ナシ,,,,,,,No permitir robos,,,,<empty> = show nothing
 h:喰断,Hardcoded: labels,yes,no,喰断,,,,,,,Kuitan,,,,<empty> = show nothing
 h:喰断アリ,Hardcoded: labels,yes,no,喰断アリ,,,,,,,Permitir Kuitan,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
-h:喰断ナシ,Hardcoded: labels,no,yes,喰断ナシ,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
+h:喰断ナシ,Hardcoded: labels,no,yes,喰断ナシ,,,,,,,"Sin Kuitan, Sin Aka",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:四,Hardcoded: labels,yes,yes,四,,,,,,,4J,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:四家立直,Hardcoded: labels,yes,yes,四家立直,,,,,,,4 Riichi,,,,<empty> = show nothing
 h:四槓散了,Hardcoded: labels,yes,yes,四槓散了,,,,,,,4 Kan,,,,<empty> = show nothing
