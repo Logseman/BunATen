@@ -244,15 +244,57 @@
       if (t && t !== v) { written.set(el, t); el.value = t; }
     }
   }
+  // ---- /3/ lobby header (translated languages only; Japanese stays as it is)
+  // The ratings table (.c10) has one row per mode with 8 cells:
+  //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
+  // Points decide the dan, so they go next to it and the rating last:
+  //   4J: | Dan II | · | 535 | / | 800 | pt | · | R | 1376
+  // Classes let the stylesheet below size them: counters and dan/points smaller,
+  // the rating prominent.
+  const T3 = /^\/3\//.test(location.pathname);
+  const HEADER_CSS = `
+    #a31 td:has(> #lnn0) { font-size: 70%; }
+    .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
+    .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
+    .c10 .tbh-rl { padding-left: 0; }
+    .c10 .tbh-r { color: #FC6; font-weight: bold; padding-left: 0.2em; }
+  `;
+  function fixHeader(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const tables = root.matches && root.matches('.c10 table') ? [root] : [];
+    tables.push(...root.querySelectorAll('.c10 table'));
+    for (const tb of tables) {
+      for (const tr of tb.rows) {
+        if (tr.dataset.tbh || tr.cells.length !== 8) continue;
+        const [lab, dan, rl, rv, pts, slash, max, pt] = [...tr.cells];
+        const sep = () => { const td = document.createElement('td'); td.className = 'gray tbh-sep'; td.textContent = '·'; return td; };
+        dan.classList.add('tbh-dan');
+        for (const c of [pts, slash, max, pt]) c.classList.add('tbh-pts');
+        pts.style.padding = '0';
+        rl.classList.add('tbh-rl'); rv.classList.add('tbh-r');
+        tr.replaceChildren(lab, dan, sep(), pts, slash, max, pt, sep(), rl, rv);
+        tr.dataset.tbh = '1';
+      }
+    }
+  }
+  function headerStyle() {
+    if (!T3 || lang === 'ja' || document.getElementById('tbh-style')) return;
+    const st = document.createElement('style');
+    st.id = 'tbh-style'; st.textContent = HEADER_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) return fixNode(root);
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
+    fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
   }
   function startDom() {
+    headerStyle();
     fixTree(document.documentElement || document);
     new MutationObserver(records => {
       for (const r of records) {
