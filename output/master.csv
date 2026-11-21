@@ -673,7 +673,10 @@ h:レベル:,Hardcoded: labels,yes,no,レベル:,,,,,,,,,,,source: <span style='
 h:ログイン画面の「新規ID」からIDを取得してください,Hardcoded: labels,yes,yes,ログイン画面の「新規ID」からIDを取得してください,,,,,,,,,,,<empty> = show nothing
 h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,,,,,same Japanese as table key 152; <empty> = show nothing
 h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,,,,,<empty> = show nothing
+h:ーーーー,Hardcoded: labels,no,yes,ーーーー,,,,,,,,,,,source: ーーーー+|; <empty> = show nothing
 h:三,Hardcoded: labels,yes,yes,三,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,,,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
+h:三喰赤速,Hardcoded: labels,no,yes,三喰赤速,,,,,,,,,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
 h:三家和了,Hardcoded: labels,yes,yes,三家和了,,,,,,,,,,,<empty> = show nothing
 h:三麻:,Hardcoded: labels,yes,yes,三麻:,,,,,,,,,,,source: </td><td class=gray>pt</td></tr><tr><td class=gray>三麻:</td><td>; <empty> = show nothing
 h:三麻R,Hardcoded: labels,yes,no,三麻R,,,,,,,,,,,<empty> = show nothing
@@ -709,9 +712,13 @@ h:問題,Hardcoded: labels,yes,no,問題,,,,,,,,,,,source: <br><hr><br><table cl
 h:問題数:,Hardcoded: labels,yes,no,問題数:,,,,,,,,,,,<empty> = show nothing
 h:喰,Hardcoded: labels,yes,yes,喰,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:喰あり,Hardcoded: labels,yes,yes,喰あり,,,,,,,,,,,<empty> = show nothing
+h:喰アリ赤,Hardcoded: labels,no,yes,喰アリ赤,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
+h:喰アリ赤光,Hardcoded: labels,no,yes,喰アリ赤光,,,,,,,,,,,source: 喰アリ赤光+|; <empty> = show nothing
+h:喰アリ赤速,Hardcoded: labels,no,yes,喰アリ赤速,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:喰ナシ,Hardcoded: labels,yes,yes,喰ナシ,,,,,,,,,,,<empty> = show nothing
 h:喰断,Hardcoded: labels,yes,no,喰断,,,,,,,,,,,<empty> = show nothing
 h:喰断アリ,Hardcoded: labels,yes,no,喰断アリ,,,,,,,,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
+h:喰断ナシ,Hardcoded: labels,no,yes,喰断ナシ,,,,,,,,,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:四,Hardcoded: labels,yes,yes,四,,,,,,,,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:四家立直,Hardcoded: labels,yes,yes,四家立直,,,,,,,,,,,<empty> = show nothing
 h:四槓散了,Hardcoded: labels,yes,yes,四槓散了,,,,,,,,,,,<empty> = show nothing

@@ -19,4 +19,4 @@ Issue counts: array_length 1, broken_html 7, contains_japanese 33, empty 12, jap
 
 Hardcoded Japanese literals in the client scripts: 205 distinct.
 
-Hardcoded text units (h: rows, translated by the extension): 351. Translated: en 0, zh 0, ko 0, ru 0, fr 0, it 0, es 0, vi 0, pt 0, de 0
+Hardcoded text units (h: rows, translated by the extension): 358. Translated: en 0, zh 0, ko 0, ru 0, fr 0, it 0, es 0, vi 0, pt 0, de 0

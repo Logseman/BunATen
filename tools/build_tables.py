@@ -213,7 +213,13 @@ def hardcoded_atoms(src):
 
     def add(a, kind, lit):
         a = re.sub(r"^\d+>", "", a.strip().strip("　"))
-        if not a or not CJK.search(a) or len(a) > 120 or "|" in a:
+        if "|" in a:
+            # Table templates such as the 4K lobby grid: "|喰断ナシ+|喰アリ赤+|三喰赤+"
+            # ('|' = new row, ',' and '+' = new cell). Each cell is shown on its own.
+            for cell in re.split(r"[|,+]", a):
+                add(cell, kind, lit)
+            return
+        if not a or not CJK.search(a) or len(a) > 120:
             return
         e = atoms.setdefault(a, {"count": 0, "kind": kind, "literal": lit})
         e["count"] += 1
