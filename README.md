@@ -209,6 +209,11 @@ Three mechanisms:
      "Este 1 Honba 0" (with 局 = `<empty>`). Where no number precedes it, `{n}`
      is dropped.
 
+   - **Desktop 4K client (`/4/`).** It loads the same tables as `/3/`. There the
+     extension drops «…» marks (wanted around section names on `/3/`), and the
+     lobby tabs, which the game cuts to two characters ("Me" for "Mensuales"),
+     show the whole name. The settings tabs keep the game's two characters.
+
    The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
    own, so a language can put the letter where it belongs ("Jugador B").
 

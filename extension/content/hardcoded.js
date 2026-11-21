@@ -24,6 +24,12 @@
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
   const NUM = '{n}';
+  // The Desktop 4K client (/4/) gets the same tables as /3/. There «...» marks
+  // (wanted around section names on /3/) are dropped, and the lobby tabs, which
+  // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
+  const T4 = /^\/4\//.test(location.pathname);
+  const GUILLEMETS = /«([^«»\n]*)»/g;
+  const unquote = s => s.replace(GUILLEMETS, '$1');
   // Seat winds (東 南 西 北 next to a player's name or score) are left as the game
   // shows them; round winds (東1局, 南2局) and rule labels (四鳳南喰赤) are translated.
   const WINDS = /^[東南西北]$/;
@@ -191,11 +197,25 @@
         t = t.replace(NUM, mm[2]);
       } else t = t.replace(NUM, '').trim();
     }
+    if (T4 && t.includes('«')) t = unquote(t);
     if (t !== v) { written.set(n, t); n.nodeValue = t; }
+  }
+  // T4 lobby tabs (radio groups tg0, tg1): full name from the tooltip, «» dropped.
+  function fixTabs(root) {
+    if (!T4 || !root.querySelectorAll) return;
+    for (const l of root.querySelectorAll('label.tooltip[data-tooltip][for]')) {
+      const input = document.getElementById(l.htmlFor);
+      if (!input || !/^tg\d/.test(input.name || '')) continue;
+      const full = unquote(l.getAttribute('data-tooltip')).trim();
+      if (!full) continue;
+      if (l.getAttribute('data-tooltip') !== full) l.setAttribute('data-tooltip', full);
+      if (l.textContent !== full) l.textContent = full;
+    }
   }
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) return fixNode(root);
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
+    fixTabs(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
   }
