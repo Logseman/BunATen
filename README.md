@@ -196,6 +196,27 @@ Three mechanisms:
      `strokeText` and `measureText`. Exact matches only;
    - `alert()` messages, exact matches only.
 
+   Two rules on top of the dictionary:
+   - **Seat winds are never translated.** A wind next to a player's name or
+     score (`<span>東</span> Bさん`, `東 25000`, canvas `"東 "`) stays as the game
+     shows it; a round wind (`東1局`, canvas `東` + `1` + `局`) and rule labels
+     (四鳳南喰赤) use the translation. On the canvas the round name is drawn piece
+     by piece, so give winds a trailing space (`"Este "`) to read "Este 1".
+   - **Two numbers are never glued together.** A piece translated to `<empty>`
+     between two numbers (局 in 東1局0本場) leaves a space instead.
+   - **`{n}` moves a number after a word.** In a translation, `{n}` stands for the
+     number just before the piece: 本場 = `Honba {n}` turns 東1局0本場 into
+     "Este 1 Honba 0" (with 局 = `<empty>`). Where no number precedes it, `{n}`
+     is dropped.
+
+   - **Desktop 4K client (`/4/`).** It loads the same tables as `/3/`. There the
+     extension drops «…» marks (wanted around section names on `/3/`), and the
+     lobby tabs, which the game cuts to two characters ("Me" for "Mensuales"),
+     show the whole name. The settings tabs keep the game's two characters.
+
+   The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
+   own, so a language can put the letter where it belongs ("Jugador B").
+
    As with the game's tables, a language without a translation for some text falls
    back to the English community translation, then to the original.
 

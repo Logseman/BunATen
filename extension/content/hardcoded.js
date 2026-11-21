@@ -21,6 +21,19 @@
   const CJK = /[぀-ヿ㐀-鿿豈-﫿ｦ-ﾟ]/;
   const WORD = /[\p{L}\p{N}]/u;
   const EMPTY = '<empty>';
+  // In a translation, {n} stands for the number just before the piece:
+  // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
+  const NUM = '{n}';
+  // The Desktop 4K client (/4/) gets the same tables as /3/. There «...» marks
+  // (wanted around section names on /3/) are dropped, and the lobby tabs, which
+  // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
+  const T4 = /^\/4\//.test(location.pathname);
+  const GUILLEMETS = /«([^«»\n]*)»/g;
+  const unquote = s => s.replace(GUILLEMETS, '$1');
+  // Seat winds (東 南 西 北 next to a player's name or score) are left as the game
+  // shows them; round winds (東1局, 南2局) and rule labels (四鳳南喰赤) are translated.
+  const WINDS = /^[東南西北]$/;
+  const SEAT_WIND_CANVAS = /^[東南西北]\s+$/;
   // Elements whose text belongs to players, never to the game.
   const SKIP = '[class^="popup_un"],[class*=" popup_un"],input,textarea,script,style,[contenteditable]';
 
@@ -81,8 +94,16 @@
       if (ok && parts.some(p => p[1] && dict.has(p[0]))) {
         let out = '';
         let prevTranslated = false;
-        for (const [p, known] of parts) {
-          const piece = known ? show(p) : p;
+        for (let j = 0; j < parts.length; j++) {
+          const [p, known] = parts[j];
+          let piece = known ? show(p) : p;
+          // "1" + 局 (<empty>) + "0": keep a space so the numbers don't merge
+          if (known && !piece.trim() && /\d$/.test(out) && parts[j + 1] && /^\d/.test(parts[j + 1][0])) piece = ' ';
+          // {n}: the number right before this piece moves into it ("0" + 本場 -> "Honba 0")
+          if (piece.includes(NUM)) {
+            const mm = /(\d+)\s*$/.exec(out);
+            if (mm) { out = out.slice(0, mm.index); piece = piece.replace(NUM, mm[1]); } else piece = piece.replace(NUM, '').trim();
+          }
           const translated = known && dict.has(p);
           if (spaced && out && piece && (translated || prevTranslated) &&
               WORD.test(out[out.length - 1]) && WORD.test(piece[0])) out += ' ';
@@ -103,7 +124,11 @@
     for (const fn of ['fillText', 'strokeText', 'measureText']) {
       const orig = C2D[fn];
       C2D[fn] = function (text, ...rest) {
-        return orig.call(this, translate(text, false), ...rest);
+        // A seat wind is drawn as "東 " next to the score: left as the game has it.
+        // The round wind ("東", then "1", then "局") is drawn without the space.
+        if (typeof text === 'string' && SEAT_WIND_CANVAS.test(text)) return orig.call(this, text, ...rest);
+        const t = translate(text, false);
+        return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest);
       };
     }
   }
@@ -136,21 +161,61 @@
 
   // ---- alert() messages
   const origAlert = globalThis.alert;
-  globalThis.alert = function (msg) { return origAlert.call(this, translate(msg, false)); };
+  globalThis.alert = function (msg) {
+    const t = translate(msg, false);
+    return origAlert.call(this, typeof t === 'string' ? t.replace(NUM, '') : t);
+  };
 
   // ---- DOM text
   const written = new WeakMap(); // text node -> text we wrote (to ignore our own mutations)
+  // The text node before / after n in document order (whitespace included).
+  function adjacentText(n, forward) {
+    const w = document.createTreeWalker(document.documentElement || document, NodeFilter.SHOW_TEXT);
+    w.currentNode = n;
+    const m = forward ? w.nextNode() : w.previousNode();
+    return m ? m.nodeValue || '' : '';
+  }
   function fixNode(n) {
     const v = n.nodeValue;
     if (!v || written.get(n) === v) return;
     const p = n.parentElement;
     if (!p || p.closest(SKIP)) return;
-    const t = translate(v, true);
+    // A wind alone in its element is a seat wind ("<span>東</span> Bさん", "東 25000")
+    // unless the round number follows it ("<span>東</span><span>1</span>局").
+    if (WINDS.test(v.trim()) && !/^\d/.test(adjacentText(n, true))) return;
+    let t = translate(v, true);
+    // A piece translated to nothing between two numbers ("東1" "局" "0" "本場")
+    // would glue them ("10"): keep a space instead.
+    if (t !== v && !t.trim() && v.trim() && /\d$/.test(adjacentText(n, false)) && /^\d/.test(adjacentText(n, true))) t = ' ';
+    if (t.includes(NUM)) {
+      const w = document.createTreeWalker(document.documentElement || document, NodeFilter.SHOW_TEXT);
+      w.currentNode = n;
+      const prev = w.previousNode();
+      const mm = prev && /^(\s*)(\d+)\s*$/.exec(prev.nodeValue || '');
+      if (mm) {
+        written.set(prev, mm[1]); prev.nodeValue = mm[1];
+        t = t.replace(NUM, mm[2]);
+      } else t = t.replace(NUM, '').trim();
+    }
+    if (T4 && t.includes('«')) t = unquote(t);
     if (t !== v) { written.set(n, t); n.nodeValue = t; }
+  }
+  // T4 lobby tabs (radio groups tg0, tg1): full name from the tooltip, «» dropped.
+  function fixTabs(root) {
+    if (!T4 || !root.querySelectorAll) return;
+    for (const l of root.querySelectorAll('label.tooltip[data-tooltip][for]')) {
+      const input = document.getElementById(l.htmlFor);
+      if (!input || !/^tg\d/.test(input.name || '')) continue;
+      const full = unquote(l.getAttribute('data-tooltip')).trim();
+      if (!full) continue;
+      if (l.getAttribute('data-tooltip') !== full) l.setAttribute('data-tooltip', full);
+      if (l.textContent !== full) l.textContent = full;
+    }
   }
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) return fixNode(root);
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
+    fixTabs(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
   }
