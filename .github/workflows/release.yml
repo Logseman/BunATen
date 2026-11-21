@@ -37,12 +37,15 @@ jobs:
       - name: Skip if this version is already released
         id: check
         run: |
-          if gh release view "${{ steps.version.outputs.tag }}" > /dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::${{ steps.version.outputs.tag }} is already released; raise the version in extension/manifest.json to release this build."
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
+          # A release tagged "0.2.0" (made by hand) counts as well as "v0.2.0".
+          for t in "${{ steps.version.outputs.tag }}" "${{ steps.version.outputs.version }}"; do
+            if gh release view "$t" > /dev/null 2>&1; then
+              echo "exists=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::$t is already released; raise the version in extension/manifest.json to release this build."
+              exit 0
+            fi
+          done
+          echo "exists=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.exists == 'false'
