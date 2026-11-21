@@ -430,7 +430,7 @@ h:裏ドラ,Hardcoded: yaku and dora,裏ドラ,,Dora Oculto,Dora Oculto,translat
 h:赤ドラ,Hardcoded: yaku and dora,赤ドラ,,Dora Rojo,Dora Rojo,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
 h:親,Hardcoded: yaku and dora,親,,Repartidor,Repartidor,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing",,
 h:榮和,Hardcoded: yaku and dora,榮和,,Sin Robos,Sin Robos,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
-h:本場,Hardcoded: yaku and dora,本場,,Honba,Honba,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
+h:本場,Hardcoded: yaku and dora,本場,, Honba, Honba,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
 h:明槓,Hardcoded: yaku and dora,明槓,,Kan Expuesto,Kan Expuesto,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
 h:暗槓,Hardcoded: yaku and dora,暗槓,,Kan Oculto,Kan Oculto,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
 h:ガリ,Hardcoded: yaku and dora,ガリ,,Gari,Gari,translated,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing,,
