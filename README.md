@@ -216,6 +216,12 @@ Three mechanisms:
      On `/3/`, «» stay on the pane titles but are dropped from the row prefixes
      of the log and watch lists ("Registros | 11/20 | …").
 
+   - **Context keys.** A key like `OK@login` translates the same text in one
+     place only (here, the start button on the login screen), falling back to
+     the plain key (`OK`) elsewhere or when a language leaves it empty. The
+     places are listed in `CONTEXTS` (`content/hardcoded.js`) and `CONTEXT_KEYS`
+     (`tools/build_tables.py`).
+
    The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
    own, so a language can put the letter where it belongs ("Jugador B").
 

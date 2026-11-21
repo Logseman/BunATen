@@ -24,6 +24,19 @@
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
   const NUM = '{n}';
+  // Context keys: the same hardcoded text in a specific place can have its own
+  // translation ("OK@login"), falling back to the plain key ("OK") when a
+  // language has none. Selector -> suffix.
+  const CONTEXTS = [
+    ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
+  ];
+  function contextKey(el, text) {
+    for (const [sel, ctx] of CONTEXTS) {
+      const k = `${text}@${ctx}`;
+      if ((dict.has(k) || mode === 'ids') && atoms.has(k) && el.matches(sel)) return k;
+    }
+    return null;
+  }
   // The Desktop 4K client (/4/) gets the same tables as /3/. There «...» marks
   // (wanted around section names on /3/) are dropped, and the lobby tabs, which
   // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
@@ -186,7 +199,8 @@
     // A wind alone in its element is a seat wind ("<span>東</span> Bさん", "東 25000")
     // unless the round number follows it ("<span>東</span><span>1</span>局").
     if (WINDS.test(v.trim()) && !/^\d/.test(adjacentText(n, true))) return;
-    let t = translate(v, true);
+    const ck = contextKey(p, v.trim());
+    let t = ck ? v.replace(v.trim(), show(ck)) : translate(v, true);
     // A piece translated to nothing between two numbers ("東1" "局" "0" "本場")
     // would glue them ("10"): keep a space instead.
     if (t !== v && !t.trim() && v.trim() && /\d$/.test(adjacentText(n, false)) && /^\d/.test(adjacentText(n, true))) t = ' ';
