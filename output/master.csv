@@ -573,7 +573,7 @@ h:裏ドラ,Hardcoded: yaku and dora,yes,yes,裏ドラ,,,,,,,Dora Oculto,,,,sour
 h:赤ドラ,Hardcoded: yaku and dora,yes,yes,赤ドラ,,,,,,,Dora Rojo,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
 h:親,Hardcoded: yaku and dora,yes,yes,親,,,,,,,Repartidor,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing"
 h:榮和,Hardcoded: yaku and dora,yes,yes,榮和,,,,,,,Sin Robos,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
-h:本場,Hardcoded: yaku and dora,yes,yes,本場,,,,,,,Bis,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
+h:本場,Hardcoded: yaku and dora,yes,yes,本場,,,,,,, Bis,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
 h:明槓,Hardcoded: yaku and dora,yes,yes,明槓,,,,,,,Kan Expuesto,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
 h:暗槓,Hardcoded: yaku and dora,yes,yes,暗槓,,,,,,,Kan Oculto,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
 h:ガリ,Hardcoded: yaku and dora,yes,yes,ガリ,,,,,,,Gari,,,,source: 門前清自摸和;立直;一發;槍槓;嶺上開花;海底摸月;河底撈魚;平和;斷么九;一盃口;自風 東;自風 南;自風 西;自風 北;場風 東;場風 南;場風 西;場風 ; <empty> = show nothing
@@ -634,8 +634,12 @@ h:3:上家,Hardcoded: labels,yes,no,3:上家,,,,,,,3: Kamicha,,,,source: 0:自�
 h:7:南4局,Hardcoded: labels,yes,no,7:南4局,,,,,,,7: Sur 4,,,,source: 0:東1局 ... 7:南4局; <empty> = show nothing
 h:7日間,Hardcoded: labels,yes,no,7日間,,,,,,,7 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:7日間 - 有効期限8日分,Hardcoded: labels,yes,no,7日間 - 有効期限8日分,,,,,,,Pase de 7 días (usar antes de 8),,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:Aさん,Hardcoded: labels,yes,yes,Aさん,,,,,,,Jugador A,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
+h:Bさん,Hardcoded: labels,yes,yes,Bさん,,,,,,,Jugador B,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
 h:Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Chromeなどのモダンブラウザを使用してください。,,,,,,,"Por favor, utiliza un navegador actualizado como Google Chrome.",,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
+h:Cさん,Hardcoded: labels,yes,yes,Cさん,,,,,,,Jugador C,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
 h:Desktop4K版で開く,Hardcoded: labels,yes,no,Desktop4K版で開く,,,,,,,Edición Escritorio - 4K,,,,source: ' style='border:1px solid #444;border-radius:0.2em;padding:0.5em;color:#888;'>De; <empty> = show nothing
+h:Dさん,Hardcoded: labels,yes,yes,Dさん,,,,,,,Jugador D,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
 h:Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,,,,,,,"Por favor, utiliza un navegador actualizado como Google Chrome o Microsoft Edge.",,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
 h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,Hardcoded: labels,yes,yes,Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,,,,,,,"Los detalles de una partida (registros, ID de jugador, etc.) no se pueden guardar si se usa el navegador interno de Twitter. Haz clic en “Abrir en navegador” para usar un navegador dedicado.",,,,<empty> = show nothing
 h:※三麻上級卓,Hardcoded: labels,yes,yes,※三麻上級卓,,,,,,,Sala 3J - Avanzado,,,,source: '>※三麻上級卓</div>; <empty> = show nothing
@@ -709,7 +713,7 @@ h:再開,Hardcoded: labels,yes,yes,再開,,,,,,,Continuar,,,,<empty> = show noth
 h:初中,Hardcoded: labels,yes,no,初中,,,,,,,Intermedio,,,,<empty> = show nothing
 h:副露,Hardcoded: labels,yes,no,副露,,,,,,,Robos,,,,source: <tr><td class=bth width=1>副露</td><td width=100%><input name=m; <empty> = show nothing
 h:卓表示,Hardcoded: labels,yes,no,卓表示,,,,,,,Vista de la mesa,,,,source: </div><div class=sblink style='visibility:hidden;'>▼</div></div><hr><table width; <empty> = show nothing
-h:南,Hardcoded: labels,yes,yes,南,,,,,,,Sur,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:南,Hardcoded: labels,yes,yes,南,,,,,,,Sur ,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:同意する,Hardcoded: labels,yes,no,同意する,,,,,,,Acepto,,,,<empty> = show nothing
 h:名,Hardcoded: labels,yes,yes,名,,,,,,,Jugadores,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source:  名; <empty> = show nothing"
 h:名(有効期限3日以上),Hardcoded: labels,yes,yes,名(有効期限3日以上),,,,,,,Jugadores (con 3 o más días de validez),,,,source:  名(有効期限3日以上); <empty> = show nothing
@@ -739,7 +743,7 @@ h:対戦,Hardcoded: labels,yes,no,対戦,,,,,,,Versus,,,,same Japanese as table 
 h:対戦中,Hardcoded: labels,yes,no,対戦中,,,,,,,En partida,,,,<empty> = show nothing
 h:対面,Hardcoded: labels,yes,no,対面,,,,,,,Toimen,,,,<empty> = show nothing
 h:對局,Hardcoded: labels,yes,yes,對局,,,,,,,Partida,,,,<empty> = show nothing
-h:局,Hardcoded: labels,yes,yes,局,,,,,,,Lance,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; same Japanese as table key 168; <empty> = show nothing"
+h:局,Hardcoded: labels,yes,yes,局,,,,,,,<empty>,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; same Japanese as table key 168; <empty> = show nothing"
 h:巡目,Hardcoded: labels,yes,yes,巡目,,,,,,,º Turno,,,,source: 巡目</div>; <empty> = show nothing
 h:左下のメニューからトレーニングを終了して,Hardcoded: labels,yes,no,左下のメニューからトレーニングを終了して,,,,,,,Sal de los ejercicios con el menú inferior izquierdo.,,,,source: <center>左下のメニューからトレーニングを終了して<br><br>もう一度開いてください。</center>; <empty> = show nothing
 h:待機中,Hardcoded: labels,yes,no,待機中,,,,,,,Esperando…,,,,<empty> = show nothing
@@ -758,7 +762,7 @@ h:有効期限3日以上,Hardcoded: labels,yes,yes,有効期限3日以上,,,,,,,
 h:有効期限7日分,Hardcoded: labels,yes,no,有効期限7日分,,,,,,,Caducidad: 7 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:有効期限8日分,Hardcoded: labels,yes,no,有効期限8日分,,,,,,,Caducidad: 8 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:有効期限9日分,Hardcoded: labels,yes,no,有効期限9日分,,,,,,,Caducidad: 9 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
-h:東,Hardcoded: labels,yes,yes,東,,,,,,,E,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:東,Hardcoded: labels,yes,yes,東,,,,,,,Este ,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:東南,Hardcoded: labels,yes,yes,東南,,,,,,,Partida Este,,,,<empty> = show nothing
 h:東南公式ルール,Hardcoded: labels,yes,no,東南公式ルール,,,,,,,Reglas oficiales (Este-Sur),,,,<empty> = show nothing
 h:東南戦,Hardcoded: labels,yes,yes,東南戦,,,,,,,Partida Este-Sur,,,,<empty> = show nothing
@@ -830,7 +834,7 @@ h:二,Hardcoded: single characters,yes,yes,二,,,,,,,二,,,,single character use
 h:五,Hardcoded: single characters,yes,yes,五,,,,,,,五,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:八,Hardcoded: single characters,yes,yes,八,,,,,,,八,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:六,Hardcoded: single characters,yes,yes,六,,,,,,,六,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
-h:北,Hardcoded: single characters,yes,yes,北,,,,,,,N,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:北,Hardcoded: single characters,yes,yes,北,,,,,,,Norte ,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:孔,Hardcoded: single characters,yes,yes,孔,,,,,,,Pavo real,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:特,Hardcoded: single characters,yes,yes,特,,,,,,,Experto,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:琥,Hardcoded: single characters,yes,yes,琥,,,,,,,Ámbar,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
@@ -838,7 +842,7 @@ h:發,Hardcoded: single characters,yes,yes,發,,,,,,,發,,,,single character use
 h:白,Hardcoded: single characters,yes,yes,白,,,,,,,白,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:般,Hardcoded: single characters,yes,yes,般,,,,,,,Novato,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:若,Hardcoded: single characters,yes,yes,若,,,,,,,Brote verde,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
-h:西,Hardcoded: single characters,yes,yes,西,,,,,,,O,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
+h:西,Hardcoded: single characters,yes,yes,西,,,,,,,Oeste ,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 一二三四五六七八九➀➁➂➃➄➅➆➇➈１２３４５６７８９東南西北白發中; <empty> = show nothing
 h:銀,Hardcoded: single characters,yes,yes,銀,,,,,,,Plata,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; same Japanese as table key 214[5]; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:鳳,Hardcoded: single characters,yes,yes,鳳,,,,,,,Fénix,,,,single character used inside composed labels (e.g. 四鳳南喰赤); keep it short; source: 般上特鳳若銀琥孔; <empty> = show nothing
 h:AGREE,Hardcoded: English labels,yes,no,AGREE,,,,,,,Aceptar,,,,<empty> = show nothing

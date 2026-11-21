@@ -21,6 +21,10 @@
   const CJK = /[぀-ヿ㐀-鿿豈-﫿ｦ-ﾟ]/;
   const WORD = /[\p{L}\p{N}]/u;
   const EMPTY = '<empty>';
+  // Seat winds (東 南 西 北 next to a player's name or score) are left as the game
+  // shows them; round winds (東1局, 南2局) and rule labels (四鳳南喰赤) are translated.
+  const WINDS = /^[東南西北]$/;
+  const SEAT_WIND_CANVAS = /^[東南西北]\s+$/;
   // Elements whose text belongs to players, never to the game.
   const SKIP = '[class^="popup_un"],[class*=" popup_un"],input,textarea,script,style,[contenteditable]';
 
@@ -103,6 +107,9 @@
     for (const fn of ['fillText', 'strokeText', 'measureText']) {
       const orig = C2D[fn];
       C2D[fn] = function (text, ...rest) {
+        // A seat wind is drawn as "東 " next to the score: left as the game has it.
+        // The round wind ("東", then "1", then "局") is drawn without the space.
+        if (typeof text === 'string' && SEAT_WIND_CANVAS.test(text)) return orig.call(this, text, ...rest);
         return orig.call(this, translate(text, false), ...rest);
       };
     }
@@ -140,12 +147,25 @@
 
   // ---- DOM text
   const written = new WeakMap(); // text node -> text we wrote (to ignore our own mutations)
+  // The text node before / after n in document order (whitespace included).
+  function adjacentText(n, forward) {
+    const w = document.createTreeWalker(document.documentElement || document, NodeFilter.SHOW_TEXT);
+    w.currentNode = n;
+    const m = forward ? w.nextNode() : w.previousNode();
+    return m ? m.nodeValue || '' : '';
+  }
   function fixNode(n) {
     const v = n.nodeValue;
     if (!v || written.get(n) === v) return;
     const p = n.parentElement;
     if (!p || p.closest(SKIP)) return;
-    const t = translate(v, true);
+    // A wind alone in its element is a seat wind ("<span>東</span> Bさん", "東 25000")
+    // unless the round number follows it ("<span>東</span><span>1</span>局").
+    if (WINDS.test(v.trim()) && !/^\d/.test(adjacentText(n, true))) return;
+    let t = translate(v, true);
+    // A piece translated to nothing between two numbers ("東1" "局" "0" "本場")
+    // would glue them ("10"): keep a space instead.
+    if (t !== v && !t.trim() && v.trim() && /\d$/.test(adjacentText(n, false)) && /^\d/.test(adjacentText(n, true))) t = ' ';
     if (t !== v) { written.set(n, t); n.nodeValue = t; }
   }
   function fixTree(root) {

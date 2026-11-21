@@ -230,6 +230,11 @@ VISIBLE_ASCII = [
     "Round", "Step", "FullScreen on/off", "Analyze/AI", "OpenURL",
 ]
 
+# Text the scripts build at run time rather than write as one literal: the replay
+# viewer anonymises players as "ABCD".substr(i, 1) + "さん". As keys of their own
+# they can be translated whole ("Jugador B"), letter where the language wants it.
+COMPOSED_LABELS = ["Aさん", "Bさん", "Cさん", "Dさん"]
+
 HTML_TAG = re.compile(r"<[^>]*>")
 
 
@@ -435,6 +440,12 @@ def main():
         d = atoms.setdefault(a, {"kind": "english", "literal": a, "client3": 0, "client4": 0})
         for c in ("client3", "client4"):
             if c in clients and re.search(r"[\"'>]" + re.escape(a) + r"[\"'<]", clients[c][3]):
+                d[c] = 1
+    for a in COMPOSED_LABELS:
+        d = atoms.setdefault(a, {"kind": "label", "literal": '"ABCD".substr(i,1)+"さん" (anonymised player name)',
+                                 "client3": 0, "client4": 0})
+        for c in ("client3", "client4"):
+            if c in clients and '"ABCD".substr(' in clients[c][3]:
                 d[c] = 1
     hard = {}  # lang -> {atom: text}
     for l in LANGS:
