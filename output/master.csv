@@ -684,7 +684,7 @@ h:ログイン画面の「新規ID」からIDを取得してください,Hardcod
 h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,Ron,,,,same Japanese as table key 152; <empty> = show nothing
 h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron:,,,,<empty> = show nothing
 h:ーーーー,Hardcoded: labels,no,yes,ーーーー,,,,,,,,,,,source: ーーーー+|; <empty> = show nothing
-h:三,Hardcoded: labels,yes,yes,三,,,,,,,3P,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:三,Hardcoded: labels,yes,yes,三,,,,,,,3J,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,"3J, Kuitan, Aka",,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
 h:三喰赤速,Hardcoded: labels,no,yes,三喰赤速,,,,,,,"3J, Kuitan, Aka, Blitz",,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
 h:三家和了,Hardcoded: labels,yes,yes,三家和了,,,,,,,Triple Ron,,,,<empty> = show nothing
