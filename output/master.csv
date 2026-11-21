@@ -813,7 +813,7 @@ h:赤ナシ,Hardcoded: labels,yes,yes,赤ナシ,,,,,,,Prohibir aka,,,,<empty> = 
 h:速,Hardcoded: labels,yes,yes,速,,,,,,,Blitz,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:速),Hardcoded: labels,yes,no,速),,,,,,,Blitz),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
 h:限定,Hardcoded: labels,yes,yes,限定,,,,,,,Exclusivo,,,,<empty> = show nothing
-h:雀,Hardcoded: labels,yes,yes,雀,,,,,,,Jong,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:雀,Hardcoded: labels,yes,yes,雀,,,,,,,Pago,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:飜,Hardcoded: labels,yes,yes,飜,,,,,,,Han,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:高宮プロ(βテスト版),Hardcoded: labels,yes,no,高宮プロ(βテスト版),,,,,,,Takamiya-Pro (Beta),,,,source: <div class=A id='#skin-none'>なし</div><div class=A id='#skin-takamiya20221224'>高宮; <empty> = show nothing
 h: 問題,Hardcoded: labels,yes,no, 問題,,,,,,, Ejercicio,,,,<empty> = show nothing

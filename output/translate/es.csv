@@ -670,7 +670,7 @@ h:赤ナシ,Hardcoded: labels,赤ナシ,,Prohibir aka,Prohibir aka,translated,<e
 h:速,Hardcoded: labels,速,,Blitz,Blitz,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:速),Hardcoded: labels,速),,Blitz),Blitz),translated,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing,,
 h:限定,Hardcoded: labels,限定,,Exclusivo,Exclusivo,translated,<empty> = show nothing,,
-h:雀,Hardcoded: labels,雀,,Jong,Jong,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
+h:雀,Hardcoded: labels,雀,,Pago,Pago,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:飜,Hardcoded: labels,飜,,Han,Han,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:高宮プロ(βテスト版),Hardcoded: labels,高宮プロ(βテスト版),,Takamiya-Pro (Beta),Takamiya-Pro (Beta),translated,source: <div class=A id='#skin-none'>なし</div><div class=A id='#skin-takamiya20221224'>高宮; <empty> = show nothing,,
 h: 問題,Hardcoded: labels, 問題,, Ejercicio, Ejercicio,translated,<empty> = show nothing,,
