@@ -28,7 +28,7 @@
   // (wanted around section names on /3/) are dropped, and the lobby tabs, which
   // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
   const T4 = /^\/4\//.test(location.pathname);
-  const GUILLEMETS = /«([^«»\n]*)»/g;
+  const GUILLEMETS = /«([^«»\n]+)»/g; // «» alone (two arrow buttons) is kept
   const unquote = s => s.replace(GUILLEMETS, '$1');
   // Seat winds (東 南 西 北 next to a player's name or score) are left as the game
   // shows them; round winds (東1局, 南2局) and rule labels (四鳳南喰赤) are translated.
