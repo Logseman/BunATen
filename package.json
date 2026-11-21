@@ -4,7 +4,7 @@
   "private": true,
   "description": "Extract the Tenhou web client's UI string tables for community translation, and ship translations as a browser extension.",
   "scripts": {
-    "extract": "node tools/extract_browser.js data && node tools/extract_browser.js data --annotate",
+    "extract": "node tools/extract_browser.js data --log=2026112006gm-00a9-0000-692e9742",
     "test:extension": "node tools/test_extension.js dist/extension"
   },
   "devDependencies": {

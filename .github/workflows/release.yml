@@ -1,0 +1,71 @@
+# Builds the extension and publishes it as a GitHub release whenever main gets
+# a version (extension/manifest.json) that has no release yet. To release a new
+# build: raise "version" in extension/manifest.json and push to main.
+# Versions 0.x are marked as pre-releases.
+name: Release extension
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags and history for the release notes
+
+      - name: Read the version
+        id: version
+        run: |
+          v=$(python3 -c "import json; print(json.load(open('extension/manifest.json'))['version'])")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if this version is already released
+        id: check
+        run: |
+          # A release tagged "0.2.0" (made by hand) counts as well as "v0.2.0".
+          for t in "${{ steps.version.outputs.tag }}" "${{ steps.version.outputs.version }}"; do
+            if gh release view "$t" > /dev/null 2>&1; then
+              echo "exists=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::$t is already released; raise the version in extension/manifest.json to release this build."
+              exit 0
+            fi
+          done
+          echo "exists=false" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.exists == 'false'
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          pip install fonttools brotli
+          python tools/build_extension.py
+          test -f "dist/tenhou-i18n-${{ steps.version.outputs.version }}.zip"
+
+      - name: Publish the release
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          tag="${{ steps.version.outputs.tag }}"
+          python tools/release_notes.py > notes.md
+          pre=""
+          case "$v" in 0.*) pre="--prerelease" ;; esac
+          gh release create "$tag" "dist/tenhou-i18n-$v.zip" \
+            --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md $pre

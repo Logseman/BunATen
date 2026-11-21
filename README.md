@@ -41,6 +41,8 @@ tools/build_tables.py      tables -> translator spreadsheets, issue list, covera
 tools/csv_to_json.py       filled-in spreadsheet -> <lang>.json (game table) + <lang>.hardcoded.json (validated)
 tools/build_extension.py   translations/ + fonts/ -> dist/extension/ and a .zip
 tools/build_fonts.py       cut the Noto fonts down to the text the extension serves (used by build_extension.py)
+tools/release_notes.py     release notes for a build (used by the release workflow)
+.github/workflows/         release.yml: builds and publishes a release for each new version
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -48,8 +50,8 @@ translations/              community translations, bundled into the extension:
                              <lang>.json            the game's string table, in its own format
                              <lang>.hardcoded.json  text hardcoded in the game: {"立直": "Riichi", …}
 data/raw/                  tables and game scripts exactly as the browser received them
-data/screenshots/          each screen in each language; annotated_* show the string IDs (not in git: step 1 recreates them)
-data/manifest*.json        source URLs, SHA-256 hashes, script versions, extraction time
+data/screenshots/          each screen in each language (not in git: step 1 recreates them)
+data/manifest.json         source URLs, SHA-256 hashes, script versions, extraction time
 output/                    generated spreadsheets and reports (see below)
 ```
 
@@ -89,6 +91,12 @@ It has two kinds of rows:
 | `comment` | Free notes for reviewers; ignored by the tools |
 
 - Keep placeholders exactly: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
+- Don't edit the `key` column, and don't copy the `[ja]` / `[en]` / `[original]`
+  prefixes from `shown_in_game_now`: they mark a fallback and would show in the game.
+  Columns may be reordered; the tools find them by header.
+- Some keys contain the game's icon (`h:\ue800 問題`, an invisible private-use
+  character). Keep it at the start of the translation, or the icon disappears.
+- Save as `.xlsx` or `.csv` (from Numbers: File → Export To → Excel).
 - Keep HTML tags (`<br>`, `<b>…</b>`, `<small>…</small>`, `<a href=…>…</a>`) and close what you open.
 - `same_as_en` is only a hint: many players keep terms like Pon, Chii and Riichi.
 - `h:` rows: write `<empty>` to make a piece disappear (e.g. 局 in "東2局" if your
@@ -96,23 +104,17 @@ It has two kinds of rows:
   by piece (東, 2, 局), so `Este ` with a trailing space reads "Este 2".
   Single characters (四, 鳳, 喰, 赤…) are pieces of compact labels such as 四鳳南喰赤
   (4-player, Phoenix table, South round, open tanyao, red fives); keep them short.
-- To see where a string appears, look at the `annotated_<lang>_*.png` screenshots,
-  or use the extension's **Show string IDs** mode in the live game. Table strings
-  appear as `⟦ID⟧text`; hardcoded text as `⟪key⟫translation`, or `⟪⟫text` while it
-  has no translation (some fonts draw ⟪ ⟫ as 《 》). Text with no marker at all comes
-  from somewhere neither covers (images, the start-up notice, player names).
+- To see a string in context, use its `area` column and the screenshots from step 1
+  of the workflow (each screen in each language), or take your own in the game.
 
 ## Workflow
 
 Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, and
 `npm install && npx playwright install chromium`.
 
-1. Capture the live tables, scripts and screenshots (about 1 minute per language per pass):
+1. Capture the live tables, scripts and screenshots (about 1–2 minutes per language):
    ```bash
    node tools/extract_browser.js data --log=2026112006gm-00a9-0000-692e9742
-   ```
-   ```bash
-   node tools/extract_browser.js data --annotate --log=2026112006gm-00a9-0000-692e9742
    ```
    `--log` adds replay-viewer screenshots of a real game (any public log ID from
    [tenhou.net/sc/raw](https://tenhou.net/sc/raw/) works; the viewer hides player
@@ -150,10 +152,26 @@ Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, an
    `dist/.fontcache` unless the text changed. `--no-fonts` builds without fonts.
    The test starts the game in Japanese, presses the game's language button, picks the
    language, then checks the login screen, a replay's intro and first round result,
-   that player names are untouched, the fonts, and all three popup modes.
+   that player names are untouched, the fonts, and both popup modes.
 
 The same `translations/<lang>.json` files are what you would send to Tenhou if
 they agree to take the translations back.
+
+## Releases
+
+Every build gets a downloadable release on GitHub automatically
+(`.github/workflows/release.yml`). When `main` receives a commit whose
+`extension/manifest.json` has a version that has no release yet, GitHub builds
+the extension and publishes release `v<version>` with
+`tenhou-i18n-<version>.zip` attached; the notes (from `tools/release_notes.py`)
+list the languages included, install steps and the commits since the last
+release. Pushes that keep the version are skipped.
+
+To release a new build: raise `"version"` in `extension/manifest.json` and push.
+Versions 0.x are marked as pre-releases. The repository is private, so only
+people with access can download releases. The workflow can also be started by
+hand (*Actions → Release extension → Run workflow*). Release notes can be edited
+on GitHub afterwards, e.g. to add known issues.
 
 ## The extension
 
@@ -181,11 +199,13 @@ Three mechanisms:
    As with the game's tables, a language without a translation for some text falls
    back to the English community translation, then to the original.
 
-3. **Fonts.** For every language except Japanese, text is drawn in Noto Sans, which
-   covers Latin, Vietnamese, Cyrillic and Greek consistently. Chinese and Korean add
+3. **Fonts.** For every language the build brings translations for (Spanish in
+   0.2.0), text is drawn in Noto Sans, which covers Latin, Vietnamese, Cyrillic and
+   Greek consistently. Chinese and Korean add
    Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. The touch is
    deliberately light:
-   - **Japanese players see no change at all**, and neither does anyone in Off mode;
+   - **Japanese players see no change at all**, nor do languages without community
+     translations in the build, nor anyone in Off mode;
    - only the font family changes, never sizes, weights or layout;
    - the game's fonts stay in the list after Noto, so its icons (a private icon font)
      still appear, and elements drawn in the icon font alone are left untouched;
@@ -193,7 +213,9 @@ Three mechanisms:
      put in front of the font list the game sets (`content/hardcoded.js`).
 
    The sources in `fonts/` (38 MB) are cut at build time to weights 400–700 (the game
-   only uses normal and bold) and to the characters needed, then converted to WOFF2:
+   only uses normal and bold) and to the characters needed, then converted to WOFF2.
+   Only the fonts the bundled languages use go in (0.2.0, Spanish: Noto Sans and
+   Noto Sans JP, 424 KB). With all four:
 
    | Font | Characters kept | Size |
    |---|---|---|
@@ -212,7 +234,6 @@ Three mechanisms:
 Popup modes (open Tenhou tabs reload automatically):
 
 - **Community translations**: as above, for every language with files in `translations/`.
-- **Show string IDs**: `⟦ID⟧` before every table string, `⟪key⟫` before hardcoded text, for translators.
 - **Off**: Tenhou's own text.
 
 Permissions: `declarativeNetRequest`, `storage` (the popup mode), host access to

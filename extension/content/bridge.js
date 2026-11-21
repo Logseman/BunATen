@@ -2,8 +2,9 @@
 //  - Tells content/hardcoded.js (page context, no access to extension storage)
 //    the popup's mode and which fonts to put first on the table canvas.
 //  - Applies the bundled Noto fonts to page text.
-// Fonts are only applied when the game language is not Japanese and the
-// extension is not off: Japanese players see the game exactly as it is.
+// Fonts are only applied to languages this build brings translations for, never
+// to Japanese, and not when the extension is off: everyone else sees the game
+// exactly as it is.
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
   const FONTS = globalThis.__TB_FONTS__;
@@ -38,13 +39,14 @@
   }
 
   api.storage.local.get({ mode: 'community' }).then(r => {
+    const mode = r.mode === 'off' ? 'off' : 'community'; // "ids" was removed after 0.1.0
     const lang = gameLang();
     let families = null;
-    if (r.mode !== 'off' && lang !== 'ja' && FONTS) {
-      families = FONTS.stacks[lang] || FONTS.stacks.default;
-      applyFonts(families);
+    if (mode !== 'off' && lang !== 'ja' && FONTS) {
+      families = FONTS.stacks[lang] || null;
+      if (families) applyFonts(families);
     }
-    msg = JSON.stringify({ mode: r.mode, fonts: families });
+    msg = JSON.stringify({ mode, fonts: families });
     send();
   });
 })();

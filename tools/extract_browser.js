@@ -4,9 +4,6 @@
 //   - the string table JSON for that language (bytes as received)
 //   - the game script version the page loaded (latest.js -> NNNN.js)
 //   - screenshots of the screens reachable without logging in
-// With --annotate it also serves the page a modified table where every string
-// is prefixed with its ID ("⟦310⟧ Guest Login"), so the screenshots show which
-// ID appears where.
 //
 // Nothing is submitted to the game server: no login, no registration.
 //
@@ -19,7 +16,7 @@
 // of the live table for that language, so an edited translation can be checked
 // in the real game before it is sent to Tenhou. Nothing is written to raw/.
 //
-// Usage: node tools/extract_browser.js [outDir] [--annotate] [--langs=es,en] [--log=ID]
+// Usage: node tools/extract_browser.js [outDir] [--langs=es,en] [--log=ID]
 //        node tools/extract_browser.js preview --langs=es --preview=translations/es.json [--log=ID]
 
 const fs = require('fs');
@@ -33,7 +30,6 @@ const TABLE_RE = /\/res\/lang\/string\d+_([a-z]+)\.json(\?|$)/;
 
 const args = process.argv.slice(2);
 const outDir = path.resolve(args.find(a => !a.startsWith('--')) || 'data');
-const annotate = args.includes('--annotate');
 const langArg = args.find(a => a.startsWith('--langs='));
 const langs = langArg ? langArg.slice(8).split(',') : ALL_LANGS;
 const logArg = args.find(a => a.startsWith('--log='));
@@ -41,20 +37,9 @@ const logId = logArg ? logArg.slice(6) : '';
 const previewArg = args.find(a => a.startsWith('--preview='));
 const previewFile = previewArg ? path.resolve(previewArg.slice(10)) : '';
 if (previewFile && langs.length !== 1) throw new Error('--preview needs exactly one --langs=xx');
-if (previewFile && annotate) throw new Error('--preview and --annotate cannot be combined');
 if (logId && !/^[0-9a-z-]+$/i.test(logId)) throw new Error('--log must be a game log id like 2026112006gm-00a9-0000-692e9742');
 
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
-
-function annotateTable(table) {
-  const out = {};
-  for (const [id, v] of Object.entries(table)) {
-    out[id] = Array.isArray(v)
-      ? v.map((s, i) => `⟦${id}.${i}⟧${s}`)
-      : `⟦${id}⟧${v}`;
-  }
-  return out;
-}
 
 async function shot(page, file) {
   await page.waitForTimeout(800);
@@ -85,24 +70,6 @@ async function runLang(browser, lang, opts) {
 
   const result = { lang, tables: {}, scripts: [], screenshots: [] };
 
-  if (annotate) {
-    // Serve ID-prefixed tables for every language the page asks for, so
-    // fallbacks (lang -> en -> ja) are annotated too. The tables come from
-    // raw/ (written by a normal run), so nothing is refetched here.
-    await ctx.route(TABLE_RE, async route => {
-      const code = route.request().url().match(TABLE_RE)[1];
-      const file = path.join(rawDir, `${code}.json`);
-      if (!fs.existsSync(file)) throw new Error(`${file} missing: run without --annotate first`);
-      const table = JSON.parse(fs.readFileSync(file, 'utf8'));
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        headers: { 'access-control-allow-origin': '*' },
-        body: JSON.stringify(annotateTable(table)),
-      });
-    });
-  }
-
   if (previewFile) {
     const body = fs.readFileSync(previewFile, 'utf8');
     JSON.parse(body); // fail early on invalid JSON
@@ -121,7 +88,7 @@ async function runLang(browser, lang, opts) {
     const url = r.url();
     try {
       const m = url.match(TABLE_RE);
-      if (m && !annotate && !previewFile && r.status() === 200) {
+      if (m && !previewFile && r.status() === 200) {
         const buf = await r.body();
         result.tables[m[1]] = { url, sha256: sha256(buf), bytes: buf.length };
         // en and ja are fetched on every run as fallbacks; all copies are identical.
@@ -138,7 +105,7 @@ async function runLang(browser, lang, opts) {
     } catch (e) { /* body unavailable for redirects */ }
   });
 
-  const prefix = annotate ? `annotated_${lang}` : previewFile ? `preview_${lang}` : lang;
+  const prefix = previewFile ? `preview_${lang}` : lang;
   const take = async (screen) => {
     const file = path.join(shotsDir, `${prefix}_${screen}.png`);
     await shot(page, file);
@@ -237,24 +204,23 @@ async function captureClient4(browser, rawDir) {
     source: GAME_URL,
     extractedAt: new Date().toISOString(),
     browser: `chromium ${browser.version()}`,
-    annotate,
     languages: [],
   };
   let first = true;
   for (const lang of langs) {
     process.stderr.write(`[${lang}] loading...\n`);
-    const r = await runLang(browser, lang, { outDir, rawDir, shotsDir, saveScript: first && !annotate && !previewFile });
+    const r = await runLang(browser, lang, { outDir, rawDir, shotsDir, saveScript: first && !previewFile });
     first = false;
-    if (!annotate && !previewFile && !r.tables[lang]) {
+    if (!previewFile && !r.tables[lang]) {
       throw new Error(`[${lang}] the page did not request a string table for this language`);
     }
     process.stderr.write(`[${lang}] ${r.screenshots.length} screenshots\n`);
     manifest.languages.push(r);
   }
   if (previewFile) manifest.preview = previewFile;
-  if (!annotate && !previewFile) manifest.client4Scripts = await captureClient4(browser, rawDir);
+  if (!previewFile) manifest.client4Scripts = await captureClient4(browser, rawDir);
   await browser.close();
-  const mf = path.join(outDir, annotate ? 'manifest_annotated.json' : previewFile ? 'manifest_preview.json' : 'manifest.json');
+  const mf = path.join(outDir, previewFile ? 'manifest_preview.json' : 'manifest.json');
   fs.writeFileSync(mf, JSON.stringify(manifest, null, 2) + '\n');
   process.stderr.write(`wrote ${mf}\n`);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -40,7 +40,8 @@ FONTS = {
     "zh": ("TB Noto Sans SC", "NotoSansSC-VariableFont_wght.ttf", {"wght": (400, 700)}),
     "ko": ("TB Noto Sans KR", "NotoSansKR-VariableFont_wght.ttf", {"wght": (400, 700)}),
 }
-# Font order for each game language. Japanese players get no font change.
+# Font order for each game language. Japanese players get no font change, and
+# only languages the extension brings translations for get fonts at all.
 # Any Japanese still on screen (text not translated yet) is drawn by Noto Sans JP.
 STACKS = {
     "zh": ["latin", "zh", "ja"],
@@ -123,10 +124,16 @@ def _cut(src, chars, axes):
     return b.getvalue()
 
 
-def build(fonts_dir, out_dir, cache_dir, chars):
-    """Write the cut-down fonts to out_dir. Returns the build-info entry, or None
-    when fonts_dir has no source fonts."""
-    if not any(os.path.exists(os.path.join(fonts_dir, f[1])) for f in FONTS.values()):
+def stack_ids(lang):
+    return STACKS.get(lang, STACKS["default"])
+
+
+def build(fonts_dir, out_dir, cache_dir, chars, langs):
+    """Write the cut-down fonts that `langs` (game language codes) need to out_dir.
+    Returns the build-info entry, or None when there is nothing to bundle."""
+    langs = sorted(l for l in langs if l != "ja")
+    wanted = {fid for l in langs for fid in stack_ids(l)}
+    if not wanted or not any(os.path.exists(os.path.join(fonts_dir, FONTS[f][1])) for f in wanted):
         return None
     try:
         import fontTools  # noqa: F401
@@ -138,6 +145,8 @@ def build(fonts_dir, out_dir, cache_dir, chars):
     os.makedirs(cache_dir, exist_ok=True)
     files, sizes = {}, {}
     for fid, (family, src_name, axes) in FONTS.items():
+        if fid not in wanted:
+            continue
         src = os.path.join(fonts_dir, src_name)
         if not os.path.exists(src):
             print(f"warning: {src} missing; {family} not bundled", file=sys.stderr)
@@ -158,7 +167,7 @@ def build(fonts_dir, out_dir, cache_dir, chars):
         shutil.copyfile(lic, os.path.join(out_dir, LICENSE))
     else:
         print(f"warning: {lic} missing; the font licence must ship with the fonts", file=sys.stderr)
-    stacks = {l: [files[f]["family"] for f in ids if f in files] for l, ids in STACKS.items()}
+    stacks = {l: [files[f]["family"] for f in stack_ids(l) if f in files] for l in langs}
     print("fonts: " + ", ".join(f"{fid} {sizes[fid] // 1024} KB" for fid in files)
           + f" (total {sum(sizes.values()) // 1024} KB)")
     return {"faces": files, "stacks": stacks, "bytes": sum(sizes.values())}
@@ -170,5 +179,6 @@ if __name__ == "__main__":
     tables = {l: json.load(open(os.path.join(repo, "data", "raw", f"{l}.json"), encoding="utf-8")) for l in LANGS}
     keys = json.load(open(os.path.join(repo, "output", "hardcoded_keys.json"), encoding="utf-8"))
     out = os.path.join(repo, "dist", "fonts-preview")
-    build(os.path.join(repo, "fonts"), out, os.path.join(repo, "dist", ".fontcache"), needed_chars(tables, keys, {}))
+    build(os.path.join(repo, "fonts"), out, os.path.join(repo, "dist", ".fontcache"), needed_chars(tables, keys, {}),
+          [l for l in LANGS if l != "ja"])
     print(f"written to {out}")

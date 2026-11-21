@@ -15,6 +15,9 @@ Output (output/):
 Array-valued entries are split into one row per item, keyed "15[0]", "15[1]"...
 tools/csv_to_json.py reassembles them.
 
+For a language with a community table in translations/<lang>.json, the
+"current" column and the statuses come from that table instead of Tenhou's.
+
 Rows keyed "h:<text>" are text hardcoded in the game scripts (yaku, ranks, rule
 labels...). The game cannot load translations for these; the browser extension
 replaces them on the page. Their translations live in
@@ -66,6 +69,41 @@ KANA = re.compile(r"[぀-ヿｦ-ﾟ]")
 PLACEHOLDER = re.compile(r"\$[A-Z_]+|#{2,}")
 TAG = re.compile(r"<\s*(/?)\s*([a-zA-Z]+)[^>]*?(/?)>")
 VOID_TAGS = {"br", "hr", "input", "img"}
+
+# IDs the game builds its stats tables from (lobby panes "Monthly/Total stats").
+# It pastes them into a small template and then rewrites the whole HTML: every
+# "," becomes a new cell, every "|" a new row, ">(" opens and ")<" closes a
+# nested table. One of these characters in a translation breaks the table, and
+# can crash the lobby before the game selector is drawn ("Saldo (P)" did).
+# Stored as character references, the game's rewrite skips them and the browser
+# still shows the character. Only these IDs are escaped: the game inserts them
+# as HTML, so a reference displays as the character.
+TEMPLATE_IDS = {"280", "282", "283", "284", "285"}
+TEMPLATE_CHARS = {",": "&#44;", "|": "&#124;", "(": "&#40;", ")": "&#41;"}
+_TEMPLATE_REFS = {v: k for k, v in TEMPLATE_CHARS.items()}
+
+
+def _map_template(table, fn):
+    changed = []
+    for id_ in sorted(TEMPLATE_IDS & set(table), key=int):
+        v = table[id_]
+        items = v if isinstance(v, list) else [v]
+        new = [fn(x) if isinstance(x, str) else x for x in items]
+        if new != items:
+            changed.append(id_)
+            table[id_] = new if isinstance(v, list) else new[0]
+    return changed
+
+
+def escape_template(table):
+    """Escape , | ( ) in TEMPLATE_IDS in place, for the game. Returns the IDs changed."""
+    return _map_template(table, lambda s: "".join(TEMPLATE_CHARS.get(c, c) for c in s))
+
+
+def unescape_template(table):
+    """Undo escape_template in place, for people to read and edit."""
+    return _map_template(table, lambda s: re.sub("|".join(map(re.escape, _TEMPLATE_REFS)),
+                                                 lambda m: _TEMPLATE_REFS[m.group(0)], s))
 
 
 def area_of(id_):
@@ -267,6 +305,18 @@ def main():
     for l in LANGS:
         with open(os.path.join(raw, f"{l}.json"), encoding="utf-8") as f:
             tables[l] = json.load(f)
+    # Where the community has a table, the sheets show it: it is what the
+    # extension serves, and what the next round of translation starts from.
+    community = set()
+    for l in TARGETS:
+        p = os.path.join(tr_dir, f"{l}.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                tables[l] = json.load(f)
+            community.add(l)
+    # Translators see and type the plain characters; csv_to_json.py escapes them.
+    for l in LANGS:
+        unescape_template(tables[l])
     flat, lengths = {}, {}
     for l in LANGS:
         flat[l], lengths[l] = flatten(tables[l])
@@ -364,6 +414,8 @@ def main():
         tags = sorted(set(tag_names(flat["en"].get(k, "") or ja)))
         if tags:
             n.append("contains HTML: " + ",".join(f"<{t}>" for t in tags))
+        if id_ in TEMPLATE_IDS:
+            n.append("stats table: , | ( ) are fine here, they are escaped for the game automatically")
         return "; ".join(n)
 
     def use_cols(id_):
@@ -500,7 +552,8 @@ def main():
         st = list(status[l].values())
         jp = sum(s in ("same_as_ja", "contains_japanese", "contains_kana") for s in st)
         other = sum(1 for i in issues if i[0] == l and i[2] in ("broken_html", "placeholder", "array_length", "lost_link", "empty"))
-        cov.append(f"| {LANG_NAMES[l]} (`{l}`) | {len(tables[l])}/{len(all_ids)} | {st.count('translated')}/{n_keys} | "
+        src = ", community" if l in community else ""
+        cov.append(f"| {LANG_NAMES[l]} (`{l}`{src}) | {len(tables[l])}/{len(all_ids)} | {st.count('translated')}/{n_keys} | "
                    f"{st.count('missing')} | {st.count('same_as_en')} | {jp} | {other} |")
     counts = {}
     for i in issues:

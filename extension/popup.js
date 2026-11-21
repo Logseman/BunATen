@@ -1,23 +1,24 @@
 // Modes:
-//   community -> rules/community.json (community string tables) + hardcoded-text translation
-//   ids       -> rules/ids.json (⟦ID⟧ before every table string) + ⟪text⟫ before hardcoded text
+//   community -> rules/community.json (community string tables), hardcoded-text
+//                translation and fonts
 //   off       -> nothing; the game shows Tenhou's own text
 // The mode is kept in two places: the enabled rulesets (for the network rules)
 // and storage.local (read by content/bridge.js for the hardcoded-text script).
 const api = globalThis.browser ?? globalThis.chrome;
-const RULESETS = { community: ['community'], ids: ['ids'], off: [] };
+const RULESETS = { community: ['community'], off: [] };
 const TENHOU_TABS = ['https://tenhou.net/3/*', 'https://tenhou.net/4/*'];
 
 async function currentMode() {
   const { mode } = await api.storage.local.get({ mode: null });
-  if (mode) return mode;
+  if (mode === 'off') return 'off';
+  if (mode) return 'community'; // also covers the removed "ids" mode of 0.1.0
   const on = await api.declarativeNetRequest.getEnabledRulesets();
-  return on.includes('ids') ? 'ids' : on.includes('community') ? 'community' : 'off';
+  return on.includes('community') ? 'community' : 'off';
 }
 
 async function setMode(mode) {
   const enable = RULESETS[mode];
-  const disable = Object.keys(RULESETS).filter(r => r !== 'off' && !enable.includes(r));
+  const disable = ['community'].filter(r => !enable.includes(r));
   await api.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: enable, disableRulesetIds: disable });
   await api.storage.local.set({ mode });
   // Text is chosen when the game loads, so reload any open Tenhou tab.

@@ -6,8 +6,7 @@
 //   2. community mode: the language's string table comes from the extension (if
 //      bundled) and hardcoded text (yaku, ranks, han/fu...) is translated, in a
 //      replay of a public game, without touching player names
-//   3. ids mode: table strings show ⟦ID⟧ and hardcoded text shows ⟪text⟫
-//   4. off mode: Tenhou's own text, nothing changed
+//   3. off mode: Tenhou's own text, nothing changed
 // Fonts: no change while the game is in Japanese or the extension is off;
 // otherwise page and canvas text use the bundled Noto fonts.
 // Modes are switched through the extension's popup page.
@@ -77,9 +76,9 @@ function watchTable(page) {
 let okLabels = ['OK'];
 async function dismissSplash(page) {
   await page.waitForTimeout(1500);
-  const re = new RegExp(`^(⟪OK⟫|⟪⟫)?(${okLabels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`);
+  const re = new RegExp(`^(${okLabels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`);
   const btn = page.locator('button:visible', { hasText: re }).first();
-  // The game reacts to real mouse events only. In ids mode longer labels can
+  // The game reacts to real mouse events only. Longer translated labels can
   // overlap the button, so try a few points on it.
   const box = await btn.boundingBox().catch(() => null);
   if (!box) return;
@@ -114,7 +113,7 @@ async function replay(page, name) {
     await page.mouse.click(1066, 408);
     await page.waitForTimeout(60);
     const t = await text(page);
-    if (/\d+\s*(符|fu|⟪符⟫)/i.test(t) || /流局/.test(t)) { result = t; break; }
+    if (/\d+\s*(符|fu)/i.test(t) || /流局/.test(t)) { result = t; break; }
   }
   await page.waitForTimeout(400);
   result = await text(page);
@@ -143,7 +142,7 @@ async function replay(page, name) {
 
   // ---------------------------------------------------------------- community
   let on = await setMode(ctx, id, 'community');
-  check(on.includes('community') && !on.includes('ids'), `popup: community mode (${on})`);
+  check(on.includes('community'), `popup: community mode (${on})`);
   const page = await ctx.newPage();
   page.on('pageerror', e => check(false, `page error: ${e.message}`));
   const table = watchTable(page);
@@ -195,18 +194,6 @@ async function replay(page, name) {
   check(r.names.length === 4 && r.names.every(n => /さん$|^私$/.test(n)), `player names untouched: ${JSON.stringify(r.names)}`);
   await page.close();
 
-  // ---------------------------------------------------------------- ids
-  on = await setMode(ctx, id, 'ids');
-  check(on.includes('ids') && !on.includes('community'), `popup: ids mode (${on})`);
-  const p2 = await ctx.newPage();
-  await p2.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });
-  await dismissSplash(p2);
-  check(/⟦31[012]⟧/.test(await text(p2)), 'table strings show ⟦ID⟧');
-  const r2 = await replay(p2, `ids_${lang}`);
-  check(/⟪(對局)?⟫/.test(r2.intro) && r2.intro.includes(hard['對局'] ? '⟪對局⟫' : '⟪⟫對局'),
-    'hardcoded text is marked with ⟪…⟫ (對局 on the replay intro)');
-  await p2.close();
-
   // ---------------------------------------------------------------- off
   on = await setMode(ctx, id, 'off');
   check(on.length === 0, `popup: off (${on})`);
@@ -215,7 +202,6 @@ async function replay(page, name) {
   await p3.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });
   await dismissSplash(p3);
   check(t3.url && t3.url.includes('cdn.tenhou.net'), `table comes from Tenhou (${t3.url})`);
-  check(!/[⟦⟪]/.test(await text(p3)), 'no markers');
   fst = await fontState(p3);
   check(!fst.style && !/TB Noto/.test(fst.button + fst.canvas), 'off: no font change');
   await p3.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });

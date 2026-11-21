@@ -15,6 +15,10 @@ Checks each new text against the Japanese source and reports:
   - unbalanced HTML tags
   - list items still missing for an ID that is being added
 
+In the stats-table IDs (TEMPLATE_IDS in build_tables.py) the characters , | ( )
+are written as HTML character references (&#44; &#124; &#40; &#41;): the game
+treats the plain characters as table syntax, and the lobby breaks.
+
 Usage:
   python3 tools/csv_to_json.py output/translate/es.csv            # writes translations/es.json
   python3 tools/csv_to_json.py output/translate/es.csv -o es.json
@@ -30,7 +34,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_tables import PLACEHOLDER, html_problems, key_sort  # noqa: E402
+from build_tables import PLACEHOLDER, escape_template, html_problems, key_sort, unescape_template  # noqa: E402
 
 
 def load(path):
@@ -72,6 +76,7 @@ def main():
     en = load(os.path.join(a.raw, "en.json"))
     cur_path = os.path.join(a.raw, f"{lang}.json")
     table = load(cur_path) if os.path.exists(cur_path) else {}
+    unescape_template(table)  # compared with the plain text in the sheet; escaped again on writing
 
     warnings, errors, changed = [], [], 0
     rebuilt = set()
@@ -87,6 +92,8 @@ def main():
             # Kept exactly as typed: a trailing space can matter (canvas text is
             # drawn piece by piece, e.g. "東" + "2" + "局").
             value = text if text and text.strip() else (r.get("current") or "")
+            if re.match(r"\s*\[(ja|en|original)\]\s", value):
+                warnings.append(f"{key}: starts with a fallback marker copied from shown_in_game_now: {value[:30]!r}")
             if value.strip():
                 hard[key[2:]] = value
             continue
@@ -103,6 +110,8 @@ def main():
         if (idx is None) == isinstance(ja[id_], list):
             errors.append(f"{key}: ID {id_} is {'a list' if isinstance(ja[id_], list) else 'a single string'} in the Japanese table")
             continue
+        if re.match(r"\s*\[(ja|en|original)\]\s", text):
+            warnings.append(f"{key}: starts with a fallback marker copied from shown_in_game_now: {text[:30]!r}")
         src = ja[id_][int(idx)] if idx is not None else ja[id_]
         if sorted(PLACEHOLDER.findall(src)) != sorted(PLACEHOLDER.findall(text)):
             warnings.append(f"{key}: placeholders {PLACEHOLDER.findall(src)} in Japanese, {PLACEHOLDER.findall(text)} in the translation")
@@ -148,6 +157,10 @@ def main():
     if errors:
         sys.exit(2)
 
+    # The stats tables break on a literal , | ( ) (see TEMPLATE_IDS in build_tables.py).
+    escaped = escape_template(table)
+    if escaped:
+        print(f"{lang}: escaped , | ( ) for the stats tables in ID {', '.join(escaped)}")
     # Same key order and compact format as the served files.
     ordered = {k: table[k] for k in sorted(table, key=int)}
     out = a.out or os.path.join("translations", f"{lang}.json")

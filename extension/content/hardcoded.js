@@ -43,30 +43,26 @@
     lang !== 'ja' && lang !== 'en' ? DICTS.langs[lang] || {} : {})));
   const spaced = !['ja', 'zh'].includes(lang);
 
-  let mode = null; // 'community' | 'ids' | 'off'; null until the bridge answers
+  let mode = null; // 'community' | 'off'; null until the bridge answers
   const cache = new Map();
 
-  // In ids mode: ⟪key⟫translation, or just ⟪⟫key when there is no translation
-  // yet (the text shown is then the key itself; this keeps labels short).
   function show(key) {
     const t = dict.get(key);
-    const out = t === undefined ? key : t === EMPTY ? '' : t;
-    if (mode !== 'ids') return out;
-    return t === undefined ? `⟪⟫${key}` : `⟪${key}⟫${out}`;
+    return t === undefined ? key : t === EMPTY ? '' : t;
   }
 
   // Exact match, or (when compose is true) a string made only of known pieces
   // plus digits/punctuation, e.g. 四鳳南喰赤 or 東2局. Text with any unknown
   // Japanese (a sentence, a player's name) is left alone.
   function translate(text, compose) {
-    if (typeof text !== 'string' || !text || (mode !== 'community' && mode !== 'ids')) return text;
+    if (typeof text !== 'string' || !text || mode !== 'community') return text;
     const ck = (compose ? '1' : '0') + text;
     const hit = cache.get(ck);
     if (hit !== undefined) return hit;
     let res = text;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
     const core = m[2];
-    if (atoms.has(core) && (dict.has(core) || mode === 'ids')) {
+    if (atoms.has(core) && dict.has(core)) {
       res = m[1] + show(core) + m[3];
     } else if (compose && CJK.test(core) && core.length <= 200) {
       const parts = [];
@@ -82,7 +78,7 @@
         if (last && !last[1]) last[0] += core[i]; else parts.push([core[i], false]);
         i += 1;
       }
-      if (ok && parts.some(p => p[1] && (dict.has(p[0]) || mode === 'ids'))) {
+      if (ok && parts.some(p => p[1] && dict.has(p[0]))) {
         let out = '';
         let prevTranslated = false;
         for (const [p, known] of parts) {
@@ -175,7 +171,7 @@
     try { d = JSON.parse(detail); } catch (e) { return; }
     mode = String(d.mode);
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
-    if ((mode === 'community' && dict.size) || mode === 'ids') startDom();
+    if (mode === 'community' && dict.size) startDom();
   }
   window.addEventListener('tenhou-i18n-mode', e => setMode(String(e.detail)));
   window.dispatchEvent(new CustomEvent('tenhou-i18n-hello'));
