@@ -30,6 +30,9 @@
   const T4 = /^\/4\//.test(location.pathname);
   const GUILLEMETS = /«([^«»\n]+)»/g; // «» alone (two arrow buttons) is kept
   const unquote = s => s.replace(GUILLEMETS, '$1');
+  // In the log and watch lists every row starts with the section name and a bar
+  // ("«Registros» | 11/20 | ..."): the «» belong on the pane title, not on each row.
+  const ROW_PREFIX = /^(\s*)«([^«»\n]+)»(\s*\|\s*)$/;
   // Seat winds (東 南 西 北 next to a player's name or score) are left as the game
   // shows them; round winds (東1局, 南2局) and rule labels (四鳳南喰赤) are translated.
   const WINDS = /^[東南西北]$/;
@@ -197,6 +200,7 @@
         t = t.replace(NUM, mm[2]);
       } else t = t.replace(NUM, '').trim();
     }
+    if (ROW_PREFIX.test(t)) t = t.replace(ROW_PREFIX, '$1$2$3');
     if (T4 && t.includes('«')) t = unquote(t);
     if (t !== v) { written.set(n, t); n.nodeValue = t; }
   }
