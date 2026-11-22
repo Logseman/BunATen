@@ -601,7 +601,7 @@ h:四風連打,Hardcoded: labels,四風連打,,Suufon Renda,Suufon Renda,transla
 h:四鳳南@whole,Hardcoded: labels,四鳳南@whole,,4J Fénix Sur No Kuitan No Aka,4J Fénix Sur No Kuitan No Aka,translated,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing",,
 h:四鳳東@whole,Hardcoded: labels,四鳳東@whole,,4J Fénix Este No Kuitan No Aka,4J Fénix Este No Kuitan No Aka,translated,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing",,
 h:四麻:,Hardcoded: labels,四麻:,,4J:,4J:,translated,source: <table cellpadding=0 cellspacing=0 align=right><tr><td class=gray>四麻:</td><td>; <empty> = show nothing,,
-h:四麻R,Hardcoded: labels,四麻R,,R de 3J:,R de 3J:,translated,<empty> = show nothing,,
+h:四麻R,Hardcoded: labels,四麻R,,R de 4J:,R de 4J:,translated,<empty> = show nothing,,
 h:回答,Hardcoded: labels,回答,,Respuesta,Respuesta,translated,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing,,
 h:固定,Hardcoded: labels,固定,,Fijar,Fijar,translated,source: 固定 ; <empty> = show nothing,,
 h:大会C,Hardcoded: labels,大会C,,Torneo privado (C+núm.),Torneo privado (C+núm.),translated,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing,,
