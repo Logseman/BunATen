@@ -157,6 +157,7 @@
   const DAN_SET = new Set('新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳'.split(' '));
   const DAN_FIT = 1.15; // a translated dan may be this much wider than the original
   const WALL_COUNT = /^\d{1,3} $/;
+  const RULE_NAME = /^([三四].[東南])([\u3040-\u9FFF０-９]+)$/; // 四般東 + 喰赤速 (the rules part may be empty: no match)
   // the table centre is its own small canvas, placed with margins (the others fill the table)
   const isCentre = ctx => { const c = ctx.canvas; return !!(c && c.style && c.style.marginTop); };
   if (C2D) {
@@ -184,6 +185,24 @@
         // text is translated piece by piece too, and drawn smaller if wider than the
         // space between the side scores.
         const centre = isCentre(this);
+        // A rule name (四般東 + 喰赤速) goes on two lines: players, tier and length on top,
+        // the rules below, each fitted to the room between the side scores.
+        const rm = centre && fontProp && typeof text === 'string' && RULE_NAME.exec(text);
+        if (rm) {
+          // the top line piece by piece: 四般東 on its own is a classic table's whole-name key
+          const l1 = [...rm[1]].map(ch => translate(ch, false)).join(' '), l2 = translate(rm[2], true);
+          if (l1 !== rm[1] || l2 !== rm[2]) {
+            const c = this.canvas, room = c.width - 3 * Math.min(0.18 * c.width, 0.18 * c.height);
+            const w = Math.max(measure.call(this, l1).width, measure.call(this, l2).width);
+            const f = fontProp.get.call(this), k = Math.min(1, room / w);
+            const longer = measure.call(this, l1).width >= measure.call(this, l2).width ? l1 : l2;
+            if (fn === 'measureText') { fontProp.set.call(this, scaleSize(f, k)); try { return orig.call(this, longer); } finally { fontProp.set.call(this, f); } }
+            const [x, y] = rest, size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(f) || [0, 20])[1]) * k;
+            fontProp.set.call(this, scaleSize(f, k));
+            try { orig.call(this, l1, x, y - size * 0.6, ...rest.slice(2)); return orig.call(this, l2, x, y + size * 0.6, ...rest.slice(2)); }
+            finally { fontProp.set.call(this, f); }
+          }
+        }
         let t = translate(text, centre);
         if (typeof t === 'string') t = t.replace(NUM, '');
         if (centre && t !== text && typeof t === 'string' && fontProp && /[\u3040-\u9FFF]{3}/.test(text)) {
