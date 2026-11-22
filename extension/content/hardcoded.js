@@ -517,6 +517,56 @@
       td.dataset.tbl = '1';
     }
   }
+  // /4/ watch list: the Ⓟ filter of /3/. On /3/ the first filter button cycles
+  // － 四 三 Ⓟ, Ⓟ keeping the games with a player whose name starts with a circled
+  // letter (Tenhou's professionals; /3/: ja()). /4/ cycles － 四 三 only. Ⓟ becomes a
+  // fourth radio in that cycle; with it checked the game lists every game (it has no
+  // flag for it) and the rows without such a player are hidden here. The game's
+  // "no games" text (string 211) is shown when none is left.
+  const PRO_NAME = /^[\u249C-\u24E9]/;
+  let noGamesText = null;
+  function loadNoGamesText() {
+    if (noGamesText !== null) return;
+    noGamesText = '';
+    const get = l => fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()).then(t => t && t['211']);
+    get(lang).then(t => t || get('en')).then(t => { noGamesText = t || ''; applyProFilter(); }).catch(() => {});
+  }
+  function addProFilter() {
+    if (!T4 || lang === 'ja' || document.getElementById('wg03')) return;
+    const r2 = document.getElementById('wg02'), l2 = r2 && r2.nextElementSibling;
+    if (!l2 || l2.tagName !== 'LABEL') return;
+    const r3 = document.createElement('input');
+    r3.type = 'radio'; r3.className = 'radiobtn'; r3.name = 'wg0'; r3.id = 'wg03';
+    const l3 = document.createElement('label');
+    l3.className = 'btn'; l3.htmlFor = 'wg00'; l3.textContent = 'Ⓟ';
+    l2.htmlFor = 'wg03';
+    l2.after(r3, l3);
+    // the game rebuilds the list when one of its radios is clicked; a plain Event (not a
+    // MouseEvent) runs its handler without checking that radio
+    const rebuild = () => { const g = document.getElementById('wg00'); if (g) g.dispatchEvent(new Event('click')); };
+    r3.addEventListener('click', () => setTimeout(rebuild, 0));
+    loadNoGamesText();
+  }
+  function applyProFilter() {
+    const box = T4 && document.getElementById('c31');
+    if (!box) return;
+    const on = !!(document.getElementById('wg03') || {}).checked;
+    const rows = [...box.children].filter(d => d.querySelector && d.querySelector('table.bt3'));
+    const nameOf = td => { const n = td.querySelector('.tbw-name'); return n ? n.textContent : td.textContent.split('/').pop(); };
+    let shown = 0;
+    for (const row of rows) {
+      const pro = [...row.querySelectorAll('td[width="47%"]')].some(td => PRO_NAME.test(nameOf(td).trim()));
+      row.style.display = on && !pro ? 'none' : '';
+      if (!on || pro) shown++;
+    }
+    let msg = box.querySelector(':scope > .tbp-empty');
+    if (on && rows.length && !shown) {
+      if (!msg) { msg = document.createElement('div'); msg.className = 'tbp-empty'; box.prepend(msg); }
+      if (msg.textContent !== (noGamesText || '')) msg.innerHTML = '<br>' + (noGamesText || ''); // only on change: it re-triggers the observer
+      msg.style.display = '';
+    } else if (msg) msg.style.display = 'none';
+  }
+
   // /3/: #klist; /4/: #c31, where each cell holds a link (<a class="w100 s9 s7">) around it.
   const WATCH_CELL = '#klist td[width="47%"], #c31 td[width="47%"]';
   function fixWatchPlayers(node) {
@@ -739,6 +789,10 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if (T4 && lang !== 'ja') {
+        addProFilter();
+        if (records.some(r => r.target.id === 'c31' || (r.target.closest && r.target.closest('#c31')))) applyProFilter();
+      }
     }).observe(document, { subtree: true, childList: true, characterData: true });
   }
 

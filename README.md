@@ -281,7 +281,10 @@ Four mechanisms:
    Totales the game-mode selector on one line with the same colours, the list
    it opens as on `/3/` (half size, counts in a column, classic tables greyed),
    and the Totales caption centred; Observar (and Registros) rows as on `/3/`, the
-   row's url hidden (right-click on the row still copies it), the filters smaller:
+   row's url hidden (right-click on the row still copies it), the filters smaller,
+   and the first filter cycling － 4J 3J Ⓟ as on `/3/` (Ⓟ: games with a player whose
+   name starts with a circled letter, Tenhou's professionals; `/4/` has no such
+   option, so the extension adds it and hides the other rows):
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the
