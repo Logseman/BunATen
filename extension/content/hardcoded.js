@@ -270,7 +270,9 @@
   // game's background, #2A314B, lightened to #9AA8D9).
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
-    #a31 td:has(> #lnn0) > .gray { font-size: 70%; margin-right: 0.3em; }
+    /* Conectados / Esperando / Terminando: labels and numbers small, so the username stands out */
+    #a31 td:has(> #lnn0) { font-size: 70%; }
+    #a31 td:has(> #lnn0) > .gray { margin-right: 0.3em; }
     #a31 td:has(> #iddisp) { text-align: left; }
     #expdisp { font-size: 80%; }
     #expdisp > .gray { font-size: 85%; margin-right: 0.3em; }
