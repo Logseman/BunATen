@@ -275,7 +275,9 @@ Four mechanisms:
    On `/3/` all of the below; on `/4/` the header, which shares its rows with
    `/3/` (`GRID_CSS`), and the rules on hover: the 4K client has no such feature,
    so `t4RuleHover` builds the same text as `/3/` for the hovered Entrar button
-   of the grid (the dan bonus from the dans in the header):
+   of the grid (the dan bonus from the dans in the header); and the «Partidas»
+   grid: rule names smaller, column titles bold, space between the buttons,
+   queue counts in amber and player counts in white as on `/3/`:
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the

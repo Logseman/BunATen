@@ -307,6 +307,15 @@
     .tbx-t4 > .tbx-rest { display: block; font-size: 70%; line-height: 1.2; }
     .tbx-t4 > .tbx-rest > .nobr { margin: 0 0.45em; }
     .tbx-t4 .nobr > .gray:first-child { margin-right: 0.3em; }
+    /* Partidas grid (table.jtab): label | East button | counts | South button | counts.
+       Rule names smaller, column titles bold, a little space between the buttons of a
+       column, and the counts as on /3/: queue in amber, players in white. */
+    .jtab tr:first-child .gray { font-weight: bold; white-space: nowrap; }
+    .jtab tr:nth-child(n+2) > td:first-child { font-size: 80%; }
+    .jtab tr:nth-child(n+2) > td:nth-child(2n) { padding: 0.12em 0; }
+    .jtab { padding: 0.25em 1em !important; } /* game: 1em all round; the gaps need the room */
+    .jtab td.ln .tbg-q { color: #FC6; }
+    .jtab td.ln .n2r { color: #FFF; }
   `;
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
@@ -622,8 +631,28 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
+  // /4/ grid counts: the game rewrites each cell as "3:<div class=n2r>208</div>";
+  // the queue number gets a span so it can be coloured like /3/'s.
+  function fixGridCounts(node) {
+    if (!T4 || lang === 'ja' || !node) return;
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e || !e.querySelectorAll) return;
+    const cells = e.matches && e.matches('.jtab td.ln') ? [e] : [...e.querySelectorAll('.jtab td.ln')];
+    for (const td of cells) {
+      const t = td.firstChild;
+      if (!t || t.nodeType !== Node.TEXT_NODE) continue;
+      const m = /^(\s*)(\d+)(:)/.exec(t.nodeValue);
+      if (!m) continue;
+      const q = document.createElement('span'); q.className = 'tbg-q'; q.textContent = m[2];
+      t.nodeValue = t.nodeValue.slice(m[0].length);
+      if (m[1]) td.insertBefore(document.createTextNode(m[1]), t);
+      td.insertBefore(q, t);
+      td.insertBefore(document.createTextNode(':'), t);
+    }
+  }
+
   function fixTree(root) {
-    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixWatchPlayers(root); return; }
+    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
@@ -634,6 +663,7 @@
     fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
     headerStyle();
