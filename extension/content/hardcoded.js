@@ -453,6 +453,7 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
     /* win result (fixWinTotal): the hand's value, then the points smaller below */
     #total[data-tbt] { line-height: 1.15; }
     #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }

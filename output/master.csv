@@ -681,7 +681,7 @@ h:カンマ区切,Hardcoded: labels,yes,no,カンマ区切,,,,,,,Separación por
 h:サンマ,Hardcoded: labels,yes,yes,サンマ,,,,,,,Mahjong de 3 jugadores,,,,<empty> = show nothing
 h:スキンβ,Hardcoded: labels,yes,no,スキンβ,,,,,,,Tema visual (beta),,,,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing
 h:ツモ,Hardcoded: labels,no,yes,ツモ,,,,,,,Tsumo,,,,same Japanese as table key 151; <empty> = show nothing
-h:ツモ:,Hardcoded: labels,yes,no,ツモ:,,,,,,,Tsumo:,,,,<empty> = show nothing
+h:ツモ:,Hardcoded: labels,yes,no,ツモ:,,,,,,,Tsumo: ,,,,<empty> = show nothing
 h:トレーニング終了,Hardcoded: labels,yes,no,トレーニング終了,,,,,,,Terminar práctica,,,,source: <div class=A id='#trmenu-0'>他の問題に移動</div><div class=A id='#trmenu-1'>トレーニング終了</d; <empty> = show nothing
 h:ナシ,Hardcoded: labels,yes,no,ナシ,,,,,,,Desactivado,,,,<empty> = show nothing
 h:プロ情報,Hardcoded: labels,yes,no,プロ情報,,,,,,,Información de profesional,,,,source: <div data-pane=d1 style='display:none;height:13rem;'><span style='display:none;'; <empty> = show nothing
@@ -689,7 +689,7 @@ h:ランキング,Hardcoded: labels,yes,no,ランキング,,,,,,,Rankings,,,,sou
 h:レベル:,Hardcoded: labels,yes,no,レベル:,,,,,,,Nivel:,,,,source: <span style='color:#000;background-color:#666;'>レベル:; <empty> = show nothing
 h:ログイン画面の「新規ID」からIDを取得してください,Hardcoded: labels,yes,yes,ログイン画面の「新規ID」からIDを取得してください,,,,,,,"Por favor, crea una nueva ID en la pantalla de inicio.",,,,<empty> = show nothing
 h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,Ron,,,,same Japanese as table key 152; <empty> = show nothing
-h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron:,,,,<empty> = show nothing
+h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron: ,,,,<empty> = show nothing
 h:ーーーー,Hardcoded: labels,no,yes,ーーーー,,,,,,,,,,,source: ーーーー+|; <empty> = show nothing
 h:三,Hardcoded: labels,yes,yes,三,,,,,,,3J,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,"3J, Kuitan, Aka",,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
