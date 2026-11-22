@@ -284,7 +284,11 @@ Four mechanisms:
      place without changing its height, so the rooms don't move;
    - rule selectors: the rule name small, the queue count in amber (#FC6), the
      playing count unchanged; each Entrar button aligned with its selector;
-     the game-mode list they open at half size, counts in a right-hand column;
+     the game-mode list they open at half size, counts in a right-hand column,
+     the classic tables (no Kuitan, no Aka; shown by the 喰断ナシ switch) on a
+     light grey background;
+   - message dialogs (text only: Conexión cerrada, room requirements…) in a
+     narrower box at 120% instead of 150%; lists and forms keep their size;
    - Mensuales/Totales tables: labels at 85%, on one line;
    - Registros/Observar lists: the section name no longer repeated on each row;
      the date or time, then the rule, smaller and grey; watch-list players as
