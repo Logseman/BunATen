@@ -608,11 +608,11 @@ h:九段,Hardcoded: ranks,yes,yes,九段,,,,,,,Dan IX,,,,source: 新人 ９級 �
 h:十段,Hardcoded: ranks,yes,yes,十段,,,,,,,Dan X,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
 h:天鳳,Hardcoded: ranks,yes,yes,天鳳,,,,,,,Celestial,,,,source: 新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳; <empty> = show nothing
 h:(３人打,Hardcoded: labels,yes,no,(３人打,,,,,,,(3J),,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
-h:(３人打 東天紅),Hardcoded: labels,yes,no,(３人打 東天紅),,,,,,,"(3J, Este, Fichas de pago)",,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
-h:(３人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(3J, Este, Kuitan, Aka, Fichas de pago) ",,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(３人打 東天紅),Hardcoded: labels,yes,no,(３人打 東天紅),,,,,,,"(3J, Tōtenkō)",,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
+h:(３人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(3J, Este, Kuitan, Aka, Shugi)",,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(３人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(３人打 東風 喰断アリ 赤アリ),,,,,,,"(3J, Este, Kuitan, Aka) ",,,,source: <div class=desc>(３人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(４人打,Hardcoded: labels,yes,no,(４人打,,,,,,,(4J),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
-h:(４人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(4J, Este, Kuitan, Aka, Fichas de pago) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:(４人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 祝儀),,,,,,,"(4J, Este, Kuitan, Aka, Shugi)",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(４人打 東風 喰断アリ 赤アリ 速),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 速),,,,,,,"(4J, Este, Kuitan, Aka, Blitz) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
 h:(４人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ),,,,,,,"(4J, Este, Kuitan, Aka) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:+3局サドンデス,Hardcoded: labels,yes,no,+3局サドンデス,,,,,,,"(3 manos extra, muerte súbita)",,,,<empty> = show nothing
@@ -646,15 +646,15 @@ h:OK@login,Hardcoded: labels,yes,yes,OK@login,,,,,,,Empezar,,,,source: login scr
 h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,Hardcoded: labels,yes,yes,Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,,,,,,,"Los detalles de una partida (registros, ID de jugador, etc.) no se pueden guardar si se usa el navegador interno de Twitter. Haz clic en “Abrir en navegador” para usar un navegador dedicado.",,,,<empty> = show nothing
 h:※三麻上級卓,Hardcoded: labels,yes,yes,※三麻上級卓,,,,,,,Sala 3J - Avanzado,,,,source: '>※三麻上級卓</div>; <empty> = show nothing
 h:※三麻特上卓,Hardcoded: labels,yes,yes,※三麻特上卓,,,,,,,Sala 3J - Experto,,,,source: '>※三麻特上卓</div>; <empty> = show nothing
-h:※三麻雀荘戦,Hardcoded: labels,yes,yes,※三麻雀荘戦,,,,,,,Sala 3J - Fichas de pago,,,,source: '>※三麻雀荘戦</div>; <empty> = show nothing
-h:※三麻鳳凰卓,Hardcoded: labels,yes,yes,※三麻鳳凰卓,,,,,,,Sala 3J- Fénix,,,,source: '>※三麻鳳凰卓</div>; <empty> = show nothing
+h:※三麻雀荘戦,Hardcoded: labels,yes,yes,※三麻雀荘戦,,,,,,,Sala 3J - Shugi,,,,source: '>※三麻雀荘戦</div>; <empty> = show nothing
+h:※三麻鳳凰卓,Hardcoded: labels,yes,yes,※三麻鳳凰卓,,,,,,,Sala 3J - Fénix,,,,source: '>※三麻鳳凰卓</div>; <empty> = show nothing
 h:※予告なく仕様が変更される場合があります,Hardcoded: labels,yes,no,※予告なく仕様が変更される場合があります,,,,,,,Estas condiciones pueden cambiar sin previo aviso.,,,,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing
 h:※喰断ナシON/OFF,Hardcoded: labels,yes,yes,※喰断ナシON/OFF,,,,,,,Prohibir Kuitan (Tanyao expuesto): ON/OFF,,,,source: -showall'>※喰断ナシON/OFF</div>; <empty> = show nothing
 h:※四麻上級卓,Hardcoded: labels,yes,yes,※四麻上級卓,,,,,,,Sala 4J - Avanzado,,,,source: '>※四麻上級卓</div>; <empty> = show nothing
 h:※四麻特上卓,Hardcoded: labels,yes,yes,※四麻特上卓,,,,,,,Sala 4J - Experto,,,,source: '>※四麻特上卓</div>; <empty> = show nothing
-h:※四麻雀荘戦,Hardcoded: labels,yes,yes,※四麻雀荘戦,,,,,,,Sala 4J - Fichas de pago,,,,source: '>※四麻雀荘戦</div>; <empty> = show nothing
-h:※四麻鳳凰卓,Hardcoded: labels,yes,yes,※四麻鳳凰卓,,,,,,,Sala 4J- Fénix,,,,source: '>※四麻鳳凰卓</div>; <empty> = show nothing
-h:■使用枚数,Hardcoded: labels,yes,no,■使用枚数,,,,,,,■ Fichas de pago usadas,,,,source: ■使用枚数<br>; <empty> = show nothing
+h:※四麻雀荘戦,Hardcoded: labels,yes,yes,※四麻雀荘戦,,,,,,,Sala 4J - Shugi,,,,source: '>※四麻雀荘戦</div>; <empty> = show nothing
+h:※四麻鳳凰卓,Hardcoded: labels,yes,yes,※四麻鳳凰卓,,,,,,,Sala 4J - Fénix,,,,source: '>※四麻鳳凰卓</div>; <empty> = show nothing
+h:■使用枚数,Hardcoded: labels,yes,no,■使用枚数,,,,,,,■ Fichas usadas,,,,source: ■使用枚数<br>; <empty> = show nothing
 h:■合計得点,Hardcoded: labels,yes,no,■合計得点,,,,,,,■ Puntuación total,,,,source: ■合計得点<br>'; <empty> = show nothing
 h:●「長押し」または「右クリック」から別タブで開く/URLのコピーなどが行えます,Hardcoded: labels,yes,no,●「長押し」または「右クリック」から別タブで開く/URLのコピーなどが行えます,,,,,,,"● Usa el botón derecho para abrir una nueva pestaña, copiar la URL, entre otras acciones",,,,<empty> = show nothing
 h:【会員無料】,Hardcoded: labels,yes,no,【会員無料】,,,,,,,【Gratuito para usuarios Premium】,,,,source: <span style='color:#088;font-weight:bold;'>【会員無料】</span>; <empty> = show nothing
@@ -769,7 +769,7 @@ h:東南,Hardcoded: labels,yes,yes,東南,,,,,,,Este + Sur,,,,<empty> = show not
 h:東南公式ルール,Hardcoded: labels,yes,no,東南公式ルール,,,,,,,Reglas oficiales (Este-Sur),,,,<empty> = show nothing
 h:東南戦,Hardcoded: labels,yes,yes,東南戦,,,,,,,Este + Sur,,,,<empty> = show nothing
 h:東天紅,Hardcoded: labels,yes,yes,東天紅,,,,,,,Tōtenkō,,,,<empty> = show nothing
-h:東天紅 三麻β,Hardcoded: labels,yes,no,東天紅 三麻β,,,,,,,Tōtenkō 3P (Beta),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
+h:東天紅 三麻β,Hardcoded: labels,yes,no,東天紅 三麻β,,,,,,,Tōtenkō 3J (beta),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
 h:東天紅),Hardcoded: labels,yes,no,東天紅),,,,,,,Tōtenkō),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
 h:東西場,Hardcoded: labels,yes,no,東西場,,,,,,,Ronda Oeste,,,,<empty> = show nothing
 h:東風,Hardcoded: labels,yes,yes,東風,,,,,,,Solo Este,,,,<empty> = show nothing
