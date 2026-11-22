@@ -376,6 +376,18 @@
     .tbh-rt .tbh-sep { font-size: 80%; padding: 0 0.3em; }
     .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
     .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
+    /* win result (fixWinTotal): the hand's value, then the points smaller below */
+    .tbt-total { line-height: 1.15; }
+    .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
+    .tbt-total .tbt-head > .gray:empty { display: none; }
+    .tbt-total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
+    .tbt-total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
+    .tbt-ykname { color: #FC6; } /* yakuman names */
+    .tbt-total .tbt-head > .tbt-yakuman.tbt-green, .tbt-ykname.tbt-green { color: #5D5; } /* All Green */
+    .tbt-total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
+    .tbt-total .tbt-pts > .gray { margin-left: 0.25em; }
+    .s0 td:has(> .hn) { text-align: right; padding-left: 0.4em; } /* /4/ yaku values: "1 Han", aligned */
+    .s0 .hn > .gray { margin-left: 0.15em; }
   `;
   // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
   const T4_CSS = `
@@ -478,16 +490,6 @@
     .fixed-select:has(> .A[id^="#tj-"]) { font-size: 48% !important; } /* replay: list of turns (game: 100%) */
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
     .fixed-select > .A[data-tbp] .tbp-sep { padding: 0 0.35em; }
-    /* win result (fixWinTotal): the hand's value, then the points smaller below */
-    #total[data-tbt] { line-height: 1.15; }
-    #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
-    #total .tbt-head > .gray:empty { display: none; }
-    #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
-    #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
-    tr[id^=yaku] > td.tbt-ykname { color: #FC6; } /* yakuman names */
-    #total .tbt-head > .tbt-yakuman.tbt-green, tr[id^=yaku] > td.tbt-green { color: #5D5; } /* All Green */
-    #total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
-    #total .tbt-pts > .gray { margin-left: 0.25em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
     tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; padding-top: 0.12em; padding-bottom: 0.12em; } /* fitYaku */
     table:has(> tbody > tr > td > table tr[id^=yaku]) { font-size: 130% !important; } /* game: 150% */
@@ -996,9 +998,12 @@
   // points on a smaller line below ("4000 puntos por rival"), chips after them.
   const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
   const YAKUMAN_NAMES = '人和 天和 地和 大三元 四暗刻 四暗刻單騎 字一色 綠一色 清老頭 九蓮寶燈 純正九蓮寶燈 國士無雙 國士無雙13面 大四喜 小四喜 四槓子'.split(' ');
+  // /3/: div#total; /4/: the dialog's (.s0) element in the calligraphy font, after the
+  // yaku list (T4_TOTAL), handled before translation from the observer.
+  const T4_TOTAL = '.s0 > div[style*="cwTeX-Q-Kai-T"]';
   function fixWinTotal(root) {
-    if (!T3 || lang === 'ja' || !root.querySelector) return;
-    const tot = root.id === 'total' ? root : root.querySelector('#total');
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelector) return;
+    const tot = T4 ? (root.matches(T4_TOTAL) ? root : null) : root.id === 'total' ? root : root.querySelector('#total');
     if (!tot || tot.dataset.tbt || !tot.parentElement) return;
     const kids = [...tot.childNodes];
     // the points: the last number before the points label (点 / 点∀), or text with 点 in it
@@ -1020,10 +1025,11 @@
     }
     tot.replaceChildren(head, pts);
     tot.dataset.tbt = '1';
+    tot.classList.add('tbt-total');
     // yakuman names in amber, like the header; and a little easter egg: an All Green
     // (綠一色) yakuman is announced in green, header and row
     const is = (td, ja) => { const t = td.textContent.trim(); return t === ja || (dict.has(ja) && t === show(ja)); };
-    for (const td of tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child')) {
+    for (const td of tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child, td > .yk, td > .ym')) {
       const ja = YAKUMAN_NAMES.find(y => is(td, y));
       if (!ja) continue;
       td.classList.add('tbt-ykname');
@@ -1169,6 +1175,8 @@
     t4RuleHover();
     fixTree(document.documentElement || document);
     new MutationObserver(records => {
+      // /4/ win result: its value line is filled before the walk below translates it
+      if (T4 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(T4_TOTAL)) fixWinTotal(r.target);
       for (const r of records) {
         if (r.type === 'characterData') fixNode(r.target);
         else for (const n of r.addedNodes) fixTree(n);
