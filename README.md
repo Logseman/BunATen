@@ -224,6 +224,12 @@ Four mechanisms:
      the plain key (`OK`) elsewhere or when a language leaves it empty. The
      places are listed in `CONTEXTS` (`content/hardcoded.js`) and `CONTEXT_KEYS`
      (`tools/build_tables.py`).
+   - **Whole-name keys.** A key like `四般東@whole` applies only when that text
+     stands alone as a whole name, never as the start of a longer one. The
+     classic tables (no open tanyao, no red fives) are named by leaving 喰 and 赤
+     out, so `四般東@whole` = "4J Novato Este No Kuitan No Aka" leaves 四般東喰赤
+     to be composed as usual. The keys are listed in `WHOLE_KEYS`
+     (`tools/build_tables.py`).
 
    The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
    own, so a language can put the letter where it belongs ("Jugador B").
@@ -266,16 +272,23 @@ Four mechanisms:
 4. **`/3/` lobby layout** (translated languages only; Japanese players see the
    game unchanged). Translated text is longer than the Japanese it replaces, so
    `content/hardcoded.js` adds a small stylesheet and rearranges a few elements:
-   - header: labels (Conectados:, Caduca:, 4J:) smaller, numbers at the game's
-     size; each rating row as `Dan II · 535/800pt · R 1376`, left-aligned so the
-     4J and 3J rows line up, the rating in light blue (#9AA8D9);
+   - header: one grid of two lines, padded from the sides: the counts
+     (Conectados, Esperando, Terminando) with the 4J rating, the username and
+     Caduca with the 3J one, each line on one baseline. The username is the
+     largest text; counts and Caduca small, the date ending under the last digit
+     of Terminando's count; each rating row as `4J: R 1376 · Dan 2º · 535/800pt`
+     (4J/3J in bold), its columns lined up, the rating in light blue (#9AA8D9);
    - rules shown while a join button is hovered: dan bonus and game length on
      the first line, then scoring (uma, honba, kan dora), then the yes/no rules,
      smaller, with a space between label and value; they take the header's
      place without changing its height, so the rooms don't move;
    - rule selectors: the rule name small, the queue count in amber (#FC6), the
      playing count unchanged; each Entrar button aligned with its selector;
-     the game-mode list they open at half size, counts in a right-hand column;
+     the game-mode list they open at half size, counts in a right-hand column,
+     the classic tables (no Kuitan, no Aka; shown by the 喰断ナシ switch) on a
+     light grey background;
+   - message dialogs (text only: Conexión cerrada, room requirements…) in a
+     narrower box at 120% instead of 150%; lists and forms keep their size;
    - Mensuales/Totales tables: labels at 85%, on one line;
    - Registros/Observar lists: the section name no longer repeated on each row;
      the date or time, then the rule, smaller and grey; watch-list players as

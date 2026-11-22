@@ -242,6 +242,14 @@ CONTEXT_KEYS = {
     "LOGOUT@t3": "/3/ lobby logout button, narrow (falls back to LOGOUT)",
 }
 
+# Whole-name keys: the text is translated this way only when it is the whole name
+# (a run of Japanese on its own), never as the start of a longer one. The classic
+# tables (no open tanyao, no red fives) are named by leaving 喰 and 赤 out, so
+# 四般東 must not catch the start of 四般東喰赤.
+WHOLE = "@whole"
+WHOLE_KEYS = {k + WHOLE: "rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch)"
+              for k in ("四般東", "四般南", "四上東", "四上南", "四特東", "四特南", "四鳳東", "四鳳南")}
+
 HTML_TAG = re.compile(r"<[^>]*>")
 
 
@@ -449,6 +457,8 @@ def main():
             if c in clients and re.search(r"[\"'>]" + re.escape(a) + r"[\"'<]", clients[c][3]):
                 d[c] = 1
     for a, note in CONTEXT_KEYS.items():
+        atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 1, "client4": 1})
+    for a, note in WHOLE_KEYS.items():
         atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 1, "client4": 1})
     for a in COMPOSED_LABELS:
         d = atoms.setdefault(a, {"kind": "label", "literal": '"ABCD".substr(i,1)+"さん" (anonymised player name)',

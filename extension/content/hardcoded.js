@@ -25,6 +25,9 @@
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
   const NUM = '{n}';
+  // Whole-name keys: "四般東@whole" translates 四般東 only when it stands alone (a
+  // classic table's name), not as the start of 四般東喰赤.
+  const WHOLE = '@whole';
   // Context keys: the same hardcoded text in a specific place can have its own
   // translation ("OK@login"), falling back to the plain key ("OK") when a
   // language has none. Selector -> suffix.
@@ -93,12 +96,21 @@
     let res = text;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
     const core = m[2];
-    if (atoms.has(core) && dict.has(core)) {
+    if (atoms.has(core + WHOLE) && dict.has(core + WHOLE)) {
+      res = m[1] + show(core + WHOLE) + m[3];
+    } else if (atoms.has(core) && dict.has(core)) {
       res = m[1] + show(core) + m[3];
     } else if (compose && CJK.test(core) && core.length <= 200) {
       const parts = [];
       let ok = true;
       for (let i = 0; i < core.length && ok;) {
+        // a whole run of Japanese with its own @whole key ("四般東　  2:")
+        if (!i || !CJK.test(core[i - 1])) {
+          let j = i;
+          while (j < core.length && CJK.test(core[j])) j++;
+          const run = core.slice(i, j);
+          if (j > i && atoms.has(run + WHOLE) && dict.has(run + WHOLE)) { parts.push([run + WHOLE, true]); i = j; continue; }
+        }
         let k = 0;
         for (let n = Math.min(maxLen, core.length - i); n > 0; n--) {
           if (atoms.has(core.substr(i, n))) { k = n; break; }
@@ -251,35 +263,61 @@
   // ---- /3/ lobby header (translated languages only; Japanese stays as it is)
   // The ratings table (.c10) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
-  // Points decide the dan, so they go next to it and the rating last:
-  //   4J: | Dan II | · | 535/800pt | · | R 1376
+  // Rating first, then the dan and the points that decide it:
+  //   4J: | R 1376 | · | Dan 2º | · | 535/800pt
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
-    #a31 td:has(> #lnn0) > .gray { font-size: 70%; margin-right: 0.3em; }
-    #a31 td:has(> #iddisp) { text-align: left; }
-    #expdisp { font-size: 80%; }
-    #expdisp > .gray { font-size: 85%; margin-right: 0.3em; }
+    /* The whole header as one grid of two lines, padded from the sides:
+         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2º · 535/800pt
+         TB1Debug                     Caduca: 2026.11.23      3J: R 1500 · Sin Rango · 0/20pt
+       Each line shares a baseline. "Caduca: date" ends where Terminando's count ends.
+       Counts and Caduca small, so the username stands out. The game's nested tables
+       (left block, ratings) are unwrapped with display: contents. */
+    #a31 > table { display: grid !important; grid-template-columns: repeat(6, auto) 1fr repeat(6, auto);
+      align-items: baseline; justify-items: start; row-gap: 0.15em; padding: 0 1em; box-sizing: border-box; width: 100%; }
+    #a31 > table :is(tbody, tr, table), #a31 > table td:not(.c10 td) { display: contents; }
+    #a31 td:has(> #lnn0), #expdisp { font-size: 70%; } /* inherited through display: contents */
+    #a31 td:has(> #lnn0) > * { grid-row: 1; }
+    #a31 td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
+    #a31 td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
+    #a31 td:has(> #lnn0) > #lnn3 { padding-right: 0; }
+    #iddisp { grid-row: 2; grid-column: 1 / 8; } /* spans into the free column, so a long name doesn't widen the counts */
+    #expdisp { grid-row: 2; grid-column: 3 / 7; justify-self: end; }
+    .c10 tr:nth-child(1) > td { grid-row: 1; }
+    .c10 tr:nth-child(2) > td { grid-row: 2; }
+    .c10 tr > td:nth-child(1) { grid-column: 8; } .c10 tr > td:nth-child(2) { grid-column: 9; }
+    .c10 tr > td:nth-child(3) { grid-column: 10; } .c10 tr > td:nth-child(4) { grid-column: 11; }
+    .c10 tr > td:nth-child(5) { grid-column: 12; } .c10 tr > td:nth-child(6) { grid-column: 13; }
+    .c10 .tbh-lab { font-weight: bold; }
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
-    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
+    .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
     /* the game right-aligns the whole table: a shorter dan ("Dan II" over "Sin Rango")
        or score ("0/20pt" under "535/800pt") left a gap after "4J:" or the dot */
-    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
+    .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
     .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
-    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
+    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; }
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
     button[name=rule] .tbr-counts { white-space: nowrap; }
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    /* Message dialogs (text only: no list, field or table inside). Translated messages are
+       longer and stretched the box across the screen at 150%: narrower and smaller.
+       E.g. "Conexión cerrada" (string 365: question<hr><small>hint</small><hr>, the hint
+       smaller still) and the room requirements (223-226). */
+    form:has(> #a22):not(:has(> #a22 :is(.fixed-select, input, select, textarea, table, img, canvas))) { max-width: min(90vw, 30em) !important; }
+    #a22:not(:has(.fixed-select, input, select, textarea, table, img, canvas)) { font-size: 120% !important; }
+    #a22 > hr + small { display: block; font-size: 60%; line-height: 1.35; padding: 0.3em 0.5em; }
     .fixed-select > .A.tbm { display: flex; align-items: baseline; gap: 1em; }
     .fixed-select > .A.tbm > * { pointer-events: none; }
     .fixed-select > .A.tbm > .tbm-name { flex: 1; }
     .fixed-select > .A.tbm > .tbm-counts { white-space: nowrap; }
+    .fixed-select > .A.tbm-classic { background-color: rgba(0, 0, 0, 0.08); }
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
@@ -305,7 +343,7 @@
        rooms below (and the button under the pointer) don't move */
     #a31 { display: grid; }
     #a31 > table, #a31 > div { grid-area: 1 / 1; align-self: center; }
-    #a31 > table[style*="none"] { display: table !important; visibility: hidden; }
+    #a31 > table[style*="none"] { visibility: hidden; } /* kept in the layout (display is forced to grid above) */
     #a31 > hr { grid-area: 2 / 1; width: 100%; }
     /* contain: size keeps the three lines from growing the header when it's a few px short */
     #a31 > div { contain: size; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
@@ -336,7 +374,7 @@
         // "R" and the rating in one cell, so the outline goes round both
         const r = document.createElement('span'); r.className = 'gray'; r.textContent = rl.textContent;
         rv.prepend(r); rv.classList.add('tbh-r');
-        tr.replaceChildren(lab, dan, sep(), pts, sep(), rv);
+        tr.replaceChildren(lab, rv, sep(), dan, sep(), pts);
         tr.dataset.tbh = '1';
       }
     }
@@ -426,6 +464,10 @@
     counts.append(m[2] + ':', n2r);
     row.replaceChildren(el('tbm-name', m[1].trim()), counts);
     row.classList.add('tbm');
+    // classic tables (no open tanyao 4, no red fives 2), listed by the 喰断ナシ switch:
+    // greyed, so it's clear the switch is on and they stand apart from the usual ones
+    const fa = Number(row.id.split('-')[1]);
+    if ((fa & 6) === 6) row.classList.add('tbm-classic');
   }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
