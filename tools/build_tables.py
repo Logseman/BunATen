@@ -250,6 +250,16 @@ WHOLE = "@whole"
 WHOLE_KEYS = {k + WHOLE: "rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch)"
               for k in ("四般東", "四般南", "四上東", "四上南", "四特東", "四特南", "四鳳東", "四鳳南")}
 
+# Label keys: names the extension puts next to controls the game labels with one
+# letter (content/hardcoded.js: SETTING_LABELS). Falls back to the English note.
+LABEL_KEYS = {
+    "H@mesa": "T4 settings, table: hue of the background (H)",
+    "S@mesa": "T4 settings, table: saturation of the background (S)",
+    "V@mesa": "T4 settings, table: brightness of the background (V)",
+    "A@mesa": "T4 settings, table: vignette, shade at the edges (A)",
+    "B@mesa": "T4 settings, table: shade over the whole table (B)",
+}
+
 HTML_TAG = re.compile(r"<[^>]*>")
 
 
@@ -458,6 +468,8 @@ def main():
                 d[c] = 1
     for a, note in CONTEXT_KEYS.items():
         atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 1, "client4": 1})
+    for a, note in LABEL_KEYS.items():
+        atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 0, "client4": 1})
     for a, note in WHOLE_KEYS.items():
         atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 1, "client4": 1})
     for a in COMPOSED_LABELS:

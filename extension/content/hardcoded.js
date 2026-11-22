@@ -302,6 +302,11 @@
   const T4_CSS = `
     /* settings popup: the tabs show their whole names (fixTabs), so it's wider (game: 18em) */
     #c66 + div { width: 30.5em !important; max-width: calc(100vw - 2em); }
+    /* table tab: one labelled row per selector (labelSettings) */
+    .tbs-label { display: inline-block; width: 7em; padding-left: 0.5em; vertical-align: middle; }
+    .dropdown.tbs-sel { vertical-align: middle; margin: 0.15em 0; }
+    .dropdown.tbs-sel > button { min-width: 4.5em; text-align: left; }
+    .dropdown.tbs-sel > button > .gray:first-child { display: none; }
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
@@ -568,6 +573,26 @@
     b.addEventListener('click', e => { e.stopPropagation(); window.open('https://tenhou.net/sc/', '_blank'); });
     buy.before(b, ' ');
   }
+  // /4/ settings, table tab: the background (H S V) and shade (A B) selectors are
+  // labelled with one letter inside the button ("H:0"). The popup is wider now, so
+  // each gets a row with its name ("Tono  [0 ▾]"); the letter is hidden. Names from
+  // the label keys H@mesa … (tools/build_tables.py: LABEL_KEYS).
+  const SETTING_LABELS = [['c42H', 'H@mesa', 'Hue'], ['c43S', 'S@mesa', 'Saturation'], ['c44V', 'V@mesa', 'Brightness'],
+    ['c45A', 'A@mesa', 'Vignette'], ['c46B', 'B@mesa', 'Darken']];
+  function labelSettings() {
+    if (!T4 || lang === 'ja') return;
+    for (const [id, key, en] of SETTING_LABELS) {
+      // the game places the list under the selector from the selector's own box, so the
+      // name goes beside it (not inside it) and a line break after it
+      const b = document.getElementById(id), host = b && b.parentElement;
+      if (!host || host.classList.contains('tbs-sel')) continue;
+      const lab = document.createElement('span');
+      lab.className = 'tbs-label'; lab.textContent = dict.has(key) ? show(key) : en;
+      host.before(lab);
+      host.after(document.createElement('br'));
+      host.classList.add('tbs-sel');
+    }
+  }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
     if (!box) return;
@@ -813,6 +838,7 @@
       if (T4 && lang !== 'ja') {
         addProFilter();
         addRankingButton();
+        labelSettings();
         if (records.some(r => r.target.id === 'c31' || (r.target.closest && r.target.closest('#c31')))) applyProFilter();
       }
     }).observe(document, { subtree: true, childList: true, characterData: true });
