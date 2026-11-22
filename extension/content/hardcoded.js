@@ -459,6 +459,7 @@
     #total .tbt-head > .gray:empty { display: none; }
     #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
     #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
+    #total .tbt-head > .tbt-yakuman.tbt-green, tr[id^=yaku] > td.tbt-green { color: #5D5; } /* All Green */
     #total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
     #total .tbt-pts > .gray { margin-left: 0.25em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
@@ -961,6 +962,10 @@
     }
     tot.replaceChildren(head, pts);
     tot.dataset.tbt = '1';
+    // a little easter egg: an All Green (綠一色) yakuman is announced in green
+    const green = [...tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child')]
+      .find(td => td.textContent.trim() === '綠一色' || (dict.has('綠一色') && td.textContent.trim() === show('綠一色')));
+    if (green) { green.classList.add('tbt-green'); for (const n of head.querySelectorAll('.tbt-yakuman')) n.classList.add('tbt-green'); }
   }
 
   // /3/ win result, yaku list: one or two columns of rows "name | 　1 Han". A long name
