@@ -270,12 +270,20 @@
   // game's background, #2A314B, lightened to #9AA8D9).
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
-    /* Conectados / Esperando / Terminando: labels and numbers small, so the username stands out */
-    #a31 td:has(> #lnn0) { font-size: 70%; }
-    #a31 td:has(> #lnn0) > .gray { margin-right: 0.3em; }
-    #a31 td:has(> #iddisp) { text-align: left; }
-    #expdisp { font-size: 70%; } /* Caduca: label and date at the counts' size */
-    #expdisp > .gray { margin-right: 0.3em; }
+    /* Left of the header, as one grid; "Caduca: date" ends where Terminando's count ends:
+         Conectados: 2763  Esperando: 356  Terminando: 331
+         TB1Debug                     Caduca: 2026.11.23
+       Counts and Caduca small, so the username stands out; the counts sit a little higher. */
+    #a31 > table table:has(#lnn0) { display: grid; grid-template-columns: repeat(6, auto) 1fr; align-items: baseline; justify-items: start; }
+    #a31 > table table:has(#lnn0) > tbody, #a31 > table table:has(#lnn0) > tbody > tr, #a31 > table table:has(#lnn0) > tbody > tr > td { display: contents; }
+    #a31 td:has(> #lnn0), #expdisp { font-size: 70%; } /* inherited through display: contents */
+    #a31 td:has(> #lnn0) > * { position: relative; top: -0.35em; }
+    #a31 td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
+    #a31 td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
+    #a31 td:has(> #lnn0) > #lnn3 { padding-right: 0; }
+    #iddisp { grid-column: 1 / 3; }
+    #expdisp { grid-column: 3 / 7; justify-self: end; }
+    #a31 td.c10 { padding-left: 1em !important; }
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
     .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
