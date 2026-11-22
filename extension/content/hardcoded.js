@@ -275,9 +275,10 @@
     div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
     button[name=wgF0], button[name=wgF1], button[name=wgF2] { font-size: 120%; } /* watch-list filters (game: 175%) */
     button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
-    #hlist .tbl-rule { font-size: 85%; }
-    #klist .tbl-rule, #klist .tbl-time { font-size: 65%; color: #666; } /* watch list: standard rule, start time */
-    #klist td[colspan="2"] > .gray { font-size: 85%; } /* "Observar |" and the second bar */
+    /* log and watch list rows: "Registros | 11/20 | rule", "Observar | 09:20 | rule" */
+    :is(#hlist, #klist) .tbl-rule, :is(#hlist, #klist) .tbl-time { font-size: 65%; color: #666; }
+    :is(#hlist, #klist) td[colspan="2"] > .gray { font-size: 85%; } /* section name and both bars */
+    :is(#hlist, #klist) td[colspan="2"] { padding-bottom: 0.15em; } /* a little space before the players */
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
