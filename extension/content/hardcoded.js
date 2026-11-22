@@ -20,6 +20,7 @@
 
   const CJK = /[぀-ヿ㐀-鿿豈-﫿ｦ-ﾟ]/;
   const WORD = /[\p{L}\p{N}]/u;
+  const ORDINAL = /[ºª°]/;
   const EMPTY = '<empty>';
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
@@ -123,7 +124,8 @@
           }
           const translated = known && dict.has(p);
           // also before an opening bracket: "Solo Este" + "(4 manos…)" -> "Solo Este (4 manos…)"
-          if (spaced && out && piece && (translated || prevTranslated) &&
+          // but never before an ordinal indicator: "1" + 位 (º) -> "1º"
+          if (spaced && out && piece && (translated || prevTranslated) && !ORDINAL.test(piece[0]) &&
               WORD.test(out[out.length - 1]) && (WORD.test(piece[0]) || (translated && piece[0] === '('))) out += ' ';
           out += piece;
           if (piece) prevTranslated = translated;
@@ -250,7 +252,7 @@
   // The ratings table (.c10) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
   // Points decide the dan, so they go next to it and the rating last:
-  //   4J: | Dan II | · | 535 | / | 800 | pt | · | R 1376
+  //   4J: | Dan II | · | 535/800pt | · | R 1376
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
@@ -263,6 +265,9 @@
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
     .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
+    /* the game right-aligns the whole table: a shorter dan ("Dan II" over "Sin Rango")
+       or score ("0/20pt" under "535/800pt") left a gap after "4J:" or the dot */
+    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
     .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
     .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
@@ -312,12 +317,17 @@
         const [lab, dan, rl, rv, pts, slash, max, pt] = [...tr.cells];
         const sep = () => { const td = document.createElement('td'); td.className = 'gray tbh-sep'; td.textContent = '·'; return td; };
         lab.classList.add('tbh-lab'); dan.classList.add('tbh-dan');
-        for (const c of [pts, slash, max, pt]) c.classList.add('tbh-pts');
+        // "535/800pt" in one cell, so a shorter "0/20pt" below lines up on the left
+        pts.classList.add('tbh-pts');
         pts.style.padding = '0';
+        for (const c of [slash, max, pt]) {
+          if (c.classList.contains('gray')) { const g = document.createElement('span'); g.className = 'gray'; g.append(...c.childNodes); pts.append(g); }
+          else pts.append(...c.childNodes);
+        }
         // "R" and the rating in one cell, so the outline goes round both
         const r = document.createElement('span'); r.className = 'gray'; r.textContent = rl.textContent;
         rv.prepend(r); rv.classList.add('tbh-r');
-        tr.replaceChildren(lab, dan, sep(), pts, slash, max, pt, sep(), rv);
+        tr.replaceChildren(lab, dan, sep(), pts, sep(), rv);
         tr.dataset.tbh = '1';
       }
     }
