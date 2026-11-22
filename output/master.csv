@@ -789,8 +789,8 @@ h:点∀,Hardcoded: labels,yes,yes,点∀,,,,,,,Puntos para todos,,,,<empty> = s
 h:点数,Hardcoded: labels,yes,no,点数,,,,,,,Puntos,,,,source: </span><br><table class=trtab width=100%><tr><td class=bth width=1>点数</td><td wi; <empty> = show nothing
 h:無料,Hardcoded: labels,yes,yes,無料,,,,,,,Gratis,,,,<empty> = show nothing
 h:祝,Hardcoded: labels,yes,yes,祝,,,,,,,Fichas,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:祝儀,Hardcoded: labels,yes,no,祝儀,,,,,,,Fichas de pago,,,,same Japanese as table key 283[5]; <empty> = show nothing
-h:祝儀),Hardcoded: labels,yes,no,祝儀),,,,,,,Fichas de pago),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:祝儀,Hardcoded: labels,yes,no,祝儀,,,,,,,Shugi,,,,same Japanese as table key 283[5]; <empty> = show nothing
+h:祝儀),Hardcoded: labels,yes,no,祝儀),,,,,,,Shugi),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:祝０,Hardcoded: labels,yes,yes,祝０,,,,,,,0 por bonus,,,,<empty> = show nothing
 h:祝２,Hardcoded: labels,yes,yes,祝２,,,,,,,2 por bonus,,,,<empty> = show nothing
 h:祝５,Hardcoded: labels,yes,yes,祝５,,,,,,,5 por bonus,,,,<empty> = show nothing
