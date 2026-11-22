@@ -271,6 +271,9 @@
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
+    a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
+    div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
+    #hlist .tbl-rule, #klist .tbl-rule { font-size: 85%; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
   `;
 
@@ -310,6 +313,23 @@
     btn.replaceChildren(el('span', 'tbr-name', m[1].trim()), counts);
     btn.classList.add('tbr');
   }
+  // Log and watch list rows: "Registros | 11/20 | <rule>" — the rule (the last
+  // text of the row's first cell) gets a span so it can be a little smaller.
+  function fixListRows(node) {
+    if (!T3 || lang === 'ja') return;
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e || !e.querySelectorAll) return;
+    const cells = e.matches && e.matches('#hlist td[colspan="2"], #klist td[colspan="2"]') ? [e] : [];
+    cells.push(...e.querySelectorAll('#hlist td[colspan="2"], #klist td[colspan="2"]'));
+    for (const td of cells) {
+      const last = td.lastChild;
+      if (!last || last.nodeType !== Node.TEXT_NODE || !last.nodeValue.trim() || !td.querySelector('.gray')) continue;
+      const span = document.createElement('span');
+      span.className = 'tbl-rule';
+      td.replaceChild(span, last);
+      span.appendChild(last);
+    }
+  }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!e) return;
@@ -325,7 +345,7 @@
   }
 
   function fixTree(root) {
-    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); return; }
+    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
@@ -333,6 +353,7 @@
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
     fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
     headerStyle();
