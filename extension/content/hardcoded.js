@@ -270,20 +270,28 @@
   // game's background, #2A314B, lightened to #9AA8D9).
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
-    /* Left of the header, as one grid; "Caduca: date" ends where Terminando's count ends:
-         Conectados: 2763  Esperando: 356  Terminando: 331
-         TB1Debug                     Caduca: 2026.11.23
-       Counts and Caduca small, so the username stands out; the counts sit a little higher. */
-    #a31 > table table:has(#lnn0) { display: grid; grid-template-columns: repeat(6, auto) 1fr; align-items: baseline; justify-items: start; }
-    #a31 > table table:has(#lnn0) > tbody, #a31 > table table:has(#lnn0) > tbody > tr, #a31 > table table:has(#lnn0) > tbody > tr > td { display: contents; }
+    /* The whole header as one grid of two lines, padded from the sides:
+         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2º · 535/800pt
+         TB1Debug                     Caduca: 2026.11.23      3J: R 1500 · Sin Rango · 0/20pt
+       Each line shares a baseline. "Caduca: date" ends where Terminando's count ends.
+       Counts and Caduca small, so the username stands out. The game's nested tables
+       (left block, ratings) are unwrapped with display: contents. */
+    #a31 > table { display: grid !important; grid-template-columns: repeat(6, auto) 1fr repeat(6, auto);
+      align-items: baseline; justify-items: start; row-gap: 0.15em; padding: 0 1em; box-sizing: border-box; width: 100%; }
+    #a31 > table :is(tbody, tr, table), #a31 > table td:not(.c10 td) { display: contents; }
     #a31 td:has(> #lnn0), #expdisp { font-size: 70%; } /* inherited through display: contents */
-    #a31 td:has(> #lnn0) > * { position: relative; top: -0.35em; }
+    #a31 td:has(> #lnn0) > * { grid-row: 1; }
     #a31 td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
     #a31 td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
     #a31 td:has(> #lnn0) > #lnn3 { padding-right: 0; }
-    #iddisp { grid-column: 1 / 3; }
-    #expdisp { grid-column: 3 / 7; justify-self: end; }
-    #a31 td.c10 { padding-left: 1em !important; }
+    #iddisp { grid-row: 2; grid-column: 1 / 8; } /* spans into the free column, so a long name doesn't widen the counts */
+    #expdisp { grid-row: 2; grid-column: 3 / 7; justify-self: end; }
+    .c10 tr:nth-child(1) > td { grid-row: 1; }
+    .c10 tr:nth-child(2) > td { grid-row: 2; }
+    .c10 tr > td:nth-child(1) { grid-column: 8; } .c10 tr > td:nth-child(2) { grid-column: 9; }
+    .c10 tr > td:nth-child(3) { grid-column: 10; } .c10 tr > td:nth-child(4) { grid-column: 11; }
+    .c10 tr > td:nth-child(5) { grid-column: 12; } .c10 tr > td:nth-child(6) { grid-column: 13; }
+    .c10 .tbh-lab { font-weight: bold; }
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
     .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
@@ -335,7 +343,7 @@
        rooms below (and the button under the pointer) don't move */
     #a31 { display: grid; }
     #a31 > table, #a31 > div { grid-area: 1 / 1; align-self: center; }
-    #a31 > table[style*="none"] { display: table !important; visibility: hidden; }
+    #a31 > table[style*="none"] { visibility: hidden; } /* kept in the layout (display is forced to grid above) */
     #a31 > hr { grid-area: 2 / 1; width: 100%; }
     /* contain: size keeps the three lines from growing the header when it's a few px short */
     #a31 > div { contain: size; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }

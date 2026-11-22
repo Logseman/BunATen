@@ -272,11 +272,12 @@ Four mechanisms:
 4. **`/3/` lobby layout** (translated languages only; Japanese players see the
    game unchanged). Translated text is longer than the Japanese it replaces, so
    `content/hardcoded.js` adds a small stylesheet and rearranges a few elements:
-   - header: the username is the largest text; the counts (Conectados,
-     Esperando, Terminando) and Caduca small, the date ending under the last
-     digit of Terminando's count; each rating row as `R 1376 · Dan 2º ·
-     535/800pt`, left-aligned so the 4J and 3J rows line up, the rating in light
-     blue (#9AA8D9);
+   - header: one grid of two lines, padded from the sides: the counts
+     (Conectados, Esperando, Terminando) with the 4J rating, the username and
+     Caduca with the 3J one, each line on one baseline. The username is the
+     largest text; counts and Caduca small, the date ending under the last digit
+     of Terminando's count; each rating row as `4J: R 1376 · Dan 2º · 535/800pt`
+     (4J/3J in bold), its columns lined up, the rating in light blue (#9AA8D9);
    - rules shown while a join button is hovered: dan bonus and game length on
      the first line, then scoring (uma, honba, kan dora), then the yes/no rules,
      smaller, with a space between label and value; they take the header's
