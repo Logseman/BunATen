@@ -20,6 +20,7 @@
 
   const CJK = /[぀-ヿ㐀-鿿豈-﫿ｦ-ﾟ]/;
   const WORD = /[\p{L}\p{N}]/u;
+  const ORDINAL = /[ºª°]/;
   const EMPTY = '<empty>';
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
@@ -122,8 +123,10 @@
             if (mm) { out = out.slice(0, mm.index); piece = piece.replace(NUM, mm[1]); } else piece = piece.replace(NUM, '').trim();
           }
           const translated = known && dict.has(p);
-          if (spaced && out && piece && (translated || prevTranslated) &&
-              WORD.test(out[out.length - 1]) && WORD.test(piece[0])) out += ' ';
+          // also before an opening bracket: "Solo Este" + "(4 manos…)" -> "Solo Este (4 manos…)"
+          // but never before an ordinal indicator: "1" + 位 (º) -> "1º"
+          if (spaced && out && piece && (translated || prevTranslated) && !ORDINAL.test(piece[0]) &&
+              WORD.test(out[out.length - 1]) && (WORD.test(piece[0]) || (translated && piece[0] === '('))) out += ' ';
           out += piece;
           if (piece) prevTranslated = translated;
         }
@@ -249,7 +252,7 @@
   // The ratings table (.c10) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
   // Points decide the dan, so they go next to it and the rating last:
-  //   4J: | Dan II | · | 535 | / | 800 | pt | · | R 1376
+  //   4J: | Dan II | · | 535/800pt | · | R 1376
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
@@ -262,6 +265,9 @@
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
     .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
+    /* the game right-aligns the whole table: a shorter dan ("Dan II" over "Sin Rango")
+       or score ("0/20pt" under "535/800pt") left a gap after "4J:" or the dot */
+    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
     .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
     .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
@@ -269,6 +275,11 @@
     button[name=rule] .tbr-counts { white-space: nowrap; }
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
+    .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    .fixed-select > .A.tbm { display: flex; align-items: baseline; gap: 1em; }
+    .fixed-select > .A.tbm > * { pointer-events: none; }
+    .fixed-select > .A.tbm > .tbm-name { flex: 1; }
+    .fixed-select > .A.tbm > .tbm-counts { white-space: nowrap; }
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
@@ -276,12 +287,33 @@
     button[name=wgF0], button[name=wgF1], button[name=wgF2] { font-size: 120%; } /* watch-list filters (game: 175%) */
     button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
     /* log and watch list rows: "Registros | 11/20 | rule", "Observar | 09:20 | rule" */
-    :is(#hlist, #klist) .tbl-rule, :is(#hlist, #klist) .tbl-time { font-size: 65%; color: #666; }
-    :is(#hlist, #klist) td[colspan="2"] > .gray { font-size: 85%; } /* section name and both bars */
+    :is(#hlist, #klist) .tbl-rule { font-size: 65%; color: #666; }
+    :is(#hlist, #klist) .tbl-time { font-size: 80%; color: #888; }
+    /* every row repeated the pane's name ("Registros | "): only the date or time and the rule stay */
+    :is(#hlist, #klist) td[colspan="2"] > .gray:first-child { display: none; }
+    :is(#hlist, #klist) td[colspan="2"] > .gray { font-size: 85%; } /* the bar between them */
     :is(#hlist, #klist) td[colspan="2"] { padding-bottom: 0.15em; } /* a little space before the players */
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
+    /* one line per player: a long name is cut ("地味眼鏡き…") instead of wrapping into the next game */
+    #klist table:has(td[data-tbw]) { table-layout: fixed; }
+    #klist td[data-tbw] { white-space: nowrap; overflow: hidden; }
+    #klist .tbw-name { display: inline-block; max-width: 55%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
+    /* rules shown over the header while a join button is hovered (see fixRuleInfo) */
+    /* the rules take the header's place without changing its height, so the
+       rooms below (and the button under the pointer) don't move */
+    #a31 { display: grid; }
+    #a31 > table, #a31 > div { grid-area: 1 / 1; align-self: center; }
+    #a31 > table[style*="none"] { display: table !important; visibility: hidden; }
+    #a31 > hr { grid-area: 2 / 1; width: 100%; }
+    /* contain: size keeps the three lines from growing the header when it's a few px short */
+    #a31 > div { contain: size; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    #a31 > div > .tbx-main { display: block; font-size: 70%; line-height: 1.2; }
+    #a31 > div > .tbx-main > .tbx-lead { margin-right: 0.3em; }
+    #a31 > div > .tbx-rest { display: block; font-size: 62%; line-height: 1.15; }
+    #a31 > div > .tbx-rest > .nobr { margin: 0 0.45em; }
+    #a31 > div .nobr > .gray:first-child { margin-right: 0.3em; }
   `;
 
   function fixHeader(root) {
@@ -294,12 +326,17 @@
         const [lab, dan, rl, rv, pts, slash, max, pt] = [...tr.cells];
         const sep = () => { const td = document.createElement('td'); td.className = 'gray tbh-sep'; td.textContent = '·'; return td; };
         lab.classList.add('tbh-lab'); dan.classList.add('tbh-dan');
-        for (const c of [pts, slash, max, pt]) c.classList.add('tbh-pts');
+        // "535/800pt" in one cell, so a shorter "0/20pt" below lines up on the left
+        pts.classList.add('tbh-pts');
         pts.style.padding = '0';
+        for (const c of [slash, max, pt]) {
+          if (c.classList.contains('gray')) { const g = document.createElement('span'); g.className = 'gray'; g.append(...c.childNodes); pts.append(g); }
+          else pts.append(...c.childNodes);
+        }
         // "R" and the rating in one cell, so the outline goes round both
         const r = document.createElement('span'); r.className = 'gray'; r.textContent = rl.textContent;
         rv.prepend(r); rv.classList.add('tbh-r');
-        tr.replaceChildren(lab, dan, sep(), pts, slash, max, pt, sep(), rv);
+        tr.replaceChildren(lab, dan, sep(), pts, sep(), rv);
         tr.dataset.tbh = '1';
       }
     }
@@ -372,13 +409,71 @@
       td.dataset.tbw = '1';
     }
   }
+  // The list that opens from those buttons has one row per mode, written the
+  // same way ("<name>　  2:<div class=n2r>224</div>"). The game pads Japanese names
+  // to one width; translated names aren't, so the counts went ragged. Name on the
+  // left, counts in a column on the right. The game reads clicks from the row
+  // itself (event.target), so the new pieces don't take pointer events.
+  const RULE_ITEM = '.fixed-select > .A[id^="#rule"]';
+  function fixRuleItem(row) {
+    if (!T3 || lang === 'ja' || row.querySelector('.tbm-name')) return;
+    const first = row.firstChild, n2r = row.querySelector('.n2r');
+    if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
+    const m = RULE_TEXT.exec(first.nodeValue);
+    if (!m) return;
+    const el = (cls, text) => { const e = document.createElement('span'); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const counts = el('tbm-counts');
+    counts.append(m[2] + ':', n2r);
+    row.replaceChildren(el('tbm-name', m[1].trim()), counts);
+    row.classList.add('tbm');
+  }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!e) return;
     const host = e.closest && e.closest('button[name=rule]');
     if (host) return fixRule(host);
-    if (e.querySelectorAll) for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+    const item = e.closest && e.closest(RULE_ITEM);
+    if (item) return fixRuleItem(item);
+    if (e.querySelectorAll) {
+      for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+      for (const r of e.querySelectorAll(RULE_ITEM)) fixRuleItem(r);
+    }
   }
+  // Hovering a join button swaps the header for that table's rules, one string:
+  //   Dan II[1º+20 2º+10 3º+0 4º-40] <nobr>東風+4局サドンデス</nobr> <nobr>[ウマ]10-20</nobr> ...
+  // ([] = grey label). Translated labels run into their values ("Uma10-20") and
+  // the whole thing wraps over three lines at header size. Split it in two: the
+  // dan bonus and game length on the first line, the house rules smaller below,
+  // with a space between each label and its value: scoring (uma, honba, kan dora)
+  // on one line, the yes/no rules (kuitan, chips, west round, -yame) on the next.
+  function fixRuleInfo(div) {
+    if (!T3 || lang === 'ja' || div.querySelector('.tbx-main')) return;
+    const first = div.querySelector(':scope > .nobr');
+    if (!first) return;
+    const main = document.createElement('span'); main.className = 'tbx-main';
+    const rest = document.createElement('span'); rest.className = 'tbx-rest';
+    const nodes = [...div.childNodes];
+    const at = nodes.indexOf(first);
+    // the dan name is a bare text node before the bracketed bonus
+    if (at > 0 && nodes[0].nodeType === Node.TEXT_NODE && nodes[0].textContent.trim()) {
+      const lead = document.createElement('span'); lead.className = 'tbx-lead';
+      lead.textContent = nodes[0].textContent.trim(); nodes[0] = lead;
+    }
+    main.append(...nodes.slice(0, at + 1));
+    const items = nodes.slice(at + 1).filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent.trim());
+    const rest2 = rest.cloneNode();
+    rest.append(...items.slice(0, 3));
+    rest2.append(...items.slice(3));
+    div.replaceChildren(main, rest, rest2);
+  }
+  function fixRuleInfos(records) {
+    if (!T3 || lang === 'ja') return;
+    for (const r of records) {
+      const t = r.target;
+      if (r.type === 'childList' && t.nodeType === Node.ELEMENT_NODE && t.parentElement && t.parentElement.id === 'a31' && t.tagName === 'DIV') fixRuleInfo(t);
+    }
+  }
+
   function headerStyle() {
     if (!T3 || lang === 'ja' || document.getElementById('tbh-style')) return;
     const st = document.createElement('style');
@@ -406,6 +501,7 @@
         if (r.type === 'characterData') fixNode(r.target);
         else for (const n of r.addedNodes) fixTree(n);
       }
+      fixRuleInfos(records);
     }).observe(document, { subtree: true, childList: true, characterData: true });
   }
 

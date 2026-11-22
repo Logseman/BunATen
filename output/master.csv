@@ -625,8 +625,8 @@ h:1:下家,Hardcoded: labels,yes,no,1:下家,,,,,,,1: Shimocha,,,,source: 0:自�
 h:1日間,Hardcoded: labels,yes,no,1日間,,,,,,,1 día,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:1日間 - 有効期限7日分,Hardcoded: labels,yes,no,1日間 - 有効期限7日分,,,,,,,Pase de 1 día (usar antes de 7),,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:1本場,Hardcoded: labels,yes,no,1本場,,,,,,,1 honba,,,,<empty> = show nothing
-h:1枚2000点,Hardcoded: labels,yes,no,1枚2000点,,,,,,,1 ficha de pago - 2000 puntos,,,,<empty> = show nothing
-h:1枚5000点,Hardcoded: labels,yes,no,1枚5000点,,,,,,,1 ficha de pago - 5000 puntos,,,,<empty> = show nothing
+h:1枚2000点,Hardcoded: labels,yes,no,1枚2000点,,,,,,,1 ficha - 2000 puntos,,,,<empty> = show nothing
+h:1枚5000点,Hardcoded: labels,yes,no,1枚5000点,,,,,,,1 ficha - 5000 puntos,,,,<empty> = show nothing
 h:21日間,Hardcoded: labels,yes,no,21日間,,,,,,,21 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:21日間 - 有効期限9日分,Hardcoded: labels,yes,no,21日間 - 有効期限9日分,,,,,,,Pase de 21 días (usar antes de 9),,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:2:対面,Hardcoded: labels,yes,no,2:対面,,,,,,,2: Toimen,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
@@ -765,13 +765,13 @@ h:有効期限7日分,Hardcoded: labels,yes,no,有効期限7日分,,,,,,,Caducid
 h:有効期限8日分,Hardcoded: labels,yes,no,有効期限8日分,,,,,,,Caducidad: 8 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:有効期限9日分,Hardcoded: labels,yes,no,有効期限9日分,,,,,,,Caducidad: 9 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:東,Hardcoded: labels,yes,yes,東,,,,,,,Este ,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:東南,Hardcoded: labels,yes,yes,東南,,,,,,,Partida Este,,,,<empty> = show nothing
+h:東南,Hardcoded: labels,yes,yes,東南,,,,,,,Este + Sur,,,,<empty> = show nothing
 h:東南公式ルール,Hardcoded: labels,yes,no,東南公式ルール,,,,,,,Reglas oficiales (Este-Sur),,,,<empty> = show nothing
 h:東南戦,Hardcoded: labels,yes,yes,東南戦,,,,,,,Este + Sur,,,,<empty> = show nothing
 h:東天紅,Hardcoded: labels,yes,yes,東天紅,,,,,,,Tōtenkō,,,,<empty> = show nothing
 h:東天紅 三麻β,Hardcoded: labels,yes,no,東天紅 三麻β,,,,,,,Tōtenkō 3P (Beta),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
 h:東天紅),Hardcoded: labels,yes,no,東天紅),,,,,,,Tōtenkō),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
-h:東西場,Hardcoded: labels,yes,no,東西場,,,,,,,Llegar a Oeste,,,,<empty> = show nothing
+h:東西場,Hardcoded: labels,yes,no,東西場,,,,,,,Ronda Oeste,,,,<empty> = show nothing
 h:東風,Hardcoded: labels,yes,yes,東風,,,,,,,Solo Este,,,,<empty> = show nothing
 h:東風公式ルール,Hardcoded: labels,yes,no,東風公式ルール,,,,,,,Reglas oficiales (Este),,,,<empty> = show nothing
 h:東風戦,Hardcoded: labels,yes,yes,東風戦,,,,,,,Solo Este,,,,<empty> = show nothing
@@ -789,8 +789,8 @@ h:点∀,Hardcoded: labels,yes,yes,点∀,,,,,,,Puntos para todos,,,,<empty> = s
 h:点数,Hardcoded: labels,yes,no,点数,,,,,,,Puntos,,,,source: </span><br><table class=trtab width=100%><tr><td class=bth width=1>点数</td><td wi; <empty> = show nothing
 h:無料,Hardcoded: labels,yes,yes,無料,,,,,,,Gratis,,,,<empty> = show nothing
 h:祝,Hardcoded: labels,yes,yes,祝,,,,,,,Fichas,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:祝儀,Hardcoded: labels,yes,no,祝儀,,,,,,,Fichas de pago,,,,same Japanese as table key 283[5]; <empty> = show nothing
-h:祝儀),Hardcoded: labels,yes,no,祝儀),,,,,,,Fichas de pago),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
+h:祝儀,Hardcoded: labels,yes,no,祝儀,,,,,,,Shugi,,,,same Japanese as table key 283[5]; <empty> = show nothing
+h:祝儀),Hardcoded: labels,yes,no,祝儀),,,,,,,Shugi),,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:祝０,Hardcoded: labels,yes,yes,祝０,,,,,,,0 por bonus,,,,<empty> = show nothing
 h:祝２,Hardcoded: labels,yes,yes,祝２,,,,,,,2 por bonus,,,,<empty> = show nothing
 h:祝５,Hardcoded: labels,yes,yes,祝５,,,,,,,5 por bonus,,,,<empty> = show nothing

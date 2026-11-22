@@ -208,6 +208,9 @@ Four mechanisms:
      number just before the piece: 本場 = `Honba {n}` turns 東1局0本場 into
      "Este 1 Honba 0" (with 局 = `<empty>`). Where no number precedes it, `{n}`
      is dropped.
+   - **Spacing between composed pieces.** Two translated pieces that would touch
+     get a space ("Solo Este" + "(4 manos…)" → "Solo Este (4 manos…)"), except
+     before an ordinal sign: 位 = `º` turns 1位 into "1º".
 
    - **Desktop 4K client (`/4/`).** It loads the same tables as `/3/`. There the
      extension drops «…» marks (wanted around section names on `/3/`), and the
@@ -264,13 +267,19 @@ Four mechanisms:
    game unchanged). Translated text is longer than the Japanese it replaces, so
    `content/hardcoded.js` adds a small stylesheet and rearranges a few elements:
    - header: labels (Conectados:, Caduca:, 4J:) smaller, numbers at the game's
-     size; each rating row as `Dan II · 535/800pt · R 1376`, the rating in light
-     blue (#9AA8D9);
+     size; each rating row as `Dan II · 535/800pt · R 1376`, left-aligned so the
+     4J and 3J rows line up, the rating in light blue (#9AA8D9);
+   - rules shown while a join button is hovered: dan bonus and game length on
+     the first line, then scoring (uma, honba, kan dora), then the yes/no rules,
+     smaller, with a space between label and value; they take the header's
+     place without changing its height, so the rooms don't move;
    - rule selectors: the rule name small, the queue count in amber (#FC6), the
      playing count unchanged; each Entrar button aligned with its selector;
+     the game-mode list they open at half size, counts in a right-hand column;
    - Mensuales/Totales tables: labels at 85%, on one line;
-   - Registros/Observar lists: the first line of each row (section, date or
-     time, rule) smaller and grey; watch-list players as `name · rank · R rating`;
+   - Registros/Observar lists: the section name no longer repeated on each row;
+     the date or time, then the rule, smaller and grey; watch-list players as
+     `name · rank · R rating` on one line (long names cut with "…");
      the log-pane link, the AI selector and the watch filters smaller.
 
 Popup modes (open Tenhou tabs reload automatically):
