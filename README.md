@@ -269,9 +269,11 @@ Four mechanisms:
    `fonts/OFL.txt` ships inside the extension. The CJK fonts reserve only the name
    "Source", which the cut-down fonts don't use.
 
-4. **`/3/` lobby layout** (translated languages only; Japanese players see the
+4. **Lobby layout** (translated languages only; Japanese players see the
    game unchanged). Translated text is longer than the Japanese it replaces, so
-   `content/hardcoded.js` adds a small stylesheet and rearranges a few elements:
+   `content/hardcoded.js` adds a small stylesheet and rearranges a few elements.
+   On `/3/` all of the below; on `/4/` the header, which shares its rows with
+   `/3/` (`GRID_CSS`):
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the

@@ -261,45 +261,45 @@
     }
   }
   // ---- /3/ lobby header (translated languages only; Japanese stays as it is)
-  // The ratings table (.c10) has one row per mode with 8 cells:
+  // The ratings table (td.c10 on /3/, tagged .tbh-rt by markHeader) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
   // Rating first, then the dan and the points that decide it:
   //   4J: | R 1376 | · | Dan 2º | · | 535/800pt
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
-  const T3 = /^\/3\//.test(location.pathname);
-  const HEADER_CSS = `
+  // Shared by /3/ and /4/ (same rows, nested a little differently): markHeader tags
+  // the outer table .tbh-grid and the ratings cell .tbh-rt.
+  const GRID_CSS = `
     /* The whole header as one grid of two lines, padded from the sides:
          Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2º · 535/800pt
          TB1Debug                     Caduca: 2026.11.23      3J: R 1500 · Sin Rango · 0/20pt
        Each line shares a baseline. "Caduca: date" ends where Terminando's count ends.
        Counts and Caduca small, so the username stands out. The game's nested tables
        (left block, ratings) are unwrapped with display: contents. */
-    #a31 > table { display: grid !important; grid-template-columns: repeat(6, auto) 1fr repeat(6, auto);
+    .tbh-grid { display: grid; grid-template-columns: repeat(6, auto) 1fr repeat(6, auto);
       align-items: baseline; justify-items: start; row-gap: 0.15em; padding: 0 1em; box-sizing: border-box; width: 100%; }
-    #a31 > table :is(tbody, tr, table), #a31 > table td:not(.c10 td) { display: contents; }
-    #a31 td:has(> #lnn0), #expdisp { font-size: 70%; } /* inherited through display: contents */
-    #a31 td:has(> #lnn0) > * { grid-row: 1; }
-    #a31 td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
-    #a31 td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
-    #a31 td:has(> #lnn0) > #lnn3 { padding-right: 0; }
-    #iddisp { grid-row: 2; grid-column: 1 / 8; } /* spans into the free column, so a long name doesn't widen the counts */
-    #expdisp { grid-row: 2; grid-column: 3 / 7; justify-self: end; }
-    .c10 tr:nth-child(1) > td { grid-row: 1; }
-    .c10 tr:nth-child(2) > td { grid-row: 2; }
-    .c10 tr > td:nth-child(1) { grid-column: 8; } .c10 tr > td:nth-child(2) { grid-column: 9; }
-    .c10 tr > td:nth-child(3) { grid-column: 10; } .c10 tr > td:nth-child(4) { grid-column: 11; }
-    .c10 tr > td:nth-child(5) { grid-column: 12; } .c10 tr > td:nth-child(6) { grid-column: 13; }
-    .c10 .tbh-lab { font-weight: bold; }
-    .c10 tr[data-tbh] > td { vertical-align: baseline; }
-    .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
-    .c10 .tbh-lab { padding-right: 0.3em; }
-    /* the game right-aligns the whole table: a shorter dan ("Dan II" over "Sin Rango")
-       or score ("0/20pt" under "535/800pt") left a gap after "4J:" or the dot */
-    .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
-    .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
-    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; }
+    .tbh-grid :is(tbody, tr, table), .tbh-grid td:not(.tbh-rt td) { display: contents; }
+    .tbh-grid td:has(> #lnn0), #expdisp { font-size: 70%; } /* inherited through display: contents */
+    .tbh-grid td:has(> #lnn0) > * { grid-row: 1; }
+    .tbh-grid td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
+    .tbh-grid td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
+    .tbh-grid td:has(> #lnn0) > #lnn3 { padding-right: 0; }
+    .tbh-grid #iddisp { grid-row: 2; grid-column: 1 / 8; } /* spans into the free column, so a long name doesn't widen the counts */
+    .tbh-grid #expdisp { grid-row: 2; grid-column: 3 / 7; justify-self: end; }
+    .tbh-rt tr:nth-child(1) > td { grid-row: 1; }
+    .tbh-rt tr:nth-child(2) > td { grid-row: 2; }
+    .tbh-rt tr > td:nth-child(1) { grid-column: 8; } .tbh-rt tr > td:nth-child(2) { grid-column: 9; }
+    .tbh-rt tr > td:nth-child(3) { grid-column: 10; } .tbh-rt tr > td:nth-child(4) { grid-column: 11; }
+    .tbh-rt tr > td:nth-child(5) { grid-column: 12; } .tbh-rt tr > td:nth-child(6) { grid-column: 13; }
+    .tbh-rt .tbh-lab { font-weight: bold; padding-right: 0.3em; }
+    .tbh-rt .tbh-lab, .tbh-rt .tbh-r, .tbh-rt .tbh-dan, .tbh-rt .tbh-pts { font-size: 80%; text-align: left; }
+    .tbh-rt .tbh-sep { font-size: 80%; padding: 0 0.3em; }
+    .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
+    .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
+  `;
+  const T3 = /^\/3\//.test(location.pathname);
+  const HEADER_CSS = `
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
     button[name=rule] .tbr-counts { white-space: nowrap; }
@@ -340,13 +340,13 @@
     #klist table:has(td[data-tbw]) { table-layout: fixed; }
     #klist td[data-tbw] { white-space: nowrap; overflow: hidden; }
     #klist .tbw-name { display: inline-block; max-width: 55%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
-    .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
     /* rules shown over the header while a join button is hovered (see fixRuleInfo) */
     /* the rules take the header's place without changing its height, so the
        rooms below (and the button under the pointer) don't move */
     #a31 { display: grid; }
     #a31 > table, #a31 > div { grid-area: 1 / 1; align-self: center; }
-    #a31 > table[style*="none"] { visibility: hidden; } /* kept in the layout (display is forced to grid above) */
+    #a31 > table.tbh-grid { display: grid !important; } /* the game hides it with display: none while the rules show */
+    #a31 > table[style*="none"] { visibility: hidden; } /* kept in the layout instead */
     #a31 > hr { grid-area: 2 / 1; width: 100%; }
     /* contain: size keeps the three lines from growing the header when it's a few px short */
     #a31 > div { contain: size; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
@@ -357,10 +357,23 @@
     #a31 > div .nobr > .gray:first-child { margin-right: 0.3em; }
   `;
 
+  // Tag the header for GRID_CSS: the outer table (left block + ratings) .tbh-grid, the
+  // ratings cell .tbh-rt (/3/: td.c10; /4/: the td with rowspan=2, no class).
+  function markHeader(root) {
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelector) return;
+    const l = root.id === 'lnn0' ? root : root.querySelector('#lnn0');
+    const inner = l && l.closest('table');
+    const outer = inner && inner.parentElement && inner.parentElement.closest('table');
+    if (!outer || outer.classList.contains('tbh-grid')) return;
+    const rt = outer.rows[0] && [...outer.rows[0].cells].find(c => c.rowSpan === 2 || c.classList.contains('c10'));
+    if (!rt) return;
+    outer.classList.add('tbh-grid');
+    rt.classList.add('tbh-rt');
+  }
   function fixHeader(root) {
-    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
-    const tables = root.matches && root.matches('.c10 table') ? [root] : [];
-    tables.push(...root.querySelectorAll('.c10 table'));
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
+    const tables = root.matches && root.matches('.tbh-rt table') ? [root] : [];
+    tables.push(...root.querySelectorAll('.tbh-rt table'));
     for (const tb of tables) {
       for (const tr of tb.rows) {
         if (tr.dataset.tbh || tr.cells.length !== 8) continue;
@@ -521,9 +534,9 @@
   }
 
   function headerStyle() {
-    if (!T3 || lang === 'ja' || document.getElementById('tbh-style')) return;
+    if (!(T3 || T4) || lang === 'ja' || document.getElementById('tbh-style')) return;
     const st = document.createElement('style');
-    st.id = 'tbh-style'; st.textContent = HEADER_CSS;
+    st.id = 'tbh-style'; st.textContent = GRID_CSS + (T3 ? HEADER_CSS : '');
     (document.head || document.documentElement).appendChild(st);
   }
 
@@ -532,6 +545,7 @@
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
+    markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
