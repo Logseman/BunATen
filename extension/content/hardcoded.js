@@ -454,6 +454,8 @@
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
     .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
+    .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
+    .fixed-select > .A[data-tbp] .tbp-sep { padding: 0 0.35em; }
     /* win result (fixWinTotal): the hand's value, then the points smaller below */
     #total[data-tbt] { line-height: 1.15; }
     #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
@@ -997,6 +999,26 @@
     });
   }
 
+  // /3/ replay, player list (Jugador): rows "<span class=danN>Dan 4</span>R1823　Name"
+  // (the rating only from R1800) become "Dan 4 · R 1823 · Name". The game reads clicks
+  // from the row itself, so the pieces don't take pointer events.
+  function fixPlayerRows(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const rows = root.matches && root.matches('.fixed-select > .A[id^="#tw-"]') ? [root] : [...root.querySelectorAll('.fixed-select > .A[id^="#tw-"]')];
+    for (const row of rows) {
+      const dan = row.firstElementChild, t = dan && dan.nextSibling;
+      if (row.dataset.tbp || !dan || !/^dan\d+$/.test(dan.className) || !t || t.nodeType !== Node.TEXT_NODE) continue;
+      const m = /^(R\d+)?[\s\u3000]+([\s\S]*)$/.exec(t.nodeValue);
+      if (!m) continue;
+      const sep = () => { const e = document.createElement('span'); e.className = 'gray tbp-sep'; e.textContent = '·'; return e; };
+      const parts = [sep()];
+      if (m[1]) { const r = document.createElement('span'); r.className = 'tbp-r'; r.append(Object.assign(document.createElement('span'), { className: 'gray', textContent: 'R' }), ' ' + m[1].slice(1)); parts.push(r, sep()); }
+      parts.push(document.createTextNode(m[2]));
+      t.replaceWith(...parts);
+      row.dataset.tbp = '1';
+    }
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
@@ -1012,6 +1034,7 @@
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fitYaku(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixPlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
