@@ -890,7 +890,7 @@ h:R-click/←/wheel-up ... prev,Hardcoded: English labels,no,yes,R-click/←/whe
 h:Round,Hardcoded: English labels,no,yes,Round,,,,,,,Lance,,,,<empty> = show nothing
 h:SELECT GAME,Hardcoded: English labels,yes,yes,SELECT GAME,,,,,,,Seleccionar partida,,,,<empty> = show nothing
 h:SELECT PRODUCT,Hardcoded: English labels,yes,no,SELECT PRODUCT,,,,,,,Seleccionar producto,,,,<empty> = show nothing
-h:Step,Hardcoded: English labels,no,yes,Step,,,,,,,Paso,,,,<empty> = show nothing
+h:Step,Hardcoded: English labels,no,yes,Step,,,,,,,Turno,,,,<empty> = show nothing
 h:Tools,Hardcoded: English labels,yes,no,Tools,,,,,,,«Herramientas»,,,,<empty> = show nothing
 h:Voice:,Hardcoded: English labels,yes,no,Voice:,,,,,,,Voz:,,,,<empty> = show nothing
 h:showPlayerInfo,Hardcoded: English labels,no,yes,showPlayerInfo,,,,,,,Mostrar nombre/rango,,,,<empty> = show nothing
