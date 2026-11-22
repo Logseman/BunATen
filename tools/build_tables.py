@@ -258,6 +258,9 @@ LABEL_KEYS = {
     "V@mesa": "T4 settings, table: brightness of the background (V)",
     "A@mesa": "T4 settings, table: vignette, shade at the edges (A)",
     "B@mesa": "T4 settings, table: shade over the whole table (B)",
+    "R@fichas": "T4 settings, tiles: red of the tile backs (R)",
+    "G@fichas": "T4 settings, tiles: green of the tile backs (G)",
+    "B@fichas": "T4 settings, tiles: blue of the tile backs (B)",
 }
 
 HTML_TAG = re.compile(r"<[^>]*>")

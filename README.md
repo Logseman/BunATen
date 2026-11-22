@@ -216,9 +216,10 @@ Four mechanisms:
      extension drops «…» marks (wanted around section names on `/3/`), and the
      lobby tabs, which the game cuts to two characters ("Me" for "Mensuales"),
      show the whole name. So do the settings tabs; the settings popup is wider
-     (30.5em instead of 18em) to keep them on one row, and the table tab's
-     one-letter selectors (H S V A B) get a named row each from the label keys
-     `H@mesa` … (`LABEL_KEYS` in `tools/build_tables.py`).
+     (30.5em instead of 18em) to keep them on one row, and the table
+     and tiles tab's one-letter selectors (H S V A B, R G B) get a named row each
+     from the label keys `H@mesa` …, `R@fichas` … (`LABEL_KEYS` in
+     `tools/build_tables.py`); the tab pages grow to fit them.
      On `/3/`, «» stay on the pane titles but are dropped from the row prefixes
      of the log and watch lists ("Registros | 11/20 | …").
 

@@ -303,6 +303,8 @@
     /* settings popup: the tabs show their whole names (fixTabs), so it's wider (game: 18em) */
     #c66 + div { width: 30.5em !important; max-width: calc(100vw - 2em); }
     /* table tab: one labelled row per selector (labelSettings) */
+    /* the tabs' pages are 20em high in the game; the named rows need more, so they grow */
+    #c66 + div > .tabs > div[class^=tab] { height: auto !important; min-height: 20em; }
     .tbs-label { display: inline-block; width: 7em; padding-left: 0.5em; vertical-align: middle; }
     .dropdown.tbs-sel { vertical-align: middle; margin: 0.15em 0; }
     .dropdown.tbs-sel > button { min-width: 4.5em; text-align: left; }
@@ -573,12 +575,14 @@
     b.addEventListener('click', e => { e.stopPropagation(); window.open('https://tenhou.net/sc/', '_blank'); });
     buy.before(b, ' ');
   }
-  // /4/ settings, table tab: the background (H S V) and shade (A B) selectors are
+  // /4/ settings, table tab: the background (H S V) and shade (A B) selectors, and the
+  // tiles tab's tile-back colour (R G B), are
   // labelled with one letter inside the button ("H:0"). The popup is wider now, so
   // each gets a row with its name ("Tono  [0 ▾]"); the letter is hidden. Names from
   // the label keys H@mesa … (tools/build_tables.py: LABEL_KEYS).
   const SETTING_LABELS = [['c42H', 'H@mesa', 'Hue'], ['c43S', 'S@mesa', 'Saturation'], ['c44V', 'V@mesa', 'Brightness'],
-    ['c45A', 'A@mesa', 'Vignette'], ['c46B', 'B@mesa', 'Darken']];
+    ['c45A', 'A@mesa', 'Vignette'], ['c46B', 'B@mesa', 'Darken'],
+    ['c49R', 'R@fichas', 'Red'], ['c50G', 'G@fichas', 'Green'], ['c51B', 'B@fichas', 'Blue']]; // tiles tab: tile backs
   function labelSettings() {
     if (!T4 || lang === 'ja') return;
     for (const [id, key, en] of SETTING_LABELS) {
