@@ -276,6 +276,10 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    .fixed-select > .A.tbm { display: flex; align-items: baseline; gap: 1em; }
+    .fixed-select > .A.tbm > * { pointer-events: none; }
+    .fixed-select > .A.tbm > .tbm-name { flex: 1; }
+    .fixed-select > .A.tbm > .tbm-counts { white-space: nowrap; }
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
@@ -401,12 +405,35 @@
       td.dataset.tbw = '1';
     }
   }
+  // The list that opens from those buttons has one row per mode, written the
+  // same way ("<name>　  2:<div class=n2r>224</div>"). The game pads Japanese names
+  // to one width; translated names aren't, so the counts went ragged. Name on the
+  // left, counts in a column on the right. The game reads clicks from the row
+  // itself (event.target), so the new pieces don't take pointer events.
+  const RULE_ITEM = '.fixed-select > .A[id^="#rule"]';
+  function fixRuleItem(row) {
+    if (!T3 || lang === 'ja' || row.querySelector('.tbm-name')) return;
+    const first = row.firstChild, n2r = row.querySelector('.n2r');
+    if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
+    const m = RULE_TEXT.exec(first.nodeValue);
+    if (!m) return;
+    const el = (cls, text) => { const e = document.createElement('span'); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const counts = el('tbm-counts');
+    counts.append(m[2] + ':', n2r);
+    row.replaceChildren(el('tbm-name', m[1].trim()), counts);
+    row.classList.add('tbm');
+  }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!e) return;
     const host = e.closest && e.closest('button[name=rule]');
     if (host) return fixRule(host);
-    if (e.querySelectorAll) for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+    const item = e.closest && e.closest(RULE_ITEM);
+    if (item) return fixRuleItem(item);
+    if (e.querySelectorAll) {
+      for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+      for (const r of e.querySelectorAll(RULE_ITEM)) fixRuleItem(r);
+    }
   }
   // Hovering a join button swaps the header for that table's rules, one string:
   //   Dan II[1º+20 2º+10 3º+0 4º-40] <nobr>東風+4局サドンデス</nobr> <nobr>[ウマ]10-20</nobr> ...
