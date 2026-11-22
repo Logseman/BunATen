@@ -63,6 +63,7 @@
  "Tools": "«Herramientas»",
  "Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。": "Los detalles de una partida (registros, ID de jugador, etc.) no se pueden guardar si se usa el navegador interno de Twitter. Haz clic en “Abrir en navegador” para usar un navegador dedicado.",
  "Voice:": "Voz:",
+ "showPlayerInfo": "Mostrar nombre/rango",
  "※三麻上級卓": "Sala 3J - Avanzado",
  "※三麻特上卓": "Sala 3J - Experto",
  "※三麻雀荘戦": "Sala 3J - Shugi",

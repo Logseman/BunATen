@@ -724,6 +724,7 @@ h:SELECT PRODUCT,Hardcoded: English labels,SELECT PRODUCT,,,[original] SELECT PR
 h:Step,Hardcoded: English labels,Step,,,[original] Step,hardcoded,<empty> = show nothing,,
 h:Tools,Hardcoded: English labels,Tools,,,[original] Tools,hardcoded,<empty> = show nothing,,
 h:Voice:,Hardcoded: English labels,Voice:,,,[original] Voice:,hardcoded,<empty> = show nothing,,
+h:showPlayerInfo,Hardcoded: English labels,showPlayerInfo,,,[original] showPlayerInfo,hardcoded,<empty> = show nothing,,
 h:JSONに不具合があるため読み込めませんでした,Hardcoded: alert messages,JSONに不具合があるため読み込めませんでした,,,[original] JSONに不具合があるため読み込めませんでした,hardcoded,source: JSONに不具合があるため読み込めませんでした  ; <empty> = show nothing,,
 h:パスワードをもう一度確認してください,Hardcoded: alert messages,パスワードをもう一度確認してください,,,[original] パスワードをもう一度確認してください,hardcoded,<empty> = show nothing,,
 h:メールアドレスを確認してください。+記号や大文字は使用できません。,Hardcoded: alert messages,メールアドレスを確認してください。+記号や大文字は使用できません。,,,[original] メールアドレスを確認してください。+記号や大文字は使用できません。,hardcoded,<empty> = show nothing,,

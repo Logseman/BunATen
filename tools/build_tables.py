@@ -227,7 +227,7 @@ VISIBLE_ASCII = [
     "OK", "CANCEL", "CLOSE", "AGREE", "LOGIN", "LOGOUT", "NEXT", "NEW!", "Loading ...",
     "CONNECTION CLOSED", "DOWNLOAD ERROR", "SELECT GAME", "SELECT PRODUCT", "Caution",
     "Custom URL", "Analyzer URL:", "Voice:", "Email:", "Password:", "Tools", "Player",
-    "Round", "Step", "FullScreen on/off", "Analyze/AI", "OpenURL",
+    "Round", "Step", "FullScreen on/off", "Analyze/AI", "OpenURL", "showPlayerInfo",
 ]
 
 # Text the scripts build at run time rather than write as one literal: the replay

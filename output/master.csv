@@ -881,6 +881,7 @@ h:SELECT PRODUCT,Hardcoded: English labels,yes,no,SELECT PRODUCT,,,,,,,Seleccion
 h:Step,Hardcoded: English labels,no,yes,Step,,,,,,,Paso,,,,<empty> = show nothing
 h:Tools,Hardcoded: English labels,yes,no,Tools,,,,,,,«Herramientas»,,,,<empty> = show nothing
 h:Voice:,Hardcoded: English labels,yes,no,Voice:,,,,,,,Voz:,,,,<empty> = show nothing
+h:showPlayerInfo,Hardcoded: English labels,no,yes,showPlayerInfo,,,,,,,Mostrar nombre/rango,,,,<empty> = show nothing
 h:JSONに不具合があるため読み込めませんでした,Hardcoded: alert messages,yes,no,JSONに不具合があるため読み込めませんでした,,,,,,,No se pudo cargar el archivo .json porque está corrupto.,,,,source: JSONに不具合があるため読み込めませんでした  ; <empty> = show nothing
 h:パスワードをもう一度確認してください,Hardcoded: alert messages,yes,no,パスワードをもう一度確認してください,,,,,,,"Por favor, comprueba tu contraseña.",,,,<empty> = show nothing
 h:メールアドレスを確認してください。+記号や大文字は使用できません。,Hardcoded: alert messages,yes,no,メールアドレスを確認してください。+記号や大文字は使用できません。,,,,,,,"Por favor, comprueba tu correo electrónico. No se permiten el símbolo + ni las mayúsculas.",,,,<empty> = show nothing
