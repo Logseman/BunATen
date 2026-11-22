@@ -269,6 +269,7 @@
     button[name=rule] .tbr-counts { white-space: nowrap; }
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
+    #rnktab td.gray, #pftab td.gray { font-size: 70%; white-space: nowrap; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
   `;
 
