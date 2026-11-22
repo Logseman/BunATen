@@ -1054,12 +1054,41 @@
     }
   }
 
+  // /4/ replay, list of deals (Lance): each row is
+  //   [東]1局0本場 [ツモ]:name 8000          (green box)
+  //   [東]1局0本場 ロン:name 5200 [放銃]:name  (red box on 放銃, the one who dealt in)
+  // "ロン:" is plain text glued to the name, so it was only translated when the name
+  // was Latin, and 放銃 read "Ron" too. As on /3/: Ron in a red box like Tsumo's green
+  // one, then "Contra" (放銃:, no box) and the player who dealt in.
+  function fixT4Deals(root) {
+    if (!T4 || lang === 'ja' || !root.querySelectorAll) return;
+    const sel = 'button[name^="c17-"]:not([data-tbd])';
+    for (const b of root.matches && root.matches(sel) ? [root] : root.querySelectorAll(sel)) {
+      b.dataset.tbd = '1';
+      const box = (bg, text) => { const e = document.createElement('span'); e.style.background = bg; e.textContent = text; return e; };
+      for (const n of [...b.childNodes]) {
+        if (n.nodeType === Node.TEXT_NODE && /ロン:/.test(n.nodeValue)) {
+          const i = n.nodeValue.indexOf('ロン:');
+          n.before(document.createTextNode(n.nodeValue.slice(0, i)), box('#600', 'ロン'));
+          n.nodeValue = ': ' + n.nodeValue.slice(i + 3);
+        } else if (n.nodeType === Node.ELEMENT_NODE && n.textContent === 'ツモ' && n.nextSibling && n.nextSibling.nodeType === Node.TEXT_NODE) {
+          n.nextSibling.nodeValue = n.nextSibling.nodeValue.replace(/^:/, ': ');
+        } else if (n.nodeType === Node.ELEMENT_NODE && n.textContent === '放銃') {
+          const next = n.nextSibling;
+          if (next && next.nodeType === Node.TEXT_NODE) next.nodeValue = next.nodeValue.replace(/^:/, '');
+          n.replaceWith(document.createTextNode(dict.has('放銃:') ? show('放銃:') : '放銃:'));
+        }
+      }
+    }
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
+    fixT4Deals(root);
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

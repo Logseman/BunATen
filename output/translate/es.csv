@@ -745,7 +745,7 @@ h:OpenURL,Hardcoded: English labels,OpenURL,,Abrir URL,Abrir URL,translated,<emp
 h:Password:,Hardcoded: English labels,Password:,,Contraseña:,Contraseña:,translated,<empty> = show nothing,,
 h:Player,Hardcoded: English labels,Player,,Jugador,Jugador,translated,<empty> = show nothing,,
 h:R-click/←/wheel-up ... prev,Hardcoded: English labels,R-click/←/wheel-up ... prev,,<empty>,,translated,<empty> = show nothing,,
-h:Round,Hardcoded: English labels,Round,,Ronda,Ronda,translated,<empty> = show nothing,,
+h:Round,Hardcoded: English labels,Round,,Lance,Lance,translated,<empty> = show nothing,,
 h:SELECT GAME,Hardcoded: English labels,SELECT GAME,,Seleccionar partida,Seleccionar partida,translated,<empty> = show nothing,,
 h:SELECT PRODUCT,Hardcoded: English labels,SELECT PRODUCT,,Seleccionar producto,Seleccionar producto,translated,<empty> = show nothing,,
 h:Step,Hardcoded: English labels,Step,,Paso,Paso,translated,<empty> = show nothing,,
