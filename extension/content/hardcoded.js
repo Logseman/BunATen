@@ -319,6 +319,9 @@
     .fixed-select > .A.tbm > .tbm-counts { white-space: nowrap; }
     .fixed-select > .A.tbm-classic { background-color: rgba(0, 0, 0, 0.08); }
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
+    /* Mensuales/Totales: less space around the selector (game: 0.5em), so the tables
+       move up and their last line clears the separator above the pane buttons */
+    div:has(> .select-wrapper > #rule3), div:has(> .select-wrapper > #rule4) { margin: 0.3em 0 0.1em !important; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
     div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
