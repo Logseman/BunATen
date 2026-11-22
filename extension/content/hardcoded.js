@@ -179,8 +179,22 @@
         }
         // ... and the riichi-stick icon (U+E805) a little room after the honba count
         if (T3 && lang !== 'ja' && mode === 'community' && text === '\uE805' && isCentre(this)) return orig.call(this, '\u2003\uE805', ...rest);
-        let t = translate(text, false);
+        // The centre also shows the table's rule name (四般東喰赤) while hovered: it is
+        // built from pieces, so there (and only there: no player names on that canvas)
+        // text is translated piece by piece too, and drawn smaller if wider than the
+        // space between the side scores.
+        const centre = isCentre(this);
+        let t = translate(text, centre);
         if (typeof t === 'string') t = t.replace(NUM, '');
+        if (centre && t !== text && typeof t === 'string' && fontProp && /[\u3040-\u9FFF]{3}/.test(text)) {
+          const c = this.canvas, room = c.width - 3 * Math.min(0.18 * c.width, 0.18 * c.height);
+          const w1 = measure.call(this, t).width;
+          if (w1 > room && room > 0) {
+            const f = fontProp.get.call(this);
+            fontProp.set.call(this, scaleSize(f, room / w1));
+            try { return orig.call(this, t, ...rest); } finally { fontProp.set.call(this, f); }
+          }
+        }
         // A dan on a player's plate (二段 -> "Dan 2º") is wider than the two characters
         // the plate is sized for: drawn smaller to fit (measured the same way, so the
         // game's own layout agrees).
