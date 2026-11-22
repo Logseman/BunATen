@@ -263,8 +263,8 @@
   // ---- /3/ lobby header (translated languages only; Japanese stays as it is)
   // The ratings table (.c10) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
-  // Points decide the dan, so they go next to it and the rating last:
-  //   4J: | Dan II | · | 535/800pt | · | R 1376
+  // Rating first, then the dan and the points that decide it:
+  //   4J: | R 1376 | · | Dan 2º | · | 535/800pt
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
@@ -279,9 +279,9 @@
     .c10 .tbh-lab { padding-right: 0.3em; }
     /* the game right-aligns the whole table: a shorter dan ("Dan II" over "Sin Rango")
        or score ("0/20pt" under "535/800pt") left a gap after "4J:" or the dot */
-    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
+    .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { text-align: left; }
     .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
-    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
+    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; }
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
     button[name=rule] .tbr-counts { white-space: nowrap; }
@@ -356,7 +356,7 @@
         // "R" and the rating in one cell, so the outline goes round both
         const r = document.createElement('span'); r.className = 'gray'; r.textContent = rl.textContent;
         rv.prepend(r); rv.classList.add('tbh-r');
-        tr.replaceChildren(lab, dan, sep(), pts, sep(), rv);
+        tr.replaceChildren(lab, rv, sep(), dan, sep(), pts);
         tr.dataset.tbh = '1';
       }
     }

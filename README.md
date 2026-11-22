@@ -273,7 +273,7 @@ Four mechanisms:
    game unchanged). Translated text is longer than the Japanese it replaces, so
    `content/hardcoded.js` adds a small stylesheet and rearranges a few elements:
    - header: labels (Conectados:, Caduca:, 4J:) smaller, numbers at the game's
-     size; each rating row as `Dan 2º · 535/800pt · R 1376`, left-aligned so the
+     size; each rating row as `R 1376 · Dan 2º · 535/800pt`, left-aligned so the
      4J and 3J rows line up, the rating in light blue (#9AA8D9);
    - rules shown while a join button is hovered: dan bonus and game length on
      the first line, then scoring (uma, honba, kan dora), then the yes/no rules,
