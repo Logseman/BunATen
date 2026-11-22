@@ -229,13 +229,17 @@
         // A dan on a player's plate (二段 -> "Dan 2") is wider than the two characters
         // the plate is sized for: drawn smaller to fit (measured the same way, so the
         // game's own layout agrees).
+        // The rank is set in the serif font (the name and rating stay sans).
         if (t !== text && DAN_SET.has(text) && fontProp) {
           const f = fontProp.get.call(this);
-          const w0 = measure.call(this, text).width * DAN_FIT, w1 = measure.call(this, t).width;
-          if (w1 > w0) {
-            fontProp.set.call(this, scaleSize(f, w0 / w1));
-            try { return orig.call(this, t, ...rest); } finally { fontProp.set.call(this, f); }
-          }
+          const g = canvasSerif && /TB Noto/.test(f) ? f.replace(/(\d(?:\.\d+)?px\s+)/, `$1${canvasSerif}, `) : f;
+          const w0 = measure.call(this, text).width * DAN_FIT;
+          fontProp.set.call(this, g);
+          try {
+            const w1 = measure.call(this, t).width;
+            if (w1 > w0) fontProp.set.call(this, scaleSize(g, w0 / w1));
+            return orig.call(this, t, ...rest);
+          } finally { fontProp.set.call(this, f); }
         }
         return orig.call(this, t, ...rest);
       };
@@ -388,12 +392,13 @@
     .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
     .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
     /* win result (fixWinTotal): the hand's value, then the points smaller below */
-    /* Noto Serif for a few headers: the win value, the round name (/4/; /3/ draws it on its
-       canvas), the draw and end-of-game headings. At 85% like the other text set in the game's
+    /* Noto Serif for a few headers: the win value, the round name and the plates' rank (/4/;
+       /3/ draws them on its canvas), the draw and end-of-game headings. At 85% like the other text set in the game's
        calligraphy font; the !important rule in content/bridge.js is outweighed by the ids. */
     body .tbt-total .tbt-head:not(#tb-a):not(#tb-b), body .tbt-total .tbt-head:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
-    body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) * {
+    body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
+    body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b) {
       font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
     /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
     body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }

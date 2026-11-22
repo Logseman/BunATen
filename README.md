@@ -246,7 +246,8 @@ Four mechanisms:
    Greek consistently. Chinese and Korean add
    Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. A few
    headers use Noto Serif instead (the win value, the round name in the table
-   centre, the draw and end-of-game headings, the Ron and Tsumo calls; about
+   centre, the rank on the players' plates, the draw and end-of-game headings,
+   the Ron and Tsumo calls; about
    145 KB). The touch is
    deliberately light:
    - **Japanese players see no change at all**, nor do languages without community
