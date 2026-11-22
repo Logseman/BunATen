@@ -280,7 +280,8 @@ Four mechanisms:
    queue counts in amber and player counts in white as on `/3/`; in Mensuales and
    Totales the game-mode selector on one line with the same colours, the list
    it opens as on `/3/` (half size, counts in a column, classic tables greyed),
-   and the Totales caption centred:
+   and the Totales caption centred; Observar (and Registros) rows as on `/3/`, the
+   row's url hidden (right-click on the row still copies it), the filters smaller:
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the

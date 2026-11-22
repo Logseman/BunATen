@@ -335,6 +335,19 @@
     .fixed-select > .s7.tbm > .tbm-counts { white-space: nowrap; }
     .fixed-select > .s7.tbm-classic { background-color: rgba(0, 0, 0, 0.08); }
     #c57 td[colspan] { text-align: center; } /* Totales: "Estadísticas para 4J Competitivo" */
+    /* Observar (and Registros) rows as on /3/: no section name or url, the time or date
+       smaller and grey, the rule smaller still; players as "name · rank · R 2131" on one line */
+    table.bt3 td[data-tbl] > .tbl-prefix, table.bt3 td[data-tbl] > .tbl-url { display: none; }
+    table.bt3 td[data-tbl] > .tbl-time { font-size: 80%; color: #888; }
+    table.bt3 td[data-tbl] > .tbl-rule { font-size: 65%; color: #666; }
+    table.bt3 td[data-tbl] > .gray { font-size: 85%; }
+    table.bt3 td[data-tbl] { padding-bottom: 0.15em; }
+    #c31 table:has(td[data-tbw]) { table-layout: fixed; }
+    #c31 td[data-tbw] > a { white-space: nowrap; overflow: hidden; }
+    #c31 .tbw-meta, #c31 .tbw-sep { font-size: 80%; }
+    #c31 .tbw-sep { padding: 0 0.3em; }
+    #c31 .tbw-name { display: inline-block; max-width: 55%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+    #c31 ~ div[style*="bottom"] { font-size: 105% !important; } /* watch filters (game: 150%) */
   `;
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
@@ -479,15 +492,43 @@
   }
   // Watch list players: "<span class=danN>Dan VII</span>R2131/name" becomes
   // "name · Dan VII · R 2131", rank and rating smaller (same order as the header).
-  function fixWatchPlayers(node) {
-    if (!T3 || lang === 'ja') return;
+  // /4/ log and watch list rows: "Observar | 00:11 | <rule> | <url>" (/3/ has no url).
+  // As on /3/: the section name goes, the time or date and the rule get spans so
+  // they can be sized; the url and its bar go too (right-click on the row copies it).
+  function fixT4ListRows(node) {
+    if (!T4 || lang === 'ja') return;
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!e || !e.querySelectorAll) return;
-    const cells = e.matches && e.matches('#klist td[width="47%"]') ? [e] : [];
-    cells.push(...e.querySelectorAll('#klist td[width="47%"]'));
+    const sel = 'table.bt3 td.nobr[colspan="2"]';
+    const own = e.closest && e.closest(sel);
+    for (const td of own ? [own] : e.querySelectorAll(sel)) {
+      if (td.dataset.tbl) continue;
+      const kids = [...td.childNodes];
+      const grays = kids.filter(k => k.nodeType === Node.ELEMENT_NODE && k.classList.contains('gray') && !k.classList.contains('elip'));
+      if (grays.length < 2) continue;
+      const mk = (cls, nodes) => { const sp = document.createElement('span'); sp.className = cls; sp.append(...nodes); return sp; };
+      grays[0].classList.add('tbl-prefix');
+      const i0 = kids.indexOf(grays[0]), i1 = kids.indexOf(grays[1]), i2 = grays[2] ? kids.indexOf(grays[2]) : kids.length;
+      const time = mk('tbl-time', kids.slice(i0 + 1, i1));
+      const rule = mk('tbl-rule', kids.slice(i1 + 1, i2));
+      grays[1].after(rule);
+      grays[1].before(time);
+      if (grays[2]) { grays[2].classList.add('tbl-url'); for (const k of kids.slice(i2 + 1)) if (k.nodeType === Node.ELEMENT_NODE) k.classList.add('tbl-url'); }
+      td.dataset.tbl = '1';
+    }
+  }
+  // /3/: #klist; /4/: #c31, where each cell holds a link (<a class="w100 s9 s7">) around it.
+  const WATCH_CELL = '#klist td[width="47%"], #c31 td[width="47%"]';
+  function fixWatchPlayers(node) {
+    if (!(T3 || T4) || lang === 'ja') return;
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e || !e.querySelectorAll) return;
+    const cell = e.closest && e.closest(WATCH_CELL);
+    const cells = cell ? [cell] : [...e.querySelectorAll(WATCH_CELL)];
     for (const td of cells) {
       if (td.dataset.tbw) continue;
-      const kids = [...td.childNodes];
+      const box = td.querySelector(':scope > a') || td;
+      const kids = [...box.childNodes];
       const grays = kids.filter(k => k.nodeType === Node.ELEMENT_NODE && k.classList.contains('gray'));
       const r = grays.find(g => g.textContent === 'R'), slash = grays.find(g => g.textContent === '/');
       if (!r || !slash) continue;
@@ -499,7 +540,7 @@
       const out = [mk('tbw-name', name)];
       if (rank) { rank.classList.add('tbw-meta'); out.push(sep(), rank); }
       out.push(sep(), mk('tbw-meta', [r, ' ', ...rating]));
-      td.replaceChildren(...out);
+      box.replaceChildren(...out);
       td.dataset.tbw = '1';
     }
   }
@@ -674,7 +715,7 @@
   }
 
   function fixTree(root) {
-    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
+    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
@@ -686,6 +727,7 @@
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
     headerStyle();
