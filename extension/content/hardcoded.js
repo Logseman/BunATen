@@ -454,7 +454,12 @@
   // itself (event.target), so the new pieces don't take pointer events.
   const RULE_ITEM = '.fixed-select > .A[id^="#rule"]';
   function fixRuleItem(row) {
-    if (!T3 || lang === 'ja' || row.querySelector('.tbm-name')) return;
+    if (!T3 || lang === 'ja') return;
+    // classic tables (no open tanyao 4, no red fives 2), listed by the 喰断ナシ switch:
+    // greyed, so it's clear the switch is on and they stand apart from the usual ones.
+    // Also the rows the player can't enter, which the game lists without counts.
+    if ((Number(row.id.split('-')[1]) & 6) === 6) row.classList.add('tbm-classic');
+    if (row.querySelector('.tbm-name')) return;
     const first = row.firstChild, n2r = row.querySelector('.n2r');
     if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
     const m = RULE_TEXT.exec(first.nodeValue);
@@ -464,10 +469,6 @@
     counts.append(m[2] + ':', n2r);
     row.replaceChildren(el('tbm-name', m[1].trim()), counts);
     row.classList.add('tbm');
-    // classic tables (no open tanyao 4, no red fives 2), listed by the 喰断ナシ switch:
-    // greyed, so it's clear the switch is on and they stand apart from the usual ones
-    const fa = Number(row.id.split('-')[1]);
-    if ((fa & 6) === 6) row.classList.add('tbm-classic');
   }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
