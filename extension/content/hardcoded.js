@@ -348,6 +348,14 @@
     #c31 .tbw-sep { padding: 0 0.3em; }
     #c31 .tbw-name { display: inline-block; max-width: 55%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
     #c31 ~ div[style*="bottom"] { font-size: 105% !important; } /* watch filters (game: 150%) */
+    /* Registros as on /3/: the "all devices" link smaller, the AI selector as tall as it
+       (its text still larger), the help text centred */
+    div > a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
+    #c28 { height: 1.6em !important; min-height: 0 !important; box-sizing: border-box; padding-right: 1.5em !important; } /* .btn sets a min-height */
+    div:has(> div > a.bt3[href$="mjlog.html"]) > div.gray { text-align: center; }
+    /* Herramientas as on /3/: buttons centred and larger */
+    .tab7 { text-align: center; }
+    .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
@@ -546,6 +554,17 @@
     const rebuild = () => { const g = document.getElementById('wg00'); if (g) g.dispatchEvent(new Event('click')); };
     r3.addEventListener('click', () => setTimeout(rebuild, 0));
     loadNoGamesText();
+  }
+  // /4/ Herramientas: /3/ has a Rankings button (ランキング, opens tenhou.net/sc/) on the
+  // second line, before the subscription one; /4/ doesn't. Same button, same place.
+  function addRankingButton() {
+    if (!T4 || lang === 'ja' || document.querySelector('button[name=tbRank]')) return;
+    const buy = document.querySelector('.tab7 > button[name=c27]');
+    if (!buy) return;
+    const b = document.createElement('button');
+    b.className = 'btn s7'; b.name = 'tbRank'; b.textContent = 'ランキング';
+    b.addEventListener('click', e => { e.stopPropagation(); window.open('https://tenhou.net/sc/', '_blank'); });
+    buy.before(b, ' ');
   }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
@@ -791,6 +810,7 @@
       fixRuleInfos(records);
       if (T4 && lang !== 'ja') {
         addProFilter();
+        addRankingButton();
         if (records.some(r => r.target.id === 'c31' || (r.target.closest && r.target.closest('#c31')))) applyProFilter();
       }
     }).observe(document, { subtree: true, childList: true, characterData: true });

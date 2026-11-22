@@ -284,7 +284,9 @@ Four mechanisms:
    row's url hidden (right-click on the row still copies it), the filters smaller,
    and the first filter cycling － 4J 3J Ⓟ as on `/3/` (Ⓟ: games with a player whose
    name starts with a circled letter, Tenhou's professionals; `/4/` has no such
-   option, so the extension adds it and hides the other rows):
+   option, so the extension adds it and hides the other rows); Registros as on
+   `/3/` (smaller link and AI selector, help text centred); Herramientas as on
+   `/3/` (buttons centred and larger, and the Rankings button `/4/` lacks):
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the
