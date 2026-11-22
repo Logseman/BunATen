@@ -63,8 +63,8 @@
 161,In-game buttons and toggles,ツモ切り,DropAll,AutoDescarte,AutoDescarte,translated,,,
 162,In-game buttons and toggles,暗転,Gray,Tsumogiri,Tsumogiri,translated,,,
 163,In-game buttons and toggles,待ち,Wait,Salidas,Salidas,translated,,,
-164,In-game buttons and toggles,手牌,Hand,VerMano,VerMano,translated,,,
-165,In-game buttons and toggles,牌山,Wall,VerMuro,VerMuro,translated,,,
+164,In-game buttons and toggles,手牌,Hand,Ver manos,Ver manos,translated,,,
+165,In-game buttons and toggles,牌山,Wall,Ver muro,Ver muro,translated,,,
 166,In-game buttons and toggles,匿名表示,Anonymous,Anonimizar,Anonimizar,translated,,,
 167,In-game buttons and toggles,視,Player,Jugador,Jugador,translated,,,
 168,In-game buttons and toggles,局,Round,Lance,Lance,translated,,,
@@ -94,13 +94,7 @@ Puedes buscar y bajar registros de partidas aquí: <a href=""https://tenhou.net/
 202,Game logs (牌譜),すべての端末の牌譜一覧を表示,Show all game logs for all devices,Ver registros en todos los dispositivos,Ver registros en todos los dispositivos,translated,,,
 203,Game logs (牌譜),※有料会員の状態で打った牌譜のみ検索できます<br>※１０日前までの牌譜が検索可能です,*You can only search for matches played with a Premium Subscription<br>*You can search games played in the last 10 days,Solo disponible para cuentas Premium. Puedes buscar registros de hasta hace 10 días.,Solo disponible para cuentas Premium. Puedes buscar registros de hasta hace 10 días.,translated,contains HTML: <br>,,
 204,Game logs (牌譜),この端末に記録されている牌譜を表示,Show games logged in this device,Ver registros de este dispositivo,Ver registros de este dispositivo,translated,,,
-205,Game logs (牌譜),- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,"Clic izquierdo - Siguiente <br>
-Clic derecho - Anterior <br>
-Mantener pulsado - Auto-avance <br>
-Clic en panel central - Diferencia de puntos","Clic izquierdo - Siguiente <br>
-Clic derecho - Anterior <br>
-Mantener pulsado - Auto-avance <br>
-Clic en panel central - Diferencia de puntos",translated,contains HTML: <br>,,
+205,Game logs (牌譜),- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,Clic izquierdo - Siguiente<br>Clic derecho - Anterior<br>Mantener pulsado - Auto-avance<br>Clic en panel central - Diferencia de puntos<br>También puedes usar la rueda del ratón.,Clic izquierdo - Siguiente<br>Clic derecho - Anterior<br>Mantener pulsado - Auto-avance<br>Clic en panel central - Diferencia de puntos<br>También puedes usar la rueda del ratón.,translated,contains HTML: <br>,,
 210,Spectating (観戦),観戦,WATCH,«Observar»,«Observar»,translated,,,
 211,Spectating (観戦),観戦可能な対戦はありません,There are no games to spectate.,No hay partidas para observar,No hay partidas para observar,translated,,,
 212,Spectating (観戦),●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br>●観戦は５分遅れ<br>,*You can long tap or right-click to copy the URL and open in a new tab<br>*Spectated games are delayed 5 minutes<br>,"Puedes copiar la URL haciendo clic derecho y pegarla en otro navegador.<br>
@@ -541,7 +535,7 @@ h:カンマ区切,Hardcoded: labels,カンマ区切,,Separación por comas,Separ
 h:サンマ,Hardcoded: labels,サンマ,,Mahjong de 3 jugadores,Mahjong de 3 jugadores,translated,<empty> = show nothing,,
 h:スキンβ,Hardcoded: labels,スキンβ,,Tema visual (beta),Tema visual (beta),translated,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing,,
 h:ツモ,Hardcoded: labels,ツモ,,Tsumo,Tsumo,translated,same Japanese as table key 151 (es table: Tsumo); <empty> = show nothing,,
-h:ツモ:,Hardcoded: labels,ツモ:,,Tsumo:,Tsumo:,translated,<empty> = show nothing,,
+h:ツモ:,Hardcoded: labels,ツモ:,,Tsumo: ,Tsumo: ,translated,<empty> = show nothing,,
 h:トレーニング終了,Hardcoded: labels,トレーニング終了,,Terminar práctica,Terminar práctica,translated,source: <div class=A id='#trmenu-0'>他の問題に移動</div><div class=A id='#trmenu-1'>トレーニング終了</d; <empty> = show nothing,,
 h:ナシ,Hardcoded: labels,ナシ,,Desactivado,Desactivado,translated,<empty> = show nothing,,
 h:プロ情報,Hardcoded: labels,プロ情報,,Información de profesional,Información de profesional,translated,source: <div data-pane=d1 style='display:none;height:13rem;'><span style='display:none;'; <empty> = show nothing,,
@@ -549,7 +543,7 @@ h:ランキング,Hardcoded: labels,ランキング,,Rankings,Rankings,translate
 h:レベル:,Hardcoded: labels,レベル:,,Nivel:,Nivel:,translated,source: <span style='color:#000;background-color:#666;'>レベル:; <empty> = show nothing,,
 h:ログイン画面の「新規ID」からIDを取得してください,Hardcoded: labels,ログイン画面の「新規ID」からIDを取得してください,,"Por favor, crea una nueva ID en la pantalla de inicio.","Por favor, crea una nueva ID en la pantalla de inicio.",translated,<empty> = show nothing,,
 h:ロン,Hardcoded: labels,ロン,,Ron,Ron,translated,same Japanese as table key 152 (es table: Ron); <empty> = show nothing,,
-h:ロン:,Hardcoded: labels,ロン:,,Ron:,Ron:,translated,<empty> = show nothing,,
+h:ロン:,Hardcoded: labels,ロン:,,Ron: ,Ron: ,translated,<empty> = show nothing,,
 h:ーーーー,Hardcoded: labels,ーーーー,,,[original] ーーーー,hardcoded,source: ーーーー+|; <empty> = show nothing,,
 h:三,Hardcoded: labels,三,,3J,3J,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:三喰赤,Hardcoded: labels,三喰赤,,"3J, Kuitan, Aka","3J, Kuitan, Aka",translated,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing,,
@@ -624,11 +618,11 @@ h:左下のメニューからトレーニングを終了して,Hardcoded: labels
 h:待機中,Hardcoded: labels,待機中,,Esperando…,Esperando…,translated,<empty> = show nothing,,
 h:後,Hardcoded: labels,後,,Posterior,Posterior,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:戦,Hardcoded: labels,戦,,Partidas,Partidas,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
-h:手牌,Hardcoded: labels,手牌,,Mano,Mano,translated,same Japanese as table key 164 (es table: VerMano); source: <tr><td class=bth width=1>手牌</td><td width=100%><input name=hai; <empty> = show nothing,,
+h:手牌,Hardcoded: labels,手牌,,Mano,Mano,translated,same Japanese as table key 164 (es table: Ver manos); source: <tr><td class=bth width=1>手牌</td><td width=100%><input name=hai; <empty> = show nothing,,
 h:打ち切り,Hardcoded: labels,打ち切り,,Terminado,Terminado,translated,<empty> = show nothing,,
 h:拡張,Hardcoded: labels,拡張,,Expandir,Expandir,translated,<empty> = show nothing,,
 h:放銃,Hardcoded: labels,放銃,,Ron,Ron,translated,<empty> = show nothing,,
-h:放銃:,Hardcoded: labels,放銃:,,Ron:,Ron:,translated,<empty> = show nothing,,
+h:放銃:,Hardcoded: labels,放銃:,,Contra ,Contra ,translated,<empty> = show nothing,,
 h:新人@plate,Hardcoded: labels,新人@plate,,Sin R.,Sin R.,translated,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing",,
 h:日分,Hardcoded: labels,日分,,Días,Días,translated,<empty> = show nothing,,
 h:明槓ドラ,Hardcoded: labels,明槓ドラ,,Dora tras kan,Dora tras kan,translated,<empty> = show nothing,,

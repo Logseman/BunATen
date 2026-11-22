@@ -329,7 +329,9 @@ Four mechanisms:
        blue, Yakuman in amber, and in green for an All Green), the points on a
        smaller line below ("4000 puntos por rival"); yaku names on one line with
        their values aligned, both columns scaled down together when needed,
-       yakuman names in amber.
+       yakuman names in amber;
+     - replay and watch menus: the lists of deals, turns and players smaller; the
+       player list as `Dan 4 · R 1823 · Name` (the game's bold for the top dans kept).
 
 Popup modes (open Tenhou tabs reload automatically):
 

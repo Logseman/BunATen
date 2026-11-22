@@ -63,8 +63,8 @@
 161,In-game buttons and toggles,yes,yes,ツモ切り,DropAll,自动摸切,츠모기리,Цумо гири,Jeter,Scarta tutto,AutoDescarte,Bốc đánh,Descartar,Abwurf,
 162,In-game buttons and toggles,yes,yes,暗転,Gray,手摸切,암전,Серый,Gris,Grigio,Tsumogiri,Bốc đánh,Descartes,Grau,
 163,In-game buttons and toggles,yes,yes,待ち,Wait,铳牌提示,대기,Ждать,Attente,Aspetta,Salidas,Chờ,Espera,Wait,
-164,In-game buttons and toggles,yes,yes,手牌,Hand,手牌,손패,Рука,Main,Mano,VerMano,Bài,Mãos,Hand,
-165,In-game buttons and toggles,yes,no,牌山,Wall,牌山,패산,Стена,Mur,Muro,VerMuro,Tường,Muro,Mauer,
+164,In-game buttons and toggles,yes,yes,手牌,Hand,手牌,손패,Рука,Main,Mano,Ver manos,Bài,Mãos,Hand,
+165,In-game buttons and toggles,yes,no,牌山,Wall,牌山,패산,Стена,Mur,Muro,Ver muro,Tường,Muro,Mauer,
 166,In-game buttons and toggles,yes,yes,匿名表示,Anonymous,匿名表示,익명표시,Аноним,Anonyme,Anonimo,Anonimizar,Ẩn tên,Anônimo,Anonym,
 167,In-game buttons and toggles,yes,no,視,Player,视角,시점,Игрок,Joueur,Giocatore,Jugador,Người chơi,Jogador,Spieler,
 168,In-game buttons and toggles,yes,no,局,Round,局,국,сдача,Main,Round,Lance,Vòng,Rodada,Runde,
@@ -93,10 +93,7 @@ Puedes buscar y bajar registros de partidas aquí: <a href=""https://tenhou.net/
 202,Game logs (牌譜),yes,yes,すべての端末の牌譜一覧を表示,Show all game logs for all devices,显示该账号的所有牌谱,전체 기기에서 플레이한 모든 패보 목록을 표시,Показать все игровые логи на всех устройствах,Montrer toutes les actions de la partie pour tous les appareils,Mostra log per tutti i dispositivi,Ver registros en todos los dispositivos,Tổng hợp replay từ tất cả các thiết bị,Exibir replays de todos os dispositivos,Alle Verläufe auf allen Geräten anzeigen,
 203,Game logs (牌譜),yes,yes,※有料会員の状態で打った牌譜のみ検索できます<br>※１０日前までの牌譜が検索可能です,*You can only search for matches played with a Premium Subscription<br>*You can search games played in the last 10 days,※只可搜索有料会员状态下的牌谱<br>※只能搜索10天以内的牌谱,* 유료회원 상태에서 플레이하신 패보만 검색할 수 있습니다.<br>* 최대 10일 전까지의 패보만 검색이 가능합니다.,"*Вы можете искать логи матчей, проведенных с Премиум аккаунта. <br>*Логи доступны только для матчей за последние 10 дней",*Vous ne pouvez rechercher que les parties jouées avec un abonnement Premium<br>*Vous pouvez rechercher les parties jouées au cours des 10 derniers jours,*Puoi cercare solo le partite giocate con abbonamento Premium<br>*Puoi cercare le partite degli ultimi 10 giorni,Solo disponible para cuentas Premium. Puedes buscar registros de hasta hace 10 días.,*Chỉ những trận chơi khi có Premium mới được tổng hợp.<br>*Chỉ những trận chơi trong vòng 10 ngày mới được tổng hợp.,*Você pode exibir somente partidas jogadas por assinantes<br>*É possível exibir as partidas jogadas nos últimos 10 dias,*Nur Matches von Premium-Mitgliedern suchbar<br>*Matches der letzten 10 Tage,contains HTML: <br>
 204,Game logs (牌譜),yes,yes,この端末に記録されている牌譜を表示,Show games logged in this device,显示此设备上的所有牌谱,현재 기기에 기록되어 있는 패보 목록만 표시,Показать игровые логи на этом устройстве,Montrer toutes les actions de la partie enregistrées sur cet appareil,Mostra log in questo dispositivo,Ver registros de este dispositivo,Chỉ hiện các trận chơi bằng thiết bị này,Exibir replays deste dispositivo,Verläufe auf diesem Gerät anzeigen ,
-205,Game logs (牌譜),yes,no,- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,- 右/左击 … 前进/后退<br>- 长按 … 自动播放<br>- 中央计分板 … 显示点差<br>,- &laquo; / &raquo; : 이전 / 다음<br>- 길게누르기 : 자동반복<br>- 중앙패널 : 점수차표시<br>,- Левый/правый клик… Дальше/Назад<br>-Длительное нажатие … Автоповтор<br>- Центральная панель … Показать разницу в очках<br>,- Clic Gauche/Droit… Suivant/Retour<br>- Appui long … Répétition auto<br>- Panneau central… Montrer la différence de points<br>,- Click S/D… Prossimo/Indietro<br>- Tieni premuto … Auto Ripetizione<br>- Pannello centrale … Mostra differenza punteggio<br>,"Clic izquierdo - Siguiente <br>
-Clic derecho - Anterior <br>
-Mantener pulsado - Auto-avance <br>
-Clic en panel central - Diferencia de puntos",- Chuột trái/phải … Tiến/Lùi<br>- Nhấn giữ … Tự động chạy<br>- Di vào giữa màn hình … Khoảng cách điểm<br>,- Clique D/E â€¦ Avançar/Voltar<br>- Manter pressionado â€¦ Avanço rápido<br>- Painel central â€¦ Diferença de pontos<br>,- L/R Klick … Vor/Zurück<br>- Lange drücken … AutoWdh.<br>- Zentralpanel … Punktediff. anzeigen<br>,contains HTML: <br>
+205,Game logs (牌譜),yes,no,- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,- 右/左击 … 前进/后退<br>- 长按 … 自动播放<br>- 中央计分板 … 显示点差<br>,- &laquo; / &raquo; : 이전 / 다음<br>- 길게누르기 : 자동반복<br>- 중앙패널 : 점수차표시<br>,- Левый/правый клик… Дальше/Назад<br>-Длительное нажатие … Автоповтор<br>- Центральная панель … Показать разницу в очках<br>,- Clic Gauche/Droit… Suivant/Retour<br>- Appui long … Répétition auto<br>- Panneau central… Montrer la différence de points<br>,- Click S/D… Prossimo/Indietro<br>- Tieni premuto … Auto Ripetizione<br>- Pannello centrale … Mostra differenza punteggio<br>,Clic izquierdo - Siguiente<br>Clic derecho - Anterior<br>Mantener pulsado - Auto-avance<br>Clic en panel central - Diferencia de puntos<br>También puedes usar la rueda del ratón.,- Chuột trái/phải … Tiến/Lùi<br>- Nhấn giữ … Tự động chạy<br>- Di vào giữa màn hình … Khoảng cách điểm<br>,- Clique D/E â€¦ Avançar/Voltar<br>- Manter pressionado â€¦ Avanço rápido<br>- Painel central â€¦ Diferença de pontos<br>,- L/R Klick … Vor/Zurück<br>- Lange drücken … AutoWdh.<br>- Zentralpanel … Punktediff. anzeigen<br>,contains HTML: <br>
 210,Spectating (観戦),yes,yes,観戦,WATCH,观战,관전,ПРОСМОТР,REGARDER,Osserva,«Observar»,XEM LIVE,ASSISTIR,Zuschauen,
 211,Spectating (観戦),yes,yes,観戦可能な対戦はありません,There are no games to spectate.,没有可以观看的对局,관전 가능한 대전이 존재하지 않습니다.,Игр для просмотра нет.,Aucun jeu à regarder.,Non ci sonon partite disponibili.,No hay partidas para observar,Không có trận nào để xem.,Não há partidas disponíveis para assistir.,Keine Matches zum Zuschauen.,
 212,Spectating (観戦),yes,yes,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br>●観戦は５分遅れ<br>,*You can long tap or right-click to copy the URL and open in a new tab<br>*Spectated games are delayed 5 minutes<br>,●[长按]或[右键单击]以获得观战链接<br>●观战有五分钟延迟<br>,* 관전 항목을 마우스 우클릭하거나 터치 시 길게 누르면 관전 URL을 복사할 수 있습니다.<br>* 관전은 5분 지연으로 재생됩니다.<br>,"*Ссылку можно скопировать удерживанием левой клавиши мыши, или правым кликом, и открыть в новом окне.<br>*Отставание игры 5 минут.<br>",* Vous pouvez faire un appui long ou un clic droit pour copier l'URL et l'ouvrir dans un nouvel onglet.<br>* Les parties observées sont retardées de 5 minutes.<br>,*Puoi toccare a lungo o fare clic con il tasto destro del mouse per copiare l'URL e aprirlo in una nuova scheda<br>*In ritardo di 5 minuti <br>,"Puedes copiar la URL haciendo clic derecho y pegarla en otro navegador.<br>
@@ -684,7 +681,7 @@ h:カンマ区切,Hardcoded: labels,yes,no,カンマ区切,,,,,,,Separación por
 h:サンマ,Hardcoded: labels,yes,yes,サンマ,,,,,,,Mahjong de 3 jugadores,,,,<empty> = show nothing
 h:スキンβ,Hardcoded: labels,yes,no,スキンβ,,,,,,,Tema visual (beta),,,,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing
 h:ツモ,Hardcoded: labels,no,yes,ツモ,,,,,,,Tsumo,,,,same Japanese as table key 151; <empty> = show nothing
-h:ツモ:,Hardcoded: labels,yes,no,ツモ:,,,,,,,Tsumo:,,,,<empty> = show nothing
+h:ツモ:,Hardcoded: labels,yes,no,ツモ:,,,,,,,Tsumo: ,,,,<empty> = show nothing
 h:トレーニング終了,Hardcoded: labels,yes,no,トレーニング終了,,,,,,,Terminar práctica,,,,source: <div class=A id='#trmenu-0'>他の問題に移動</div><div class=A id='#trmenu-1'>トレーニング終了</d; <empty> = show nothing
 h:ナシ,Hardcoded: labels,yes,no,ナシ,,,,,,,Desactivado,,,,<empty> = show nothing
 h:プロ情報,Hardcoded: labels,yes,no,プロ情報,,,,,,,Información de profesional,,,,source: <div data-pane=d1 style='display:none;height:13rem;'><span style='display:none;'; <empty> = show nothing
@@ -692,7 +689,7 @@ h:ランキング,Hardcoded: labels,yes,no,ランキング,,,,,,,Rankings,,,,sou
 h:レベル:,Hardcoded: labels,yes,no,レベル:,,,,,,,Nivel:,,,,source: <span style='color:#000;background-color:#666;'>レベル:; <empty> = show nothing
 h:ログイン画面の「新規ID」からIDを取得してください,Hardcoded: labels,yes,yes,ログイン画面の「新規ID」からIDを取得してください,,,,,,,"Por favor, crea una nueva ID en la pantalla de inicio.",,,,<empty> = show nothing
 h:ロン,Hardcoded: labels,no,yes,ロン,,,,,,,Ron,,,,same Japanese as table key 152; <empty> = show nothing
-h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron:,,,,<empty> = show nothing
+h:ロン:,Hardcoded: labels,yes,no,ロン:,,,,,,,Ron: ,,,,<empty> = show nothing
 h:ーーーー,Hardcoded: labels,no,yes,ーーーー,,,,,,,,,,,source: ーーーー+|; <empty> = show nothing
 h:三,Hardcoded: labels,yes,yes,三,,,,,,,3J,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:三喰赤,Hardcoded: labels,no,yes,三喰赤,,,,,,,"3J, Kuitan, Aka",,,,source: 三喰赤+|三喰赤速+</td></tr></table>; <empty> = show nothing
@@ -771,7 +768,7 @@ h:手牌,Hardcoded: labels,yes,no,手牌,,,,,,,Mano,,,,same Japanese as table ke
 h:打ち切り,Hardcoded: labels,yes,no,打ち切り,,,,,,,Terminado,,,,<empty> = show nothing
 h:拡張,Hardcoded: labels,yes,yes,拡張,,,,,,,Expandir,,,,<empty> = show nothing
 h:放銃,Hardcoded: labels,no,yes,放銃,,,,,,,Ron,,,,<empty> = show nothing
-h:放銃:,Hardcoded: labels,yes,no,放銃:,,,,,,,Ron:,,,,<empty> = show nothing
+h:放銃:,Hardcoded: labels,yes,no,放銃:,,,,,,,Contra ,,,,<empty> = show nothing
 h:新人@plate,Hardcoded: labels,yes,yes,新人@plate,,,,,,,Sin R.,,,,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing"
 h:日分,Hardcoded: labels,yes,yes,日分,,,,,,,Días,,,,<empty> = show nothing
 h:明槓ドラ,Hardcoded: labels,yes,no,明槓ドラ,,,,,,,Dora tras kan,,,,<empty> = show nothing
