@@ -27,7 +27,7 @@
 28,Settings dialog,yes,yes,音量,Vol,音量,음량,Громк.,Volume,Vol,Volumen,Âm thanh,Vol.,Lautstärke,
 29,Settings dialog,yes,no,標準のSE,Default SE,默认SE,표준SE,Звук по умолчанию,Default SE,SFX Default,Efectos estándar,Âm thanh mặc định,Sons padrão,Standard SE,
 30,Settings dialog,yes,no,音声設定ファイルURL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,Sound setting file URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,音声设定文件URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,음성설정파일URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,"Ссылка на изображение( *.json): <a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>SAMPLE</a>","URL du fichier de réglage de la voie (*.json):<a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>EXEMPLE</a>","URL immagini (*.json): <a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>Esempio</a>","URL para archivos de sonido (*.json):<a href=""https://tenhou.net/3/se_setting_sample.html"" style=""color:#F93;"" target=_blank>SAMPLE</a>",File âm thanh(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,URL do arquivo de configuração de som (*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,Toneinstellung Datei URL(*.json):<a href='https://tenhou.net/3/se_setting_sample.html' style='color:#F93;' target=_blank>SAMPLE</a>,contains HTML: <a>
-31,Settings dialog,yes,yes,卓,Table,桌布,탁자,Стол,Table,Tavolo,Tapete,Bàn chơi,Mesa,Tisch,
+31,Settings dialog,yes,yes,卓,Table,桌布,탁자,Стол,Table,Tavolo,Mesa,Bàn chơi,Mesa,Tisch,
 32,Settings dialog,yes,yes,標準の画像,Default Image,默认桌布,표준배경이미지,Вид по умолчанию,Image par défaut,Immagine Default,Color de fondo,Nền mặc định,Imagem padrão,Standardlayout,
 33,Settings dialog,yes,yes,画像ファイルURL,Image file URL,桌布文件URL,배경이미지파일URL,Ссылка на изображение,URL de l'image,URL file immagine,URL de imagen,File hình nền,URL do arquivo de imagem,Layoutdatei URL,
 34,Settings dialog,no,no,※defaultのHSV画像は高速にダウンロードされます,*The default HSV image downloads fast.,※默认的HSV画像可以快速加载,* default HSV 이미지는 고속으로 다운로드됩니다.,*Стандартное HSV изображение загружается быстро.,*L'image HSV par défaut se télécharge rapidement.,*Il download dell'immagine di default HSV è veloce.,Con los valores por defecto la carga será más rápida.,*Trò chơi tải nhanh nhất với HSV mặc định.,*O download da imagem HSV padrão é mais rápido.,*Standard HSV Layout downloaded schnell.,
@@ -634,16 +634,24 @@ h:3:上家,Hardcoded: labels,yes,no,3:上家,,,,,,,3: Kamicha,,,,source: 0:自�
 h:7:南4局,Hardcoded: labels,yes,no,7:南4局,,,,,,,7: Sur 4,,,,source: 0:東1局 ... 7:南4局; <empty> = show nothing
 h:7日間,Hardcoded: labels,yes,no,7日間,,,,,,,7 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:7日間 - 有効期限8日分,Hardcoded: labels,yes,no,7日間 - 有効期限8日分,,,,,,,Pase de 7 días (usar antes de 8),,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
+h:A@mesa,Hardcoded: labels,no,yes,A@mesa,,,,,,,Viñeta,,,,"source: T4 settings, table: vignette, shade at the edges (A); <empty> = show nothing"
 h:Aさん,Hardcoded: labels,yes,yes,Aさん,,,,,,,Jugador A,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
+h:B@fichas,Hardcoded: labels,no,yes,B@fichas,,,,,,,Azul,,,,"source: T4 settings, tiles: blue of the tile backs (B); <empty> = show nothing"
+h:B@mesa,Hardcoded: labels,no,yes,B@mesa,,,,,,,Oscurecer,,,,"source: T4 settings, table: shade over the whole table (B); <empty> = show nothing"
 h:Bさん,Hardcoded: labels,yes,yes,Bさん,,,,,,,Jugador B,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
 h:Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Chromeなどのモダンブラウザを使用してください。,,,,,,,"Por favor, utiliza un navegador actualizado como Google Chrome.",,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
 h:Cさん,Hardcoded: labels,yes,yes,Cさん,,,,,,,Jugador C,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
 h:Desktop4K版で開く,Hardcoded: labels,yes,no,Desktop4K版で開く,,,,,,,Edición Escritorio - 4K,,,,source: ' style='border:1px solid #444;border-radius:0.2em;padding:0.5em;color:#888;'>De; <empty> = show nothing
 h:Dさん,Hardcoded: labels,yes,yes,Dさん,,,,,,,Jugador D,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
+h:G@fichas,Hardcoded: labels,no,yes,G@fichas,,,,,,,Verde,,,,"source: T4 settings, tiles: green of the tile backs (G); <empty> = show nothing"
+h:H@mesa,Hardcoded: labels,no,yes,H@mesa,,,,,,,Tono,,,,"source: T4 settings, table: hue of the background (H); <empty> = show nothing"
 h:LOGOUT@t3,Hardcoded: labels,yes,yes,LOGOUT@t3,,,,,,,Cerrar,,,,"source: /3/ lobby logout button, narrow (falls back to LOGOUT); <empty> = show nothing"
 h:Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,,,,,,,"Por favor, utiliza un navegador actualizado como Google Chrome o Microsoft Edge.",,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
 h:OK@login,Hardcoded: labels,yes,yes,OK@login,,,,,,,Empezar,,,,source: login screen start button (falls back to OK); <empty> = show nothing
+h:R@fichas,Hardcoded: labels,no,yes,R@fichas,,,,,,,Rojo,,,,"source: T4 settings, tiles: red of the tile backs (R); <empty> = show nothing"
+h:S@mesa,Hardcoded: labels,no,yes,S@mesa,,,,,,,Saturación,,,,"source: T4 settings, table: saturation of the background (S); <empty> = show nothing"
 h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,Hardcoded: labels,yes,yes,Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,,,,,,,"Los detalles de una partida (registros, ID de jugador, etc.) no se pueden guardar si se usa el navegador interno de Twitter. Haz clic en “Abrir en navegador” para usar un navegador dedicado.",,,,<empty> = show nothing
+h:V@mesa,Hardcoded: labels,no,yes,V@mesa,,,,,,,Brillo,,,,"source: T4 settings, table: brightness of the background (V); <empty> = show nothing"
 h:※三麻上級卓,Hardcoded: labels,yes,yes,※三麻上級卓,,,,,,,Sala 3J - Avanzado,,,,source: '>※三麻上級卓</div>; <empty> = show nothing
 h:※三麻特上卓,Hardcoded: labels,yes,yes,※三麻特上卓,,,,,,,Sala 3J - Experto,,,,source: '>※三麻特上卓</div>; <empty> = show nothing
 h:※三麻雀荘戦,Hardcoded: labels,yes,yes,※三麻雀荘戦,,,,,,,Sala 3J - Shugi,,,,source: '>※三麻雀荘戦</div>; <empty> = show nothing
@@ -881,6 +889,7 @@ h:SELECT PRODUCT,Hardcoded: English labels,yes,no,SELECT PRODUCT,,,,,,,Seleccion
 h:Step,Hardcoded: English labels,no,yes,Step,,,,,,,Paso,,,,<empty> = show nothing
 h:Tools,Hardcoded: English labels,yes,no,Tools,,,,,,,«Herramientas»,,,,<empty> = show nothing
 h:Voice:,Hardcoded: English labels,yes,no,Voice:,,,,,,,Voz:,,,,<empty> = show nothing
+h:showPlayerInfo,Hardcoded: English labels,no,yes,showPlayerInfo,,,,,,,Mostrar nombre/rango,,,,<empty> = show nothing
 h:JSONに不具合があるため読み込めませんでした,Hardcoded: alert messages,yes,no,JSONに不具合があるため読み込めませんでした,,,,,,,No se pudo cargar el archivo .json porque está corrupto.,,,,source: JSONに不具合があるため読み込めませんでした  ; <empty> = show nothing
 h:パスワードをもう一度確認してください,Hardcoded: alert messages,yes,no,パスワードをもう一度確認してください,,,,,,,"Por favor, comprueba tu contraseña.",,,,<empty> = show nothing
 h:メールアドレスを確認してください。+記号や大文字は使用できません。,Hardcoded: alert messages,yes,no,メールアドレスを確認してください。+記号や大文字は使用できません。,,,,,,,"Por favor, comprueba tu correo electrónico. No se permiten el símbolo + ni las mayúsculas.",,,,<empty> = show nothing
