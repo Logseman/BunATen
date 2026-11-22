@@ -462,6 +462,10 @@
     #total .tbt-pts { font-size: 55%; }
     #total .tbt-pts > .gray { margin-left: 0.25em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
+    tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; } /* fitYaku */
+    tr[id^=yaku] > td:last-child { text-align: right; padding-left: 0.4em; }
+    table:has(> tbody > tr > td > table tr[id^=yaku]) { table-layout: fixed; } /* the halves stay halves */
+    table:has(> tbody > tr > td > table tr[id^=yaku]) > tbody > tr > td { padding: 0 0.4em; overflow: hidden; }
     /* Message dialogs (text only: no list, field or table inside). Translated messages are
        longer and stretched the box across the screen at 150%: narrower and smaller.
        E.g. "Conexión cerrada" (string 365: question<hr><small>hint</small><hr>, the hint
@@ -955,6 +959,27 @@
     tot.dataset.tbt = '1';
   }
 
+  // /3/ win result, yaku list: one or two columns of rows "name | 　1 Han". A long name
+  // wrapped and its value sat between the two lines. Names stay on one line, values
+  // line up on the right of each column, rows share a baseline; when a column is then
+  // wider than its half, both columns are scaled down together.
+  function fitYaku(root) {
+    if (!T3 || lang === 'ja' || !root.querySelector) return;
+    const row = root.matches && root.matches('tr[id^=yaku]') ? root : root.querySelector('tr[id^=yaku]');
+    const outer = row && row.closest('table') && row.closest('table').parentElement.closest('table');
+    if (!outer || outer.dataset.tby) return;
+    outer.dataset.tby = '1';
+    requestAnimationFrame(() => {
+      const cols = [...outer.querySelectorAll(':scope > tbody > tr > td > table')];
+      let k = 1;
+      for (const t of cols) {
+        const cs = getComputedStyle(t.parentElement), room = t.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = t.offsetWidth;
+        if (w > room && room > 0) k = Math.min(k, room / w);
+      }
+      if (k < 1) for (const t of cols) t.style.fontSize = Math.floor(k * 100) + '%';
+    });
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
@@ -969,6 +994,7 @@
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fitYaku(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
