@@ -273,6 +273,7 @@
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
     div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
+    button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
     #hlist .tbl-rule, #klist .tbl-rule { font-size: 85%; }
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
