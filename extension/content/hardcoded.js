@@ -249,17 +249,20 @@
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
   // Points decide the dan, so they go next to it and the rating last:
   //   4J: | Dan II | · | 535 | / | 800 | pt | · | R 1376
-  // Classes let the stylesheet below size them: labels (Conectados:, Caduca:)
-  // and dan/points smaller, the rating outlined.
+  // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
+  // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
+  // game's background, #2A314B, lightened to #9AA8D9).
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
-    #a31 td:has(> #lnn0) > .gray { font-size: 70%; }
+    #a31 td:has(> #lnn0) > .gray { font-size: 70%; margin-right: 0.3em; }
     #a31 td:has(> #iddisp) { text-align: left; }
     #expdisp { font-size: 80%; }
-    #expdisp > .gray { font-size: 85%; }
-    .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
+    #expdisp > .gray { font-size: 85%; margin-right: 0.3em; }
+    .c10 tr[data-tbh] > td { vertical-align: baseline; }
+    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
+    .c10 .tbh-lab { padding-right: 0.3em; }
     .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
-    .c10 .tbh-r { border: 0.1em solid #4C8DFF; border-radius: 0.3em; padding: 0 0.3em; font-weight: bold; }
+    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
   `;
 
@@ -272,7 +275,7 @@
         if (tr.dataset.tbh || tr.cells.length !== 8) continue;
         const [lab, dan, rl, rv, pts, slash, max, pt] = [...tr.cells];
         const sep = () => { const td = document.createElement('td'); td.className = 'gray tbh-sep'; td.textContent = '·'; return td; };
-        dan.classList.add('tbh-dan');
+        lab.classList.add('tbh-lab'); dan.classList.add('tbh-dan');
         for (const c of [pts, slash, max, pt]) c.classList.add('tbh-pts');
         pts.style.padding = '0';
         // "R" and the rating in one cell, so the outline goes round both
