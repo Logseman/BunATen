@@ -459,10 +459,11 @@
     #total .tbt-head > .gray:empty { display: none; }
     #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
     #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
-    #total .tbt-pts { font-size: 55%; }
+    #total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
     #total .tbt-pts > .gray { margin-left: 0.25em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
-    tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; } /* fitYaku */
+    tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; padding-top: 0.12em; padding-bottom: 0.12em; } /* fitYaku */
+    table:has(> tbody > tr > td > table tr[id^=yaku]) { font-size: 130% !important; } /* game: 150% */
     tr[id^=yaku] > td:last-child { text-align: right; padding-left: 0.4em; }
     table:has(> tbody > tr > td > table tr[id^=yaku]) { table-layout: fixed; } /* the halves stay halves */
     table:has(> tbody > tr > td > table tr[id^=yaku]) > tbody > tr > td { padding: 0 0.4em; overflow: hidden; }
@@ -933,7 +934,7 @@
   //   [満貫]12000[点∀]  or  30[符]4[飜][]2000-3900[点]   ([] = grey label)
   // which in Spanish ran into "Mangan4000Puntos para todos". Split before translation:
   // the hand's value as a header (a limit name in light blue, yakuman in amber, else
-  // "30 fu 4 Han"), and the
+  // "4 Han 30 fu"), and the
   // points on a smaller line below ("4000 puntos por rival"), chips after them.
   const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
   function fixWinTotal(root) {
@@ -951,6 +952,9 @@
     head.className = 'tbt-head'; pts.className = 'tbt-pts';
     head.append(...kids.slice(0, i));
     pts.append(...kids.slice(i));
+    // "4 Han 30 fu", as players say it (the game writes 30符4飜)
+    const hk = [...head.childNodes], fu = hk.findIndex(n => n.textContent === '符'), han = hk.findIndex(n => n.textContent === '飜');
+    if (fu > 0 && han === fu + 2 && hk[fu - 1].nodeType === Node.TEXT_NODE) head.prepend(hk[fu + 1], hk[han]);
     for (const n of head.childNodes) if (n.nodeType === Node.ELEMENT_NODE && LIMITS.has(n.textContent)) {
       n.classList.add('tbt-limit');
       if (n.textContent === '役滿') n.classList.add('tbt-yakuman');
