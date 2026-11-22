@@ -24,6 +24,20 @@
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
   const NUM = '{n}';
+  // Context keys: the same hardcoded text in a specific place can have its own
+  // translation ("OK@login"), falling back to the plain key ("OK") when a
+  // language has none. Selector -> suffix.
+  const CONTEXTS = [
+    ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
+    ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
+  ];
+  function contextKey(el, text) {
+    for (const [sel, ctx] of CONTEXTS) {
+      const k = `${text}@${ctx}`;
+      if ((dict.has(k) || mode === 'ids') && atoms.has(k) && el.matches(sel)) return k;
+    }
+    return null;
+  }
   // The Desktop 4K client (/4/) gets the same tables as /3/. There «...» marks
   // (wanted around section names on /3/) are dropped, and the lobby tabs, which
   // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
@@ -186,7 +200,8 @@
     // A wind alone in its element is a seat wind ("<span>東</span> Bさん", "東 25000")
     // unless the round number follows it ("<span>東</span><span>1</span>局").
     if (WINDS.test(v.trim()) && !/^\d/.test(adjacentText(n, true))) return;
-    let t = translate(v, true);
+    const ck = contextKey(p, v.trim());
+    let t = ck ? v.replace(v.trim(), show(ck)) : translate(v, true);
     // A piece translated to nothing between two numbers ("東1" "局" "0" "本場")
     // would glue them ("10"): keep a space instead.
     if (t !== v && !t.trim() && v.trim() && /\d$/.test(adjacentText(n, false)) && /^\d/.test(adjacentText(n, true))) t = ' ';
@@ -230,15 +245,161 @@
       if (t && t !== v) { written.set(el, t); el.value = t; }
     }
   }
+  // ---- /3/ lobby header (translated languages only; Japanese stays as it is)
+  // The ratings table (.c10) has one row per mode with 8 cells:
+  //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
+  // Points decide the dan, so they go next to it and the rating last:
+  //   4J: | Dan II | · | 535 | / | 800 | pt | · | R 1376
+  // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
+  // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
+  // game's background, #2A314B, lightened to #9AA8D9).
+  const T3 = /^\/3\//.test(location.pathname);
+  const HEADER_CSS = `
+    #a31 td:has(> #lnn0) > .gray { font-size: 70%; margin-right: 0.3em; }
+    #a31 td:has(> #iddisp) { text-align: left; }
+    #expdisp { font-size: 80%; }
+    #expdisp > .gray { font-size: 85%; margin-right: 0.3em; }
+    .c10 tr[data-tbh] > td { vertical-align: baseline; }
+    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
+    .c10 .tbh-lab { padding-right: 0.3em; }
+    .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
+    .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
+    button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
+    button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
+    button[name=rule] .tbr-counts { white-space: nowrap; }
+    button[name=rule] .tbr-q { color: #FC6; }
+    div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
+    #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
+    #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
+    a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
+    div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
+    button[name=wgF0], button[name=wgF1], button[name=wgF2] { font-size: 120%; } /* watch-list filters (game: 175%) */
+    button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
+    /* log and watch list rows: "Registros | 11/20 | rule", "Observar | 09:20 | rule" */
+    :is(#hlist, #klist) .tbl-rule, :is(#hlist, #klist) .tbl-time { font-size: 65%; color: #666; }
+    :is(#hlist, #klist) td[colspan="2"] > .gray { font-size: 85%; } /* section name and both bars */
+    :is(#hlist, #klist) td[colspan="2"] { padding-bottom: 0.15em; } /* a little space before the players */
+    #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
+    #klist .tbw-sep { padding: 0 0.3em; }
+    .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
+  `;
+
+  function fixHeader(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const tables = root.matches && root.matches('.c10 table') ? [root] : [];
+    tables.push(...root.querySelectorAll('.c10 table'));
+    for (const tb of tables) {
+      for (const tr of tb.rows) {
+        if (tr.dataset.tbh || tr.cells.length !== 8) continue;
+        const [lab, dan, rl, rv, pts, slash, max, pt] = [...tr.cells];
+        const sep = () => { const td = document.createElement('td'); td.className = 'gray tbh-sep'; td.textContent = '·'; return td; };
+        lab.classList.add('tbh-lab'); dan.classList.add('tbh-dan');
+        for (const c of [pts, slash, max, pt]) c.classList.add('tbh-pts');
+        pts.style.padding = '0';
+        // "R" and the rating in one cell, so the outline goes round both
+        const r = document.createElement('span'); r.className = 'gray'; r.textContent = rl.textContent;
+        rv.prepend(r); rv.classList.add('tbh-r');
+        tr.replaceChildren(lab, dan, sep(), pts, slash, max, pt, sep(), rv);
+        tr.dataset.tbh = '1';
+      }
+    }
+  }
+  // Rule selectors: the game writes "<rule name, padded>  2:<div class=n2r>224</div>"
+  // into a fixed-height button; a translated name wraps and spills out. Split it
+  // into a small name, the queue count (amber) and the playing count (unchanged).
+  const RULE_TEXT = /^([\s\S]*?)[\s\u3000\u00a0]*(\d+):\s*$/;
+  function fixRule(btn) {
+    if (!T3 || lang === 'ja' || btn.querySelector('.tbr-name')) return;
+    const first = btn.firstChild, n2r = btn.querySelector('.n2r');
+    if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
+    const m = RULE_TEXT.exec(first.nodeValue);
+    if (!m) return;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const counts = el('span', 'tbr-counts');
+    counts.append(el('span', 'tbr-q', m[2]), ':', n2r);
+    btn.replaceChildren(el('span', 'tbr-name', m[1].trim()), counts);
+    btn.classList.add('tbr');
+  }
+  // Log and watch list rows: "Registros | 11/20 | <rule>" — the rule (the last
+  // text of the row's first cell) and the date/time get spans so they can be
+  // styled (smaller; in the watch list also grey).
+  function fixListRows(node) {
+    if (!T3 || lang === 'ja') return;
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e || !e.querySelectorAll) return;
+    const cells = e.matches && e.matches('#hlist td[colspan="2"], #klist td[colspan="2"]') ? [e] : [];
+    cells.push(...e.querySelectorAll('#hlist td[colspan="2"], #klist td[colspan="2"]'));
+    for (const td of cells) {
+      const last = td.lastChild;
+      if (!last || last.nodeType !== Node.TEXT_NODE || !last.nodeValue.trim() || !td.querySelector('.gray')) continue;
+      const span = document.createElement('span');
+      span.className = 'tbl-rule';
+      td.replaceChild(span, last);
+      span.appendChild(last);
+      // the time / date between the two bars
+      const first = td.querySelector(':scope > .gray'), t = first && first.nextSibling;
+      if (t && t.nodeType === Node.TEXT_NODE && t.nodeValue.trim()) {
+        const ts = document.createElement('span');
+        ts.className = 'tbl-time';
+        td.replaceChild(ts, t);
+        ts.appendChild(t);
+      }
+    }
+  }
+  // Watch list players: "<span class=danN>Dan VII</span>R2131/name" becomes
+  // "name · Dan VII · R 2131", rank and rating smaller (same order as the header).
+  function fixWatchPlayers(node) {
+    if (!T3 || lang === 'ja') return;
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e || !e.querySelectorAll) return;
+    const cells = e.matches && e.matches('#klist td[width="47%"]') ? [e] : [];
+    cells.push(...e.querySelectorAll('#klist td[width="47%"]'));
+    for (const td of cells) {
+      if (td.dataset.tbw) continue;
+      const kids = [...td.childNodes];
+      const grays = kids.filter(k => k.nodeType === Node.ELEMENT_NODE && k.classList.contains('gray'));
+      const r = grays.find(g => g.textContent === 'R'), slash = grays.find(g => g.textContent === '/');
+      if (!r || !slash) continue;
+      const rank = kids.find(k => k.nodeType === Node.ELEMENT_NODE && /^dan\d+$/.test(k.className));
+      const rating = kids.slice(kids.indexOf(r) + 1, kids.indexOf(slash));
+      const name = kids.slice(kids.indexOf(slash) + 1);
+      const mk = (cls, nodes) => { const sp = document.createElement('span'); sp.className = cls; sp.append(...nodes); return sp; };
+      const sep = () => mk('gray tbw-sep', ['·']);
+      const out = [mk('tbw-name', name)];
+      if (rank) { rank.classList.add('tbw-meta'); out.push(sep(), rank); }
+      out.push(sep(), mk('tbw-meta', [r, ' ', ...rating]));
+      td.replaceChildren(...out);
+      td.dataset.tbw = '1';
+    }
+  }
+  function fixRules(node) {
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e) return;
+    const host = e.closest && e.closest('button[name=rule]');
+    if (host) return fixRule(host);
+    if (e.querySelectorAll) for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+  }
+  function headerStyle() {
+    if (!T3 || lang === 'ja' || document.getElementById('tbh-style')) return;
+    const st = document.createElement('style');
+    st.id = 'tbh-style'; st.textContent = HEADER_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   function fixTree(root) {
-    if (root.nodeType === Node.TEXT_NODE) return fixNode(root);
+    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixWatchPlayers(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
+    fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
+    fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
+    headerStyle();
     fixTree(document.documentElement || document);
     new MutationObserver(records => {
       for (const r of records) {

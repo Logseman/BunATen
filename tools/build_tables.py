@@ -235,6 +235,13 @@ VISIBLE_ASCII = [
 # they can be translated whole ("Jugador B"), letter where the language wants it.
 COMPOSED_LABELS = ["Aさん", "Bさん", "Cさん", "Dさん"]
 
+# Context keys: the same text in one specific place, translated on its own there
+# (see CONTEXTS in extension/content/hardcoded.js). Empty = use the plain key.
+CONTEXT_KEYS = {
+    "OK@login": "login screen start button (falls back to OK)",
+    "LOGOUT@t3": "/3/ lobby logout button, narrow (falls back to LOGOUT)",
+}
+
 HTML_TAG = re.compile(r"<[^>]*>")
 
 
@@ -441,6 +448,8 @@ def main():
         for c in ("client3", "client4"):
             if c in clients and re.search(r"[\"'>]" + re.escape(a) + r"[\"'<]", clients[c][3]):
                 d[c] = 1
+    for a, note in CONTEXT_KEYS.items():
+        atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 1, "client4": 1})
     for a in COMPOSED_LABELS:
         d = atoms.setdefault(a, {"kind": "label", "literal": '"ABCD".substr(i,1)+"さん" (anonymised player name)',
                                  "client3": 0, "client4": 0})
