@@ -320,6 +320,21 @@
        wrapped) on one line, and its Entrar button level with it */
     .dropdown > button.adl[id^=rule] { width: auto !important; min-width: 11.5em; white-space: nowrap; }
     center:has(> .dropdown > button.adl[id^=rule]) > * { vertical-align: middle; }
+    /* the selector as on /3/: name, then the queue count in amber and the players in white */
+    button.adl.tbr { display: inline-flex; align-items: center; gap: 0.8em; }
+    button.adl.tbr > * { pointer-events: none; }
+    button.adl.tbr .tbr-name { flex: 1; text-align: left; }
+    button.adl.tbr .tbr-q { color: #FC6; }
+    button.adl.tbr .n2r { color: #FFF; }
+    /* the game-mode list it opens: half size, counts in a right-hand column, the
+       classic tables (no Kuitan, no Aka) greyed (as on /3/) */
+    .fixed-select:has(> [id^="c20-rule"]) { font-size: 50%; }
+    .fixed-select > .s7.tbm { display: flex; align-items: baseline; gap: 1em; } /* .s7: outweighs the game's .fixed-select .s7 */
+    .fixed-select > .s7.tbm > * { pointer-events: none; }
+    .fixed-select > .s7.tbm > .tbm-name { flex: 1; }
+    .fixed-select > .s7.tbm > .tbm-counts { white-space: nowrap; }
+    .fixed-select > .s7.tbm-classic { background-color: rgba(0, 0, 0, 0.08); }
+    #c57 td[colspan] { text-align: center; } /* Totales: "Estadísticas para 4J Competitivo" */
   `;
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
@@ -422,8 +437,10 @@
   // into a fixed-height button; a translated name wraps and spills out. Split it
   // into a small name, the queue count (amber) and the playing count (unchanged).
   const RULE_TEXT = /^([\s\S]*?)[\s\u3000\u00a0]*(\d+):\s*$/;
+  // /3/: button[name=rule]; /4/ (Mensuales, Totales): button.adl#rule3, #rule4
+  const RULE_BTN = 'button[name=rule], button.adl[id^=rule]';
   function fixRule(btn) {
-    if (!T3 || lang === 'ja' || btn.querySelector('.tbr-name')) return;
+    if (!(T3 || T4) || lang === 'ja' || btn.querySelector('.tbr-name')) return;
     const first = btn.firstChild, n2r = btn.querySelector('.n2r');
     if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
     const m = RULE_TEXT.exec(first.nodeValue);
@@ -491,13 +508,14 @@
   // to one width; translated names aren't, so the counts went ragged. Name on the
   // left, counts in a column on the right. The game reads clicks from the row
   // itself (event.target), so the new pieces don't take pointer events.
-  const RULE_ITEM = '.fixed-select > .A[id^="#rule"]';
+  // rows: /3/ <div class=A id="#rule0-<rule>">, /4/ <div class="w100 nobr s7" id="c20-rule3-<rule>">
+  const RULE_ITEM = '.fixed-select > .A[id^="#rule"], .fixed-select > [id^="c20-rule"]';
   function fixRuleItem(row) {
-    if (!T3 || lang === 'ja') return;
+    if (!(T3 || T4) || lang === 'ja') return;
     // classic tables (no open tanyao 4, no red fives 2), listed by the 喰断ナシ switch:
     // greyed, so it's clear the switch is on and they stand apart from the usual ones.
     // Also the rows the player can't enter, which the game lists without counts.
-    if ((Number(row.id.split('-')[1]) & 6) === 6) row.classList.add('tbm-classic');
+    if ((Number(row.id.split('-').pop()) & 6) === 6) row.classList.add('tbm-classic');
     if (row.querySelector('.tbm-name')) return;
     const first = row.firstChild, n2r = row.querySelector('.n2r');
     if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
@@ -512,12 +530,12 @@
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!e) return;
-    const host = e.closest && e.closest('button[name=rule]');
+    const host = e.closest && e.closest(RULE_BTN);
     if (host) return fixRule(host);
     const item = e.closest && e.closest(RULE_ITEM);
     if (item) return fixRuleItem(item);
     if (e.querySelectorAll) {
-      for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+      for (const b of e.querySelectorAll(RULE_BTN)) fixRule(b);
       for (const r of e.querySelectorAll(RULE_ITEM)) fixRuleItem(r);
     }
   }

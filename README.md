@@ -277,7 +277,10 @@ Four mechanisms:
    so `t4RuleHover` builds the same text as `/3/` for the hovered Entrar button
    of the grid (the dan bonus from the dans in the header); and the «Partidas»
    grid: rule names smaller, column titles bold, space between the buttons,
-   queue counts in amber and player counts in white as on `/3/`:
+   queue counts in amber and player counts in white as on `/3/`; in Mensuales and
+   Totales the game-mode selector on one line with the same colours, the list
+   it opens as on `/3/` (half size, counts in a column, classic tables greyed),
+   and the Totales caption centred:
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the
