@@ -122,8 +122,9 @@
             if (mm) { out = out.slice(0, mm.index); piece = piece.replace(NUM, mm[1]); } else piece = piece.replace(NUM, '').trim();
           }
           const translated = known && dict.has(p);
+          // also before an opening bracket: "Solo Este" + "(4 manos…)" -> "Solo Este (4 manos…)"
           if (spaced && out && piece && (translated || prevTranslated) &&
-              WORD.test(out[out.length - 1]) && WORD.test(piece[0])) out += ' ';
+              WORD.test(out[out.length - 1]) && (WORD.test(piece[0]) || (translated && piece[0] === '('))) out += ' ';
           out += piece;
           if (piece) prevTranslated = translated;
         }
@@ -282,6 +283,18 @@
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
+    /* rules shown over the header while a join button is hovered (see fixRuleInfo) */
+    /* the rules take the header's place without changing its height, so the
+       rooms below (and the button under the pointer) don't move */
+    #a31 { display: grid; }
+    #a31 > table, #a31 > div { grid-area: 1 / 1; align-self: center; }
+    #a31 > table[style*="none"] { display: table !important; visibility: hidden; }
+    #a31 > hr { grid-area: 2 / 1; width: 100%; }
+    #a31 > div > .tbx-main { display: block; font-size: 80%; }
+    #a31 > div > .tbx-main > .tbx-lead { margin-right: 0.3em; }
+    #a31 > div > .tbx-rest { display: block; font-size: 65%; line-height: 1.3; }
+    #a31 > div > .tbx-rest > .nobr { margin: 0 0.45em; }
+    #a31 > div .nobr > .gray:first-child { margin-right: 0.3em; }
   `;
 
   function fixHeader(root) {
@@ -379,6 +392,37 @@
     if (host) return fixRule(host);
     if (e.querySelectorAll) for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
   }
+  // Hovering a join button swaps the header for that table's rules, one string:
+  //   Dan II[1º+20 2º+10 3º+0 4º-40] <nobr>東風+4局サドンデス</nobr> <nobr>[ウマ]10-20</nobr> ...
+  // ([] = grey label). Translated labels run into their values ("Uma10-20") and
+  // the whole thing wraps over three lines at header size. Split it in two: the
+  // dan bonus and game length on the first line, the house rules smaller below,
+  // with a space between each label and its value.
+  function fixRuleInfo(div) {
+    if (!T3 || lang === 'ja' || div.querySelector('.tbx-main')) return;
+    const first = div.querySelector(':scope > .nobr');
+    if (!first) return;
+    const main = document.createElement('span'); main.className = 'tbx-main';
+    const rest = document.createElement('span'); rest.className = 'tbx-rest';
+    const nodes = [...div.childNodes];
+    const at = nodes.indexOf(first);
+    // the dan name is a bare text node before the bracketed bonus
+    if (at > 0 && nodes[0].nodeType === Node.TEXT_NODE && nodes[0].textContent.trim()) {
+      const lead = document.createElement('span'); lead.className = 'tbx-lead';
+      lead.textContent = nodes[0].textContent.trim(); nodes[0] = lead;
+    }
+    main.append(...nodes.slice(0, at + 1));
+    rest.append(...nodes.slice(at + 1).filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent.trim()));
+    div.replaceChildren(main, rest);
+  }
+  function fixRuleInfos(records) {
+    if (!T3 || lang === 'ja') return;
+    for (const r of records) {
+      const t = r.target;
+      if (r.type === 'childList' && t.nodeType === Node.ELEMENT_NODE && t.parentElement && t.parentElement.id === 'a31' && t.tagName === 'DIV') fixRuleInfo(t);
+    }
+  }
+
   function headerStyle() {
     if (!T3 || lang === 'ja' || document.getElementById('tbh-style')) return;
     const st = document.createElement('style');
@@ -406,6 +450,7 @@
         if (r.type === 'characterData') fixNode(r.target);
         else for (const n of r.addedNodes) fixTree(n);
       }
+      fixRuleInfos(records);
     }).observe(document, { subtree: true, childList: true, characterData: true });
   }
 
