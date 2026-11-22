@@ -179,6 +179,16 @@
           this.shadowColor = '#FFCC66';
           try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
         }
+        // The round name ("Este" "1", the largest text there: 1.7 x the panel unit, against
+        // 1.2 for the scores) in the serif font, as the win and draw headings
+        if (T3 && canvasSerif && mode === 'community' && fontProp && isCentre(this) && typeof text === 'string') {
+          const c = this.canvas, f = fontProp.get.call(this), px = parseFloat((/(\d+(?:\.\d+)?)px/.exec(f) || [0, 0])[1]);
+          if (px / Math.min(c.width, c.height) > 0.24 && /TB Noto/.test(f)) {
+            fontProp.set.call(this, f.replace(/(\d(?:\.\d+)?px\s+)/, `$1${canvasSerif}, `));
+            try { const t = translate(text, false); return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest); }
+            finally { fontProp.set.call(this, f); }
+          }
+        }
         // ... and the riichi-stick icon (U+E805) a little room after the honba count
         if (T3 && lang !== 'ja' && mode === 'community' && text === '\uE805' && isCentre(this)) return orig.call(this, '\u2003\uE805', ...rest);
         // The centre also shows the table's rule name (四般東喰赤) while hovered: it is
@@ -236,6 +246,7 @@
   // font list ("normal 30px cwTeX-Q-Kai-T,icons2,serif"). Size and weight are
   // the game's. A font made of the icon font alone is left as it is.
   let canvasFonts = null; // '"TB Noto Sans","TB Noto Sans JP"', set by the bridge (never for Japanese)
+  let canvasSerif = null; // '"TB Noto Serif"': the round name in the /3/ table centre
   const fontCache = new Map();
   // The table centre and the plates are sized for the game's calligraphy font
   // (cwTeX-Q-Kai-T), whose Latin letters and digits are smaller than Noto Sans at the
@@ -377,6 +388,13 @@
     .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
     .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
     /* win result (fixWinTotal): the hand's value, then the points smaller below */
+    /* Noto Serif for a few headers: the win value, the round name (/4/; /3/ draws it on its
+       canvas), the draw and end-of-game headings. At 85% like the other text set in the game's
+       calligraphy font; the !important rule in content/bridge.js is outweighed by the ids. */
+    body .tbt-total .tbt-head:not(#tb-a):not(#tb-b), body .tbt-total .tbt-head:not(#tb-a):not(#tb-b) *,
+    body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
+    body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) * {
+      font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
     .tbt-total { line-height: 1.15; }
     .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
     .tbt-total .tbt-head > .gray:empty { display: none; }
@@ -1200,6 +1218,7 @@
     try { d = JSON.parse(detail); } catch (e) { return; }
     mode = String(d.mode);
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
+    if (d.serif) canvasSerif = JSON.stringify(String(d.serif));
     if (mode === 'community' && dict.size) startDom();
   }
   window.addEventListener('tenhou-i18n-mode', e => setMode(String(e.detail)));

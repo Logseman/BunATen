@@ -244,7 +244,9 @@ Four mechanisms:
 3. **Fonts.** For every language the build brings translations for (Spanish in
    0.2.0), text is drawn in Noto Sans, which covers Latin, Vietnamese, Cyrillic and
    Greek consistently. Chinese and Korean add
-   Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. The touch is
+   Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. A few
+   headers use Noto Serif instead (the win value, the round name in the table
+   centre, the draw and end-of-game headings; about 145 KB). The touch is
    deliberately light:
    - **Japanese players see no change at all**, nor do languages without community
      translations in the build, nor anyone in Off mode;
