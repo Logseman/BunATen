@@ -215,7 +215,8 @@ Four mechanisms:
    - **Desktop 4K client (`/4/`).** It loads the same tables as `/3/`. There the
      extension drops «…» marks (wanted around section names on `/3/`), and the
      lobby tabs, which the game cuts to two characters ("Me" for "Mensuales"),
-     show the whole name. The settings tabs keep the game's two characters.
+     show the whole name. So do the settings tabs; the settings popup is wider
+     (30.5em instead of 18em) to keep them on one row.
      On `/3/`, «» stay on the pane titles but are dropped from the row prefixes
      of the log and watch lists ("Registros | 11/20 | …").
 

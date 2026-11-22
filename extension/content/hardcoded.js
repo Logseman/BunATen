@@ -239,7 +239,7 @@
     if (!T4 || !root.querySelectorAll) return;
     for (const l of root.querySelectorAll('label.tooltip[data-tooltip][for]')) {
       const input = document.getElementById(l.htmlFor);
-      if (!input || !/^tg\d/.test(input.name || '')) continue;
+      if (!input || !/^(tg|ug)\d/.test(input.name || '')) continue; // tg: lobby tabs, ug: settings tabs
       const full = unquote(l.getAttribute('data-tooltip')).trim();
       if (!full) continue;
       if (l.getAttribute('data-tooltip') !== full) l.setAttribute('data-tooltip', full);
@@ -300,6 +300,8 @@
   `;
   // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
   const T4_CSS = `
+    /* settings popup: the tabs show their whole names (fixTabs), so it's wider (game: 18em) */
+    #c66 + div { width: 30.5em !important; max-width: calc(100vw - 2em); }
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
