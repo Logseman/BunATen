@@ -94,13 +94,7 @@ Puedes buscar y bajar registros de partidas aquí: <a href=""https://tenhou.net/
 202,Game logs (牌譜),すべての端末の牌譜一覧を表示,Show all game logs for all devices,Ver registros en todos los dispositivos,Ver registros en todos los dispositivos,translated,,,
 203,Game logs (牌譜),※有料会員の状態で打った牌譜のみ検索できます<br>※１０日前までの牌譜が検索可能です,*You can only search for matches played with a Premium Subscription<br>*You can search games played in the last 10 days,Solo disponible para cuentas Premium. Puedes buscar registros de hasta hace 10 días.,Solo disponible para cuentas Premium. Puedes buscar registros de hasta hace 10 días.,translated,contains HTML: <br>,,
 204,Game logs (牌譜),この端末に記録されている牌譜を表示,Show games logged in this device,Ver registros de este dispositivo,Ver registros de este dispositivo,translated,,,
-205,Game logs (牌譜),- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,"Clic izquierdo - Siguiente <br>
-Clic derecho - Anterior <br>
-Mantener pulsado - Auto-avance <br>
-Clic en panel central - Diferencia de puntos","Clic izquierdo - Siguiente <br>
-Clic derecho - Anterior <br>
-Mantener pulsado - Auto-avance <br>
-Clic en panel central - Diferencia de puntos",translated,contains HTML: <br>,,
+205,Game logs (牌譜),- 右/左クリック … 進む/戻る<br>- 長押し … オートリピート<br>- センターパネル … 得点差表示<br>,- L/R Click … Next/Back<br>- Long Press … Auto Repeat<br>- Center Panel … Show Score Diff<br>,Clic izquierdo - Siguiente<br>Clic derecho - Anterior<br>Mantener pulsado - Auto-avance<br>Clic en panel central - Diferencia de puntos<br>También puedes usar la rueda del ratón.,Clic izquierdo - Siguiente<br>Clic derecho - Anterior<br>Mantener pulsado - Auto-avance<br>Clic en panel central - Diferencia de puntos<br>También puedes usar la rueda del ratón.,translated,contains HTML: <br>,,
 210,Spectating (観戦),観戦,WATCH,«Observar»,«Observar»,translated,,,
 211,Spectating (観戦),観戦可能な対戦はありません,There are no games to spectate.,No hay partidas para observar,No hay partidas para observar,translated,,,
 212,Spectating (観戦),●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br>●観戦は５分遅れ<br>,*You can long tap or right-click to copy the URL and open in a new tab<br>*Spectated games are delayed 5 minutes<br>,"Puedes copiar la URL haciendo clic derecho y pegarla en otro navegador.<br>
