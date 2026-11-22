@@ -290,9 +290,11 @@
     #a31 > table, #a31 > div { grid-area: 1 / 1; align-self: center; }
     #a31 > table[style*="none"] { display: table !important; visibility: hidden; }
     #a31 > hr { grid-area: 2 / 1; width: 100%; }
-    #a31 > div > .tbx-main { display: block; font-size: 80%; }
+    /* contain: size keeps the three lines from growing the header when it's a few px short */
+    #a31 > div { contain: size; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    #a31 > div > .tbx-main { display: block; font-size: 70%; line-height: 1.2; }
     #a31 > div > .tbx-main > .tbx-lead { margin-right: 0.3em; }
-    #a31 > div > .tbx-rest { display: block; font-size: 65%; line-height: 1.3; }
+    #a31 > div > .tbx-rest { display: block; font-size: 62%; line-height: 1.15; }
     #a31 > div > .tbx-rest > .nobr { margin: 0 0.45em; }
     #a31 > div .nobr > .gray:first-child { margin-right: 0.3em; }
   `;
@@ -397,7 +399,8 @@
   // ([] = grey label). Translated labels run into their values ("Uma10-20") and
   // the whole thing wraps over three lines at header size. Split it in two: the
   // dan bonus and game length on the first line, the house rules smaller below,
-  // with a space between each label and its value.
+  // with a space between each label and its value: scoring (uma, honba, kan dora)
+  // on one line, the yes/no rules (kuitan, chips, west round, -yame) on the next.
   function fixRuleInfo(div) {
     if (!T3 || lang === 'ja' || div.querySelector('.tbx-main')) return;
     const first = div.querySelector(':scope > .nobr');
@@ -412,8 +415,11 @@
       lead.textContent = nodes[0].textContent.trim(); nodes[0] = lead;
     }
     main.append(...nodes.slice(0, at + 1));
-    rest.append(...nodes.slice(at + 1).filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent.trim()));
-    div.replaceChildren(main, rest);
+    const items = nodes.slice(at + 1).filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent.trim());
+    const rest2 = rest.cloneNode();
+    rest.append(...items.slice(0, 3));
+    rest2.append(...items.slice(3));
+    div.replaceChildren(main, rest, rest2);
   }
   function fixRuleInfos(records) {
     if (!T3 || lang === 'ja') return;
