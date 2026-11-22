@@ -295,6 +295,10 @@
     :is(#hlist, #klist) td[colspan="2"] { padding-bottom: 0.15em; } /* a little space before the players */
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
+    /* one line per player: a long name is cut ("地味眼鏡き…") instead of wrapping into the next game */
+    #klist table:has(td[data-tbw]) { table-layout: fixed; }
+    #klist td[data-tbw] { white-space: nowrap; overflow: hidden; }
+    #klist .tbw-name { display: inline-block; max-width: 55%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
     /* rules shown over the header while a join button is hovered (see fixRuleInfo) */
     /* the rules take the header's place without changing its height, so the
