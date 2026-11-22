@@ -274,8 +274,8 @@
     #a31 td:has(> #lnn0) { font-size: 70%; }
     #a31 td:has(> #lnn0) > .gray { margin-right: 0.3em; }
     #a31 td:has(> #iddisp) { text-align: left; }
-    #expdisp { font-size: 80%; }
-    #expdisp > .gray { font-size: 85%; margin-right: 0.3em; }
+    #expdisp { font-size: 70%; } /* Caduca: label and date at the counts' size */
+    #expdisp > .gray { margin-right: 0.3em; }
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
     .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
