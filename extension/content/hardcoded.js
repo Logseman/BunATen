@@ -306,7 +306,11 @@
     }
     if (ROW_PREFIX.test(t)) t = t.replace(ROW_PREFIX, '$1$2$3');
     if (T4 && t.includes('«')) t = unquote(t);
-    if (t !== v) { written.set(n, t); n.nodeValue = t; }
+    if (t !== v) {
+      written.set(n, t); n.nodeValue = t;
+      // a translation with line breaks (\n) where the game has a single line
+      if (t.includes('\n') && n.parentElement) n.parentElement.style.whiteSpace = 'pre-line';
+    }
   }
   // T4 lobby tabs (radio groups tg0, tg1): full name from the tooltip, «» dropped.
   function fixTabs(root) {
