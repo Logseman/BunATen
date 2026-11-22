@@ -316,7 +316,20 @@ Four mechanisms:
    - Registros/Observar lists: the section name no longer repeated on each row;
      the date or time, then the rule, smaller and grey; watch-list players as
      `name · rank · R rating` on one line (long names cut with "…");
-     the log-pane link, the AI selector and the watch filters smaller.
+     the log-pane link, the AI selector and the watch filters smaller;
+   - the table (`/3/`), while playing, watching or replaying:
+     - bottom bar: AutoGanar, AutoDescarte and NoLlamar share the four slots on
+       the right, so their labels don't run into each other;
+     - plates: a dan wider than its plate is drawn smaller; unranked reads
+       `新人@plate` (es "Sin R.");
+     - centre: the tiles left spaced from the honba count with an amber glow, the
+       riichi counter apart from the honba one; the rule name shown on hover
+       translated, on two lines (players, tier and length; then the rules);
+     - win result: the value as a header ("4 Han 30 fu", or the limit name in light
+       blue, Yakuman in amber, and in green for an All Green), the points on a
+       smaller line below ("4000 puntos por rival"); yaku names on one line with
+       their values aligned, both columns scaled down together when needed,
+       yakuman names in amber.
 
 Popup modes (open Tenhou tabs reload automatically):
 
