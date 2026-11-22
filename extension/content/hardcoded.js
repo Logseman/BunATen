@@ -46,6 +46,7 @@
   // (wanted around section names on /3/) are dropped, and the lobby tabs, which
   // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
   const T4 = /^\/4\//.test(location.pathname);
+  const T3 = /^\/3\//.test(location.pathname);
   const GUILLEMETS = /«([^«»\n]+)»/g; // «» alone (two arrow buttons) is kept
   const unquote = s => s.replace(GUILLEMETS, '$1');
   // In the log and watch lists every row starts with the section name and a bar
@@ -155,6 +156,9 @@
   const measure = C2D && C2D.measureText;
   const DAN_SET = new Set('新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳'.split(' '));
   const DAN_FIT = 1.15; // a translated dan may be this much wider than the original
+  const WALL_COUNT = /^\d{1,3} $/;
+  // the table centre is its own small canvas, placed with margins (the others fill the table)
+  const isCentre = ctx => { const c = ctx.canvas; return !!(c && c.style && c.style.marginTop); };
   if (C2D) {
     for (const fn of ['fillText', 'strokeText', 'measureText']) {
       const orig = C2D[fn];
@@ -162,6 +166,17 @@
         // A seat wind is drawn as "東 " next to the score: left as the game has it.
         // The round wind ("東", then "1", then "局") is drawn without the space.
         if (typeof text === 'string' && SEAT_WIND_CANVAS.test(text)) return orig.call(this, text, ...rest);
+        // /3/ table centre, under the round: the tiles left in the wall ("70 ", the only
+        // number drawn there with a trailing space) get a little more room before the
+        // honba count and an amber glow (#FC6, as the queue counts), like the blue one of
+        // the round name. The game's red one, for the last few tiles, stays.
+        if (T3 && lang !== 'ja' && mode === 'community' && typeof text === 'string' && WALL_COUNT.test(text) && isCentre(this)) {
+          const wide = text.replace(/ $/, '\u2002');
+          if (fn !== 'fillText' || !/^#0{6}$/i.test(String(this.shadowColor))) return orig.call(this, wide, ...rest);
+          const sc = this.shadowColor;
+          this.shadowColor = '#FFCC66';
+          try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
+        }
         let t = translate(text, false);
         if (typeof t === 'string') t = t.replace(NUM, '');
         // A dan on a player's plate (二段 -> "Dan 2º") is wider than the two characters
@@ -395,7 +410,6 @@
     .tab7 { text-align: center; }
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
-  const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
