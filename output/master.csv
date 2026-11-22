@@ -793,7 +793,7 @@ h:東風,Hardcoded: labels,yes,yes,東風,,,,,,,Solo Este,,,,<empty> = show noth
 h:東風公式ルール,Hardcoded: labels,yes,no,東風公式ルール,,,,,,,Reglas oficiales (Este),,,,<empty> = show nothing
 h:東風戦,Hardcoded: labels,yes,yes,東風戦,,,,,,,Solo Este,,,,<empty> = show nothing
 h:枚,Hardcoded: labels,yes,yes,枚,,,,,,,<span></span>,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:枚∀,Hardcoded: labels,yes,yes,枚∀,,,,,,,para todos,,,,<empty> = show nothing
+h:枚∀,Hardcoded: labels,yes,yes,枚∀,,,,,,,por rival,,,,<empty> = show nothing
 h:段位R指定なし,Hardcoded: labels,yes,yes,段位R指定なし,,,,,,,Sin restricción de rango,,,,<empty> = show nothing
 h:段位変動,Hardcoded: labels,yes,no,段位変動,,,,,,,Cambio de rango,,,,<empty> = show nothing
 h:毎月２～３回更新,Hardcoded: labels,yes,no,毎月２～３回更新,,,,,,,Actualizado 2 o 3 veces al mes,,,,source: 毎月２～３回更新 ; <empty> = show nothing
@@ -801,8 +801,8 @@ h:河,Hardcoded: labels,yes,no,河,,,,,,,Descartes,,,,"short label, may be drawn
 h:流局,Hardcoded: labels,yes,yes,流局,,,,,,,Empate,,,,same Japanese as table key 154; source: <br>流局; <empty> = show nothing
 h:流局滿貫,Hardcoded: labels,yes,yes,流局滿貫,,,,,,,Mangan de descarte,,,,<empty> = show nothing
 h:準備中,Hardcoded: labels,yes,yes,準備中,,,,,,,En camino,,,,<empty> = show nothing
-h:点,Hardcoded: labels,yes,yes,点,,,,,,,Puntos,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:点∀,Hardcoded: labels,yes,yes,点∀,,,,,,,Puntos para todos,,,,<empty> = show nothing
+h:点,Hardcoded: labels,yes,yes,点,,,,,,,puntos,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:点∀,Hardcoded: labels,yes,yes,点∀,,,,,,,puntos por rival,,,,<empty> = show nothing
 h:点数,Hardcoded: labels,yes,no,点数,,,,,,,Puntos,,,,source: </span><br><table class=trtab width=100%><tr><td class=bth width=1>点数</td><td wi; <empty> = show nothing
 h:無料,Hardcoded: labels,yes,yes,無料,,,,,,,Gratis,,,,<empty> = show nothing
 h:祝,Hardcoded: labels,yes,yes,祝,,,,,,,Fichas,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"

@@ -453,6 +453,14 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    /* win result (fixWinTotal): the hand's value, then the points smaller below */
+    #total[data-tbt] { line-height: 1.15; }
+    #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
+    #total .tbt-head > .gray:empty { display: none; }
+    #total .tbt-head > .tbt-limit { color: #FC6; margin: 0; }
+    #total .tbt-pts { font-size: 55%; }
+    #total .tbt-pts > .gray { margin-left: 0.25em; }
+    tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
     /* Message dialogs (text only: no list, field or table inside). Translated messages are
        longer and stretched the box across the screen at 150%: narrower and smaller.
        E.g. "Conexión cerrada" (string 365: question<hr><small>hint</small><hr>, the hint
@@ -916,11 +924,38 @@
     }
   }
 
+  // /3/ win result, the line over the yaku: the game writes it as one run, e.g.
+  //   [満貫]12000[点∀]  or  30[符]4[飜][]2000-3900[点]   ([] = grey label)
+  // which in Spanish ran into "Mangan4000Puntos para todos". Split before translation:
+  // the hand's value as a header (a limit name in amber, else "30 fu · 4 Han"), and the
+  // points on a smaller line below ("4000 puntos por rival"), chips after them.
+  const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
+  function fixWinTotal(root) {
+    if (!T3 || lang === 'ja' || !root.querySelector) return;
+    const tot = root.id === 'total' ? root : root.querySelector('#total');
+    if (!tot || tot.dataset.tbt || !tot.parentElement) return;
+    const kids = [...tot.childNodes];
+    // the points: the last number before the points label (点 / 点∀), or text with 点 in it
+    const isPtsLabel = n => n.nodeType === Node.ELEMENT_NODE && /^点∀?$/.test(n.textContent);
+    let i = kids.findIndex(isPtsLabel);
+    if (i > 0 && kids[i - 1].nodeType === Node.TEXT_NODE) i -= 1;
+    else i = kids.findIndex(n => n.nodeType === Node.TEXT_NODE && /\d.*点/.test(n.nodeValue));
+    if (i <= 0) return;
+    const head = document.createElement('div'), pts = document.createElement('div');
+    head.className = 'tbt-head'; pts.className = 'tbt-pts';
+    head.append(...kids.slice(0, i));
+    pts.append(...kids.slice(i));
+    for (const n of head.childNodes) if (n.nodeType === Node.ELEMENT_NODE && LIMITS.has(n.textContent)) n.classList.add('tbt-limit');
+    tot.replaceChildren(head, pts);
+    tot.dataset.tbt = '1';
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
+    fixWinTotal(root); // before the walk below translates it
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
