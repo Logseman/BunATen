@@ -299,6 +299,7 @@
     .fixed-select > .A.tbm > * { pointer-events: none; }
     .fixed-select > .A.tbm > .tbm-name { flex: 1; }
     .fixed-select > .A.tbm > .tbm-counts { white-space: nowrap; }
+    .fixed-select > .A.tbm-classic { background-color: rgba(0, 0, 0, 0.08); }
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
@@ -445,6 +446,10 @@
     counts.append(m[2] + ':', n2r);
     row.replaceChildren(el('tbm-name', m[1].trim()), counts);
     row.classList.add('tbm');
+    // classic tables (no open tanyao 4, no red fives 2), listed by the 喰断ナシ switch:
+    // greyed, so it's clear the switch is on and they stand apart from the usual ones
+    const fa = Number(row.id.split('-')[1]);
+    if ((fa & 6) === 6) row.classList.add('tbm-classic');
   }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
