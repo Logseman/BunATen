@@ -304,8 +304,8 @@
     #c66 + div { width: 30.5em !important; max-width: calc(100vw - 2em); }
     /* table tab: one labelled row per selector (labelSettings) */
     /* the tabs' pages are 20em high in the game; the named rows need more, so they grow */
-    #c66 + div > .tabs > div[class^=tab] { height: auto !important; min-height: 20em; }
-    .tbs-label { display: inline-block; width: 7em; padding-left: 0.5em; vertical-align: middle; }
+    #c66 + div > .tabs > div[class^=tab] { height: auto !important; min-height: 20em; padding: 0.75em 1.5em !important; }
+    .tbs-label { display: inline-block; width: 7em; padding-left: 0.45em; vertical-align: middle; } /* lines up with the checkboxes */
     .dropdown.tbs-sel { vertical-align: middle; margin: 0.15em 0; }
     .dropdown.tbs-sel > button { min-width: 4.5em; text-align: left; }
     .dropdown.tbs-sel > button > .gray:first-child { display: none; }
