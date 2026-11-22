@@ -325,6 +325,9 @@
     .jtab { padding: 0.7em 1em 0.25em !important; } /* game: 1em all round; the gaps need the room */
     .jtab td.ln .tbg-q { color: #FC6; }
     .jtab td.ln .n2r { color: #FFF; }
+    /* tiers the player can't enter show the requirements instead of the grid, in a box
+       half the pane wide and left of centre (game: left 30%, width 50%): centred, wider */
+    .tabs > div > div.gray[style*="left:30%"] { left: 50% !important; width: 80% !important; text-align: center; line-height: 1.4; }
     /* Mensuales/Totales: the game-mode selector (game: 11.5em, so a translated name
        wrapped) on one line, and its Entrar button level with it */
     .dropdown > button.adl[id^=rule] { width: auto !important; min-width: 11.5em; white-space: nowrap; }
