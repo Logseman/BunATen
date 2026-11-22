@@ -391,6 +391,8 @@
     .dropdown.tbs-sel { vertical-align: middle; margin: 0.15em 0; }
     .dropdown.tbs-sel > button { min-width: 4.5em; text-align: left; }
     .dropdown.tbs-sel > button > .gray:first-child { display: none; }
+    button[name^="c14-"][data-tbp] .tbp-sep { padding: 0 0.35em; } /* replay player list (fixT4PlayerRows) */
+    button[name^="c14-"][data-tbp] > .s12 { margin-right: 1em; }
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
@@ -1029,6 +1031,29 @@
     }
   }
 
+  // /4/ replay, player list (Jugador): rows of column spans the game sizes to the widest
+  // ~100 ms later: [<dan>Dan 7</dan>R2122] 　 [name] 　 [4º(] [-45.8)]. As on /3/:
+  // "Dan 7 · R 2122 · Tú", and "4º (-45.8)".
+  function fixT4PlayerRows(root) {
+    if (!T4 || lang === 'ja' || !root.querySelectorAll) return;
+    const sel = 'button[name^="c14-"]:not([data-tbp])';
+    for (const b of root.matches && root.matches(sel) ? [root] : root.querySelectorAll(sel)) {
+      const s11 = b.querySelector('.s11'), s12 = b.querySelector('.s12'), s13 = b.querySelector('.s13');
+      if (!s11 || !s12) continue;
+      const sep = () => Object.assign(document.createElement('span'), { className: 'gray tbp-sep', textContent: '·' });
+      const r = s11.lastChild;
+      if (r && r.nodeType === Node.TEXT_NODE && /^R\d+$/.test(r.nodeValue)) {
+        const rs = document.createElement('span'); rs.className = 'tbp-r';
+        rs.append(Object.assign(document.createElement('span'), { className: 'gray', textContent: 'R' }), ' ' + r.nodeValue.slice(1));
+        r.replaceWith(sep(), rs);
+      }
+      const gap = s12.previousSibling;
+      if (gap && gap.nodeType === Node.TEXT_NODE) gap.replaceWith(sep());
+      if (s13 && /\($/.test(s13.textContent)) s13.textContent = s13.textContent.replace(/\($/, ' (');
+      b.dataset.tbp = '1';
+    }
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
@@ -1045,6 +1070,7 @@
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fitYaku(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixPlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixT4PlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
