@@ -313,7 +313,7 @@
     .jtab tr:first-child .gray { font-weight: bold; white-space: nowrap; }
     .jtab tr:nth-child(n+2) > td:first-child { font-size: 80%; }
     .jtab tr:nth-child(n+2) > td:nth-child(2n) { padding: 0.12em 0; }
-    .jtab { padding: 0.25em 1em !important; } /* game: 1em all round; the gaps need the room */
+    .jtab { padding: 0.7em 1em 0.25em !important; } /* game: 1em all round; the gaps need the room */
     .jtab td.ln .tbg-q { color: #FC6; }
     .jtab td.ln .n2r { color: #FFF; }
   `;
