@@ -25,6 +25,9 @@
   // In a translation, {n} stands for the number just before the piece:
   // 本場 = "Honba {n}" turns "0本場" into "Honba 0".
   const NUM = '{n}';
+  // Whole-name keys: "四般東@whole" translates 四般東 only when it stands alone (a
+  // classic table's name), not as the start of 四般東喰赤.
+  const WHOLE = '@whole';
   // Context keys: the same hardcoded text in a specific place can have its own
   // translation ("OK@login"), falling back to the plain key ("OK") when a
   // language has none. Selector -> suffix.
@@ -93,12 +96,21 @@
     let res = text;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
     const core = m[2];
-    if (atoms.has(core) && dict.has(core)) {
+    if (atoms.has(core + WHOLE) && dict.has(core + WHOLE)) {
+      res = m[1] + show(core + WHOLE) + m[3];
+    } else if (atoms.has(core) && dict.has(core)) {
       res = m[1] + show(core) + m[3];
     } else if (compose && CJK.test(core) && core.length <= 200) {
       const parts = [];
       let ok = true;
       for (let i = 0; i < core.length && ok;) {
+        // a whole run of Japanese with its own @whole key ("四般東　  2:")
+        if (!i || !CJK.test(core[i - 1])) {
+          let j = i;
+          while (j < core.length && CJK.test(core[j])) j++;
+          const run = core.slice(i, j);
+          if (j > i && atoms.has(run + WHOLE) && dict.has(run + WHOLE)) { parts.push([run + WHOLE, true]); i = j; continue; }
+        }
         let k = 0;
         for (let n = Math.min(maxLen, core.length - i); n > 0; n--) {
           if (atoms.has(core.substr(i, n))) { k = n; break; }

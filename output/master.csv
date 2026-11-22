@@ -649,7 +649,7 @@ h:※三麻特上卓,Hardcoded: labels,yes,yes,※三麻特上卓,,,,,,,Sala 3J 
 h:※三麻雀荘戦,Hardcoded: labels,yes,yes,※三麻雀荘戦,,,,,,,Sala 3J - Shugi,,,,source: '>※三麻雀荘戦</div>; <empty> = show nothing
 h:※三麻鳳凰卓,Hardcoded: labels,yes,yes,※三麻鳳凰卓,,,,,,,Sala 3J - Fénix,,,,source: '>※三麻鳳凰卓</div>; <empty> = show nothing
 h:※予告なく仕様が変更される場合があります,Hardcoded: labels,yes,no,※予告なく仕様が変更される場合があります,,,,,,,Estas condiciones pueden cambiar sin previo aviso.,,,,source: <div style='display:none;padding:0.5em;text-align:left;'><span style='display:no; <empty> = show nothing
-h:※喰断ナシON/OFF,Hardcoded: labels,yes,yes,※喰断ナシON/OFF,,,,,,,Prohibir Kuitan (Tanyao expuesto): ON/OFF,,,,source: -showall'>※喰断ナシON/OFF</div>; <empty> = show nothing
+h:※喰断ナシON/OFF,Hardcoded: labels,yes,yes,※喰断ナシON/OFF,,,,,,,Mesas sin Kuitan/Aka: ON/OFF,,,,source: -showall'>※喰断ナシON/OFF</div>; <empty> = show nothing
 h:※四麻上級卓,Hardcoded: labels,yes,yes,※四麻上級卓,,,,,,,Sala 4J - Avanzado,,,,source: '>※四麻上級卓</div>; <empty> = show nothing
 h:※四麻特上卓,Hardcoded: labels,yes,yes,※四麻特上卓,,,,,,,Sala 4J - Experto,,,,source: '>※四麻特上卓</div>; <empty> = show nothing
 h:※四麻雀荘戦,Hardcoded: labels,yes,yes,※四麻雀荘戦,,,,,,,Sala 4J - Shugi,,,,source: '>※四麻雀荘戦</div>; <empty> = show nothing
@@ -732,9 +732,17 @@ h:喰断,Hardcoded: labels,yes,no,喰断,,,,,,,Kuitan,,,,<empty> = show nothing
 h:喰断アリ,Hardcoded: labels,yes,no,喰断アリ,,,,,,,Permitir Kuitan,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
 h:喰断ナシ,Hardcoded: labels,no,yes,喰断ナシ,,,,,,,"Sin Kuitan, Sin Aka",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:四,Hardcoded: labels,yes,yes,四,,,,,,,4J,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:四上南@whole,Hardcoded: labels,yes,yes,四上南@whole,,,,,,,4J Avanzado Sur No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
+h:四上東@whole,Hardcoded: labels,yes,yes,四上東@whole,,,,,,,4J Avanzado Este No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
 h:四家立直,Hardcoded: labels,yes,yes,四家立直,,,,,,,4 Riichi,,,,<empty> = show nothing
 h:四槓散了,Hardcoded: labels,yes,yes,四槓散了,,,,,,,4 Kan,,,,<empty> = show nothing
+h:四特南@whole,Hardcoded: labels,yes,yes,四特南@whole,,,,,,,4J Experto Sur No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
+h:四特東@whole,Hardcoded: labels,yes,yes,四特東@whole,,,,,,,4J Experto Este No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
+h:四般南@whole,Hardcoded: labels,yes,yes,四般南@whole,,,,,,,4J Novato Sur No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
+h:四般東@whole,Hardcoded: labels,yes,yes,四般東@whole,,,,,,,4J Novato Este No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
 h:四風連打,Hardcoded: labels,yes,yes,四風連打,,,,,,,Suufon Renda,,,,<empty> = show nothing
+h:四鳳南@whole,Hardcoded: labels,yes,yes,四鳳南@whole,,,,,,,4J Fénix Sur No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
+h:四鳳東@whole,Hardcoded: labels,yes,yes,四鳳東@whole,,,,,,,4J Fénix Este No Kuitan No Aka,,,,"source: rule name of a classic table: no Kuitan, no Aka (shown with the 喰断ナシ switch); <empty> = show nothing"
 h:四麻:,Hardcoded: labels,yes,yes,四麻:,,,,,,,4J:,,,,source: <table cellpadding=0 cellspacing=0 align=right><tr><td class=gray>四麻:</td><td>; <empty> = show nothing
 h:四麻R,Hardcoded: labels,yes,no,四麻R,,,,,,,R de 3J:,,,,<empty> = show nothing
 h:回答,Hardcoded: labels,yes,no,回答,,,,,,,Respuesta,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing

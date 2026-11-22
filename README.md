@@ -224,6 +224,12 @@ Four mechanisms:
      the plain key (`OK`) elsewhere or when a language leaves it empty. The
      places are listed in `CONTEXTS` (`content/hardcoded.js`) and `CONTEXT_KEYS`
      (`tools/build_tables.py`).
+   - **Whole-name keys.** A key like `四般東@whole` applies only when that text
+     stands alone as a whole name, never as the start of a longer one. The
+     classic tables (no open tanyao, no red fives) are named by leaving 喰 and 赤
+     out, so `四般東@whole` = "4J Novato Este No Kuitan No Aka" leaves 四般東喰赤
+     to be composed as usual. The keys are listed in `WHOLE_KEYS`
+     (`tools/build_tables.py`).
 
    The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
    own, so a language can put the letter where it belongs ("Jugador B").
