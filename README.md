@@ -179,7 +179,7 @@ Manifest V3. It follows the game's own language setting: the player presses the
 language button in the Tenhou UI, the game stores the choice and reloads, and
 the extension serves that language. There is no separate language setting.
 
-Three mechanisms:
+Four mechanisms:
 
 1. **String tables.** A `declarativeNetRequest` rule redirects the game's request
    for `string<date>_<lang>.json` to the community copy bundled in the extension.
@@ -259,6 +259,19 @@ Three mechanisms:
    character a cut-down font lacks. The fonts are under the SIL Open Font License;
    `fonts/OFL.txt` ships inside the extension. The CJK fonts reserve only the name
    "Source", which the cut-down fonts don't use.
+
+4. **`/3/` lobby layout** (translated languages only; Japanese players see the
+   game unchanged). Translated text is longer than the Japanese it replaces, so
+   `content/hardcoded.js` adds a small stylesheet and rearranges a few elements:
+   - header: labels (Conectados:, Caduca:, 4J:) smaller, numbers at the game's
+     size; each rating row as `Dan II · 535/800pt · R 1376`, the rating in light
+     blue (#9AA8D9);
+   - rule selectors: the rule name small, the queue count in amber (#FC6), the
+     playing count unchanged; each Entrar button aligned with its selector;
+   - Mensuales/Totales tables: labels at 85%, on one line;
+   - Registros/Observar lists: the first line of each row (section, date or
+     time, rule) smaller and grey; watch-list players as `name · rank · R rating`;
+     the log-pane link, the AI selector and the watch filters smaller.
 
 Popup modes (open Tenhou tabs reload automatically):
 
