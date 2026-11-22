@@ -274,6 +274,8 @@
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
     div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
     #hlist .tbl-rule, #klist .tbl-rule { font-size: 85%; }
+    #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
+    #klist .tbw-sep { padding: 0 0.3em; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
   `;
 
@@ -330,6 +332,32 @@
       span.appendChild(last);
     }
   }
+  // Watch list players: "<span class=danN>Dan VII</span>R2131/name" becomes
+  // "name · Dan VII · R 2131", rank and rating smaller (same order as the header).
+  function fixWatchPlayers(node) {
+    if (!T3 || lang === 'ja') return;
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e || !e.querySelectorAll) return;
+    const cells = e.matches && e.matches('#klist td[width="47%"]') ? [e] : [];
+    cells.push(...e.querySelectorAll('#klist td[width="47%"]'));
+    for (const td of cells) {
+      if (td.dataset.tbw) continue;
+      const kids = [...td.childNodes];
+      const grays = kids.filter(k => k.nodeType === Node.ELEMENT_NODE && k.classList.contains('gray'));
+      const r = grays.find(g => g.textContent === 'R'), slash = grays.find(g => g.textContent === '/');
+      if (!r || !slash) continue;
+      const rank = kids.find(k => k.nodeType === Node.ELEMENT_NODE && /^dan\d+$/.test(k.className));
+      const rating = kids.slice(kids.indexOf(r) + 1, kids.indexOf(slash));
+      const name = kids.slice(kids.indexOf(slash) + 1);
+      const mk = (cls, nodes) => { const sp = document.createElement('span'); sp.className = cls; sp.append(...nodes); return sp; };
+      const sep = () => mk('gray tbw-sep', ['·']);
+      const out = [mk('tbw-name', name)];
+      if (rank) { rank.classList.add('tbw-meta'); out.push(sep(), rank); }
+      out.push(sep(), mk('tbw-meta', [r, ' ', ...rating]));
+      td.replaceChildren(...out);
+      td.dataset.tbw = '1';
+    }
+  }
   function fixRules(node) {
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!e) return;
@@ -345,7 +373,7 @@
   }
 
   function fixTree(root) {
-    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); return; }
+    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixWatchPlayers(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
@@ -354,6 +382,7 @@
     for (let n; (n = w.nextNode());) fixNode(n);
     fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
     headerStyle();
