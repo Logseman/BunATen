@@ -625,8 +625,8 @@ h:1:下家,Hardcoded: labels,yes,no,1:下家,,,,,,,1: Shimocha,,,,source: 0:自�
 h:1日間,Hardcoded: labels,yes,no,1日間,,,,,,,1 día,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:1日間 - 有効期限7日分,Hardcoded: labels,yes,no,1日間 - 有効期限7日分,,,,,,,Pase de 1 día (usar antes de 7),,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:1本場,Hardcoded: labels,yes,no,1本場,,,,,,,1 honba,,,,<empty> = show nothing
-h:1枚2000点,Hardcoded: labels,yes,no,1枚2000点,,,,,,,1 ficha de pago - 2000 puntos,,,,<empty> = show nothing
-h:1枚5000点,Hardcoded: labels,yes,no,1枚5000点,,,,,,,1 ficha de pago - 5000 puntos,,,,<empty> = show nothing
+h:1枚2000点,Hardcoded: labels,yes,no,1枚2000点,,,,,,,1 ficha - 2000 puntos,,,,<empty> = show nothing
+h:1枚5000点,Hardcoded: labels,yes,no,1枚5000点,,,,,,,1 ficha - 5000 puntos,,,,<empty> = show nothing
 h:21日間,Hardcoded: labels,yes,no,21日間,,,,,,,21 días,,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:21日間 - 有効期限9日分,Hardcoded: labels,yes,no,21日間 - 有効期限9日分,,,,,,,Pase de 21 días (usar antes de 9),,,,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing
 h:2:対面,Hardcoded: labels,yes,no,2:対面,,,,,,,2: Toimen,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
@@ -771,7 +771,7 @@ h:東南戦,Hardcoded: labels,yes,yes,東南戦,,,,,,,Este + Sur,,,,<empty> = sh
 h:東天紅,Hardcoded: labels,yes,yes,東天紅,,,,,,,Tōtenkō,,,,<empty> = show nothing
 h:東天紅 三麻β,Hardcoded: labels,yes,no,東天紅 三麻β,,,,,,,Tōtenkō 3P (Beta),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
 h:東天紅),Hardcoded: labels,yes,no,東天紅),,,,,,,Tōtenkō),,,,source: '>東天紅 三麻β<div class=desc>(３人打 東天紅)</div></div>; <empty> = show nothing
-h:東西場,Hardcoded: labels,yes,no,東西場,,,,,,,Llegar a Oeste,,,,<empty> = show nothing
+h:東西場,Hardcoded: labels,yes,no,東西場,,,,,,,Ronda Oeste,,,,<empty> = show nothing
 h:東風,Hardcoded: labels,yes,yes,東風,,,,,,,Solo Este,,,,<empty> = show nothing
 h:東風公式ルール,Hardcoded: labels,yes,no,東風公式ルール,,,,,,,Reglas oficiales (Este),,,,<empty> = show nothing
 h:東風戦,Hardcoded: labels,yes,yes,東風戦,,,,,,,Solo Este,,,,<empty> = show nothing
