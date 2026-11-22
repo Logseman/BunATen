@@ -275,6 +275,7 @@
     button[name=rule] .tbr-counts { white-space: nowrap; }
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
+    .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
     #rnktab td.gray, #pftab td.gray { font-size: 85%; white-space: nowrap; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
