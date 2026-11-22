@@ -177,6 +177,8 @@
           this.shadowColor = '#FFCC66';
           try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
         }
+        // ... and the riichi-stick icon (U+E805) a little room after the honba count
+        if (T3 && lang !== 'ja' && mode === 'community' && text === '\uE805' && isCentre(this)) return orig.call(this, '\u2003\uE805', ...rest);
         let t = translate(text, false);
         if (typeof t === 'string') t = t.replace(NUM, '');
         // A dan on a player's plate (二段 -> "Dan 2º") is wider than the two characters
