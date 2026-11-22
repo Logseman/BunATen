@@ -621,6 +621,7 @@ h:打ち切り,Hardcoded: labels,打ち切り,,,[original] 打ち切り,hardcode
 h:拡張,Hardcoded: labels,拡張,,,[original] 拡張,hardcoded,<empty> = show nothing,,
 h:放銃,Hardcoded: labels,放銃,,,[original] 放銃,hardcoded,<empty> = show nothing,,
 h:放銃:,Hardcoded: labels,放銃:,,,[original] 放銃:,hardcoded,<empty> = show nothing,,
+h:新人@plate,Hardcoded: labels,新人@plate,,,[original] 新人@plate,hardcoded,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing",,
 h:日分,Hardcoded: labels,日分,,,[original] 日分,hardcoded,<empty> = show nothing,,
 h:明槓ドラ,Hardcoded: labels,明槓ドラ,,,[original] 明槓ドラ,hardcoded,<empty> = show nothing,,
 h:暗,Hardcoded: labels,暗,,,[original] 暗,hardcoded,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,

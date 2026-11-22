@@ -299,7 +299,7 @@ Four mechanisms:
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the
      largest text; counts and Caduca small, the date ending under the last digit
-     of Terminando's count; each rating row as `4J: R 1376 · Dan 2º · 535/800pt`
+     of Terminando's count; each rating row as `4J: R 1376 · Dan 2 · 535/800pt`
      (4J/3J in bold), its columns lined up, the rating in light blue (#9AA8D9);
    - rules shown while a join button is hovered: dan bonus and game length on
      the first line, then scoring (uma, honba, kan dora), then the yes/no rules,

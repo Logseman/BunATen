@@ -203,7 +203,8 @@
             finally { fontProp.set.call(this, f); }
           }
         }
-        let t = translate(text, centre);
+        // the plates have their own, short word for unranked (新人@plate: "Sin R.")
+        let t = !centre && text === '新人' && dict.has('新人@plate') ? show('新人@plate') : translate(text, centre);
         if (typeof t === 'string') t = t.replace(NUM, '');
         if (centre && t !== text && typeof t === 'string' && fontProp && /[\u3040-\u9FFF]{3}/.test(text)) {
           const c = this.canvas, room = c.width - 3 * Math.min(0.18 * c.width, 0.18 * c.height);
@@ -214,7 +215,7 @@
             try { return orig.call(this, t, ...rest); } finally { fontProp.set.call(this, f); }
           }
         }
-        // A dan on a player's plate (二段 -> "Dan 2º") is wider than the two characters
+        // A dan on a player's plate (二段 -> "Dan 2") is wider than the two characters
         // the plate is sized for: drawn smaller to fit (measured the same way, so the
         // game's own layout agrees).
         if (t !== text && DAN_SET.has(text) && fontProp) {
@@ -337,7 +338,7 @@
   // The ratings table (td.c10 on /3/, tagged .tbh-rt by markHeader) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
   // Rating first, then the dan and the points that decide it:
-  //   4J: | R 1376 | · | Dan 2º | · | 535/800pt
+  //   4J: | R 1376 | · | Dan 2 | · | 535/800pt
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
@@ -345,7 +346,7 @@
   // the outer table .tbh-grid and the ratings cell .tbh-rt.
   const GRID_CSS = `
     /* The whole header as one grid of two lines, padded from the sides:
-         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2º · 535/800pt
+         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2 · 535/800pt
          TB1Debug                     Caduca: 2026.11.23      3J: R 1500 · Sin Rango · 0/20pt
        Each line shares a baseline. "Caduca: date" ends where Terminando's count ends.
        Counts and Caduca small, so the username stands out. The game's nested tables
