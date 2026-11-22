@@ -275,7 +275,7 @@
     #expdisp { font-size: 80%; }
     #expdisp > .gray { font-size: 85%; margin-right: 0.3em; }
     .c10 tr[data-tbh] > td { vertical-align: baseline; }
-    .c10 .tbh-lab, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
+    .c10 .tbh-lab, .c10 .tbh-r, .c10 .tbh-dan, .c10 .tbh-pts { font-size: 80%; }
     .c10 .tbh-lab { padding-right: 0.3em; }
     /* the game right-aligns the whole table: a shorter dan ("Dan II" over "Sin Rango")
        or score ("0/20pt" under "535/800pt") left a gap after "4J:" or the dot */
