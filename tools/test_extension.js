@@ -167,7 +167,8 @@ async function replay(page, name) {
   if (Object.keys(info.fonts || {}).length && lang !== 'ja') {
     fst = await fontState(page);
     check(fst.style && /^"TB Noto Sans"/.test(fst.button), `page text in Noto: ${fst.button}`);
-    check(/^30px "TB Noto Sans".*cwTeX-Q-Kai-T, icons2, serif$/.test(fst.canvas), `canvas text in Noto, game's fonts kept after it: ${fst.canvas}`);
+    // the Kai font's size is scaled (KAI_SCALE 0.85 in content/hardcoded.js): 30px -> 25.5px
+    check(/^25\.5px "TB Noto Sans".*cwTeX-Q-Kai-T, icons2, serif$/.test(fst.canvas), `canvas text in Noto at 85% for the Kai font, game's fonts kept after it: ${fst.canvas}`);
     check(fst.loaded, 'Noto Sans loaded');
   }
   check(!!table.url, `game requested the ${lang} table`);

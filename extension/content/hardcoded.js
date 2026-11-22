@@ -152,6 +152,9 @@
 
   // ---- canvas: the table centre (東2局, winds) and name plates (七段)
   const C2D = globalThis.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  const measure = C2D && C2D.measureText;
+  const DAN_SET = new Set('新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳'.split(' '));
+  const DAN_FIT = 1.15; // a translated dan may be this much wider than the original
   if (C2D) {
     for (const fn of ['fillText', 'strokeText', 'measureText']) {
       const orig = C2D[fn];
@@ -159,8 +162,20 @@
         // A seat wind is drawn as "東 " next to the score: left as the game has it.
         // The round wind ("東", then "1", then "局") is drawn without the space.
         if (typeof text === 'string' && SEAT_WIND_CANVAS.test(text)) return orig.call(this, text, ...rest);
-        const t = translate(text, false);
-        return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest);
+        let t = translate(text, false);
+        if (typeof t === 'string') t = t.replace(NUM, '');
+        // A dan on a player's plate (二段 -> "Dan 2º") is wider than the two characters
+        // the plate is sized for: drawn smaller to fit (measured the same way, so the
+        // game's own layout agrees).
+        if (t !== text && DAN_SET.has(text) && fontProp) {
+          const f = fontProp.get.call(this);
+          const w0 = measure.call(this, text).width * DAN_FIT, w1 = measure.call(this, t).width;
+          if (w1 > w0) {
+            fontProp.set.call(this, scaleSize(f, w0 / w1));
+            try { return orig.call(this, t, ...rest); } finally { fontProp.set.call(this, f); }
+          }
+        }
+        return orig.call(this, t, ...rest);
       };
     }
   }
@@ -170,12 +185,20 @@
   // the game's. A font made of the icon font alone is left as it is.
   let canvasFonts = null; // '"TB Noto Sans","TB Noto Sans JP"', set by the bridge (never for Japanese)
   const fontCache = new Map();
+  // The table centre and the plates are sized for the game's calligraphy font
+  // (cwTeX-Q-Kai-T), whose Latin letters and digits are smaller than Noto Sans at the
+  // same size (digits ~10%, lowercase ~25%): text set in it gets Noto at KAI_SCALE.
+  const KAI_SCALE = 0.85;
+  function scaleSize(prefix, k) {
+    return prefix.replace(/(\d+(?:\.\d+)?)(px|pt)/, (_, n, u) => (Math.round(parseFloat(n) * k * 100) / 100) + u);
+  }
   function withFonts(v) {
     if (!canvasFonts || typeof v !== 'string') return v;
     let r = fontCache.get(v);
     if (r === undefined) {
       const m = /^(.*?\d(?:\.\d+)?(?:px|pt|em|rem|%|vh|vw)(?:\s*\/\s*\S+)?\s+)(\S[\s\S]*)$/.exec(v);
-      r = m && !/^["']?icons2["']?\s*(,|$)/i.test(m[2]) ? m[1] + canvasFonts + ',' + m[2] : v;
+      const pre = m && /^["']?cwTeX-Q-Kai-T/i.test(m[2]) ? scaleSize(m[1], KAI_SCALE) : m && m[1];
+      r = m && !/^["']?icons2["']?\s*(,|$)/i.test(m[2]) ? pre + canvasFonts + ',' + m[2] : v;
       if (fontCache.size > 500) fontCache.clear();
       fontCache.set(v, r);
     }
@@ -603,6 +626,29 @@
       host.classList.add('tbs-sel');
     }
   }
+  // /3/ table, bottom bar while playing: the game gives each switch the same slot from
+  // the right (NoLlamar, AutoDescarte, AutoGanar, a slot it hides while playing, then
+  // Ordenar) and centres its label, so the longer translated labels ran into each other.
+  // The three share the four slots instead. Redone whenever the game lays them out again.
+  const SWITCHES = ['m1183749', 'm1183753', 'm1183752'], SPARE = 'm1183751';
+  let switchObs = null;
+  function spreadSwitches() {
+    if (!T3 || lang === 'ja') return;
+    const boxes = SWITCHES.map(id => { const e = document.getElementById(id); return e && e.parentElement; });
+    const spare = document.getElementById(SPARE);
+    if (boxes.some(b => !b) || !spare) return;
+    if (!switchObs) {
+      switchObs = new MutationObserver(spreadSwitches);
+      for (const b of boxes) switchObs.observe(b, { attributes: true, attributeFilter: ['style'] });
+    }
+    const first = boxes[0];
+    if (spare.parentElement.style.visibility !== 'hidden' || first.style.display === 'none') return;
+    if (first.style.width === first.dataset.tbw) return; // our own layout
+    const k = parseFloat(first.style.width), right = parseFloat(first.style.left) + k;
+    if (!(k > 0) || !isFinite(right)) return;
+    const w = Math.floor(4 * k / 3), px = n => n + 'px';
+    boxes.forEach((b, i) => { b.style.width = px(w); b.style.left = px(right - w * (i + 1)); b.dataset.tbw = px(w); });
+  }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
     if (!box) return;
@@ -845,6 +891,7 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if (T3 && lang !== 'ja') spreadSwitches();
       if (T4 && lang !== 'ja') {
         addProFilter();
         addRankingButton();
