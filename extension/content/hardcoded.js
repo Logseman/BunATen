@@ -277,8 +277,11 @@
     button[name=wgF0], button[name=wgF1], button[name=wgF2] { font-size: 120%; } /* watch-list filters (game: 175%) */
     button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
     /* log and watch list rows: "Registros | 11/20 | rule", "Observar | 09:20 | rule" */
-    :is(#hlist, #klist) .tbl-rule, :is(#hlist, #klist) .tbl-time { font-size: 65%; color: #666; }
-    :is(#hlist, #klist) td[colspan="2"] > .gray { font-size: 85%; } /* section name and both bars */
+    :is(#hlist, #klist) .tbl-rule { font-size: 65%; color: #666; }
+    :is(#hlist, #klist) .tbl-time { font-size: 80%; color: #888; }
+    /* every row repeated the pane's name ("Registros | "): only the date or time and the rule stay */
+    :is(#hlist, #klist) td[colspan="2"] > .gray:first-child { display: none; }
+    :is(#hlist, #klist) td[colspan="2"] > .gray { font-size: 85%; } /* the bar between them */
     :is(#hlist, #klist) td[colspan="2"] { padding-bottom: 0.15em; } /* a little space before the players */
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
