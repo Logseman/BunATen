@@ -464,6 +464,10 @@
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
     .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
+    .fixed-select > .A[id^="#ts-"] { line-height: 1.3; } /* room for the boxes */
+    .fixed-select > .A[id^="#ts-"] > .tbd-tsumo, .fixed-select > .A[id^="#ts-"] > .tbd-ron { color: #FFF; padding: 0 0.15em; }
+    .fixed-select > .A[id^="#ts-"] > .tbd-tsumo { background: #060; } /* as on /4/ */
+    .fixed-select > .A[id^="#ts-"] > .tbd-ron { background: #600; }
     .fixed-select:has(> .A[id^="#tw-"]) { font-size: 48% !important; } /* replay: player list (game: 75%) */
     .fixed-select:has(> .A[id^="#tj-"]) { font-size: 48% !important; } /* replay: list of turns (game: 100%) */
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
@@ -1082,6 +1086,23 @@
     }
   }
 
+  // /3/ replay, list of deals: "<grey>ロン:</grey>name 5200" — Tsumo and Ron in the
+  // coloured boxes /4/ uses (green, red); "Contra" (放銃:) stays grey.
+  function fixT3Deals(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const sel = '.fixed-select > .A[id^="#ts-"]:not([data-tbd])';
+    for (const row of root.matches && root.matches(sel) ? [root] : root.querySelectorAll(sel)) {
+      row.dataset.tbd = '1';
+      for (const g of row.querySelectorAll(':scope > .gray')) {
+        const m = /^(ロン|ツモ):$/.exec(g.textContent);
+        if (!m) continue;
+        g.textContent = m[1];
+        g.className = m[1] === 'ツモ' ? 'tbd-tsumo' : 'tbd-ron';
+        g.after(': ');
+      }
+    }
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
@@ -1089,6 +1110,7 @@
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
     fixT4Deals(root);
+    fixT3Deals(root);
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
