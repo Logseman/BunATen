@@ -39,6 +39,9 @@ FONTS = {
     "ja": ("TB Noto Sans JP", "NotoSansJP-VariableFont_wght.ttf", {"wght": (400, 700)}),
     "zh": ("TB Noto Sans SC", "NotoSansSC-VariableFont_wght.ttf", {"wght": (400, 700)}),
     "ko": ("TB Noto Sans KR", "NotoSansKR-VariableFont_wght.ttf", {"wght": (400, 700)}),
+    # Not part of a stack: a few headers only (win value, round name, draw and end
+    # headings; see content/hardcoded.js), for every language with fonts.
+    "serif": ("TB Noto Serif", "NotoSerif-VariableFont_wdthwght.ttf", {"wdth": 100, "wght": (400, 700)}),
 }
 # Font order for each game language. Japanese players get no font change, and
 # only languages the extension brings translations for get fonts at all.
@@ -84,6 +87,7 @@ def needed_chars(tables, hardcoded_keys, hardcoded):
             other_cjk |= {c for c in _chars(*text_of(l)) if cjk.match(c)}
     return {
         "latin": _ranges(SCRIPT_RANGES),
+        "serif": _ranges(SCRIPT_RANGES),
         "ja": _chars(*text_of("ja"), *hardcoded_keys) | other_cjk | _ranges(KANA_RANGES) | _ranges(ASCII),
         "zh": _chars(*text_of("zh")) | _ranges(ASCII),
         "ko": _chars(*text_of("ko")) | _ranges(ASCII),
@@ -133,6 +137,8 @@ def build(fonts_dir, out_dir, cache_dir, chars, langs):
     Returns the build-info entry, or None when there is nothing to bundle."""
     langs = sorted(l for l in langs if l != "ja")
     wanted = {fid for l in langs for fid in stack_ids(l)}
+    if wanted:
+        wanted.add("serif")
     if not wanted or not any(os.path.exists(os.path.join(fonts_dir, FONTS[f][1])) for f in wanted):
         return None
     try:
@@ -170,7 +176,8 @@ def build(fonts_dir, out_dir, cache_dir, chars, langs):
     stacks = {l: [files[f]["family"] for f in stack_ids(l) if f in files] for l in langs}
     print("fonts: " + ", ".join(f"{fid} {sizes[fid] // 1024} KB" for fid in files)
           + f" (total {sum(sizes.values()) // 1024} KB)")
-    return {"faces": files, "stacks": stacks, "bytes": sum(sizes.values())}
+    serif = files.get("serif", {}).get("family")
+    return {"faces": files, "stacks": stacks, "serif": serif, "bytes": sum(sizes.values())}
 
 
 if __name__ == "__main__":

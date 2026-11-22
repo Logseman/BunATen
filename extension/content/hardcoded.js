@@ -34,6 +34,7 @@
   const CONTEXTS = [
     ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
     ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
+    ['div[style*="65px"][style*="cwTeX-Q-Kai-T"]', 'plate'], // /4/ table: the dan on a player's plate
   ];
   function contextKey(el, text) {
     for (const [sel, ctx] of CONTEXTS) {
@@ -178,6 +179,16 @@
           this.shadowColor = '#FFCC66';
           try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
         }
+        // The round name ("Este" "1", the largest text there: 1.7 x the panel unit, against
+        // 1.2 for the scores) in the serif font, as the win and draw headings
+        if (T3 && canvasSerif && mode === 'community' && fontProp && isCentre(this) && typeof text === 'string') {
+          const c = this.canvas, f = fontProp.get.call(this), px = parseFloat((/(\d+(?:\.\d+)?)px/.exec(f) || [0, 0])[1]);
+          if (px / Math.min(c.width, c.height) > 0.24 && /TB Noto/.test(f)) {
+            fontProp.set.call(this, f.replace(/(\d(?:\.\d+)?px\s+)/, `$1${canvasSerif}, `));
+            try { const t = translate(text, false); return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest); }
+            finally { fontProp.set.call(this, f); }
+          }
+        }
         // ... and the riichi-stick icon (U+E805) a little room after the honba count
         if (T3 && lang !== 'ja' && mode === 'community' && text === '\uE805' && isCentre(this)) return orig.call(this, '\u2003\uE805', ...rest);
         // The centre also shows the table's rule name (四般東喰赤) while hovered: it is
@@ -235,6 +246,7 @@
   // font list ("normal 30px cwTeX-Q-Kai-T,icons2,serif"). Size and weight are
   // the game's. A font made of the icon font alone is left as it is.
   let canvasFonts = null; // '"TB Noto Sans","TB Noto Sans JP"', set by the bridge (never for Japanese)
+  let canvasSerif = null; // '"TB Noto Serif"': the round name in the /3/ table centre
   const fontCache = new Map();
   // The table centre and the plates are sized for the game's calligraphy font
   // (cwTeX-Q-Kai-T), whose Latin letters and digits are smaller than Noto Sans at the
@@ -375,6 +387,27 @@
     .tbh-rt .tbh-sep { font-size: 80%; padding: 0 0.3em; }
     .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
     .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
+    /* win result (fixWinTotal): the hand's value, then the points smaller below */
+    /* Noto Serif for a few headers: the win value, the round name (/4/; /3/ draws it on its
+       canvas), the draw and end-of-game headings. At 85% like the other text set in the game's
+       calligraphy font; the !important rule in content/bridge.js is outweighed by the ids. */
+    body .tbt-total .tbt-head:not(#tb-a):not(#tb-b), body .tbt-total .tbt-head:not(#tb-a):not(#tb-b) *,
+    body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
+    body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) * {
+      font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
+    /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
+    body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
+    .tbt-total { line-height: 1.15; }
+    .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
+    .tbt-total .tbt-head > .gray:empty { display: none; }
+    .tbt-total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
+    .tbt-total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
+    .tbt-ykname { color: #FC6; } /* yakuman names */
+    .tbt-total .tbt-head > .tbt-yakuman.tbt-green, .tbt-ykname.tbt-green { color: #5D5; } /* All Green */
+    .tbt-total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
+    .tbt-total .tbt-pts > .gray { margin-left: 0.25em; }
+    .s0 td:has(> .hn) { text-align: right; padding-left: 0.4em; } /* /4/ yaku values: "1 Han", aligned */
+    .s0 .hn > .gray { margin-left: 0.15em; }
   `;
   // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
   const T4_CSS = `
@@ -394,6 +427,10 @@
     button[name^="c14-"][data-tbp] .tbp-sep { padding: 0 0.35em; } /* replay player list (fixT4PlayerRows) */
     button[name^="c14-"][data-tbp] > .s12 { margin-right: 1em; }
     button[name^="c14-"][data-tbp] > .s11 { box-sizing: content-box; padding-right: 0.2em; }
+    div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"] > span:first-child { margin-right: 0.35em; }
+    div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"] > span:first-child:not(.ts1) { text-shadow: 0 0 0.15em #FC6, 0 0 0.15em #FC6; }
+    div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"] > span:nth-child(3) { margin-left: 0.6em; }
+    [style*="cwTeX-Q-Kai-T"] > div[data-tbr] { line-height: 1.15; } /* rule name on hover, two lines */
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
@@ -473,16 +510,6 @@
     .fixed-select:has(> .A[id^="#tj-"]) { font-size: 48% !important; } /* replay: list of turns (game: 100%) */
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
     .fixed-select > .A[data-tbp] .tbp-sep { padding: 0 0.35em; }
-    /* win result (fixWinTotal): the hand's value, then the points smaller below */
-    #total[data-tbt] { line-height: 1.15; }
-    #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
-    #total .tbt-head > .gray:empty { display: none; }
-    #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
-    #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
-    tr[id^=yaku] > td.tbt-ykname { color: #FC6; } /* yakuman names */
-    #total .tbt-head > .tbt-yakuman.tbt-green, tr[id^=yaku] > td.tbt-green { color: #5D5; } /* All Green */
-    #total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
-    #total .tbt-pts > .gray { margin-left: 0.25em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
     tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; padding-top: 0.12em; padding-bottom: 0.12em; } /* fitYaku */
     table:has(> tbody > tr > td > table tr[id^=yaku]) { font-size: 130% !important; } /* game: 150% */
@@ -735,6 +762,50 @@
     const w = Math.floor(4 * k / 3), px = n => n + 'px';
     boxes.forEach((b, i) => { b.style.width = px(w); b.style.left = px(right - w * (i + 1)); b.dataset.tbw = px(w); });
   }
+  // /4/ table, plates: the dan (65px) is an element sized for two characters; a longer
+  // translated one ("Dan 10") is set smaller until it fits the plate (as the /3/ canvas
+  // does). The game only rewrites its text, so the size is redone each time.
+  const T4_PLATE = 'div[style*="65px"][style*="cwTeX-Q-Kai-T"]';
+  const PLATE_MAX = 150; // px: the plate is 155 wide
+  function fitT4Plate(el) {
+    if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '65px';
+    el.style.fontSize = el.dataset.tbfs;
+    const w = el.scrollWidth;
+    if (w > PLATE_MAX) el.style.fontSize = (parseFloat(el.dataset.tbfs) * PLATE_MAX / w).toFixed(1) + 'px';
+  }
+  // /4/ table centre, the counters line: <span>70</span><span>[honba icon]</span>0<span>[riichi icon]</span>0
+  // As on /3/: the tiles left with an amber glow and a little room after it, and room
+  // before the riichi counter. The rule name shown while the centre is hovered goes on
+  // two lines (players, tier and length; then the rules).
+  const T4_COUNTERS = 'div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"]';
+  function fixT4RuleName(div) {
+    if (div.dataset.tbr) return;
+    const m = RULE_NAME.exec(div.textContent.trim());
+    if (!m) return;
+    div.dataset.tbr = '1';
+    const l1 = [...m[1]].map(ch => translate(ch, false)).join(' '), l2 = translate(m[2], true);
+    div.replaceChildren(l1, document.createElement('br'), l2);
+  }
+  function fixT4Table(records) {
+    for (const r of records) {
+      const t = r.target;
+      if (r.type !== 'childList' || t.nodeType !== Node.ELEMENT_NODE) continue;
+      if (t.matches(T4_PLATE)) fitT4Plate(t);
+    }
+  }
+  // Floating calls (/3/ span.tsv, /4/ span.s10): Ron and Tsumo in the serif font, like the
+  // win and draw headings. They are the game's list 190, items 6 and 7, in the language
+  // shown; read from the same table the game uses.
+  let winCalls = null;
+  function loadWinCalls() {
+    if (winCalls !== null) return;
+    winCalls = new Set();
+    const get = l => fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()).then(t => t && t['190']);
+    get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (v) for (const i of [6, 7]) if (v[i]) winCalls.add(String(v[i]).trim()); }).catch(() => {});
+  }
+  function markWinCall(el) {
+    if (winCalls && winCalls.has(el.textContent.trim())) el.classList.add('tb-serif');
+  }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
     if (!box) return;
@@ -960,9 +1031,12 @@
   // points on a smaller line below ("4000 puntos por rival"), chips after them.
   const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
   const YAKUMAN_NAMES = '人和 天和 地和 大三元 四暗刻 四暗刻單騎 字一色 綠一色 清老頭 九蓮寶燈 純正九蓮寶燈 國士無雙 國士無雙13面 大四喜 小四喜 四槓子'.split(' ');
+  // /3/: div#total; /4/: the dialog's (.s0) element in the calligraphy font, after the
+  // yaku list (T4_TOTAL), handled before translation from the observer.
+  const T4_TOTAL = '.s0 > div[style*="cwTeX-Q-Kai-T"]';
   function fixWinTotal(root) {
-    if (!T3 || lang === 'ja' || !root.querySelector) return;
-    const tot = root.id === 'total' ? root : root.querySelector('#total');
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelector) return;
+    const tot = T4 ? (root.matches(T4_TOTAL) ? root : null) : root.id === 'total' ? root : root.querySelector('#total');
     if (!tot || tot.dataset.tbt || !tot.parentElement) return;
     const kids = [...tot.childNodes];
     // the points: the last number before the points label (点 / 点∀), or text with 点 in it
@@ -984,10 +1058,11 @@
     }
     tot.replaceChildren(head, pts);
     tot.dataset.tbt = '1';
+    tot.classList.add('tbt-total');
     // yakuman names in amber, like the header; and a little easter egg: an All Green
     // (綠一色) yakuman is announced in green, header and row
     const is = (td, ja) => { const t = td.textContent.trim(); return t === ja || (dict.has(ja) && t === show(ja)); };
-    for (const td of tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child')) {
+    for (const td of tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child, td > .yk, td > .ym')) {
       const ja = YAKUMAN_NAMES.find(y => is(td, y));
       if (!ja) continue;
       td.classList.add('tbt-ykname');
@@ -1113,6 +1188,7 @@
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
     fixT4Deals(root);
+    if (T4 && lang !== 'ja' && root.matches && root.matches('div[style*="font-size:40%"]') && root.parentElement && root.parentElement.matches('[style*="cwTeX-Q-Kai-T"]')) fixT4RuleName(root);
     fixT3Deals(root);
     markHeader(root);
     fixHeader(root);
@@ -1129,19 +1205,25 @@
   }
   function startDom() {
     headerStyle();
+    if ((T3 || T4) && lang !== 'ja') loadWinCalls();
     t4RuleHover();
     fixTree(document.documentElement || document);
     new MutationObserver(records => {
+      // /4/ win result: its value line is filled before the walk below translates it
+      if (T4 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(T4_TOTAL)) fixWinTotal(r.target);
       for (const r of records) {
         if (r.type === 'characterData') fixNode(r.target);
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
+        if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if (T3 && lang !== 'ja') spreadSwitches();
       if (T4 && lang !== 'ja') {
         addProFilter();
         addRankingButton();
         labelSettings();
+        fixT4Table(records);
         if (records.some(r => r.target.id === 'c31' || (r.target.closest && r.target.closest('#c31')))) applyProFilter();
       }
     }).observe(document, { subtree: true, childList: true, characterData: true });
@@ -1154,6 +1236,7 @@
     try { d = JSON.parse(detail); } catch (e) { return; }
     mode = String(d.mode);
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
+    if (d.serif) canvasSerif = JSON.stringify(String(d.serif));
     if (mode === 'community' && dict.size) startDom();
   }
   window.addEventListener('tenhou-i18n-mode', e => setMode(String(e.detail)));

@@ -21,21 +21,33 @@
   }
 
   function applyFonts(families) {
-    const faces = Object.values(FONTS.faces).filter(f => families.includes(f.family)).map(f =>
+    // the serif font (a few headers, see content/hardcoded.js) comes with any stack
+    const loaded = FONTS.serif ? families.concat(FONTS.serif) : families;
+    const faces = Object.values(FONTS.faces).filter(f => loaded.includes(f.family)).map(f =>
       `@font-face{font-family:"${f.family}";src:url("${api.runtime.getURL(f.file)}") format("woff2");` +
       'font-weight:400 700;font-style:normal;font-display:block;}').join('');
+    // The same fonts at 85% ("<family> Kai"), for page text the game sets in its
+    // calligraphy font (cwTeX-Q-Kai-T: the /4/ table centre and plates), whose Latin
+    // letters and digits run smaller than Noto's. The canvas does the same in
+    // content/hardcoded.js (KAI_SCALE).
+    const kaiFaces = Object.values(FONTS.faces).filter(f => loaded.includes(f.family)).map(f =>
+      `@font-face{font-family:"${f.family} Kai";src:url("${api.runtime.getURL(f.file)}") format("woff2");` +
+      'font-weight:400 700;font-style:normal;font-display:block;size-adjust:85%;}').join('');
     const stack = families.map(f => `"${f}"`).join(',');
+    const kaiStack = families.map(f => `"${f} Kai"`).join(',');
     // Only the font family changes; sizes, weights and layout stay the game's.
     // Elements whose font is the game's icon font alone are left as they are;
     // elsewhere icons2 stays in the list so icons inside text still appear.
     const rule = 'body,body *:not([style*="font-family:icons2"]):not([style*="font-family: icons2"])' +
-      `{font-family:${stack},icons2,sans-serif !important;}`;
+      `{font-family:${stack},icons2,sans-serif !important;}` +
+      'body [style*="cwTeX-Q-Kai-T"]:not(#tb-x), body [style*="cwTeX-Q-Kai-T"]:not(#tb-x) *' +
+      `{font-family:${kaiStack},icons2,sans-serif !important;}`;
     const style = document.createElement('style');
     style.id = 'tenhou-i18n-fonts';
-    style.textContent = faces + rule;
+    style.textContent = faces + kaiFaces + rule;
     (document.head || document.documentElement).appendChild(style);
     // Load both weights now: the canvas only uses fonts that are already loaded.
-    if (document.fonts) for (const f of families) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
+    if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
   api.storage.local.get({ mode: 'community' }).then(r => {
@@ -46,7 +58,7 @@
       families = FONTS.stacks[lang] || null;
       if (families) applyFonts(families);
     }
-    msg = JSON.stringify({ mode, fonts: families });
+    msg = JSON.stringify({ mode, fonts: families, serif: families && FONTS.serif || null });
     send();
   });
 })();

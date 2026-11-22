@@ -244,13 +244,17 @@ Four mechanisms:
 3. **Fonts.** For every language the build brings translations for (Spanish in
    0.2.0), text is drawn in Noto Sans, which covers Latin, Vietnamese, Cyrillic and
    Greek consistently. Chinese and Korean add
-   Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. The touch is
+   Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. A few
+   headers use Noto Serif instead (the win value, the round name in the table
+   centre, the draw and end-of-game headings, the Ron and Tsumo calls; about
+   145 KB). The touch is
    deliberately light:
    - **Japanese players see no change at all**, nor do languages without community
      translations in the build, nor anyone in Off mode;
    - only the font family changes, never weights or layout, and sizes with one
-     exception: on the table canvas, text the game sets in its calligraphy font
-     (cwTeX-Q-Kai-T: the table centre, the dan on the plates) is drawn at 85%, since
+     exception: text the game sets in its calligraphy font (cwTeX-Q-Kai-T: the
+     table centre, the dan on the plates; canvas on `/3/`, page elements on `/4/`,
+     where `content/bridge.js` adds 85% copies of the fonts) is drawn at 85%, since
      that font's Latin letters and digits are smaller than Noto's at the same size;
      a translated dan wider than its plate is drawn smaller to fit;
    - the game's fonts stay in the list after Noto, so its icons (a private icon font)
@@ -283,7 +287,9 @@ Four mechanisms:
    On `/3/` all of the below; on `/4/` the header, which shares its rows with
    `/3/` (`GRID_CSS`), and the rules on hover: the 4K client has no such feature,
    so `t4RuleHover` builds the same text as `/3/` for the hovered Entrar button
-   of the grid (the dan bonus from the dans in the header); and the «Partidas»
+   of the grid (the dan bonus from the dans in the header); the table as on
+   `/3/` (centre and plates at 85%, dans fitted, the centre counters, the rule
+   name on two lines, the win result's header and points); and the «Partidas»
    grid: rule names smaller, column titles bold, space between the buttons,
    queue counts in amber and player counts in white as on `/3/`; in Mensuales and
    Totales the game-mode selector on one line with the same colours, the list
