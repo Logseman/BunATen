@@ -395,6 +395,8 @@
     body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) * {
       font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
+    /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
+    body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
     .tbt-total { line-height: 1.15; }
     .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
     .tbt-total .tbt-head > .gray:empty { display: none; }
@@ -790,6 +792,19 @@
       if (r.type !== 'childList' || t.nodeType !== Node.ELEMENT_NODE) continue;
       if (t.matches(T4_PLATE)) fitT4Plate(t);
     }
+  }
+  // Floating calls (/3/ span.tsv, /4/ span.s10): Ron and Tsumo in the serif font, like the
+  // win and draw headings. They are the game's list 190, items 6 and 7, in the language
+  // shown; read from the same table the game uses.
+  let winCalls = null;
+  function loadWinCalls() {
+    if (winCalls !== null) return;
+    winCalls = new Set();
+    const get = l => fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()).then(t => t && t['190']);
+    get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (v) for (const i of [6, 7]) if (v[i]) winCalls.add(String(v[i]).trim()); }).catch(() => {});
+  }
+  function markWinCall(el) {
+    if (winCalls && winCalls.has(el.textContent.trim())) el.classList.add('tb-serif');
   }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
@@ -1190,6 +1205,7 @@
   }
   function startDom() {
     headerStyle();
+    if ((T3 || T4) && lang !== 'ja') loadWinCalls();
     t4RuleHover();
     fixTree(document.documentElement || document);
     new MutationObserver(records => {
@@ -1200,6 +1216,8 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
+        if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if (T3 && lang !== 'ja') spreadSwitches();
       if (T4 && lang !== 'ja') {
         addProFilter();
