@@ -264,6 +264,11 @@
     .c10 .tbh-lab { padding-right: 0.3em; }
     .c10 .tbh-sep { font-size: 80%; padding: 0 0.3em; }
     .c10 .tbh-r { color: #9AA8D9; font-weight: bold; padding-left: 0.2em; }
+    button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
+    button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
+    button[name=rule] .tbr-counts { white-space: nowrap; }
+    button[name=rule] .tbr-q { color: #FC6; }
+    div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
   `;
 
@@ -287,6 +292,29 @@
       }
     }
   }
+  // Rule selectors: the game writes "<rule name, padded>  2:<div class=n2r>224</div>"
+  // into a fixed-height button; a translated name wraps and spills out. Split it
+  // into a small name, the queue count (amber) and the playing count (unchanged).
+  const RULE_TEXT = /^([\s\S]*?)[\s\u3000\u00a0]*(\d+):\s*$/;
+  function fixRule(btn) {
+    if (!T3 || lang === 'ja' || btn.querySelector('.tbr-name')) return;
+    const first = btn.firstChild, n2r = btn.querySelector('.n2r');
+    if (!first || first.nodeType !== Node.TEXT_NODE || !n2r) return;
+    const m = RULE_TEXT.exec(first.nodeValue);
+    if (!m) return;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const counts = el('span', 'tbr-counts');
+    counts.append(el('span', 'tbr-q', m[2]), ':', n2r);
+    btn.replaceChildren(el('span', 'tbr-name', m[1].trim()), counts);
+    btn.classList.add('tbr');
+  }
+  function fixRules(node) {
+    const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!e) return;
+    const host = e.closest && e.closest('button[name=rule]');
+    if (host) return fixRule(host);
+    if (e.querySelectorAll) for (const b of e.querySelectorAll('button[name=rule]')) fixRule(b);
+  }
   function headerStyle() {
     if (!T3 || lang === 'ja' || document.getElementById('tbh-style')) return;
     const st = document.createElement('style');
@@ -295,13 +323,14 @@
   }
 
   function fixTree(root) {
-    if (root.nodeType === Node.TEXT_NODE) return fixNode(root);
+    if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) fixNode(n);
+    fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
     headerStyle();
