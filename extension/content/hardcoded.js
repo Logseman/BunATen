@@ -276,8 +276,8 @@
     button[name=wgF0], button[name=wgF1], button[name=wgF2] { font-size: 120%; } /* watch-list filters (game: 175%) */
     button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
     #hlist .tbl-rule { font-size: 85%; }
-    #klist .tbl-rule { font-size: 65%; color: #666; } /* watch list: almost always the standard rule */
-    #klist td[colspan="2"] > .gray:first-child { font-size: 85%; } /* "Observar |" */
+    #klist .tbl-rule, #klist .tbl-time { font-size: 65%; color: #666; } /* watch list: standard rule, start time */
+    #klist td[colspan="2"] > .gray { font-size: 85%; } /* "Observar |" and the second bar */
     #klist .tbw-meta, #klist .tbw-sep { font-size: 80%; }
     #klist .tbw-sep { padding: 0 0.3em; }
     .c10 .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
@@ -320,7 +320,8 @@
     btn.classList.add('tbr');
   }
   // Log and watch list rows: "Registros | 11/20 | <rule>" — the rule (the last
-  // text of the row's first cell) gets a span so it can be a little smaller.
+  // text of the row's first cell) and the date/time get spans so they can be
+  // styled (smaller; in the watch list also grey).
   function fixListRows(node) {
     if (!T3 || lang === 'ja') return;
     const e = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
@@ -334,6 +335,14 @@
       span.className = 'tbl-rule';
       td.replaceChild(span, last);
       span.appendChild(last);
+      // the time / date between the two bars
+      const first = td.querySelector(':scope > .gray'), t = first && first.nextSibling;
+      if (t && t.nodeType === Node.TEXT_NODE && t.nodeValue.trim()) {
+        const ts = document.createElement('span');
+        ts.className = 'tbl-time';
+        td.replaceChild(ts, t);
+        ts.appendChild(t);
+      }
     }
   }
   // Watch list players: "<span class=danN>Dan VII</span>R2131/name" becomes
