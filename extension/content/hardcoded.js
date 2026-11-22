@@ -298,6 +298,16 @@
     .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
     .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
   `;
+  // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
+  const T4_CSS = `
+    .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
+      text-align: center; white-space: nowrap; pointer-events: none; }
+    .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
+    .tbx-t4 > .tbx-main > .tbx-lead { margin-right: 0.3em; }
+    .tbx-t4 > .tbx-rest { display: block; font-size: 70%; line-height: 1.2; }
+    .tbx-t4 > .tbx-rest > .nobr { margin: 0 0.45em; }
+    .tbx-t4 .nobr > .gray:first-child { margin-right: 0.3em; }
+  `;
   const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
@@ -506,7 +516,7 @@
   // with a space between each label and its value: scoring (uma, honba, kan dora)
   // on one line, the yes/no rules (kuitan, chips, west round, -yame) on the next.
   function fixRuleInfo(div) {
-    if (!T3 || lang === 'ja' || div.querySelector('.tbx-main')) return;
+    if (!(T3 || T4) || lang === 'ja' || div.querySelector('.tbx-main')) return;
     const first = div.querySelector(':scope > .nobr');
     if (!first) return;
     const main = document.createElement('span'); main.className = 'tbx-main';
@@ -526,17 +536,89 @@
     div.replaceChildren(main, rest, rest2);
   }
   function fixRuleInfos(records) {
-    if (!T3 || lang === 'ja') return;
+    if (!(T3 || T4) || lang === 'ja') return;
     for (const r of records) {
       const t = r.target;
-      if (r.type === 'childList' && t.nodeType === Node.ELEMENT_NODE && t.parentElement && t.parentElement.id === 'a31' && t.tagName === 'DIV') fixRuleInfo(t);
+      if (r.type === 'childList' && t.nodeType === Node.ELEMENT_NODE && t.tagName === 'DIV' &&
+          ((t.parentElement && t.parentElement.id === 'a31') || t.classList.contains('tbx-t4'))) fixRuleInfo(t);
     }
+  }
+
+  // ---- /4/: the same rules over the header while an Entrar button of the grid is
+  // hovered. The 4K client has no such feature; this builds the text the way /3/
+  // does (P.nk in /3/1911.js), in Japanese, and the usual translation and
+  // fixRuleInfo take it from there.
+  // Grid buttons, in page order: 12 per tier tab (般 上 特 鳳), rows 喰断ナシ 喰アリ赤
+  // 喰アリ赤速 喰アリ赤光 三喰赤 三喰赤速, East then South (/4/1141.js: q, p).
+  const T4_GRID = '.tabs>.tab0.tabs>div button';
+  const T4_GRID_RULES = [7, 15, 1, 9, 65, 73, 4161, 4169, 17, 25, 81, 89];
+  const T4_GRID_TIERS = [0, 128, 32, 160];
+  const DAN_NAMES = '新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳'.split(' ');
+  const LAST_PENALTY = [0, 0, 0, 0, 0, 0, 0, 0, -10, -20, -30, -40, -50, -60, -70, -80, -90, -100, -110, -120, 0]; // /3/: zb
+  function ruleSummary(v, dan4, dan3) {
+    const K = a => `<span class=gray>${a}</span>`, N = a => `<span class=nobr>${a}</span>`;
+    const sanma = v & 16, south = v & 8, shugi = v & (512 | 1024), ttk = v & 2048, plain = !(v & (512 | 1024 | 2048));
+    let M = '';
+    if (plain) {
+      const tier = (v & 32) >> 4 | (v & 128) >> 7;
+      const G = [[20, 10], [40, 10], [50, 20], [60, 30]][tier].concat([0, 0]);
+      if (sanma) { G[0] += G[1]; G[1] = 0; G[2] = LAST_PENALTY[dan3]; } else G[3] = LAST_PENALTY[dan4];
+      if (south) for (let i = 0; i < 4; i++) G[i] *= 1.5;
+      const sg = n => (n < 0 ? '' : '+') + n;
+      M += DAN_NAMES[sanma ? dan3 : dan4] + K('[') + K('1位') + '+' + G[0] + '   ' + K('2位') + '+' + G[1] + '   ' +
+        (sanma ? K('3位') + sg(G[2]) : K('3位') + '+0   ' + K('4位') + sg(G[3])) + K(']') + ' ';
+    }
+    M += N((ttk ? '１局' : south ? '東南' : '東風') + (plain ? (sanma ? '+3局サドンデス' : '+4局サドンデス') : '打ち切り'));
+    M += ' ' + N(K('ウマ') + (ttk ? '×' : shugi ? (sanma ? '0-30' : '10-30') : (sanma ? '0-20' : '10-20')));
+    M += ' ' + N(K('1本場') + (ttk ? '--' : shugi && !south ? (sanma ? '1000' : '1500') : (sanma ? '200' : '300')));
+    M += ' ' + N(K('明槓ドラ') + (plain ? '後' : '先'));
+    M += ' ' + N(K('喰断') + (v & 4 ? '×' : '○'));
+    M += ' ' + N(K('祝儀') + (~v & 512 ? '×' : v & 1024 ? '1枚5000点' : '1枚2000点'));
+    M += ' ' + N(K('東西場') + (shugi && !south ? '○' : '×'));
+    M += ' ' + N(K('和了止め') + '○') + ' ' + N(K('聴牌止め') + '○');
+    if (shugi) M += ' ' + N(K('段位変動') + 'ナシ');
+    return M;
+  }
+  // The header shows the dans translated; map them back to their index.
+  function danIndex(text) {
+    const t = String(text || '').trim();
+    const i = DAN_NAMES.findIndex(n => n === t || translate(n, false) === t);
+    return i < 0 ? 0 : i;
+  }
+  function t4RuleHover() {
+    if (!T4 || lang === 'ja') return;
+    let outerHidden = null;
+    const hide = () => {
+      const d = document.querySelector('.tbx-t4');
+      if (d) d.style.display = 'none';
+      if (outerHidden) { outerHidden.style.visibility = ''; outerHidden = null; }
+    };
+    const show = btn => {
+      const all = [...document.querySelectorAll(T4_GRID)];
+      const i = all.indexOf(btn), outer = document.querySelector('.tbh-grid');
+      if (i < 0 || i >= 48 || !outer) return hide();
+      const v = T4_GRID_RULES[i % 12] | T4_GRID_TIERS[Math.floor(i / 12)];
+      const host = outer.parentElement;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      let d = host.querySelector(':scope > .tbx-t4');
+      if (!d) { d = document.createElement('div'); d.className = 'tbx-t4'; outer.after(d); }
+      const dans = [...outer.querySelectorAll('.tbh-dan')].map(td => danIndex(td.textContent));
+      const key = [v, dans[0], dans[1]].join();
+      if (d.dataset.rule !== key) { d.dataset.rule = key; d.innerHTML = ruleSummary(v, dans[0] || 0, dans[1] || 0); }
+      const h = host.getBoundingClientRect(), o = outer.getBoundingClientRect();
+      Object.assign(d.style, { display: '', left: (o.left - h.left) + 'px', top: (o.top - h.top) + 'px', width: o.width + 'px', height: o.height + 'px' });
+      outer.style.visibility = 'hidden'; outerHidden = outer;
+    };
+    document.addEventListener('mouseover', e => {
+      const b = e.target && e.target.closest && e.target.closest(T4_GRID);
+      if (b) show(b); else hide();
+    }, true);
   }
 
   function headerStyle() {
     if (!(T3 || T4) || lang === 'ja' || document.getElementById('tbh-style')) return;
     const st = document.createElement('style');
-    st.id = 'tbh-style'; st.textContent = GRID_CSS + (T3 ? HEADER_CSS : '');
+    st.id = 'tbh-style'; st.textContent = GRID_CSS + (T3 ? HEADER_CSS : T4_CSS);
     (document.head || document.documentElement).appendChild(st);
   }
 
@@ -555,6 +637,7 @@
   }
   function startDom() {
     headerStyle();
+    t4RuleHover();
     fixTree(document.documentElement || document);
     new MutationObserver(records => {
       for (const r of records) {

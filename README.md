@@ -273,7 +273,9 @@ Four mechanisms:
    game unchanged). Translated text is longer than the Japanese it replaces, so
    `content/hardcoded.js` adds a small stylesheet and rearranges a few elements.
    On `/3/` all of the below; on `/4/` the header, which shares its rows with
-   `/3/` (`GRID_CSS`):
+   `/3/` (`GRID_CSS`), and the rules on hover: the 4K client has no such feature,
+   so `t4RuleHover` builds the same text as `/3/` for the hovered Entrar button
+   of the grid (the dan bonus from the dans in the header):
    - header: one grid of two lines, padded from the sides: the counts
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the
