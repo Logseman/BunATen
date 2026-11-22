@@ -457,7 +457,8 @@
     #total[data-tbt] { line-height: 1.15; }
     #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
     #total .tbt-head > .gray:empty { display: none; }
-    #total .tbt-head > .tbt-limit { color: #FC6; margin: 0; }
+    #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
+    #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
     #total .tbt-pts { font-size: 55%; }
     #total .tbt-pts > .gray { margin-left: 0.25em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
@@ -927,7 +928,8 @@
   // /3/ win result, the line over the yaku: the game writes it as one run, e.g.
   //   [満貫]12000[点∀]  or  30[符]4[飜][]2000-3900[点]   ([] = grey label)
   // which in Spanish ran into "Mangan4000Puntos para todos". Split before translation:
-  // the hand's value as a header (a limit name in amber, else "30 fu · 4 Han"), and the
+  // the hand's value as a header (a limit name in light blue, yakuman in amber, else
+  // "30 fu 4 Han"), and the
   // points on a smaller line below ("4000 puntos por rival"), chips after them.
   const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
   function fixWinTotal(root) {
@@ -945,7 +947,10 @@
     head.className = 'tbt-head'; pts.className = 'tbt-pts';
     head.append(...kids.slice(0, i));
     pts.append(...kids.slice(i));
-    for (const n of head.childNodes) if (n.nodeType === Node.ELEMENT_NODE && LIMITS.has(n.textContent)) n.classList.add('tbt-limit');
+    for (const n of head.childNodes) if (n.nodeType === Node.ELEMENT_NODE && LIMITS.has(n.textContent)) {
+      n.classList.add('tbt-limit');
+      if (n.textContent === '役滿') n.classList.add('tbt-yakuman');
+    }
     tot.replaceChildren(head, pts);
     tot.dataset.tbt = '1';
   }
