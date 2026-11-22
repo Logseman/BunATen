@@ -46,6 +46,7 @@
   // (wanted around section names on /3/) are dropped, and the lobby tabs, which
   // the game cuts to two characters ("Mensuales" -> "Me"), show the whole name.
   const T4 = /^\/4\//.test(location.pathname);
+  const T3 = /^\/3\//.test(location.pathname);
   const GUILLEMETS = /«([^«»\n]+)»/g; // «» alone (two arrow buttons) is kept
   const unquote = s => s.replace(GUILLEMETS, '$1');
   // In the log and watch lists every row starts with the section name and a bar
@@ -152,6 +153,13 @@
 
   // ---- canvas: the table centre (東2局, winds) and name plates (七段)
   const C2D = globalThis.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  const measure = C2D && C2D.measureText;
+  const DAN_SET = new Set('新人 ９級 ８級 ７級 ６級 ５級 ４級 ３級 ２級 １級 初段 二段 三段 四段 五段 六段 七段 八段 九段 十段 天鳳'.split(' '));
+  const DAN_FIT = 1.15; // a translated dan may be this much wider than the original
+  const WALL_COUNT = /^\d{1,3} $/;
+  const RULE_NAME = /^([三四].[東南])([\u3040-\u9FFF０-９]+)$/; // 四般東 + 喰赤速 (the rules part may be empty: no match)
+  // the table centre is its own small canvas, placed with margins (the others fill the table)
+  const isCentre = ctx => { const c = ctx.canvas; return !!(c && c.style && c.style.marginTop); };
   if (C2D) {
     for (const fn of ['fillText', 'strokeText', 'measureText']) {
       const orig = C2D[fn];
@@ -159,8 +167,66 @@
         // A seat wind is drawn as "東 " next to the score: left as the game has it.
         // The round wind ("東", then "1", then "局") is drawn without the space.
         if (typeof text === 'string' && SEAT_WIND_CANVAS.test(text)) return orig.call(this, text, ...rest);
-        const t = translate(text, false);
-        return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest);
+        // /3/ table centre, under the round: the tiles left in the wall ("70 ", the only
+        // number drawn there with a trailing space) get a little more room before the
+        // honba count and an amber glow (#FC6, as the queue counts), like the blue one of
+        // the round name. The game's red one, for the last few tiles, stays.
+        if (T3 && lang !== 'ja' && mode === 'community' && typeof text === 'string' && WALL_COUNT.test(text) && isCentre(this)) {
+          const wide = text.replace(/ $/, '\u2002');
+          if (fn !== 'fillText' || !/^#0{6}$/i.test(String(this.shadowColor))) return orig.call(this, wide, ...rest);
+          const sc = this.shadowColor;
+          this.shadowColor = '#FFCC66';
+          try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
+        }
+        // ... and the riichi-stick icon (U+E805) a little room after the honba count
+        if (T3 && lang !== 'ja' && mode === 'community' && text === '\uE805' && isCentre(this)) return orig.call(this, '\u2003\uE805', ...rest);
+        // The centre also shows the table's rule name (四般東喰赤) while hovered: it is
+        // built from pieces, so there (and only there: no player names on that canvas)
+        // text is translated piece by piece too, and drawn smaller if wider than the
+        // space between the side scores.
+        const centre = isCentre(this);
+        // A rule name (四般東 + 喰赤速) goes on two lines: players, tier and length on top,
+        // the rules below, each fitted to the room between the side scores.
+        const rm = centre && fontProp && typeof text === 'string' && RULE_NAME.exec(text);
+        if (rm) {
+          // the top line piece by piece: 四般東 on its own is a classic table's whole-name key
+          const l1 = [...rm[1]].map(ch => translate(ch, false)).join(' '), l2 = translate(rm[2], true);
+          if (l1 !== rm[1] || l2 !== rm[2]) {
+            const c = this.canvas, room = c.width - 3 * Math.min(0.18 * c.width, 0.18 * c.height);
+            const w = Math.max(measure.call(this, l1).width, measure.call(this, l2).width);
+            const f = fontProp.get.call(this), k = Math.min(1, room / w);
+            const longer = measure.call(this, l1).width >= measure.call(this, l2).width ? l1 : l2;
+            if (fn === 'measureText') { fontProp.set.call(this, scaleSize(f, k)); try { return orig.call(this, longer); } finally { fontProp.set.call(this, f); } }
+            const [x, y] = rest, size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(f) || [0, 20])[1]) * k;
+            fontProp.set.call(this, scaleSize(f, k));
+            try { orig.call(this, l1, x, y - size * 0.6, ...rest.slice(2)); return orig.call(this, l2, x, y + size * 0.6, ...rest.slice(2)); }
+            finally { fontProp.set.call(this, f); }
+          }
+        }
+        // the plates have their own, short word for unranked (新人@plate: "Sin R.")
+        let t = !centre && text === '新人' && dict.has('新人@plate') ? show('新人@plate') : translate(text, centre);
+        if (typeof t === 'string') t = t.replace(NUM, '');
+        if (centre && t !== text && typeof t === 'string' && fontProp && /[\u3040-\u9FFF]{3}/.test(text)) {
+          const c = this.canvas, room = c.width - 3 * Math.min(0.18 * c.width, 0.18 * c.height);
+          const w1 = measure.call(this, t).width;
+          if (w1 > room && room > 0) {
+            const f = fontProp.get.call(this);
+            fontProp.set.call(this, scaleSize(f, room / w1));
+            try { return orig.call(this, t, ...rest); } finally { fontProp.set.call(this, f); }
+          }
+        }
+        // A dan on a player's plate (二段 -> "Dan 2") is wider than the two characters
+        // the plate is sized for: drawn smaller to fit (measured the same way, so the
+        // game's own layout agrees).
+        if (t !== text && DAN_SET.has(text) && fontProp) {
+          const f = fontProp.get.call(this);
+          const w0 = measure.call(this, text).width * DAN_FIT, w1 = measure.call(this, t).width;
+          if (w1 > w0) {
+            fontProp.set.call(this, scaleSize(f, w0 / w1));
+            try { return orig.call(this, t, ...rest); } finally { fontProp.set.call(this, f); }
+          }
+        }
+        return orig.call(this, t, ...rest);
       };
     }
   }
@@ -170,12 +236,20 @@
   // the game's. A font made of the icon font alone is left as it is.
   let canvasFonts = null; // '"TB Noto Sans","TB Noto Sans JP"', set by the bridge (never for Japanese)
   const fontCache = new Map();
+  // The table centre and the plates are sized for the game's calligraphy font
+  // (cwTeX-Q-Kai-T), whose Latin letters and digits are smaller than Noto Sans at the
+  // same size (digits ~10%, lowercase ~25%): text set in it gets Noto at KAI_SCALE.
+  const KAI_SCALE = 0.85;
+  function scaleSize(prefix, k) {
+    return prefix.replace(/(\d+(?:\.\d+)?)(px|pt)/, (_, n, u) => (Math.round(parseFloat(n) * k * 100) / 100) + u);
+  }
   function withFonts(v) {
     if (!canvasFonts || typeof v !== 'string') return v;
     let r = fontCache.get(v);
     if (r === undefined) {
       const m = /^(.*?\d(?:\.\d+)?(?:px|pt|em|rem|%|vh|vw)(?:\s*\/\s*\S+)?\s+)(\S[\s\S]*)$/.exec(v);
-      r = m && !/^["']?icons2["']?\s*(,|$)/i.test(m[2]) ? m[1] + canvasFonts + ',' + m[2] : v;
+      const pre = m && /^["']?cwTeX-Q-Kai-T/i.test(m[2]) ? scaleSize(m[1], KAI_SCALE) : m && m[1];
+      r = m && !/^["']?icons2["']?\s*(,|$)/i.test(m[2]) ? pre + canvasFonts + ',' + m[2] : v;
       if (fontCache.size > 500) fontCache.clear();
       fontCache.set(v, r);
     }
@@ -264,7 +338,7 @@
   // The ratings table (td.c10 on /3/, tagged .tbh-rt by markHeader) has one row per mode with 8 cells:
   //   4J: | Dan II | R | 1376 | 535 | / | 800 | pt
   // Rating first, then the dan and the points that decide it:
-  //   4J: | R 1376 | · | Dan 2º | · | 535/800pt
+  //   4J: | R 1376 | · | Dan 2 | · | 535/800pt
   // Classes let the stylesheet below size them: labels (Conectados:, Caduca:,
   // 4J:) and dan/points smaller, the rating in a light blue (the hue of the
   // game's background, #2A314B, lightened to #9AA8D9).
@@ -272,7 +346,7 @@
   // the outer table .tbh-grid and the ratings cell .tbh-rt.
   const GRID_CSS = `
     /* The whole header as one grid of two lines, padded from the sides:
-         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2º · 535/800pt
+         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2 · 535/800pt
          TB1Debug                     Caduca: 2026.11.23      3J: R 1500 · Sin Rango · 0/20pt
        Each line shares a baseline. "Caduca: date" ends where Terminando's count ends.
        Counts and Caduca small, so the username stands out. The game's nested tables
@@ -372,7 +446,6 @@
     .tab7 { text-align: center; }
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
-  const T3 = /^\/3\//.test(location.pathname);
   const HEADER_CSS = `
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
@@ -380,6 +453,22 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    /* win result (fixWinTotal): the hand's value, then the points smaller below */
+    #total[data-tbt] { line-height: 1.15; }
+    #total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
+    #total .tbt-head > .gray:empty { display: none; }
+    #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
+    #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
+    tr[id^=yaku] > td.tbt-ykname { color: #FC6; } /* yakuman names */
+    #total .tbt-head > .tbt-yakuman.tbt-green, tr[id^=yaku] > td.tbt-green { color: #5D5; } /* All Green */
+    #total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
+    #total .tbt-pts > .gray { margin-left: 0.25em; }
+    tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
+    tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; padding-top: 0.12em; padding-bottom: 0.12em; } /* fitYaku */
+    table:has(> tbody > tr > td > table tr[id^=yaku]) { font-size: 130% !important; } /* game: 150% */
+    tr[id^=yaku] > td:last-child { text-align: right; padding-left: 0.4em; }
+    table:has(> tbody > tr > td > table tr[id^=yaku]) { table-layout: fixed; } /* the halves stay halves */
+    table:has(> tbody > tr > td > table tr[id^=yaku]) > tbody > tr > td { padding: 0 0.4em; overflow: hidden; }
     /* Message dialogs (text only: no list, field or table inside). Translated messages are
        longer and stretched the box across the screen at 150%: narrower and smaller.
        E.g. "Conexión cerrada" (string 365: question<hr><small>hint</small><hr>, the hint
@@ -603,6 +692,29 @@
       host.classList.add('tbs-sel');
     }
   }
+  // /3/ table, bottom bar while playing: the game gives each switch the same slot from
+  // the right (NoLlamar, AutoDescarte, AutoGanar, a slot it hides while playing, then
+  // Ordenar) and centres its label, so the longer translated labels ran into each other.
+  // The three share the four slots instead. Redone whenever the game lays them out again.
+  const SWITCHES = ['m1183749', 'm1183753', 'm1183752'], SPARE = 'm1183751';
+  let switchObs = null;
+  function spreadSwitches() {
+    if (!T3 || lang === 'ja') return;
+    const boxes = SWITCHES.map(id => { const e = document.getElementById(id); return e && e.parentElement; });
+    const spare = document.getElementById(SPARE);
+    if (boxes.some(b => !b) || !spare) return;
+    if (!switchObs) {
+      switchObs = new MutationObserver(spreadSwitches);
+      for (const b of boxes) switchObs.observe(b, { attributes: true, attributeFilter: ['style'] });
+    }
+    const first = boxes[0];
+    if (spare.parentElement.style.visibility !== 'hidden' || first.style.display === 'none') return;
+    if (first.style.width === first.dataset.tbw) return; // our own layout
+    const k = parseFloat(first.style.width), right = parseFloat(first.style.left) + k;
+    if (!(k > 0) || !isFinite(right)) return;
+    const w = Math.floor(4 * k / 3), px = n => n + 'px';
+    boxes.forEach((b, i) => { b.style.width = px(w); b.style.left = px(right - w * (i + 1)); b.dataset.tbw = px(w); });
+  }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
     if (!box) return;
@@ -820,11 +932,76 @@
     }
   }
 
+  // /3/ win result, the line over the yaku: the game writes it as one run, e.g.
+  //   [満貫]12000[点∀]  or  30[符]4[飜][]2000-3900[点]   ([] = grey label)
+  // which in Spanish ran into "Mangan4000Puntos para todos". Split before translation:
+  // the hand's value as a header (a limit name in light blue, yakuman in amber, else
+  // "4 Han 30 fu"), and the
+  // points on a smaller line below ("4000 puntos por rival"), chips after them.
+  const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
+  const YAKUMAN_NAMES = '人和 天和 地和 大三元 四暗刻 四暗刻單騎 字一色 綠一色 清老頭 九蓮寶燈 純正九蓮寶燈 國士無雙 國士無雙13面 大四喜 小四喜 四槓子'.split(' ');
+  function fixWinTotal(root) {
+    if (!T3 || lang === 'ja' || !root.querySelector) return;
+    const tot = root.id === 'total' ? root : root.querySelector('#total');
+    if (!tot || tot.dataset.tbt || !tot.parentElement) return;
+    const kids = [...tot.childNodes];
+    // the points: the last number before the points label (点 / 点∀), or text with 点 in it
+    const isPtsLabel = n => n.nodeType === Node.ELEMENT_NODE && /^点∀?$/.test(n.textContent);
+    let i = kids.findIndex(isPtsLabel);
+    if (i > 0 && kids[i - 1].nodeType === Node.TEXT_NODE) i -= 1;
+    else i = kids.findIndex(n => n.nodeType === Node.TEXT_NODE && /\d.*点/.test(n.nodeValue));
+    if (i <= 0) return;
+    const head = document.createElement('div'), pts = document.createElement('div');
+    head.className = 'tbt-head'; pts.className = 'tbt-pts';
+    head.append(...kids.slice(0, i));
+    pts.append(...kids.slice(i));
+    // "4 Han 30 fu", as players say it (the game writes 30符4飜)
+    const hk = [...head.childNodes], fu = hk.findIndex(n => n.textContent === '符'), han = hk.findIndex(n => n.textContent === '飜');
+    if (fu > 0 && han === fu + 2 && hk[fu - 1].nodeType === Node.TEXT_NODE) head.prepend(hk[fu + 1], hk[han]);
+    for (const n of head.childNodes) if (n.nodeType === Node.ELEMENT_NODE && LIMITS.has(n.textContent)) {
+      n.classList.add('tbt-limit');
+      if (n.textContent === '役滿') n.classList.add('tbt-yakuman');
+    }
+    tot.replaceChildren(head, pts);
+    tot.dataset.tbt = '1';
+    // yakuman names in amber, like the header; and a little easter egg: an All Green
+    // (綠一色) yakuman is announced in green, header and row
+    const is = (td, ja) => { const t = td.textContent.trim(); return t === ja || (dict.has(ja) && t === show(ja)); };
+    for (const td of tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child')) {
+      const ja = YAKUMAN_NAMES.find(y => is(td, y));
+      if (!ja) continue;
+      td.classList.add('tbt-ykname');
+      if (ja === '綠一色') { td.classList.add('tbt-green'); for (const n of head.querySelectorAll('.tbt-yakuman')) n.classList.add('tbt-green'); }
+    }
+  }
+
+  // /3/ win result, yaku list: one or two columns of rows "name | 　1 Han". A long name
+  // wrapped and its value sat between the two lines. Names stay on one line, values
+  // line up on the right of each column, rows share a baseline; when a column is then
+  // wider than its half, both columns are scaled down together.
+  function fitYaku(root) {
+    if (!T3 || lang === 'ja' || !root.querySelector) return;
+    const row = root.matches && root.matches('tr[id^=yaku]') ? root : root.querySelector('tr[id^=yaku]');
+    const outer = row && row.closest('table') && row.closest('table').parentElement.closest('table');
+    if (!outer || outer.dataset.tby) return;
+    outer.dataset.tby = '1';
+    requestAnimationFrame(() => {
+      const cols = [...outer.querySelectorAll(':scope > tbody > tr > td > table')];
+      let k = 1;
+      for (const t of cols) {
+        const cs = getComputedStyle(t.parentElement), room = t.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = t.offsetWidth;
+        if (w > room && room > 0) k = Math.min(k, room / w);
+      }
+      if (k < 1) for (const t of cols) t.style.fontSize = Math.floor(k * 100) + '%';
+    });
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
+    fixWinTotal(root); // before the walk below translates it
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -833,6 +1010,7 @@
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fitYaku(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
@@ -845,6 +1023,7 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if (T3 && lang !== 'ja') spreadSwitches();
       if (T4 && lang !== 'ja') {
         addProFilter();
         addRankingButton();

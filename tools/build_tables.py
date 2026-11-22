@@ -240,6 +240,7 @@ COMPOSED_LABELS = ["Aさん", "Bさん", "Cさん", "Dさん"]
 CONTEXT_KEYS = {
     "OK@login": "login screen start button (falls back to OK)",
     "LOGOUT@t3": "/3/ lobby logout button, narrow (falls back to LOGOUT)",
+    "新人@plate": "/3/ table: unranked on a player's plate, short (falls back to 新人)",
 }
 
 # Whole-name keys: the text is translated this way only when it is the whole name

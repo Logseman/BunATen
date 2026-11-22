@@ -248,7 +248,11 @@ Four mechanisms:
    deliberately light:
    - **Japanese players see no change at all**, nor do languages without community
      translations in the build, nor anyone in Off mode;
-   - only the font family changes, never sizes, weights or layout;
+   - only the font family changes, never weights or layout, and sizes with one
+     exception: on the table canvas, text the game sets in its calligraphy font
+     (cwTeX-Q-Kai-T: the table centre, the dan on the plates) is drawn at 85%, since
+     that font's Latin letters and digits are smaller than Noto's at the same size;
+     a translated dan wider than its plate is drawn smaller to fit;
    - the game's fonts stay in the list after Noto, so its icons (a private icon font)
      still appear, and elements drawn in the icon font alone are left untouched;
    - page text gets a style rule from `content/bridge.js`; on the table canvas, Noto is
@@ -295,7 +299,7 @@ Four mechanisms:
      (Conectados, Esperando, Terminando) with the 4J rating, the username and
      Caduca with the 3J one, each line on one baseline. The username is the
      largest text; counts and Caduca small, the date ending under the last digit
-     of Terminando's count; each rating row as `4J: R 1376 · Dan 2º · 535/800pt`
+     of Terminando's count; each rating row as `4J: R 1376 · Dan 2 · 535/800pt`
      (4J/3J in bold), its columns lined up, the rating in light blue (#9AA8D9);
    - rules shown while a join button is hovered: dan bonus and game length on
      the first line, then scoring (uma, honba, kan dora), then the yes/no rules,
@@ -312,7 +316,20 @@ Four mechanisms:
    - Registros/Observar lists: the section name no longer repeated on each row;
      the date or time, then the rule, smaller and grey; watch-list players as
      `name · rank · R rating` on one line (long names cut with "…");
-     the log-pane link, the AI selector and the watch filters smaller.
+     the log-pane link, the AI selector and the watch filters smaller;
+   - the table (`/3/`), while playing, watching or replaying:
+     - bottom bar: AutoGanar, AutoDescarte and NoLlamar share the four slots on
+       the right, so their labels don't run into each other;
+     - plates: a dan wider than its plate is drawn smaller; unranked reads
+       `新人@plate` (es "Sin R.");
+     - centre: the tiles left spaced from the honba count with an amber glow, the
+       riichi counter apart from the honba one; the rule name shown on hover
+       translated, on two lines (players, tier and length; then the rules);
+     - win result: the value as a header ("4 Han 30 fu", or the limit name in light
+       blue, Yakuman in amber, and in green for an All Green), the points on a
+       smaller line below ("4000 puntos por rival"); yaku names on one line with
+       their values aligned, both columns scaled down together when needed,
+       yakuman names in amber.
 
 Popup modes (open Tenhou tabs reload automatically):
 
