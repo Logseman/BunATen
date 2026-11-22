@@ -726,6 +726,15 @@ h:Custom URL,Hardcoded: English labels,Custom URL,,URL personalizada,URL persona
 h:DOWNLOAD ERROR,Hardcoded: English labels,DOWNLOAD ERROR,,Error de descarga,Error de descarga,translated,<empty> = show nothing,,
 h:Email:,Hardcoded: English labels,Email:,,Email:,Email:,translated,<empty> = show nothing,,
 h:FullScreen on/off,Hardcoded: English labels,FullScreen on/off,,Pantalla completa Sí/No,Pantalla completa Sí/No,translated,<empty> = show nothing,,
+h:L-click/→/wheel-down ... next,Hardcoded: English labels,L-click/→/wheel-down ... next,,"Clic izquierdo - Siguiente
+Clic derecho - Anterior
+Mantener pulsado - Auto-avance
+Clic en panel central - Diferencia de puntos
+También puedes usar la rueda del ratón.","Clic izquierdo - Siguiente
+Clic derecho - Anterior
+Mantener pulsado - Auto-avance
+Clic en panel central - Diferencia de puntos
+También puedes usar la rueda del ratón.",translated,<empty> = show nothing,,
 h:LOGIN,Hardcoded: English labels,LOGIN,,Iniciar sesión,Iniciar sesión,translated,<empty> = show nothing,,
 h:LOGOUT,Hardcoded: English labels,LOGOUT,,Cerrar sesión,Cerrar sesión,translated,<empty> = show nothing,,
 h:Loading ...,Hardcoded: English labels,Loading ...,,Cargando…,Cargando…,translated,<empty> = show nothing,,
@@ -735,10 +744,11 @@ h:OK,Hardcoded: English labels,OK,,Aceptar,Aceptar,translated,<empty> = show not
 h:OpenURL,Hardcoded: English labels,OpenURL,,Abrir URL,Abrir URL,translated,<empty> = show nothing,,
 h:Password:,Hardcoded: English labels,Password:,,Contraseña:,Contraseña:,translated,<empty> = show nothing,,
 h:Player,Hardcoded: English labels,Player,,Jugador,Jugador,translated,<empty> = show nothing,,
-h:Round,Hardcoded: English labels,Round,,Ronda,Ronda,translated,<empty> = show nothing,,
+h:R-click/←/wheel-up ... prev,Hardcoded: English labels,R-click/←/wheel-up ... prev,,<empty>,,translated,<empty> = show nothing,,
+h:Round,Hardcoded: English labels,Round,,Lance,Lance,translated,<empty> = show nothing,,
 h:SELECT GAME,Hardcoded: English labels,SELECT GAME,,Seleccionar partida,Seleccionar partida,translated,<empty> = show nothing,,
 h:SELECT PRODUCT,Hardcoded: English labels,SELECT PRODUCT,,Seleccionar producto,Seleccionar producto,translated,<empty> = show nothing,,
-h:Step,Hardcoded: English labels,Step,,Paso,Paso,translated,<empty> = show nothing,,
+h:Step,Hardcoded: English labels,Step,,Turno,Turno,translated,<empty> = show nothing,,
 h:Tools,Hardcoded: English labels,Tools,,«Herramientas»,«Herramientas»,translated,<empty> = show nothing,,
 h:Voice:,Hardcoded: English labels,Voice:,,Voz:,Voz:,translated,<empty> = show nothing,,
 h:showPlayerInfo,Hardcoded: English labels,showPlayerInfo,,Mostrar nombre/rango,Mostrar nombre/rango,translated,<empty> = show nothing,,

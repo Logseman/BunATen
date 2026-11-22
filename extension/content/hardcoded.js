@@ -306,7 +306,11 @@
     }
     if (ROW_PREFIX.test(t)) t = t.replace(ROW_PREFIX, '$1$2$3');
     if (T4 && t.includes('«')) t = unquote(t);
-    if (t !== v) { written.set(n, t); n.nodeValue = t; }
+    if (t !== v) {
+      written.set(n, t); n.nodeValue = t;
+      // a translation with line breaks (\n) where the game has a single line
+      if (t.includes('\n') && n.parentElement) n.parentElement.classList.add('tb-ml');
+    }
   }
   // T4 lobby tabs (radio groups tg0, tg1): full name from the tooltip, «» dropped.
   function fixTabs(root) {
@@ -374,6 +378,10 @@
   `;
   // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
   const T4_CSS = `
+    /* a translation with line breaks where the game had one line (the replay help): kept,
+       and a little smaller, as it runs longer */
+    .tb-ml { white-space: pre-line; }
+    form > div.tb-ml { font-size: 125% !important; } /* the dialog's text box (game: 150%) */
     /* settings popup: the tabs show their whole names (fixTabs), so it's wider (game: 18em) */
     #c66 + div { width: 30.5em !important; max-width: calc(100vw - 2em); }
     /* table tab: one labelled row per selector (labelSettings) */
@@ -383,6 +391,9 @@
     .dropdown.tbs-sel { vertical-align: middle; margin: 0.15em 0; }
     .dropdown.tbs-sel > button { min-width: 4.5em; text-align: left; }
     .dropdown.tbs-sel > button > .gray:first-child { display: none; }
+    button[name^="c14-"][data-tbp] .tbp-sep { padding: 0 0.35em; } /* replay player list (fixT4PlayerRows) */
+    button[name^="c14-"][data-tbp] > .s12 { margin-right: 1em; }
+    button[name^="c14-"][data-tbp] > .s11 { box-sizing: content-box; padding-right: 0.2em; }
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
@@ -454,6 +465,10 @@
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
     .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
+    .fixed-select > .A[id^="#ts-"] { line-height: 1.3; } /* room for the boxes */
+    .fixed-select > .A[id^="#ts-"] > .tbd-tsumo, .fixed-select > .A[id^="#ts-"] > .tbd-ron { color: #FFF; padding: 0 0.15em; }
+    .fixed-select > .A[id^="#ts-"] > .tbd-tsumo { background: #060; } /* as on /4/ */
+    .fixed-select > .A[id^="#ts-"] > .tbd-ron { background: #600; }
     .fixed-select:has(> .A[id^="#tw-"]) { font-size: 48% !important; } /* replay: player list (game: 75%) */
     .fixed-select:has(> .A[id^="#tj-"]) { font-size: 48% !important; } /* replay: list of turns (game: 100%) */
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
@@ -1021,12 +1036,84 @@
     }
   }
 
+  // /4/ replay, player list (Jugador): rows of column spans the game sizes to the widest
+  // ~100 ms later: [<dan>Dan 7</dan>R2122] 　 [name] 　 [4º(] [-45.8)]. As on /3/:
+  // "Dan 7 · R 2122 · Tú", and "4º (-45.8)".
+  function fixT4PlayerRows(root) {
+    if (!T4 || lang === 'ja' || !root.querySelectorAll) return;
+    const sel = 'button[name^="c14-"]:not([data-tbp])';
+    for (const b of root.matches && root.matches(sel) ? [root] : root.querySelectorAll(sel)) {
+      const s11 = b.querySelector('.s11'), s12 = b.querySelector('.s12'), s13 = b.querySelector('.s13');
+      if (!s11 || !s12) continue;
+      const sep = () => Object.assign(document.createElement('span'), { className: 'gray tbp-sep', textContent: '·' });
+      const r = s11.lastChild;
+      if (r && r.nodeType === Node.TEXT_NODE && /^R\d+$/.test(r.nodeValue)) {
+        const rs = document.createElement('span'); rs.className = 'tbp-r';
+        rs.append(Object.assign(document.createElement('span'), { className: 'gray', textContent: 'R' }), ' ' + r.nodeValue.slice(1));
+        r.replaceWith(sep(), rs);
+      }
+      // the dot before the name ends the first column, right after the rating
+      const gap = s12.previousSibling;
+      if (gap && gap.nodeType === Node.TEXT_NODE) gap.remove();
+      s11.append(sep());
+      if (s13 && /\($/.test(s13.textContent)) s13.textContent = s13.textContent.replace(/\($/, ' (');
+      b.dataset.tbp = '1';
+    }
+  }
+
+  // /4/ replay, list of deals (Lance): each row is
+  //   [東]1局0本場 [ツモ]:name 8000          (green box)
+  //   [東]1局0本場 ロン:name 5200 [放銃]:name  (red box on 放銃, the one who dealt in)
+  // "ロン:" is plain text glued to the name, so it was only translated when the name
+  // was Latin, and 放銃 read "Ron" too. As on /3/: Ron in a red box like Tsumo's green
+  // one, then "Contra" (放銃:, no box) and the player who dealt in.
+  function fixT4Deals(root) {
+    if (!T4 || lang === 'ja' || !root.querySelectorAll) return;
+    const sel = 'button[name^="c17-"]:not([data-tbd])';
+    for (const b of root.matches && root.matches(sel) ? [root] : root.querySelectorAll(sel)) {
+      b.dataset.tbd = '1';
+      const box = (bg, text) => { const e = document.createElement('span'); e.style.background = bg; e.textContent = text; return e; };
+      for (const n of [...b.childNodes]) {
+        if (n.nodeType === Node.TEXT_NODE && /ロン:/.test(n.nodeValue)) {
+          const i = n.nodeValue.indexOf('ロン:');
+          n.before(document.createTextNode(n.nodeValue.slice(0, i)), box('#600', 'ロン'));
+          n.nodeValue = ': ' + n.nodeValue.slice(i + 3);
+        } else if (n.nodeType === Node.ELEMENT_NODE && n.textContent === 'ツモ' && n.nextSibling && n.nextSibling.nodeType === Node.TEXT_NODE) {
+          n.nextSibling.nodeValue = n.nextSibling.nodeValue.replace(/^:/, ': ');
+        } else if (n.nodeType === Node.ELEMENT_NODE && n.textContent === '放銃') {
+          const next = n.nextSibling;
+          if (next && next.nodeType === Node.TEXT_NODE) next.nodeValue = next.nodeValue.replace(/^:/, '');
+          n.replaceWith(document.createTextNode(dict.has('放銃:') ? show('放銃:') : '放銃:'));
+        }
+      }
+    }
+  }
+
+  // /3/ replay, list of deals: "<grey>ロン:</grey>name 5200" — Tsumo and Ron in the
+  // coloured boxes /4/ uses (green, red); "Contra" (放銃:) stays grey.
+  function fixT3Deals(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const sel = '.fixed-select > .A[id^="#ts-"]:not([data-tbd])';
+    for (const row of root.matches && root.matches(sel) ? [root] : root.querySelectorAll(sel)) {
+      row.dataset.tbd = '1';
+      for (const g of row.querySelectorAll(':scope > .gray')) {
+        const m = /^(ロン|ツモ):$/.exec(g.textContent);
+        if (!m) continue;
+        g.textContent = m[1];
+        g.className = m[1] === 'ツモ' ? 'tbd-tsumo' : 'tbd-ron';
+        g.after(': ');
+      }
+    }
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
     fixTabs(root);
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
+    fixT4Deals(root);
+    fixT3Deals(root);
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -1037,6 +1124,7 @@
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fitYaku(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixPlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fixT4PlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
   function startDom() {
