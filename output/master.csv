@@ -768,7 +768,7 @@ h:手牌,Hardcoded: labels,yes,no,手牌,,,,,,,Mano,,,,same Japanese as table ke
 h:打ち切り,Hardcoded: labels,yes,no,打ち切り,,,,,,,Terminado,,,,<empty> = show nothing
 h:拡張,Hardcoded: labels,yes,yes,拡張,,,,,,,Expandir,,,,<empty> = show nothing
 h:放銃,Hardcoded: labels,no,yes,放銃,,,,,,,Ron,,,,<empty> = show nothing
-h:放銃:,Hardcoded: labels,yes,no,放銃:,,,,,,,Ron:,,,,<empty> = show nothing
+h:放銃:,Hardcoded: labels,yes,no,放銃:,,,,,,,Contra ,,,,<empty> = show nothing
 h:新人@plate,Hardcoded: labels,yes,yes,新人@plate,,,,,,,Sin R.,,,,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing"
 h:日分,Hardcoded: labels,yes,yes,日分,,,,,,,Días,,,,<empty> = show nothing
 h:明槓ドラ,Hardcoded: labels,yes,no,明槓ドラ,,,,,,,Dora tras kan,,,,<empty> = show nothing

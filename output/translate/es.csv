@@ -622,7 +622,7 @@ h:手牌,Hardcoded: labels,手牌,,Mano,Mano,translated,same Japanese as table k
 h:打ち切り,Hardcoded: labels,打ち切り,,Terminado,Terminado,translated,<empty> = show nothing,,
 h:拡張,Hardcoded: labels,拡張,,Expandir,Expandir,translated,<empty> = show nothing,,
 h:放銃,Hardcoded: labels,放銃,,Ron,Ron,translated,<empty> = show nothing,,
-h:放銃:,Hardcoded: labels,放銃:,,Ron:,Ron:,translated,<empty> = show nothing,,
+h:放銃:,Hardcoded: labels,放銃:,,Contra ,Contra ,translated,<empty> = show nothing,,
 h:新人@plate,Hardcoded: labels,新人@plate,,Sin R.,Sin R.,translated,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing",,
 h:日分,Hardcoded: labels,日分,,Días,Días,translated,<empty> = show nothing,,
 h:明槓ドラ,Hardcoded: labels,明槓ドラ,,Dora tras kan,Dora tras kan,translated,<empty> = show nothing,,
