@@ -455,6 +455,7 @@
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
     .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
     .fixed-select:has(> .A[id^="#tw-"]) { font-size: 48% !important; } /* replay: player list (game: 75%) */
+    .fixed-select:has(> .A[id^="#tj-"]) { font-size: 48% !important; } /* replay: list of turns (game: 100%) */
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
     .fixed-select > .A[data-tbp] .tbp-sep { padding: 0 0.35em; }
     /* win result (fixWinTotal): the hand's value, then the points smaller below */
