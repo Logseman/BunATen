@@ -34,6 +34,7 @@
   const CONTEXTS = [
     ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
     ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
+    ['div[style*="65px"][style*="cwTeX-Q-Kai-T"]', 'plate'], // /4/ table: the dan on a player's plate
   ];
   function contextKey(el, text) {
     for (const [sel, ctx] of CONTEXTS) {
@@ -394,6 +395,10 @@
     button[name^="c14-"][data-tbp] .tbp-sep { padding: 0 0.35em; } /* replay player list (fixT4PlayerRows) */
     button[name^="c14-"][data-tbp] > .s12 { margin-right: 1em; }
     button[name^="c14-"][data-tbp] > .s11 { box-sizing: content-box; padding-right: 0.2em; }
+    div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"] > span:first-child { margin-right: 0.35em; }
+    div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"] > span:first-child:not(.ts1) { text-shadow: 0 0 0.15em #FC6, 0 0 0.15em #FC6; }
+    div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"] > span:nth-child(3) { margin-left: 0.6em; }
+    [style*="cwTeX-Q-Kai-T"] > div[data-tbr] { line-height: 1.15; } /* rule name on hover, two lines */
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
@@ -734,6 +739,37 @@
     if (!(k > 0) || !isFinite(right)) return;
     const w = Math.floor(4 * k / 3), px = n => n + 'px';
     boxes.forEach((b, i) => { b.style.width = px(w); b.style.left = px(right - w * (i + 1)); b.dataset.tbw = px(w); });
+  }
+  // /4/ table, plates: the dan (65px) is an element sized for two characters; a longer
+  // translated one ("Dan 10") is set smaller until it fits the plate (as the /3/ canvas
+  // does). The game only rewrites its text, so the size is redone each time.
+  const T4_PLATE = 'div[style*="65px"][style*="cwTeX-Q-Kai-T"]';
+  const PLATE_MAX = 150; // px: the plate is 155 wide
+  function fitT4Plate(el) {
+    if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '65px';
+    el.style.fontSize = el.dataset.tbfs;
+    const w = el.scrollWidth;
+    if (w > PLATE_MAX) el.style.fontSize = (parseFloat(el.dataset.tbfs) * PLATE_MAX / w).toFixed(1) + 'px';
+  }
+  // /4/ table centre, the counters line: <span>70</span><span>[honba icon]</span>0<span>[riichi icon]</span>0
+  // As on /3/: the tiles left with an amber glow and a little room after it, and room
+  // before the riichi counter. The rule name shown while the centre is hovered goes on
+  // two lines (players, tier and length; then the rules).
+  const T4_COUNTERS = 'div.ts0[style*="25px"][style*="cwTeX-Q-Kai-T"]';
+  function fixT4RuleName(div) {
+    if (div.dataset.tbr) return;
+    const m = RULE_NAME.exec(div.textContent.trim());
+    if (!m) return;
+    div.dataset.tbr = '1';
+    const l1 = [...m[1]].map(ch => translate(ch, false)).join(' '), l2 = translate(m[2], true);
+    div.replaceChildren(l1, document.createElement('br'), l2);
+  }
+  function fixT4Table(records) {
+    for (const r of records) {
+      const t = r.target;
+      if (r.type !== 'childList' || t.nodeType !== Node.ELEMENT_NODE) continue;
+      if (t.matches(T4_PLATE)) fitT4Plate(t);
+    }
   }
   function applyProFilter() {
     const box = T4 && document.getElementById('c31');
@@ -1113,6 +1149,7 @@
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
     fixT4Deals(root);
+    if (T4 && lang !== 'ja' && root.matches && root.matches('div[style*="font-size:40%"]') && root.parentElement && root.parentElement.matches('[style*="cwTeX-Q-Kai-T"]')) fixT4RuleName(root);
     fixT3Deals(root);
     markHeader(root);
     fixHeader(root);
@@ -1142,6 +1179,7 @@
         addProFilter();
         addRankingButton();
         labelSettings();
+        fixT4Table(records);
         if (records.some(r => r.target.id === 'c31' || (r.target.closest && r.target.closest('#c31')))) applyProFilter();
       }
     }).observe(document, { subtree: true, childList: true, characterData: true });
