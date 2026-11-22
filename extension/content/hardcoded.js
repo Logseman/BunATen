@@ -346,6 +346,9 @@
     .fixed-select > .s7.tbm > .tbm-name { flex: 1; }
     .fixed-select > .s7.tbm > .tbm-counts { white-space: nowrap; }
     .fixed-select > .s7.tbm-classic { background-color: rgba(0, 0, 0, 0.08); }
+    /* Mensuales: the stats table ran from edge to edge of the pane: a little smaller, with
+       room at the sides */
+    #c56 { font-size: 90%; max-width: calc(100% - 2em); }
     #c57 td[colspan] { text-align: center; } /* Totales: "Estadísticas para 4J Competitivo" */
     /* Observar (and Registros) rows as on /3/: no section name or url, the time or date
        smaller and grey, the rule smaller still; players as "name · rank · R 2131" on one line */
