@@ -309,7 +309,7 @@
     if (t !== v) {
       written.set(n, t); n.nodeValue = t;
       // a translation with line breaks (\n) where the game has a single line
-      if (t.includes('\n') && n.parentElement) n.parentElement.style.whiteSpace = 'pre-line';
+      if (t.includes('\n') && n.parentElement) n.parentElement.classList.add('tb-ml');
     }
   }
   // T4 lobby tabs (radio groups tg0, tg1): full name from the tooltip, «» dropped.
@@ -378,6 +378,10 @@
   `;
   // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
   const T4_CSS = `
+    /* a translation with line breaks where the game had one line (the replay help): kept,
+       and a little smaller, as it runs longer */
+    .tb-ml { white-space: pre-line; }
+    form > div.tb-ml { font-size: 125% !important; } /* the dialog's text box (game: 150%) */
     /* settings popup: the tabs show their whole names (fixTabs), so it's wider (game: 18em) */
     #c66 + div { width: 30.5em !important; max-width: calc(100vw - 2em); }
     /* table tab: one labelled row per selector (labelSettings) */
