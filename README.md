@@ -249,8 +249,9 @@ Four mechanisms:
    - **Japanese players see no change at all**, nor do languages without community
      translations in the build, nor anyone in Off mode;
    - only the font family changes, never weights or layout, and sizes with one
-     exception: on the table canvas, text the game sets in its calligraphy font
-     (cwTeX-Q-Kai-T: the table centre, the dan on the plates) is drawn at 85%, since
+     exception: text the game sets in its calligraphy font (cwTeX-Q-Kai-T: the
+     table centre, the dan on the plates; canvas on `/3/`, page elements on `/4/`,
+     where `content/bridge.js` adds 85% copies of the fonts) is drawn at 85%, since
      that font's Latin letters and digits are smaller than Noto's at the same size;
      a translated dan wider than its plate is drawn smaller to fit;
    - the game's fonts stay in the list after Noto, so its icons (a private icon font)
