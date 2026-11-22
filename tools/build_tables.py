@@ -239,6 +239,7 @@ COMPOSED_LABELS = ["Aさん", "Bさん", "Cさん", "Dさん"]
 # (see CONTEXTS in extension/content/hardcoded.js). Empty = use the plain key.
 CONTEXT_KEYS = {
     "OK@login": "login screen start button (falls back to OK)",
+    "LOGOUT@t3": "/3/ lobby logout button, narrow (falls back to LOGOUT)",
 }
 
 HTML_TAG = re.compile(r"<[^>]*>")

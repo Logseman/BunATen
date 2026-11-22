@@ -29,6 +29,7 @@
   // language has none. Selector -> suffix.
   const CONTEXTS = [
     ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
+    ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
   ];
   function contextKey(el, text) {
     for (const [sel, ctx] of CONTEXTS) {

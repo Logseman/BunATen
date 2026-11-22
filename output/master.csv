@@ -640,6 +640,7 @@ h:Chromeなどのモダンブラウザを使用してください。,Hardcoded: 
 h:Cさん,Hardcoded: labels,yes,yes,Cさん,,,,,,,Jugador C,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
 h:Desktop4K版で開く,Hardcoded: labels,yes,no,Desktop4K版で開く,,,,,,,Edición Escritorio - 4K,,,,source: ' style='border:1px solid #444;border-radius:0.2em;padding:0.5em;color:#888;'>De; <empty> = show nothing
 h:Dさん,Hardcoded: labels,yes,yes,Dさん,,,,,,,Jugador D,,,,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing"
+h:LOGOUT@t3,Hardcoded: labels,yes,yes,LOGOUT@t3,,,,,,,Cerrar,,,,"source: /3/ lobby logout button, narrow (falls back to LOGOUT); <empty> = show nothing"
 h:Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,Hardcoded: labels,no,yes,Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,,,,,,,"Por favor, utiliza un navegador actualizado como Google Chrome o Microsoft Edge.",,,,source: AudioContext function is not available on this device.<br><br>Microsoft Edge、Goo; <empty> = show nothing
 h:OK@login,Hardcoded: labels,yes,yes,OK@login,,,,,,,Empezar,,,,source: login screen start button (falls back to OK); <empty> = show nothing
 h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,Hardcoded: labels,yes,yes,Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,,,,,,,"Los detalles de una partida (registros, ID de jugador, etc.) no se pueden guardar si se usa el navegador interno de Twitter. Haz clic en “Abrir en navegador” para usar un navegador dedicado.",,,,<empty> = show nothing
