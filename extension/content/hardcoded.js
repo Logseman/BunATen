@@ -393,6 +393,7 @@
     .dropdown.tbs-sel > button > .gray:first-child { display: none; }
     button[name^="c14-"][data-tbp] .tbp-sep { padding: 0 0.35em; } /* replay player list (fixT4PlayerRows) */
     button[name^="c14-"][data-tbp] > .s12 { margin-right: 1em; }
+    button[name^="c14-"][data-tbp] > .s11 { box-sizing: content-box; padding-right: 0.2em; }
     .tbx-t4 { position: absolute; display: flex; flex-direction: column; justify-content: center;
       text-align: center; white-space: nowrap; pointer-events: none; }
     .tbx-t4 > .tbx-main { display: block; font-size: 80%; line-height: 1.2; }
@@ -1051,8 +1052,10 @@
         rs.append(Object.assign(document.createElement('span'), { className: 'gray', textContent: 'R' }), ' ' + r.nodeValue.slice(1));
         r.replaceWith(sep(), rs);
       }
+      // the dot before the name ends the first column, right after the rating
       const gap = s12.previousSibling;
-      if (gap && gap.nodeType === Node.TEXT_NODE) gap.replaceWith(sep());
+      if (gap && gap.nodeType === Node.TEXT_NODE) gap.remove();
+      s11.append(sep());
       if (s13 && /\($/.test(s13.textContent)) s13.textContent = s13.textContent.replace(/\($/, ' (');
       b.dataset.tbp = '1';
     }
