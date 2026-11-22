@@ -669,7 +669,7 @@ h:聴牌止め,Hardcoded: labels,聴牌止め,,Tenpai-yame,Tenpai-yame,translate
 h:自家,Hardcoded: labels,自家,,Tú,Tú,translated,<empty> = show nothing,,
 h:表題,Hardcoded: labels,表題,,Información adicional,Información adicional,translated,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing,,
 h:補足,Hardcoded: labels,補足,,Observar,Observar,translated,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing,,
-h:觀戰,Hardcoded: labels,觀戰,,Comentarios,Comentarios,translated,<empty> = show nothing,,
+h:觀戰,Hardcoded: labels,觀戰,,Observando,Observando,translated,<empty> = show nothing,,
 h:解説,Hardcoded: labels,解説,,Comentarios,Comentarios,translated,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing,,
 h:詳細,Hardcoded: labels,詳細,,Detalles,Detalles,translated,source: <div data-pane=d5 class='nohdr' style='display:none;'><span style='display:none;; <empty> = show nothing,,
 h:認定,Hardcoded: labels,認定,,Certificación,Certificación,translated,"source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>認定</div><div; <empty> = show nothing",,

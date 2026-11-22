@@ -815,7 +815,7 @@ h:聴牌止め,Hardcoded: labels,yes,no,聴牌止め,,,,,,,Tenpai-yame,,,,<empty
 h:自家,Hardcoded: labels,yes,no,自家,,,,,,,Tú,,,,<empty> = show nothing
 h:表題,Hardcoded: labels,yes,no,表題,,,,,,,Información adicional,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
 h:補足,Hardcoded: labels,yes,no,補足,,,,,,,Observar,,,,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing
-h:觀戰,Hardcoded: labels,yes,yes,觀戰,,,,,,,Comentarios,,,,<empty> = show nothing
+h:觀戰,Hardcoded: labels,yes,yes,觀戰,,,,,,,Observando,,,,<empty> = show nothing
 h:解説,Hardcoded: labels,yes,no,解説,,,,,,,Comentarios,,,,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing
 h:詳細,Hardcoded: labels,yes,no,詳細,,,,,,,Detalles,,,,source: <div data-pane=d5 class='nohdr' style='display:none;'><span style='display:none;; <empty> = show nothing
 h:認定,Hardcoded: labels,yes,yes,認定,,,,,,,Certificación,,,,"source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>認定</div><div; <empty> = show nothing"
