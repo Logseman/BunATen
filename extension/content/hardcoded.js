@@ -459,6 +459,7 @@
     #total .tbt-head > .gray:empty { display: none; }
     #total .tbt-head > .tbt-limit { color: #9AA8D9; margin: 0; } /* mangan … sanbaiman: the rating's light blue */
     #total .tbt-head > .tbt-yakuman { color: #FC6; } /* yakuman: amber */
+    tr[id^=yaku] > td.tbt-ykname { color: #FC6; } /* yakuman names */
     #total .tbt-head > .tbt-yakuman.tbt-green, tr[id^=yaku] > td.tbt-green { color: #5D5; } /* All Green */
     #total .tbt-pts { font-size: 55%; margin-bottom: 0.7em; } /* room before the yaku */
     #total .tbt-pts > .gray { margin-left: 0.25em; }
@@ -938,6 +939,7 @@
   // "4 Han 30 fu"), and the
   // points on a smaller line below ("4000 puntos por rival"), chips after them.
   const LIMITS = new Set(['滿貫', '跳滿', '倍滿', '三倍滿', '役滿']);
+  const YAKUMAN_NAMES = '人和 天和 地和 大三元 四暗刻 四暗刻單騎 字一色 綠一色 清老頭 九蓮寶燈 純正九蓮寶燈 國士無雙 國士無雙13面 大四喜 小四喜 四槓子'.split(' ');
   function fixWinTotal(root) {
     if (!T3 || lang === 'ja' || !root.querySelector) return;
     const tot = root.id === 'total' ? root : root.querySelector('#total');
@@ -962,10 +964,15 @@
     }
     tot.replaceChildren(head, pts);
     tot.dataset.tbt = '1';
-    // a little easter egg: an All Green (綠一色) yakuman is announced in green
-    const green = [...tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child')]
-      .find(td => td.textContent.trim() === '綠一色' || (dict.has('綠一色') && td.textContent.trim() === show('綠一色')));
-    if (green) { green.classList.add('tbt-green'); for (const n of head.querySelectorAll('.tbt-yakuman')) n.classList.add('tbt-green'); }
+    // yakuman names in amber, like the header; and a little easter egg: an All Green
+    // (綠一色) yakuman is announced in green, header and row
+    const is = (td, ja) => { const t = td.textContent.trim(); return t === ja || (dict.has(ja) && t === show(ja)); };
+    for (const td of tot.parentElement.querySelectorAll('tr[id^=yaku] > td:first-child')) {
+      const ja = YAKUMAN_NAMES.find(y => is(td, y));
+      if (!ja) continue;
+      td.classList.add('tbt-ykname');
+      if (ja === '綠一色') { td.classList.add('tbt-green'); for (const n of head.querySelectorAll('.tbt-yakuman')) n.classList.add('tbt-green'); }
+    }
   }
 
   // /3/ win result, yaku list: one or two columns of rows "name | 　1 Han". A long name
