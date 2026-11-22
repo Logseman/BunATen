@@ -276,10 +276,12 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
-    /* "Connection closed" dialog (string 365: question<hr><small>hint</small><hr>): the hint
-       stretched the box across the screen at nearly the title's size */
-    form:has(> #a22 > hr + small) { max-width: min(90vw, 30em) !important; }
-    #a22:has(> hr + small) { font-size: 120% !important; }
+    /* Message dialogs (text only: no list, field or table inside). Translated messages are
+       longer and stretched the box across the screen at 150%: narrower and smaller.
+       E.g. "Conexión cerrada" (string 365: question<hr><small>hint</small><hr>, the hint
+       smaller still) and the room requirements (223-226). */
+    form:has(> #a22):not(:has(> #a22 :is(.fixed-select, input, select, textarea, table, img, canvas))) { max-width: min(90vw, 30em) !important; }
+    #a22:not(:has(.fixed-select, input, select, textarea, table, img, canvas)) { font-size: 120% !important; }
     #a22 > hr + small { display: block; font-size: 60%; line-height: 1.35; padding: 0.3em 0.5em; }
     .fixed-select > .A.tbm { display: flex; align-items: baseline; gap: 1em; }
     .fixed-select > .A.tbm > * { pointer-events: none; }
