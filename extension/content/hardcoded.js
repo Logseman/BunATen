@@ -276,6 +276,11 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    /* "Connection closed" dialog (string 365: question<hr><small>hint</small><hr>): the hint
+       stretched the box across the screen at nearly the title's size */
+    form:has(> #a22 > hr + small) { max-width: min(90vw, 30em) !important; }
+    #a22:has(> hr + small) { font-size: 120% !important; }
+    #a22 > hr + small { display: block; font-size: 60%; line-height: 1.35; padding: 0.3em 0.5em; }
     .fixed-select > .A.tbm { display: flex; align-items: baseline; gap: 1em; }
     .fixed-select > .A.tbm > * { pointer-events: none; }
     .fixed-select > .A.tbm > .tbm-name { flex: 1; }
