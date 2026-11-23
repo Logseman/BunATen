@@ -937,7 +937,7 @@
 
   // ---- /4/: the same rules over the header while an Entrar button of the grid is
   // hovered. The 4K client has no such feature; this builds the text the way /3/
-  // does (P.nk in /3/1911.js), in Japanese, and the usual translation and
+  // does (P.nk in /3/1912.js), in Japanese, and the usual translation and
   // fixRuleInfo take it from there.
   // Grid buttons, in page order: 12 per tier tab (般 上 特 鳳), rows 喰断ナシ 喰アリ赤
   // 喰アリ赤速 喰アリ赤光 三喰赤 三喰赤速, East then South (/4/1141.js: q, p).

@@ -425,7 +425,7 @@ the rules still match, so a community table could hide new or changed strings.
 The daily check (see [Checks](#checks)) opens an issue when that happens; re-run
 step 1 then.
 
-## Findings (tables served on 2026-11-19, script `/3/1911.js`, `/4/1141.js`)
+## Findings (tables served on 2026-11-19 and unchanged on 2026-11-23, scripts `/3/1912.js`, `/4/1141.js`)
 
 211 string IDs, 277 items once lists are split. See `output/coverage.md` and `output/issues.csv`.
 

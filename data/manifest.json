@@ -1,6 +1,6 @@
 {
   "source": "https://tenhou.net/3/",
-  "extractedAt": "2026-11-19T22:12:28.454Z",
+  "extractedAt": "2026-11-23T10:19:10.231Z",
   "browser": "chromium 157.0.8103.78",
   "languages": [
     {
@@ -19,9 +19,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -54,9 +54,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -94,9 +94,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -116,15 +116,15 @@
     {
       "lang": "ko",
       "tables": {
-        "ja": {
-          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
-          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
-          "bytes": 12999
-        },
         "en": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
           "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
           "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
         },
         "ko": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ko.json",
@@ -134,9 +134,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -156,15 +156,15 @@
     {
       "lang": "ru",
       "tables": {
-        "en": {
-          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
-          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
-          "bytes": 10552
-        },
         "ja": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
           "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
           "bytes": 12999
+        },
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
         },
         "ru": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ru.json",
@@ -174,9 +174,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -214,9 +214,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -254,9 +254,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -276,27 +276,27 @@
     {
       "lang": "es",
       "tables": {
-        "es": {
-          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_es.json",
-          "sha256": "97a2516a9bcfb00274dcc6d654b31c7348a1f08ddc5630039aa9abf23cc7b9c9",
-          "bytes": 10953
+        "en": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
+          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
+          "bytes": 10552
         },
         "ja": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
           "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
           "bytes": 12999
         },
-        "en": {
-          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
-          "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
-          "bytes": 10552
+        "es": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_es.json",
+          "sha256": "97a2516a9bcfb00274dcc6d654b31c7348a1f08ddc5630039aa9abf23cc7b9c9",
+          "bytes": 10953
         }
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -316,15 +316,15 @@
     {
       "lang": "vi",
       "tables": {
-        "ja": {
-          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
-          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
-          "bytes": 12999
-        },
         "en": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
           "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
           "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
         },
         "vi": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_vi.json",
@@ -334,9 +334,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -374,9 +374,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
@@ -396,15 +396,15 @@
     {
       "lang": "de",
       "tables": {
-        "ja": {
-          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
-          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
-          "bytes": 12999
-        },
         "en": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_en.json",
           "sha256": "e7f14006b2743e85e0444253bafc52a55f96d4545c93c5c248035b0a4affb8ad",
           "bytes": 10552
+        },
+        "ja": {
+          "url": "https://cdn.tenhou.net/4/res/lang/string20220614_ja.json",
+          "sha256": "44d81d1bc9371a92f418438355cec6c59ca99259c4b3d63b08ffada7b29e13e4",
+          "bytes": 12999
         },
         "de": {
           "url": "https://cdn.tenhou.net/4/res/lang/string20220614_de.json",
@@ -414,9 +414,9 @@
       },
       "scripts": [
         {
-          "url": "https://tenhou.net/3/1911.js",
-          "sha256": "c9f82192288b69cf0c86ea0ed8501a161a6392c9162e437592b094da3db7dcf4",
-          "bytes": 228240
+          "url": "https://tenhou.net/3/1912.js",
+          "sha256": "666770c24a9793da8fcc3b9c69f1e32801e1f0b375ff85063f8cc5d586070be8",
+          "bytes": 228250
         }
       ],
       "screenshots": [
