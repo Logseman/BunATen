@@ -2,6 +2,9 @@
 # a version (extension/manifest.json) that has no release yet. To release a new
 # build: raise "version" in extension/manifest.json and push to main.
 # Versions 0.x are marked as pre-releases.
+# A second job builds the Safari app on macOS (tools/build_safari.sh) and adds it
+# to the release when the release does not have it yet: run this workflow by hand
+# to add it to a release whose macOS build failed or came before this job.
 name: Release extension
 
 on:
@@ -19,6 +22,10 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.check.outputs.tag }}
+      safari: ${{ steps.safari.outputs.missing }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -41,11 +48,13 @@ jobs:
           for t in "${{ steps.version.outputs.tag }}" "${{ steps.version.outputs.version }}"; do
             if gh release view "$t" > /dev/null 2>&1; then
               echo "exists=true" >> "$GITHUB_OUTPUT"
+              echo "tag=$t" >> "$GITHUB_OUTPUT"
               echo "::notice::$t is already released; raise the version in extension/manifest.json to release this build."
               exit 0
             fi
           done
           echo "exists=false" >> "$GITHUB_OUTPUT"
+          echo "tag=${{ steps.version.outputs.tag }}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.check.outputs.exists == 'false'
@@ -73,3 +82,42 @@ jobs:
           case "$v" in 0.*) pre="--prerelease" ;; esac
           gh release create "$tag" "dist/tenhou-i18n-$v.zip" \
             --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md $pre
+
+      - name: Does the release have the Safari app?
+        id: safari
+        run: |
+          name="Tenhou-i18n-Safari-${{ steps.version.outputs.version }}.zip"
+          if gh release view "${{ steps.check.outputs.tag }}" --json assets --jq '.assets[].name' | grep -qxF "$name"; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # The Safari app (ad-hoc signed: see tools/build_safari.sh), added to the release
+  # of this version unless it is already there (checked above, so a macOS runner
+  # is only taken when there is something to build).
+  safari:
+    needs: release
+    if: needs.release.outputs.safari == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.release.outputs.version }}
+      TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the Safari app
+        run: |
+          pip install fonttools brotli
+          python tools/build_extension.py
+          bash tools/build_safari.sh dist/extension
+
+      - name: Add it to the release
+        run: gh release upload "$TAG" "dist/Tenhou-i18n-Safari-$VERSION.zip"
