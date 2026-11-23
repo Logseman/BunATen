@@ -406,7 +406,9 @@ Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode 
 permissions separately; grant them in the add-on's settings.
 
 Safari (macOS) only loads extensions packaged inside an app. To get the app:
-- without a Mac with Xcode: *Actions → Build for Safari → Run workflow*, then download
+- from a release: `Tenhou-i18n-Safari-<version>.zip`, next to the Chrome zip (the
+  release workflow builds it on macOS and adds it once that build finishes);
+- for any branch, without a Mac with Xcode: *Actions → Build for Safari → Run workflow*, then download
   `tenhou-i18n-safari` from the run (the workflow also runs on pull requests that touch
   the extension);
 - with Xcode: `python3 tools/build_extension.py`, then `tools/build_safari.sh`, which
