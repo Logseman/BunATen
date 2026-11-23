@@ -51,6 +51,7 @@ tools/check_upstream.py    compare what Tenhou serves now with data/manifest.jso
 tools/safari_variant.py    the Safari copy of the built extension (no main-world content scripts)
 tools/build_safari.sh      wrap that copy in a macOS app with Xcode (used by safari.yml)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
+tools/test_firefox.js      the same in Firefox, through geckodriver (the extension as a temporary add-on)
 tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -203,7 +204,8 @@ on GitHub afterwards, e.g. to add known issues. A release is not published if
    and commit `output/`.
 3. The Python and JavaScript files parse.
 4. The extension builds and `tools/test_extension.js` passes, against the live
-   game, for every bundled language (about two minutes each). Screenshots of a
+   game, for every bundled language (about two minutes each), and
+   `tools/test_firefox.js` passes in Firefox. Screenshots of a
    failed run are attached to it. This step needs tenhou.net to be up.
 
 Run 1 and 2 locally before pushing:
@@ -438,7 +440,9 @@ CI runs it there too. To tell which table you're seeing, open the settings dialo
 the community table titles it *Ajustes*, Tenhou's *Configuración*.
 
 Status: tested in Chromium with `tools/test_extension.js` against the live game, on
-both the `/3/` client and the Desktop 4K client (`/4/`), for both copies. Played by
+both the `/3/` client and the Desktop 4K client (`/4/`), for both copies, and in Firefox
+with `tools/test_firefox.js` (`brew install geckodriver` on a Mac; the test uses its own
+throwaway profile, muted). Played by
 hand, logged in, in Chrome, Safari (macOS) and Firefox: it works in all three. The
 manifest targets Firefox 128+, the first version with the APIs it uses (main-world
 content scripts, `declarativeNetRequest` redirects).

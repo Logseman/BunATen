@@ -368,7 +368,7 @@ async function layoutT4(ctx, name) {
     headless: true,
     viewport: { width: 1280, height: 800 },
     locale: 'ja-JP', // so the game starts in Japanese, as for a new player
-    args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
+    args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, '--mute-audio'], // no game sounds
   });
 
   // ---------------------------------------------------------------- community

@@ -199,7 +199,7 @@ async function captureClient4(browser, rawDir) {
   if (!previewFile) fs.mkdirSync(rawDir, { recursive: true });
   fs.mkdirSync(shotsDir, { recursive: true });
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--mute-audio'] }); // no game sounds
   const manifest = {
     source: GAME_URL,
     extractedAt: new Date().toISOString(),
