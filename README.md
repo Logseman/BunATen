@@ -42,7 +42,11 @@ tools/csv_to_json.py       filled-in spreadsheet -> <lang>.json (game table) + <
 tools/build_extension.py   translations/ + fonts/ -> dist/extension/ and a .zip
 tools/build_fonts.py       cut the Noto fonts down to the text the extension serves (used by build_extension.py)
 tools/release_notes.py     release notes for a build (used by the release workflow)
-.github/workflows/         release.yml: builds and publishes a release for each new version
+tools/check_translations.py  check translations/ before it ships (used by CI and the release workflow)
+tools/check_upstream.py    compare what Tenhou serves now with data/manifest.json (used by the watch workflow)
+.github/workflows/         ci.yml: checks every pull request and push (see Checks)
+                           release.yml: builds and publishes a release for each new version
+                           upstream.yml: daily check for Tenhou changes, opens an issue
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -175,7 +179,48 @@ To release a new build: raise `"version"` in `extension/manifest.json` and push.
 Versions 0.x are marked as pre-releases. The repository is private, so only
 people with access can download releases. The workflow can also be started by
 hand (*Actions → Release extension → Run workflow*). Release notes can be edited
-on GitHub afterwards, e.g. to add known issues.
+on GitHub afterwards, e.g. to add known issues. A release is not published if
+`tools/check_translations.py --strict` fails.
+
+## Checks
+
+**On every pull request and push to `main`** (`.github/workflows/ci.yml`):
+
+1. `python3 tools/check_translations.py --strict`: the files in `translations/`, with
+   the rules `csv_to_json.py` applies when it converts a sheet, so a hand edit is
+   caught too. Errors: an ID the Japanese table lacks, or a list of the wrong
+   length. Warnings (which fail with `--strict`), for text the community changed:
+   placeholders lost or added (repeating one is fine), unbalanced HTML, a `[ja]` /
+   `[en]` marker copied from the sheet, unescaped `, | ( )` in the stats tables, an
+   `h:` key the game no longer has, the game's icon missing from a translation, and
+   a file not in the format `csv_to_json.py` writes.
+2. `output/` is up to date: `tools/build_tables.py` run again gives the same files
+   (the `.xlsx` aside, whose timestamps change). If not, run step 2 of the workflow
+   and commit `output/`.
+3. The Python and JavaScript files parse.
+4. The extension builds and `tools/test_extension.js` passes, against the live
+   game, for every bundled language (about two minutes each). Screenshots of a
+   failed run are attached to it. This step needs tenhou.net to be up.
+
+Run 1 and 2 locally before pushing:
+```bash
+python3 tools/check_translations.py --strict
+```
+
+**Every day** (`.github/workflows/upstream.yml`), `tools/check_upstream.py` compares
+what Tenhou serves with `data/manifest.json`: the `/3/` and `/4/` game scripts (what
+`latest.js` points to, and their bytes), the date in the table file names, and the 11
+string tables. Plain HTTP requests only; nothing is sent to the game server. On a
+change it opens an issue labelled `upstream` saying what changed: for a script, the
+hardcoded text added or removed (new `h:` keys) and the string IDs it starts or stops
+using; for a table, the IDs added, removed or changed. A new change comments on the
+open issue; the same one is not reported twice. The new files are attached to the
+run. Once `data/` is re-extracted (workflow step 1) and committed, the next run
+closes the issue. To check now: *Actions → Watch Tenhou for changes → Run workflow*,
+or locally:
+```bash
+python3 tools/check_upstream.py
+```
 
 ## The extension
 
@@ -377,7 +422,8 @@ Known edge cases:
 
 If Tenhou publishes a new table (a new date in the file name) or a new script,
 the rules still match, so a community table could hide new or changed strings.
-Re-run step 1 and compare `data/manifest.json` hashes before each release.
+The daily check (see [Checks](#checks)) opens an issue when that happens; re-run
+step 1 then.
 
 ## Findings (tables served on 2026-11-19, script `/3/1911.js`, `/4/1141.js`)
 
