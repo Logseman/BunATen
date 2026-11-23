@@ -1,0 +1,67 @@
+# Builds the extension as a Safari app on a macOS runner (tools/build_safari.sh)
+# and attaches it to the run, for testing on a Mac without Xcode. The app is
+# ad-hoc signed: Safari loads it with Settings → Developer → "Allow unsigned
+# extensions". Runs by hand, and on pull requests that touch the extension or
+# this build.
+name: Build for Safari
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'extension/**'
+      - 'tools/build_extension.py'
+      - 'tools/build_safari.sh'
+      - 'tools/safari_variant.py'
+      - '.github/workflows/safari.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the extension
+        run: |
+          pip install fonttools brotli
+          python tools/build_extension.py
+
+      - name: Build the Safari app
+        run: |
+          xcodebuild -version
+          bash tools/build_safari.sh dist/extension
+
+      - name: Show what Safari does not support
+        if: always()
+        run: |
+          if [ -f dist/safari-converter.log ]; then
+            { echo '### safari-web-extension-converter'; echo '```'; cat dist/safari-converter.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Keep the build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-build-logs
+          path: dist/safari-*.log
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Keep the app
+        uses: actions/upload-artifact@v4
+        with:
+          name: tenhou-i18n-safari
+          path: dist/Tenhou-i18n-Safari-*.zip
+          retention-days: 30
