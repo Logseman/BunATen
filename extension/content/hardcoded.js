@@ -1194,14 +1194,21 @@
   // Dialog headings in the calligraphy font at 400% (draw, end of game, the start and watch
   // banners): one line, set smaller when the translation is wider than the dialog
   // ("Final de la partida" wrapped and covered the standings).
-  const HEADING = 'div[style*="cwTeX-Q-Kai-T"][style*="400%"]';
+  // (once fitted, a heading no longer says 400%: it is found by its .tb-heading, so a
+  // dialog the game reuses with another heading is fitted again)
+  const HEADING = 'div[style*="cwTeX-Q-Kai-T"][style*="400%"], div.tb-heading';
   function fitHeading(el) {
     if (!(T3 || T4) || lang === 'ja' || !el.parentElement) return;
     if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '400%';
     el.classList.add('tb-heading'); // the serif rule keys on this once the size changes
     el.style.whiteSpace = 'nowrap';
     el.style.fontSize = el.dataset.tbfs;
+    // The dialog sizes itself to its content, this heading included: a long one ("9 Terminales
+    // y Honores") widened the dialog instead of being fitted to it. Measure the room with the
+    // heading taking no width (its text still measures through scrollWidth), then let it be.
+    el.style.maxWidth = '0';
     const room = el.parentElement.clientWidth * 0.94, w = el.scrollWidth;
+    el.style.maxWidth = '';
     if (w > room && room > 0) el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
   }
   function fitHeadings(root) {
