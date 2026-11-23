@@ -423,19 +423,22 @@ account, and Safari turns that setting off each time it quits. Finally, enable
 Safari has no `"world": "MAIN"` for manifest content scripts, so the Safari app
 wraps a copy made by `tools/safari_variant.py`. In it, `content/dicts.js` and
 `content/hardcoded.js` become one web-accessible `content/page.js`, which an
-isolated-world loader adds to the page at `document_start`. That copy passes
-`tools/test_extension.js` in Chromium.
+isolated-world loader adds to the page at `document_start`.
+
+Safari also does not follow the `declarativeNetRequest` redirect that serves the
+string tables (WebKit's redirects to extension files): with it alone, the game showed
+Tenhou's own Spanish table ("Espera", "Últimas", "Expira") while yaku, ranks and the
+layout were the extension's. In the Safari copy the page script answers the game's
+request for its table itself, with the community table that `content/bridge.js` reads
+from the extension. The Safari copy passes `tools/test_extension.js` in Chromium, and
+CI runs it there too. To tell which table you're seeing, open the settings dialog:
+the community table titles it *Ajustes*, Tenhou's *Configuración*.
 
 Status: tested in Chromium with `tools/test_extension.js` against the live game, on
-both the `/3/` client and the Desktop 4K client (`/4/`). **Not yet tested in Firefox
-or Safari.** The manifest targets Firefox 128+, the first version with the APIs it uses
-(main-world content scripts, `declarativeNetRequest` redirects). In Safari, the
-redirect that serves the string tables is the part most likely to fail: WebKit has
-open bugs on `declarativeNetRequest` redirects to extension files. If it fails, the
-game shows Tenhou's own Spanish table instead of the community one, while yaku, ranks
-and other hardcoded text are still translated. To tell which table you're seeing,
-open the settings dialog: the community table titles it *Ajustes*, Tenhou's
-*Configuración*.
+both the `/3/` client and the Desktop 4K client (`/4/`), for both copies. In Safari
+(macOS), checked by hand as a guest before the string tables were served this way;
+**not yet tested in Firefox.** The manifest targets Firefox 128+, the first version
+with the APIs it uses (main-world content scripts, `declarativeNetRequest` redirects).
 
 What it cannot translate:
 - the start-up notice (news fetched from `/ads/eventinfo.js`, changes often) and

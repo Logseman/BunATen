@@ -61,10 +61,14 @@ const shot = async (page, name) => {
   await page.screenshot({ path: path.join(shots, `extension_${name}.png`) });
 };
 
+// The game's request for its string table: the URL it was answered from and the text.
+// (In the Safari copy the page script answers it from a blob: URL; see PAGE_TABLES in
+// content/hardcoded.js.)
 function watchTable(page) {
   const seen = { url: null, body: null };
   page.on('response', async r => {
     if (r.request().resourceType() !== 'xhr') return;
+    if (r.url().startsWith('blob:https://tenhou.net/')) { const body = await r.text().catch(() => null); if (body && body.startsWith('{')) { seen.url = r.url(); seen.body = body; } return; }
     const chain = [];
     for (let q = r.request(); q; q = q.redirectedFrom()) chain.push(q.url());
     if (chain.some(u => TABLE_RE.test(u))) { seen.url = r.url(); seen.body = await r.text().catch(() => null); }
@@ -296,6 +300,8 @@ async function layoutT4(ctx, name) {
   if (!fs.existsSync(path.join(extDir, 'manifest.json'))) throw new Error(`${extDir} has no manifest.json; run tools/build_extension.py`);
   const id = extensionId(extDir);
   const info = JSON.parse(fs.readFileSync(path.join(extDir, 'build-info.json'), 'utf8'));
+  // the Safari copy (tools/safari_variant.py): the page script serves the string tables
+  const pageTables = fs.existsSync(path.join(extDir, 'content', 'page.js'));
   const dictSrc = fs.readFileSync(path.join(extDir, 'content', 'dicts.js'), 'utf8');
   const dicts = JSON.parse(dictSrc.slice(dictSrc.indexOf('{'), dictSrc.lastIndexOf('}') + 1));
   const hard = Object.assign({}, dicts.langs.en || {}, lang !== 'en' ? dicts.langs[lang] || {} : {});
@@ -345,8 +351,14 @@ async function layoutT4(ctx, name) {
   check(!!table.url, `game requested the ${lang} table`);
   if (info.community.includes(lang)) {
     const want = fs.readFileSync(path.join(extDir, 'tables', 'community', `${lang}.json`), 'utf8');
-    check(table.url && table.url.startsWith('chrome-extension://') && table.body === want,
-      `${lang} table served from the extension (${table.url})`);
+    if (pageTables) {
+      const handed = await page.evaluate(() => document.documentElement.dataset.tbTable);
+      check(table.url && table.url.startsWith('blob:') && table.body === want && handed === lang,
+        `${lang} table handed to the game by the page script, as in Safari (${table.url})`);
+    } else {
+      check(table.url && table.url.startsWith('chrome-extension://') && table.body === want,
+        `${lang} table served from the extension (${table.url})`);
+    }
   } else {
     check(table.url && table.url.includes('cdn.tenhou.net'), `no community ${lang} table bundled; Tenhou's is used (${table.url})`);
   }
