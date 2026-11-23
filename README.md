@@ -56,6 +56,8 @@ tools/test_results.js      every kind of hand result (limits, yakuman, All Green
                            sizes, from a replay whose log is edited in the test browser; nothing is played
 tools/test_lobby.js        the screens behind a login (lobby sections, pickers, settings) at several window
                            sizes, with a test account signed in once in a kept profile; local only
+tools/test_play.js         a T3 test game (Prueba pane, left of Partidas) played to the end by right-clicks,
+                           with the recorder on: start, call prompts, draws, end of game; local only
 tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -500,6 +502,12 @@ both lobbies signed in: every section and tier, the game and mode pickers, the r
 over the header while a Join button is hovered, the room list, settings and rankings. It
 never presses Join, log out or guest login. Tenhou allows one session per account, so it
 runs one session after another, and the account must not be online anywhere else.
+
+`node tools/test_play.js --profile=DIR dist/extension` plays a T3 test game with the same
+profile: the Prueba pane (left of Partidas), "4J Novato Este Kuitan Aka" from its list,
+then right-clicks on an empty part of the table, which T3 takes as "accept, pass or discard
+the last drawn tile", until the end of the game (`dist/play/report.md`). It never uses a
+Join button: only a test game, against the game's COM players.
 
 A Chrome reference for a given game log, without playing:
 ```bash
