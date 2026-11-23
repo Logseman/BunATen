@@ -13,8 +13,12 @@
 // otherwise page and canvas text use the bundled Noto fonts.
 // Modes are switched through the extension's popup page.
 //
+// With --debug-export=FILE, the popup's debug recorder (content/recorder.js) is on during
+// the community run, and what it noted on /3/ and /4/ is saved to FILE as one export, for
+// tools/compare_debug.py (e.g. a Chrome reference for a given --log).
+//
 // Usage: node tools/test_extension.js [dist/extension] [--lang=es]
-//                                     [--log=GAME_LOG_ID] [--shots=dir]
+//                                     [--log=GAME_LOG_ID] [--shots=dir] [--debug-export=FILE]
 
 const fs = require('fs');
 const os = require('os');
@@ -28,6 +32,7 @@ const extDir = path.resolve(args.find(a => !a.startsWith('--')) || 'dist/extensi
 const lang = opt('lang', 'es');
 const logId = opt('log', '2026112006gm-00a9-0000-692e9742');
 const shots = opt('shots', '');
+const debugOut = opt('debug-export', '');
 const GAME = 'https://tenhou.net/3/';
 const TABLE_RE = new RegExp(`/res/lang/string\\d+_${lang}\\.json`);
 const CJK = /[぀-ヿ㐀-鿿]/;
@@ -114,6 +119,44 @@ async function setMode(ctx, id, mode) {
   const on = await p.evaluate(() => chrome.declarativeNetRequest.getEnabledRulesets());
   await p.close();
   return on;
+}
+
+// The popup's "Debug recorder" checkbox (content/recorder.js).
+async function setDebug(ctx, id, on) {
+  const p = await ctx.newPage();
+  await p.goto(`chrome-extension://${id}/popup.html`);
+  await p.setChecked('#debug', on);
+  await p.waitForTimeout(500);
+  const v = await p.evaluate(() => chrome.storage.local.get({ debug: false }).then(r => r.debug));
+  await p.close();
+  return v;
+}
+// The recorder's export from this tab: the event the popup's Export sends (through
+// content/bridge.js), and the download it makes, as a player gets it.
+const debugParts = [];
+async function exportDebug(page, where) {
+  if (!debugOut) return;
+  await page.waitForTimeout(3500); // two scans: the last screen settles
+  const ok = await page.locator('#tb-debug').waitFor({ timeout: 5000 }).then(() => true, () => false);
+  check(ok, `${where}: debug recorder counter shown`);
+  if (!ok) return;
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }),
+    page.evaluate(() => window.dispatchEvent(new CustomEvent('tenhou-i18n-debug-export')))]);
+  const d = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+  check(d.format === 1 && Object.keys(d.screens).length > 0, `${where}: debug export with ${Object.keys(d.screens).length} screens, ` +
+    `${d.missed.filter(m => !m.name && !m.expected).length} missed, ${d.canvas.filter(c => !c.expected).length} canvas, ${d.overflow.length} overflow`);
+  debugParts.push(d);
+}
+// One export from the tabs' exports (/3/ and /4/ ran in different tabs).
+function saveDebug() {
+  if (!debugOut || !debugParts.length) return;
+  const out = Object.assign({}, debugParts[0]);
+  for (const k of ['missed', 'canvas', 'alerts', 'overflow']) out[k] = debugParts.flatMap(d => d[k]);
+  out.screens = Object.assign({}, ...debugParts.map(d => d.screens));
+  out.clients = [...new Set(debugParts.flatMap(d => d.clients))].sort();
+  out.started = debugParts.map(d => d.started).sort()[0];
+  fs.writeFileSync(debugOut, JSON.stringify(out, null, 1));
+  console.log(`debug export: ${debugOut}`);
 }
 
 // /3/ replay, opened afresh: past the start notice, up to the intro panel (players, rules).
@@ -303,6 +346,7 @@ async function layoutT4(ctx, name) {
   check(!!tot && /\S/.test(tot.head) && /^\d[\d-]*\D/.test(tot.pts) && !/[符飜]/.test(tot.head + tot.pts), `/4/ win: header and points: ${tot && JSON.stringify(tot)}`);
   await page.waitForTimeout(2500);
   await shot(page, `${name}_t4_win`);
+  await exportDebug(page, '/4/');
   await page.close();
 }
 
@@ -324,13 +368,30 @@ async function layoutT4(ctx, name) {
     headless: true,
     viewport: { width: 1280, height: 800 },
     locale: 'ja-JP', // so the game starts in Japanese, as for a new player
-    args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
+    args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, '--mute-audio'], // no game sounds
   });
 
   // ---------------------------------------------------------------- community
   let on = await setMode(ctx, id, 'community');
   check(on.includes('community'), `popup: community mode (${on})`);
+  if (debugOut) check(await setDebug(ctx, id, true), 'popup: debug recorder on');
   const page = await ctx.newPage();
+  // What the /3/ table centre is drawn with, as it reaches the canvas (this runs before the
+  // extension's wrappers, so it sees their result): [text, font] per draw, the first 600.
+  await page.addInitScript(() => {
+    const log = window.__tbCentre = [];
+    const C = CanvasRenderingContext2D.prototype, fill = C.fillText;
+    C.fillText = function (t, ...rest) {
+      const c = this.canvas;
+      if (c && c.style && c.style.marginTop && log.length < 600) log.push([String(t), String(this.font)]);
+      return fill.call(this, t, ...rest);
+    };
+    // the calls voiced on the table (/3/ span.tsv): their text and font, a moment after they show
+    const calls = window.__tbCalls = [];
+    new MutationObserver(rs => { for (const r of rs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.tagName === 'SPAN' && n.classList.contains('tsv'))
+      setTimeout(() => { if (calls.length < 50) calls.push([n.textContent.trim(), getComputedStyle(n).fontFamily]); }, 200); })
+      .observe(document, { subtree: true, childList: true });
+  });
   page.on('pageerror', e => check(false, `page error: ${e.message} @ ${(e.stack || '').split('\n').slice(1, 3).map(l => l.trim().replace(/\(.*\//, '(')).join(' < ')}`));
   const table = watchTable(page);
   await page.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });
@@ -374,6 +435,16 @@ async function layoutT4(ctx, name) {
   }
 
   const r = await replay(page, `community_${lang}`);
+  // /3/ table centre: the round name ("Este" "1") in Noto Serif, at any window size
+  if (hard['東'] && lang !== 'ja' && Object.keys(info.fonts || {}).length) {
+    const wind = shown(hard['東']);
+    const drawn = (await page.evaluate(() => window.__tbCentre || [])).filter(([t]) => t.trim() === wind);
+    const fonts = [...new Set(drawn.map(d => d[1]))];
+    check(drawn.length > 0 && fonts.every(f => /^[\d.]+px "TB Noto Serif"/.test(f)), `/3/ centre: round name in Noto Serif (${JSON.stringify(wind)}: ${fonts.join(' / ') || 'not drawn'})`);
+    // the calls voiced on the table (Riichi, Tsumo in this replay's first hand) in serif
+    const calls = await page.evaluate(() => window.__tbCalls || []);
+    check(calls.length > 0 && calls.every(([, f]) => /^"?TB Noto Serif/.test(f)), `/3/ calls voiced on the table in Noto Serif: ${JSON.stringify(calls.map(c => c[0]))}${calls.some(([, f]) => !/^"?TB Noto Serif/.test(f)) ? ` (${calls.map(c => c[1]).join(' / ')})` : ''}`);
+  }
   if (Object.keys(hard).length) {
     for (const k of ['對局', '立直', '符', '飜']) {
       if (!hard[k]) continue;
@@ -390,7 +461,10 @@ async function layoutT4(ctx, name) {
     await layoutT3(page, `community_${lang}`, shown(hard['終局'] || '終局'));
     await layoutT4(ctx, `community_${lang}`);
   }
+  await exportDebug(page, '/3/');
   await page.close();
+  saveDebug();
+  if (debugOut) check(!(await setDebug(ctx, id, false)), 'popup: debug recorder off');
 
   // ---------------------------------------------------------------- off
   on = await setMode(ctx, id, 'off');

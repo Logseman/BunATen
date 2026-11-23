@@ -212,6 +212,8 @@
   const DAN_FIT = 1.15; // a translated dan may be this much wider than the original
   const WALL_COUNT = /^\d{1,3} $/;
   const RULE_NAME = /^([三四].[東南])([\u3040-\u9FFF０-９]+)$/; // 四般東 + 喰赤速 (the rules part may be empty: no match)
+  const ROUND_WIND = /^[東南西北]$/; // the round name's first piece (a seat wind has a trailing space)
+  const roundPx = new WeakMap(); // centre canvas -> the round name's font size
   // the table centre is its own small canvas, placed with margins (the others fill the table)
   const isCentre = ctx => { const c = ctx.canvas; return !!(c && c.style && c.style.marginTop); };
   if (C2D) {
@@ -232,11 +234,15 @@
           this.shadowColor = '#FFCC66';
           try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
         }
-        // The round name ("Este" "1", the largest text there: 1.7 x the panel unit, against
-        // 1.2 for the scores) in the serif font, as the win and draw headings
+        // The round name ("Este" "1") in the serif font, as the win and draw headings. It is
+        // drawn piece by piece: the round wind (東, without the trailing space of a seat wind),
+        // the number and 局, all at one size. The wind gives that size; the pieces drawn at it
+        // go with it. (Not by its size against the canvas: the centre's proportions follow the
+        // window's, and at some sizes the name fell under any fixed share and stayed sans.)
         if (T3 && canvasSerif && mode === 'community' && fontProp && isCentre(this) && typeof text === 'string') {
           const c = this.canvas, f = fontProp.get.call(this), px = parseFloat((/(\d+(?:\.\d+)?)px/.exec(f) || [0, 0])[1]);
-          if (px / Math.min(c.width, c.height) > 0.24 && /TB Noto/.test(f)) {
+          if (ROUND_WIND.test(text)) roundPx.set(c, px);
+          if (px && px === roundPx.get(c) && /TB Noto/.test(f) && !RULE_NAME.test(text)) { // the rule name, on hover: below
             fontProp.set.call(this, f.replace(/(\d(?:\.\d+)?px\s+)/, `$1${canvasSerif}, `));
             try { const t = translate(text, false); return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest); }
             finally { fontProp.set.call(this, f); }
@@ -461,7 +467,7 @@
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b), body div.tb-plate:not(#tb-a):not(#tb-b) {
       font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
-    /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
+    /* the calls voiced on the table (markWinCall) are in the game's normal font: full size */
     body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
     div.tb-heading { margin-bottom: 0.08em; } /* fitHeading: a little room before the standings */
     .tbt-total { line-height: 1.15; }
@@ -557,17 +563,33 @@
     div > a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
     #c28 { height: 1.6em !important; min-height: 0 !important; box-sizing: border-box; padding-right: 1.5em !important; } /* .btn sets a min-height */
     div:has(> div > a.bt3[href$="mjlog.html"]) > div.gray { text-align: center; }
+    /* win result, yaku (fitYaku): each on one line, the two halves staying halves; a
+       column wider than its half is scaled down, with the other */
+    table:has(> tbody > tr > td > table div.hn) { table-layout: fixed; }
+    table:has(> tbody > tr > td > table div.hn) > tbody > tr > td { padding: 0 0.4em; overflow: hidden; }
+    td > div.yk, td > div.hn { white-space: nowrap; }
     /* Herramientas as on /3/: buttons centred and larger */
     .tab7 { text-align: center; }
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
   const HEADER_CSS = `
+    /* Check boxes drawn as buttons (label.bth; the game: height 2em, 0.5em padding, one
+       line). A longer translation wraps ("Activar AutoGanar al arrancar la partida", in
+       Settings › Otros ajustes) and spilled out under the box: the box grows with it
+       instead. One line keeps the game's 2em. */
+    label.bth { height: auto; min-height: 2em; }
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
     button[name=rule] .tbr-counts { white-space: nowrap; }
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    /* the Prueba pane's list of test games (rows #testplay-N: name, then "(4J, Este, ...)"
+       on a line of its own): as the game-mode list, with the description at the right,
+       small and grey, where that list has its counts */
+    .fixed-select:has(> .A[id^="#testplay"]) { font-size: 50% !important; } /* the game sets 80% on the element */
+    .fixed-select > .A[id^="#testplay"] { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+    .fixed-select > .A[id^="#testplay"] > .desc { font-size: 70%; color: #888; white-space: nowrap; pointer-events: none; }
     .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
     .fixed-select > .A[id^="#ts-"] { line-height: 1.3; } /* room for the boxes */
     .fixed-select > .A[id^="#ts-"] > .tbd-tsumo, .fixed-select > .A[id^="#ts-"] > .tbd-ron { color: #FFF; padding: 0 0.15em; }
@@ -866,15 +888,16 @@
       if (t.matches(T4_PLATE)) fitT4Plate(t);
     }
   }
-  // Floating calls (/3/ span.tsv, /4/ span.s10): Ron and Tsumo in the serif font, like the
-  // win and draw headings. They are the game's list 190, items 6 and 7, in the language
-  // shown; read from the same table the game uses.
+  // The calls voiced on the table (/3/ span.tsv, /4/ span.s10: Pon, Chii, Kan, Riichi, Ron,
+  // Tsumo, and Kita and Pao in three-player games) in the serif font, like the win and draw
+  // headings, which sets them apart from the call buttons (those stay sans). They are the
+  // game's list 190 in the language shown, read from the same table the game uses.
   let winCalls = null;
   function loadWinCalls() {
     if (winCalls !== null) return;
     winCalls = new Set();
     const get = l => gameTable(l).then(t => t && t['190']);
-    get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (v) for (const i of [6, 7]) if (v[i]) winCalls.add(String(v[i]).trim()); }).catch(() => {});
+    get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (Array.isArray(v)) for (const w of v) if (w && String(w).trim()) winCalls.add(String(w).trim()); }).catch(() => {});
   }
   function markWinCall(el) {
     if (winCalls && winCalls.has(el.textContent.trim())) el.classList.add('tb-serif');
@@ -1147,14 +1170,20 @@
   // wrapped and its value sat between the two lines. Names stay on one line, values
   // line up on the right of each column, rows share a baseline; when a column is then
   // wider than its half, both columns are scaled down together.
+  // /4/ the same: there the rows are <td><div class=yk>name</div></td><td><div class=hn>
+  // value</div></td>, and a long name ("Escaleras Idénticas Dobles") wrapped, pushing the
+  // values past the dialog's edge (T4_CSS keeps them on one line, in fixed halves).
+  // Fitted again when the dialog is reused for another hand (keyed on its text).
+  const YAKU_ROW = T4 ? 'div.hn' : 'tr[id^=yaku]';
   function fitYaku(root) {
-    if (!T3 || lang === 'ja' || !root.querySelector) return;
-    const row = root.matches && root.matches('tr[id^=yaku]') ? root : root.querySelector('tr[id^=yaku]');
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelector) return;
+    const row = root.matches && root.matches(YAKU_ROW) ? root : root.querySelector(YAKU_ROW);
     const outer = row && row.closest('table') && row.closest('table').parentElement.closest('table');
-    if (!outer || outer.dataset.tby) return;
-    outer.dataset.tby = '1';
+    if (!outer || outer.dataset.tby === outer.textContent) return;
+    outer.dataset.tby = outer.textContent;
     requestAnimationFrame(() => {
       const cols = [...outer.querySelectorAll(':scope > tbody > tr > td > table')];
+      for (const t of cols) t.style.fontSize = '';
       let k = 1;
       for (const t of cols) {
         const cs = getComputedStyle(t.parentElement), room = t.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = t.offsetWidth;
@@ -1337,6 +1366,13 @@
     mode = String(d.mode);
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
     if (d.serif) canvasSerif = JSON.stringify(String(d.serif));
+    // The canvas only uses a font that is already loaded. content/bridge.js asks for them, but
+    // from the extension's own world; in Safari the serif (used on the canvas before any page
+    // text needs it: the plates, the round name) still reached the table as sans. Asked for
+    // from the page as well.
+    if (document.fonts && document.fonts.load) {
+      for (const f of [...(d.fonts || []), ...(d.serif ? [d.serif] : [])]) for (const w of [400, 700]) document.fonts.load(`${w} 16px ${JSON.stringify(String(f))}`).catch(() => {});
+    }
     if (mode === 'community' && dict.size) startDom();
   }
   window.addEventListener('tenhou-i18n-mode', e => setMode(String(e.detail)));

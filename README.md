@@ -51,6 +51,15 @@ tools/check_upstream.py    compare what Tenhou serves now with data/manifest.jso
 tools/safari_variant.py    the Safari copy of the built extension (no main-world content scripts)
 tools/build_safari.sh      wrap that copy in a macOS app with Xcode (used by safari.yml)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
+tools/test_firefox.js      the same in Firefox, through geckodriver (the extension as a temporary add-on)
+tools/test_webkit.js       the Safari copy in WebKit (Safari's engine), put together as Safari runs it
+tools/test_results.js      every kind of hand result (limits, yakuman, All Green, draws) at several window
+                           sizes, from a replay whose log is edited in the test browser; nothing is played
+tools/test_lobby.js        the screens behind a login (lobby sections, pickers, settings) at several window
+                           sizes, with a test account signed in once in a kept profile; local only
+tools/test_play.js         a T3 test game (Prueba pane, left of Partidas) played to the end by right-clicks,
+                           with the recorder on: start, call prompts, draws, end of game; local only
+tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
 translations/              community translations, bundled into the extension:
@@ -202,7 +211,9 @@ on GitHub afterwards, e.g. to add known issues. A release is not published if
    and commit `output/`.
 3. The Python and JavaScript files parse.
 4. The extension builds and `tools/test_extension.js` passes, against the live
-   game, for every bundled language (about two minutes each). Screenshots of a
+   game, for every bundled language (about two minutes each), and
+   `tools/test_firefox.js` passes in Firefox, and `tools/test_webkit.js` passes for the
+   Safari copy in WebKit. Screenshots of a
    failed run are attached to it. This step needs tenhou.net to be up.
 
 Run 1 and 2 locally before pushing:
@@ -397,7 +408,7 @@ Popup modes (open Tenhou tabs reload automatically):
 - **Community translations**: as above, for every language with files in `translations/`.
 - **Off**: Tenhou's own text.
 
-Permissions: `declarativeNetRequest`, `storage` (the popup mode), host access to
+Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug recorder setting), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
 
 Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode →
@@ -423,7 +434,7 @@ account, and Safari turns that setting off each time it quits. Finally, enable
 `xattr -dr com.apple.quarantine "/Applications/Tenhou i18n.app"`.
 
 Safari has no `"world": "MAIN"` for manifest content scripts, so the Safari app
-wraps a copy made by `tools/safari_variant.py`. In it, `content/dicts.js` and
+wraps a copy made by `tools/safari_variant.py`. In it, `content/recorder.js`, `content/dicts.js` and
 `content/hardcoded.js` become one web-accessible `content/page.js`, which an
 isolated-world loader adds to the page at `document_start`.
 
@@ -436,11 +447,79 @@ from the extension. The Safari copy passes `tools/test_extension.js` in Chromium
 CI runs it there too. To tell which table you're seeing, open the settings dialog:
 the community table titles it *Ajustes*, Tenhou's *Configuración*.
 
-Status: tested in Chromium with `tools/test_extension.js` against the live game, on
-both the `/3/` client and the Desktop 4K client (`/4/`), for both copies. In Safari
-(macOS), checked by hand as a guest before the string tables were served this way;
-**not yet tested in Firefox.** The manifest targets Firefox 128+, the first version
-with the APIs it uses (main-world content scripts, `declarativeNetRequest` redirects).
+Status: tested against the live game in all three browser engines, in CI:
+- Chromium, with `tools/test_extension.js`, on both the `/3/` client and the Desktop 4K
+  client (`/4/`), for both copies;
+- Firefox (Gecko), with `tools/test_firefox.js` (`brew install geckodriver` on a Mac; the
+  test uses its own throwaway profile, muted);
+- WebKit, with `tools/test_webkit.js`: the Safari copy put together the way Safari runs it
+  (Playwright's WebKit can't load extensions). Safari's own extension setup (its
+  `safari-web-extension://` files, the extension's isolated world) is not covered there:
+  check fonts in Safari itself with the debug recorder's export, which includes a font check. Played by
+hand, logged in, in Chrome, Safari (macOS) and Firefox: it works in all three. The
+manifest targets Firefox 128+, the first version with the APIs it uses (main-world
+content scripts, `declarativeNetRequest` redirects).
+
+**Chrome is the reference.** The Chrome version is the one the extension was built up
+on; the Safari copy is derived from it. Where the browsers show something differently,
+Safari and Firefox are fixed to match Chrome, unless Chrome itself is wrong (Japanese
+left on screen, text that doesn't fit).
+
+### Debug recorder
+
+To find what is left (untranslated text, text that doesn't fit, a screen that differs
+from Chrome's), tick **Debug recorder** in the popup and use the game as usual. It
+can be switched on and off mid-game; nothing reloads. A small counter at the bottom
+left shows what it has noted (clicks go through it). **Export** in the popup saves it
+as a JSON file; **Clear** starts afresh. Nothing is sent anywhere, and nothing is
+recorded while the game is in Japanese.
+
+`content/recorder.js` runs in the page before `content/hardcoded.js`, so it sees the
+text as shown, after translation. Every 1.5 s it notes:
+- page text still in Japanese, and where it is. Player names and seat winds are
+  marked apart: they stay in Japanese on purpose;
+- canvas text drawn in Japanese, and `alert()` messages in Japanese;
+- text wider or taller than its box;
+- each screen (named by the ids of what is visible, the same in every browser): every
+  visible piece of text, its position and size relative to the window, and how many
+  lines it takes.
+
+Then:
+```bash
+python3 tools/compare_debug.py chrome.json                      # what Chrome missed
+python3 tools/compare_debug.py chrome.json safari.json firefox.json --out report.md
+```
+With several exports, Chrome's comes first. The report lists, for each browser, what
+it misses that Chrome doesn't, and screen by screen the text that differs, wraps onto
+more or fewer lines, overflows, or is more than 12% wider or narrower. Visit roughly
+the same screens in each browser, at a similar window size. Counts, times and player
+lists differ from one moment to the next, so there only the layout is compared.
+
+Two more tools cover what a single replay doesn't, with the recorder on and a screenshot of
+each screen, at six window sizes (1024×768 to 2560×1440):
+```bash
+node tools/test_results.js dist/extension          # dist/results/report.md
+node tools/test_lobby.js --profile=DIR --sign-in   # once: sign in to Tenhou in the window it opens
+node tools/test_lobby.js --profile=DIR dist/extension   # dist/lobby/report.md
+```
+`test_results.js` answers the replay's log request (`/0/log/?<id>`) with a copy whose first
+hand ends as each case says: mangan to sanbaiman, a counted yakuman, yakuman, All Green,
+double yakuman, the longest yakuman names, and each kind of draw. `test_lobby.js` walks
+both lobbies signed in: every section and tier, the game and mode pickers, the rules shown
+over the header while a Join button is hovered, the room list, settings and rankings. It
+never presses Join, log out or guest login. Tenhou allows one session per account, so it
+runs one session after another, and the account must not be online anywhere else.
+
+`node tools/test_play.js --profile=DIR dist/extension` plays a T3 test game with the same
+profile: the Prueba pane (left of Partidas), "4J Novato Este Kuitan Aka" from its list,
+then right-clicks on an empty part of the table, which T3 takes as "accept, pass or discard
+the last drawn tile", until the end of the game (`dist/play/report.md`). It never uses a
+Join button: only a test game, against the game's COM players.
+
+A Chrome reference for a given game log, without playing:
+```bash
+node tools/test_extension.js dist/extension --log=GAME_LOG_ID --debug-export=chrome.json
+```
 
 What it cannot translate:
 - the start-up notice (news fetched from `/ads/eventinfo.js`, changes often) and
