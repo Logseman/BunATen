@@ -3,6 +3,7 @@
 //    the popup's mode and which fonts to put first on the table canvas.
 //  - Applies the bundled Noto fonts to page text.
 //  - In the Safari copy, hands the page script the community string tables.
+//  - Tells content/recorder.js whether the popup's "Debug recorder" is on.
 // Fonts are only applied to languages this build brings translations for, never
 // to Japanese, and not when the extension is off: everyone else sees the game
 // exactly as it is.
@@ -51,8 +52,8 @@
     if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
-  const modeRead = api.storage.local.get({ mode: 'community' })
-    .then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
+  const stored = api.storage.local.get({ mode: 'community', debug: false });
+  const modeRead = stored.then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
 
   // The Safari copy's page script asks for a community string table (communityTable in
   // content/hardcoded.js): its text, or null when none is bundled or the extension is off.
@@ -72,7 +73,21 @@
       families = FONTS.stacks[lang] || null;
       if (families) applyFonts(families);
     }
-    msg = JSON.stringify({ mode, fonts: families, serif: families && FONTS.serif || null });
-    send();
+    stored.then(r => {
+      // debug: the popup's "Debug recorder" (content/recorder.js); version: for its export
+      msg = JSON.stringify({ mode, fonts: families, serif: families && FONTS.serif || null,
+        debug: !!r.debug, version: api.runtime.getManifest().version });
+      send();
+    });
+  });
+  // The popup's Export and Clear for the recorder.
+  api.runtime.onMessage.addListener(m => {
+    if (m && (m.debug === 'export' || m.debug === 'clear')) window.dispatchEvent(new CustomEvent(`tenhou-i18n-debug-${m.debug}`));
+  });
+  // The recorder is switched on and off without a reload (a game in progress goes on).
+  api.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.debug) {
+      window.dispatchEvent(new CustomEvent('tenhou-i18n-debug', { detail: JSON.stringify({ debug: !!changes.debug.newValue }) }));
+    }
   });
 })();

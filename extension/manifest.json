@@ -45,6 +45,7 @@
         "https://tenhou.net/4/*"
       ],
       "js": [
+        "content/recorder.js",
         "content/dicts.js",
         "content/hardcoded.js"
       ],

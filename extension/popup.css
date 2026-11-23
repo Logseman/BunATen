@@ -6,3 +6,5 @@ h1 { font-size: 14px; margin: 0 0 8px; }
 label { display: block; padding: 4px 0; cursor: pointer; }
 small, .hint, #langs { color: var(--muted); }
 .hint, #langs { font-size: 12px; margin: 8px 0 0; }
+label.debug { margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+#debug-actions { margin: 6px 0 0; } #debug-actions button { font: inherit; }

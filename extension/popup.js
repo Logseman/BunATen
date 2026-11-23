@@ -29,6 +29,26 @@ async function setMode(mode) {
   const form = document.getElementById('mode');
   form.elements.mode.value = await currentMode();
   form.addEventListener('change', e => setMode(e.target.value));
+  // Debug recorder (content/recorder.js): content/bridge.js passes changes on, no reload.
+  const debug = document.getElementById('debug');
+  debug.checked = !!(await api.storage.local.get({ debug: false })).debug;
+  const actions = document.getElementById('debug-actions');
+  actions.hidden = !debug.checked;
+  debug.addEventListener('change', () => { actions.hidden = !debug.checked; api.storage.local.set({ debug: debug.checked }); });
+  // Export / Clear in the Tenhou tab in front, else in every open Tenhou tab.
+  const tenhouTabs = async () => {
+    const [front] = await api.tabs.query({ active: true, currentWindow: true });
+    const all = await api.tabs.query({ url: TENHOU_TABS });
+    return all.filter(t => front && t.id === front.id).length ? [front] : all;
+  };
+  const send = async what => { for (const t of await tenhouTabs()) api.tabs.sendMessage(t.id, { debug: what }).catch(() => {}); };
+  document.getElementById('debug-export').addEventListener('click', () => send('export'));
+  const clear = document.getElementById('debug-clear');
+  clear.addEventListener('click', () => {
+    // twice, to be sure (a popup can't always show confirm())
+    if (clear.dataset.armed) { send('clear'); clear.textContent = 'Cleared'; delete clear.dataset.armed; return; }
+    clear.dataset.armed = '1'; clear.textContent = 'Click again to clear';
+  });
   try {
     const info = await (await fetch(api.runtime.getURL('build-info.json'))).json();
     const langs = [...new Set([...info.community, ...info.hardcoded])].sort();
