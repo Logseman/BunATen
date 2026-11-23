@@ -439,6 +439,13 @@
     .tbh-rt tr > td:nth-child(1) { grid-column: 8; } .tbh-rt tr > td:nth-child(2) { grid-column: 9; }
     .tbh-rt tr > td:nth-child(3) { grid-column: 10; } .tbh-rt tr > td:nth-child(4) { grid-column: 11; }
     .tbh-rt tr > td:nth-child(5) { grid-column: 12; } .tbh-rt tr > td:nth-child(6) { grid-column: 13; }
+    /* no rank (a guest): instead of the ratings, the game's
+       notice that a new ID is needed (string 219, two lines with a <br> in the game's own
+       languages), over both lines, small and on the right, wrapped when the translation is
+       one long line. Without this it took the first line at full size and pushed into the counts. */
+    .tbh-rt tr > td.tbh-none { grid-row: 1 / 3; grid-column: 8 / 14; justify-self: end; align-self: center;
+      max-width: 14em; margin-left: 1.5em; font-size: 80%; line-height: 1.2;
+      white-space: normal; text-align: right; text-wrap: balance; }
     .tbh-rt .tbh-lab { font-weight: bold; padding-right: 0.3em; }
     .tbh-rt .tbh-lab, .tbh-rt .tbh-r, .tbh-rt .tbh-dan, .tbh-rt .tbh-pts { font-size: 80%; text-align: left; }
     .tbh-rt .tbh-sep { font-size: 80%; padding: 0 0.3em; }
@@ -646,7 +653,10 @@
     tables.push(...root.querySelectorAll('.tbh-rt table'));
     for (const tb of tables) {
       for (const tr of tb.rows) {
-        if (tr.dataset.tbh || tr.cells.length !== 8) continue;
+        if (tr.dataset.tbh) continue;
+        // no rank (a guest): one cell, the game's notice (see .tbh-none in GRID_CSS)
+        if (tr.cells.length === 1 && tb.rows.length === 1) { tr.cells[0].classList.add('tbh-none'); tr.dataset.tbh = '1'; continue; }
+        if (tr.cells.length !== 8) continue;
         const [lab, dan, rl, rv, pts, slash, max, pt] = [...tr.cells];
         const sep = () => { const td = document.createElement('td'); td.className = 'gray tbh-sep'; td.textContent = '·'; return td; };
         lab.classList.add('tbh-lab'); dan.classList.add('tbh-dan');
