@@ -76,18 +76,30 @@ function watchTable(page) {
 // Matched by label: the login screen's Guest Login button also has name=ok and
 // must never be pressed, since that would connect to the game server.
 let okLabels = ['OK'];
-async function dismissSplash(page) {
-  await page.waitForTimeout(1500);
-  const re = new RegExp(`^(${okLabels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`);
-  const btn = page.locator('button:visible', { hasText: re }).first();
-  // The game reacts to real mouse events only. Longer translated labels can
-  // overlap the button, so try a few points on it.
+const okButton = page => page.locator('button:visible', {
+  hasText: new RegExp(`^(${okLabels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`) }).first();
+// The game reacts to real mouse events only. Longer translated labels can
+// overlap the button, so try a few points on it.
+async function clickOk(page) {
+  const btn = okButton(page);
   const box = await btn.boundingBox().catch(() => null);
   if (!box) return;
   for (const [x, y] of [[0.5, 0.5], [0.5, 0.92], [0.5, 0.08], [0.95, 0.5], [0.05, 0.5]]) {
     try { await btn.click({ position: { x: box.width * x, y: box.height * y }, timeout: 1500 }); break; } catch (e) { /* covered */ }
   }
+}
+async function dismissSplash(page) {
   await page.waitForTimeout(1500);
+  await clickOk(page);
+  await page.waitForTimeout(1500);
+}
+// Presses the OK button until `done` (run in the page, with `arg`) holds. False if it never does.
+async function pressOkUntil(page, done, arg) {
+  for (let i = 0; i < 10; i++) {
+    await clickOk(page);
+    if (await page.waitForFunction(done, arg, { timeout: 3000 }).then(() => true, () => false)) return true;
+  }
+  return false;
 }
 
 async function setMode(ctx, id, mode) {
@@ -100,16 +112,33 @@ async function setMode(ctx, id, mode) {
   return on;
 }
 
+// /3/ replay, opened afresh: past the start notice, up to the intro panel (players, rules).
+// Waits for each screen rather than a set time: a click that reaches the game before it is
+// ready is lost, and on a slow machine the panels come later. Returns what went wrong, or ''.
+async function openReplay(page) {
+  await page.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
+  // the start notice: its OK sits next to the language button, which goes with it
+  if (!(await page.locator('button[name=lang]:visible').waitFor({ timeout: 30000 }).then(() => true, () => false))) return 'no start notice';
+  if (!(await pressOkUntil(page, () => ![...document.querySelectorAll('button[name=lang]')].some(b => b.getBoundingClientRect().width > 0)))) return 'the start notice stayed';
+  // the intro panel: the player names, and its OK
+  if (!(await page.locator('[class^="popup_un"]:visible').first().waitFor({ timeout: 30000 }).then(() => true, () => false))) return 'no intro panel';
+  if (!(await okButton(page).waitFor({ timeout: 10000 }).then(() => true, () => false))) return 'no OK on the intro panel';
+  return '';
+}
+// Closes the intro panel with its OK: the replay table is next.
+async function closeIntro(page) {
+  return pressOkUntil(page, labels => ![...document.querySelectorAll('button')]
+    .some(b => b.getBoundingClientRect().width > 0 && labels.includes(b.textContent.replace(/\s+/g, ' ').trim())), okLabels);
+}
+
 // Replay: intro panel, then step to the first round result.
 async function replay(page, name) {
-  await page.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
-  await dismissSplash(page);
-  await page.waitForTimeout(3500);
+  const err = await openReplay(page);
+  if (err) check(false, `/3/ replay: ${err}`);
   const intro = await text(page);
   const names = await page.evaluate(() => [...document.querySelectorAll('[class^="popup_un"]')].map(e => e.textContent));
   await shot(page, `${name}_replay_intro`);
-  await page.mouse.click(593, 522);
-  await page.waitForTimeout(800);
+  if (!err && !(await closeIntro(page))) check(false, '/3/ replay: the intro panel stayed');
   let result = '';
   for (let i = 0; i < 450; i++) {
     await page.mouse.click(1066, 408);
@@ -134,6 +163,57 @@ const fontOf = (page, sel) => page.$eval(sel, e => getComputedStyle(e).fontFamil
 // bare page while a result is shown trips an error in the game itself (extension on or off).
 async function closeMenus(page) {
   if (await page.$('.fixed-select')) { await page.mouse.click(5, 5); await page.waitForTimeout(500); }
+}
+
+// /3/: opens the replay afresh and steps it to the end-of-game screen, waiting at each stage
+// for the game to show the next one (see openReplay). Returns { end } (the extension's
+// heading, measured) or { why } (where it stopped).
+async function endOfGameT3(page, endText) {
+  const err = await openReplay(page);
+  if (err) return { why: err };
+  if (!(await closeIntro(page))) return { why: 'the intro panel stayed' };
+  // the list of deals, from the menu (its items end in the game's ▼), and the last deal in it
+  const rows = page.locator('.fixed-select > .A[id^="#ts-"]');
+  for (let i = 0; i < 5 && !(await rows.count()); i++) {
+    await closeMenus(page);
+    await page.mouse.click(1066, 606);
+    if (!(await page.waitForFunction(() => { const e = document.elementFromPoint(640, 447); return e && /▼/.test(e.textContent); }, null, { timeout: 3000 }).then(() => true, () => false))) continue;
+    await page.mouse.click(640, 447);
+    await rows.first().waitFor({ timeout: 3000 }).catch(() => {});
+  }
+  if (!(await rows.count())) return { why: 'the list of deals did not open' };
+  await rows.last().click();
+  if (!(await page.waitForFunction(() => !document.querySelector('.fixed-select'), null, { timeout: 5000 }).then(() => true, () => false))) return { why: 'the list of deals stayed open' };
+  // step until the game shows the end-of-game heading: the game's own (the extension marks it
+  // .tb-heading a frame later), in the translation or, untranslated, 終局. Never click past it.
+  const origin = await page.evaluate(() => performance.timeOrigin);
+  let state = '';
+  for (let i = 0; i < 3000 && !state; i++) {
+    state = await page.evaluate(([want, origin]) => {
+      if (performance.timeOrigin !== origin) return 'left';
+      return [...document.querySelectorAll('div[style*="cwTeX-Q-Kai-T"][style*="400%"], div.tb-heading')]
+        .some(e => e.getBoundingClientRect().height > 0 && [want, '終局'].includes(e.textContent.trim())) ? 'end' : '';
+    }, [endText, origin]).catch(() => 'left');
+    if (!state) { await page.mouse.click(1066, 408); await page.waitForTimeout(40); }
+  }
+  if (state === 'left') return { why: 'the game left the replay (back to its start notice) before the end screen' };
+  if (!state) return { why: 'no end screen after 3000 steps' };
+  // the extension's heading, once laid out and with its fonts in
+  const tagged = await page.waitForFunction(want => [...document.querySelectorAll('div.tb-heading')]
+    .some(e => e.getBoundingClientRect().height > 0 && e.textContent.trim() === want), endText, { timeout: 5000 }).then(() => true, () => false);
+  if (!tagged) return { why: `the game shows the end screen, but no heading the extension marked reads ${JSON.stringify(endText)}` };
+  // (the screen fades in: let it finish, for the screenshot)
+  await page.waitForFunction(want => {
+    let e = [...document.querySelectorAll('div.tb-heading')].find(x => x.textContent.trim() === want);
+    for (; e; e = e.parentElement) if (getComputedStyle(e).opacity !== '1') return false;
+    return true;
+  }, endText, { timeout: 5000 }).catch(() => {});
+  return { end: await page.evaluate(async want => {
+    await document.fonts.ready;
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const e = [...document.querySelectorAll('div.tb-heading')].find(x => x.getBoundingClientRect().height > 0 && x.textContent.trim() === want);
+    return { t: e.textContent.trim(), h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize), f: getComputedStyle(e).fontFamily };
+  }, endText) };
 }
 
 async function layoutT3(page, name, endText) {
@@ -166,30 +246,11 @@ async function layoutT3(page, name, endText) {
   await closeMenus(page);
   // end of game: a fresh replay (stepping after the menus were used trips an error in the
   // game itself, extension on or off), jump to the last deal, step to the end; the heading
-  // on one line, in Noto Serif
-  await page.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
-  // the start notice can take a while to appear: dismiss it until it is gone, or the clicks
-  // below reach a game that has not started yet
-  for (let i = 0; i < 8; i++) {
-    await dismissSplash(page);
-    const re = new RegExp(`^(${okLabels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`);
-    if (!(await page.locator('button:visible', { hasText: re }).count())) break;
-  }
-  await page.waitForTimeout(3500);
-  await page.mouse.click(593, 522); await page.waitForTimeout(800);
-  for (let i = 0; i < 40; i++) { await page.mouse.click(1066, 408); await page.waitForTimeout(60); } // into the first deal
-  await page.mouse.click(1066, 606); await page.waitForTimeout(700);
-  await page.mouse.click(640, 447); await page.waitForTimeout(800);
-  await page.locator('[id^="#ts-"]').last().click().catch(() => {});
-  await page.waitForTimeout(1000);
-  let end = null;
-  for (let i = 0; i < 3000 && !end; i++) {
-    await page.mouse.click(1066, 408); await page.waitForTimeout(40);
-    end = await page.$$eval('div.tb-heading', (a, want) => a.map(e => ({ t: e.textContent.trim(), h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize), f: getComputedStyle(e).fontFamily }))
-      .find(x => x.h > 0 && x.t === want), endText).catch(() => null);
-  }
-  await page.waitForTimeout(800);
-  check(!!end, `/3/ end of game reached: ${end && JSON.stringify(end.t)}`);
+  // on one line, in Noto Serif. Each step waits for what the game shows, not for a set time:
+  // a click that reaches the game before it is ready, or one past the end screen (which
+  // sends the game back to its start notice), is lost and the rest of the step with it.
+  const { end, why } = await endOfGameT3(page, endText);
+  check(!!end, `/3/ end of game reached: ${end ? JSON.stringify(end.t) : why}`);
   if (end) {
     check(end.h < end.fs * 1.8, `/3/ end: heading on one line (${Math.round(end.h)}px for ${Math.round(end.fs)}px text)`);
     check(/TB Noto Serif/.test(end.f), '/3/ end: heading in Noto Serif');
@@ -319,10 +380,8 @@ async function layoutT4(ctx, name) {
   check(t3.url && t3.url.includes('cdn.tenhou.net'), `table comes from Tenhou (${t3.url})`);
   fst = await fontState(p3);
   check(!fst.style && !/TB Noto/.test(fst.button + fst.canvas), 'off: no font change');
-  await p3.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
-  await dismissSplash(p3);
-  await p3.waitForTimeout(3500);
-  check((await text(p3)).includes('對局'), 'hardcoded text left as the game has it');
+  const err = await openReplay(p3);
+  check((await text(p3)).includes('對局'), `hardcoded text left as the game has it${err ? ` (replay: ${err})` : ''}`);
 
   await ctx.close();
   fs.rmSync(userDir, { recursive: true, force: true });
