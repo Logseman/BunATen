@@ -401,7 +401,7 @@
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b), body div.tb-plate:not(#tb-a):not(#tb-b) {
       font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
-    /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
+    /* the floating calls (markWinCall) are in the game's normal font: full size */
     body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
     div.tb-heading { margin-bottom: 0.08em; } /* fitHeading: a little room before the standings */
     .tbt-total { line-height: 1.15; }
@@ -803,15 +803,16 @@
       if (t.matches(T4_PLATE)) fitT4Plate(t);
     }
   }
-  // Floating calls (/3/ span.tsv, /4/ span.s10): Ron and Tsumo in the serif font, like the
-  // win and draw headings. They are the game's list 190, items 6 and 7, in the language
-  // shown; read from the same table the game uses.
+  // Floating calls (/3/ span.tsv, /4/ span.s10): Pon, Chii, Kan, Ron, Tsumo, Riichi, Kita
+  // and Pao in the serif font, like the win and draw headings. They are the game's list 190,
+  // items 1 to 11, in the language shown; read from the same table the game uses. The call
+  // buttons the player presses are other elements and stay in the sans font.
   let winCalls = null;
   function loadWinCalls() {
     if (winCalls !== null) return;
     winCalls = new Set();
     const get = l => fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()).then(t => t && t['190']);
-    get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (v) for (const i of [6, 7]) if (v[i]) winCalls.add(String(v[i]).trim()); }).catch(() => {});
+    get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (v) for (let i = 1; i <= 11; i++) if (v[i]) winCalls.add(String(v[i]).trim()); }).catch(() => {});
   }
   function markWinCall(el) {
     if (winCalls && winCalls.has(el.textContent.trim())) el.classList.add('tb-serif');
