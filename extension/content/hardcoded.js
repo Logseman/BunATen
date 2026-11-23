@@ -397,11 +397,13 @@
        calligraphy font; the !important rule in content/bridge.js is outweighed by the ids. */
     body .tbt-total .tbt-head:not(#tb-a):not(#tb-b), body .tbt-total .tbt-head:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
+    body div.tb-heading:not(#tb-a):not(#tb-b), body div.tb-heading:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
-    body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b) {
+    body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b), body div.tb-plate:not(#tb-a):not(#tb-b) {
       font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
     /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
     body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
+    div.tb-heading { margin-bottom: 0.08em; } /* fitHeading: a little room before the standings */
     .tbt-total { line-height: 1.15; }
     .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
     .tbt-total .tbt-head > .gray:empty { display: none; }
@@ -774,8 +776,11 @@
   const PLATE_MAX = 150; // px: the plate is 155 wide
   function fitT4Plate(el) {
     if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '65px';
+    el.classList.add('tb-plate'); // the serif rule keys on this once the size changes
     el.style.fontSize = el.dataset.tbfs;
-    const w = el.scrollWidth;
+    // the text's own width (the element may be wider than its text)
+    const r = document.createRange(); r.selectNodeContents(el);
+    const w = r.getBoundingClientRect().width;
     if (w > PLATE_MAX) el.style.fontSize = (parseFloat(el.dataset.tbfs) * PLATE_MAX / w).toFixed(1) + 'px';
   }
   // /4/ table centre, the counters line: <span>70</span><span>[honba icon]</span>0<span>[riichi icon]</span>0
@@ -1186,6 +1191,24 @@
     }
   }
 
+  // Dialog headings in the calligraphy font at 400% (draw, end of game, the start and watch
+  // banners): one line, set smaller when the translation is wider than the dialog
+  // ("Final de la partida" wrapped and covered the standings).
+  const HEADING = 'div[style*="cwTeX-Q-Kai-T"][style*="400%"]';
+  function fitHeading(el) {
+    if (!(T3 || T4) || lang === 'ja' || !el.parentElement) return;
+    if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '400%';
+    el.classList.add('tb-heading'); // the serif rule keys on this once the size changes
+    el.style.whiteSpace = 'nowrap';
+    el.style.fontSize = el.dataset.tbfs;
+    const room = el.parentElement.clientWidth * 0.94, w = el.scrollWidth;
+    if (w > room && room > 0) el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
+  }
+  function fitHeadings(root) {
+    if (!root.querySelectorAll) return;
+    for (const h of root.matches && root.matches(HEADING) ? [root] : root.querySelectorAll(HEADING)) requestAnimationFrame(() => fitHeading(h));
+  }
+
   function fixTree(root) {
     if (root.nodeType === Node.TEXT_NODE) { fixNode(root); fixRules(root); fixListRows(root); fixT4ListRows(root); fixWatchPlayers(root); fixGridCounts(root); return; }
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
@@ -1205,6 +1228,7 @@
     fixGridCounts(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fitYaku(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixPlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
+    fitHeadings(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4PlayerRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixT4ListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
   }
@@ -1223,6 +1247,7 @@
       fixRuleInfos(records);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
         if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
       if (T3 && lang !== 'ja') spreadSwitches();
       if (T4 && lang !== 'ja') {
         addProFilter();

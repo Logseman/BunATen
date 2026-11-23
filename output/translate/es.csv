@@ -664,7 +664,7 @@ h:祝２,Hardcoded: labels,祝２,,2 por bonus,2 por bonus,translated,<empty> = 
 h:祝５,Hardcoded: labels,祝５,,5 por bonus,5 por bonus,translated,<empty> = show nothing,,
 h:私,Hardcoded: labels,私,,Tú,Tú,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:符,Hardcoded: labels,符,,fu,fu,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
-h:終局,Hardcoded: labels,終局,,Final de la partida,Final de la partida,translated,"same Japanese as table key 222 (es table: Terminando); source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>終局</div><tab; <empty> = show nothing",,
+h:終局,Hardcoded: labels,終局,,Fin de partida,Fin de partida,translated,"same Japanese as table key 222 (es table: Terminando); source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>終局</div><tab; <empty> = show nothing",,
 h:聴牌止め,Hardcoded: labels,聴牌止め,,Tenpai-yame,Tenpai-yame,translated,<empty> = show nothing,,
 h:自家,Hardcoded: labels,自家,,Tú,Tú,translated,<empty> = show nothing,,
 h:表題,Hardcoded: labels,表題,,Información adicional,Información adicional,translated,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing,,
