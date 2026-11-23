@@ -106,7 +106,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // ---- /3/ replay: intro, then step to the first result
   await page.goto(`https://tenhou.net/3/?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
-  for (let i = 0; i < 8; i++) { await sleep(1000); if (await page.locator('[class^="popup_un"]:visible').count()) break; await pressOk(); }
+  // the start notice's OK (next to the language button), then wait for the intro panel
+  for (let i = 0; i < 60; i++) {
+    await sleep(1000);
+    if (await page.locator('[class^="popup_un"]:visible').count()) break;
+    if (await page.locator('button[name=lang]:visible').count()) await pressOk();
+  }
   await sleep(1000);
   const intro = await text();
   const names = await page.evaluate(() => [...document.querySelectorAll('[class^="popup_un"]')].map(e => e.textContent));
