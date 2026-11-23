@@ -47,6 +47,9 @@ tools/check_upstream.py    compare what Tenhou serves now with data/manifest.jso
 .github/workflows/         ci.yml: checks every pull request and push (see Checks)
                            release.yml: builds and publishes a release for each new version
                            upstream.yml: daily check for Tenhou changes, opens an issue
+                           safari.yml: builds the Safari app on macOS, attaches it to the run
+tools/safari_variant.py    the Safari copy of the built extension (no main-world content scripts)
+tools/build_safari.sh      wrap that copy in a macOS app with Xcode (used by safari.yml)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -402,10 +405,37 @@ Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode 
 *Load Temporary Add-on* → `dist/extension/manifest.json`. Firefox asks for host
 permissions separately; grant them in the add-on's settings.
 
+Safari (macOS) only loads extensions packaged inside an app. To get the app:
+- without a Mac with Xcode: *Actions → Build for Safari → Run workflow*, then download
+  `tenhou-i18n-safari` from the run (the workflow also runs on pull requests that touch
+  the extension);
+- with Xcode: `python3 tools/build_extension.py`, then `tools/build_safari.sh`, which
+  writes `dist/Tenhou-i18n-Safari-<version>.zip`.
+
+Then unzip the app, move it to Applications, and open it once. In Safari, turn on
+Settings → Advanced → *Show features for web developers*, then Settings → Developer →
+*Allow unsigned extensions*. The app is ad-hoc signed, without an Apple developer
+account, and Safari turns that setting off each time it quits. Finally, enable
+*Tenhou i18n* in Settings → Extensions and allow it on `tenhou.net` and
+`cdn.tenhou.net`. If macOS refuses to open an app downloaded from GitHub, run
+`xattr -dr com.apple.quarantine "/Applications/Tenhou i18n.app"`.
+
+Safari has no `"world": "MAIN"` for manifest content scripts, so the Safari app
+wraps a copy made by `tools/safari_variant.py`. In it, `content/dicts.js` and
+`content/hardcoded.js` become one web-accessible `content/page.js`, which an
+isolated-world loader adds to the page at `document_start`. That copy passes
+`tools/test_extension.js` in Chromium.
+
 Status: tested in Chromium with `tools/test_extension.js` against the live game, on
-both the `/3/` client and the Desktop 4K client (`/4/`). **Not yet tested in Firefox.**
-The manifest targets Firefox 128+, the first version with the APIs it uses
-(main-world content scripts, `declarativeNetRequest` redirects).
+both the `/3/` client and the Desktop 4K client (`/4/`). **Not yet tested in Firefox
+or Safari.** The manifest targets Firefox 128+, the first version with the APIs it uses
+(main-world content scripts, `declarativeNetRequest` redirects). In Safari, the
+redirect that serves the string tables is the part most likely to fail: WebKit has
+open bugs on `declarativeNetRequest` redirects to extension files. If it fails, the
+game shows Tenhou's own Spanish table instead of the community one, while yaku, ranks
+and other hardcoded text are still translated. To tell which table you're seeing,
+open the settings dialog: the community table titles it *Ajustes*, Tenhou's
+*Configuración*.
 
 What it cannot translate:
 - the start-up notice (news fetched from `/ads/eventinfo.js`, changes often) and
