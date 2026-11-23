@@ -152,7 +152,11 @@ Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, an
    `dist/.fontcache` unless the text changed. `--no-fonts` builds without fonts.
    The test starts the game in Japanese, presses the game's language button, picks the
    language, then checks the login screen, a replay's intro and first round result,
-   that player names are untouched, the fonts, and both popup modes.
+   that player names are untouched, the fonts, and both popup modes. For a language
+   with translations it also checks the layout the extension sets up: on `/3/` the
+   win result (header and points, serif, yaku on one line), the deal and player
+   lists, and the end-of-game heading; on `/4/` the plates, the player and deal lists
+   and the win result. It takes about two minutes.
 
 The same `translations/<lang>.json` files are what you would send to Tenhou if
 they agree to take the translations back.

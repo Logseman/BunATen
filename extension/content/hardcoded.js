@@ -399,7 +399,7 @@
     body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
     body div.tb-heading:not(#tb-a):not(#tb-b), body div.tb-heading:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
-    body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b) {
+    body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b), body div.tb-plate:not(#tb-a):not(#tb-b) {
       font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
     /* the Ron and Tsumo calls (markWinCall) are in the game's normal font: full size */
     body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
@@ -776,8 +776,11 @@
   const PLATE_MAX = 150; // px: the plate is 155 wide
   function fitT4Plate(el) {
     if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '65px';
+    el.classList.add('tb-plate'); // the serif rule keys on this once the size changes
     el.style.fontSize = el.dataset.tbfs;
-    const w = el.scrollWidth;
+    // the text's own width (the element may be wider than its text)
+    const r = document.createRange(); r.selectNodeContents(el);
+    const w = r.getBoundingClientRect().width;
     if (w > PLATE_MAX) el.style.fontSize = (parseFloat(el.dataset.tbfs) * PLATE_MAX / w).toFixed(1) + 'px';
   }
   // /4/ table centre, the counters line: <span>70</span><span>[honba icon]</span>0<span>[riichi icon]</span>0

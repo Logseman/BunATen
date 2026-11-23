@@ -6,7 +6,9 @@
 //   2. community mode: the language's string table comes from the extension (if
 //      bundled) and hardcoded text (yaku, ranks, han/fu...) is translated, in a
 //      replay of a public game, without touching player names
-//   3. off mode: Tenhou's own text, nothing changed
+//   3. layout (translated languages): the /3/ win result, menus and end of game, and the
+//      /4/ plates, menus and win result, as the extension rearranges them
+//   4. off mode: Tenhou's own text, nothing changed
 // Fonts: no change while the game is in Japanese or the extension is off;
 // otherwise page and canvas text use the bundled Noto fonts.
 // Modes are switched through the extension's popup page.
@@ -121,6 +123,114 @@ async function replay(page, name) {
   return { intro, result, names };
 }
 
+// ---- layout checks (translated languages): what the extension rearranges on the table.
+// They run on the same replay, reading the page, so a client update that moves things
+// shows up here. Coordinates are for the 1280x800 viewport.
+const visibleRows = (page, sel) => page.$$eval(sel, a => a.filter(e => e.getBoundingClientRect().width > 0).map(e => ({
+  text: e.innerText.replace(/\s+/g, ' ').trim(), html: e.innerHTML, h: e.getBoundingClientRect().height,
+  fs: parseFloat(getComputedStyle(e).fontSize), lh: parseFloat(getComputedStyle(e).lineHeight) || 0 })));
+const fontOf = (page, sel) => page.$eval(sel, e => getComputedStyle(e).fontFamily).catch(() => '');
+// Closes an open pop-up list by clicking its backdrop. Only when one is open: a click on the
+// bare page while a result is shown trips an error in the game itself (extension on or off).
+async function closeMenus(page) {
+  if (await page.$('.fixed-select')) { await page.mouse.click(5, 5); await page.waitForTimeout(500); }
+}
+
+async function layoutT3(page, name, endText) {
+  // the win result (the replay stands at the first result): value as a header, points below
+  const head = await page.$eval('.tbt-total .tbt-head', e => e.innerText.replace(/\s+/g, ' ').trim()).catch(() => '');
+  const pts = await page.$eval('.tbt-total .tbt-pts', e => e.innerText.replace(/\s+/g, ' ').trim()).catch(() => '');
+  // (the extension spaces these with margins, so innerText has no spaces: "4Han30fu")
+  check(/\S/.test(head) && !/\d{3}/.test(head), `/3/ win: value as a header: ${JSON.stringify(head)}`);
+  check(/^\d[\d-]*\D/.test(pts) && !/[符飜]/.test(head + pts), `/3/ win: points on their own line: ${JSON.stringify(pts)}`);
+  check(/TB Noto Serif/.test(await fontOf(page, '.tbt-total .tbt-head')), '/3/ win: header in Noto Serif');
+  // yaku: each row on one line (a name that wraps is twice as tall as the line)
+  const rows = await page.$$eval('tr[id^=yaku]', a => a.map(r => ({ h: r.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(r.cells[0]).fontSize), t: r.innerText.replace(/\s+/g, ' ') })));
+  check(rows.length > 0 && rows.every(r => r.h < r.lh * 1.9), `/3/ win: ${rows.length} yaku rows, each on one line`);
+  await shot(page, `${name}_layout_win`);
+  // menus: list of deals (Ron/Tsumo boxes, smaller), player list (Dan · R · name)
+  await closeMenus(page);
+  await page.mouse.click(1066, 606); await page.waitForTimeout(800);
+  await page.mouse.click(640, 447); await page.waitForTimeout(900);
+  const deals = await visibleRows(page, '.fixed-select > .A[id^="#ts-"]');
+  check(deals.length > 0 && deals.some(d => /tbd-(ron|tsumo)/.test(d.html)), `/3/ deals: ${deals.length} rows, Ron/Tsumo boxed`);
+  const dealFs = await page.$eval('.fixed-select', e => getComputedStyle(e).fontSize).catch(() => '');
+  check(parseFloat(dealFs) < 25, `/3/ deals: list smaller than the game's (${dealFs})`);
+  await shot(page, `${name}_layout_deals`);
+  await closeMenus(page);
+  await page.mouse.click(1066, 606); await page.waitForTimeout(800);
+  await page.mouse.click(640, 606); await page.waitForTimeout(900);
+  const players = await visibleRows(page, '.fixed-select > .A[id^="#tw-"][data-tbp]');
+  check(players.length === 4 && players.every(p => /·\s*R\s*\d+\s*·/.test(p.text)), `/3/ players: "Dan · R · name": ${JSON.stringify(players.map(p => p.text))}`);
+  await shot(page, `${name}_layout_players`);
+  await closeMenus(page);
+  // end of game: a fresh replay (stepping after the menus were used trips an error in the
+  // game itself, extension on or off), jump to the last deal, step to the end; the heading
+  // on one line, in Noto Serif
+  await page.goto(`${GAME}?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
+  // the start notice can take a while to appear: dismiss it until it is gone, or the clicks
+  // below reach a game that has not started yet
+  for (let i = 0; i < 8; i++) {
+    await dismissSplash(page);
+    const re = new RegExp(`^(${okLabels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`);
+    if (!(await page.locator('button:visible', { hasText: re }).count())) break;
+  }
+  await page.waitForTimeout(3500);
+  await page.mouse.click(593, 522); await page.waitForTimeout(800);
+  for (let i = 0; i < 40; i++) { await page.mouse.click(1066, 408); await page.waitForTimeout(60); } // into the first deal
+  await page.mouse.click(1066, 606); await page.waitForTimeout(700);
+  await page.mouse.click(640, 447); await page.waitForTimeout(800);
+  await page.locator('[id^="#ts-"]').last().click().catch(() => {});
+  await page.waitForTimeout(1000);
+  let end = null;
+  for (let i = 0; i < 3000 && !end; i++) {
+    await page.mouse.click(1066, 408); await page.waitForTimeout(40);
+    end = await page.$$eval('div.tb-heading', (a, want) => a.map(e => ({ t: e.textContent.trim(), h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize), f: getComputedStyle(e).fontFamily }))
+      .find(x => x.h > 0 && x.t === want), endText).catch(() => null);
+  }
+  await page.waitForTimeout(800);
+  check(!!end, `/3/ end of game reached: ${end && JSON.stringify(end.t)}`);
+  if (end) {
+    check(end.h < end.fs * 1.8, `/3/ end: heading on one line (${Math.round(end.h)}px for ${Math.round(end.fs)}px text)`);
+    check(/TB Noto Serif/.test(end.f), '/3/ end: heading in Noto Serif');
+  }
+  await shot(page, `${name}_layout_end`);
+}
+
+async function layoutT4(ctx, name) {
+  const page = await ctx.newPage();
+  page.on('pageerror', e => check(false, `/4/ page error: ${e.message}`));
+  await page.goto(`https://tenhou.net/4/?log=${logId}&tw=0`, { waitUntil: 'networkidle', timeout: 60000 });
+  await page.waitForTimeout(3000);
+  for (let i = 0; i < 3; i++) { await page.locator('button:visible', { hasText: new RegExp(`^(${okLabels.join('|')})$`) }).first().click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(1200); }
+  for (let i = 0; i < 30; i++) { await page.keyboard.press('ArrowRight').catch(() => {}); await page.waitForTimeout(80); }
+  await page.waitForTimeout(800);
+  // plates: the rank in Noto Serif at 85%, fitted to the plate
+  // (a plate the extension resized no longer says 65px: it keeps the size in data-tbfs)
+  const plates = await page.$$eval('div[style*="65px"][style*="cwTeX-Q-Kai-T"], div.tb-plate', a => a.filter(e => e.textContent).map(e => { const r = document.createRange(); r.selectNodeContents(e); return { f: getComputedStyle(e).fontFamily, w: Math.round(r.getBoundingClientRect().width) }; }));
+  check(plates.length >= 4 && plates.every(p => /TB Noto Serif Kai/.test(p.f) && p.w <= 155), `/4/ plates: rank in Noto Serif, within the plate (${plates.map(p => p.w).join(', ')}px)`);
+  // player list and list of deals
+  await page.locator('#c34').click(); await page.waitForTimeout(1200);
+  const players = await page.$$eval('button[name^="c14-"][data-tbp]', a => a.map(b => b.innerText.replace(/\s+/g, ' ').trim()));
+  check(players.length === 4 && players.every(p => /·\s*R\s*\d+\s*·/.test(p)), `/4/ players: "Dan · R · name": ${JSON.stringify(players.slice(0, 2))}…`);
+  await page.mouse.click(5, 5); await page.waitForTimeout(500);
+  await page.locator('#c35').click(); await page.waitForTimeout(1200);
+  const deals = await page.$$eval('button[name^="c17-"]', a => a.map(b => b.innerText.replace(/\s+/g, ' ').trim()));
+  check(deals.length > 0 && !deals.some(d => /ロン|放銃/.test(d)), `/4/ deals: no untranslated ロン/放銃 (${deals.length} rows)`);
+  await shot(page, `${name}_t4_deals`);
+  await page.mouse.click(5, 5); await page.waitForTimeout(500);
+  // the first win result: header and points as on /3/
+  let tot = null;
+  for (let i = 0; i < 400 && !tot; i++) {
+    await page.keyboard.press('ArrowRight').catch(() => {}); await page.waitForTimeout(60);
+    tot = await page.$eval('.tbt-total', e => ({ head: e.querySelector('.tbt-head').innerText.replace(/\s+/g, ' ').trim(), pts: e.querySelector('.tbt-pts').innerText.replace(/\s+/g, ' ').trim() })).catch(() => null);
+  }
+  check(!!tot && /\S/.test(tot.head) && /^\d[\d-]*\D/.test(tot.pts) && !/[符飜]/.test(tot.head + tot.pts), `/4/ win: header and points: ${tot && JSON.stringify(tot)}`);
+  await page.waitForTimeout(2500);
+  await shot(page, `${name}_t4_win`);
+  await page.close();
+}
+
 (async () => {
   if (!fs.existsSync(path.join(extDir, 'manifest.json'))) throw new Error(`${extDir} has no manifest.json; run tools/build_extension.py`);
   const id = extensionId(extDir);
@@ -144,7 +254,7 @@ async function replay(page, name) {
   let on = await setMode(ctx, id, 'community');
   check(on.includes('community'), `popup: community mode (${on})`);
   const page = await ctx.newPage();
-  page.on('pageerror', e => check(false, `page error: ${e.message}`));
+  page.on('pageerror', e => check(false, `page error: ${e.message} @ ${(e.stack || '').split('\n').slice(1, 3).map(l => l.trim().replace(/\(.*\//, '(')).join(' < ')}`));
   const table = watchTable(page);
   await page.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });
   await dismissSplash(page);
@@ -193,6 +303,10 @@ async function replay(page, name) {
     check(r.intro.includes('對局'), `no hardcoded-text translations for ${lang}: game text unchanged`);
   }
   check(r.names.length === 4 && r.names.every(n => /さん$|^私$/.test(n)), `player names untouched: ${JSON.stringify(r.names)}`);
+  if (Object.keys(hard).length && lang !== 'ja') {
+    await layoutT3(page, `community_${lang}`, shown(hard['終局'] || '終局'));
+    await layoutT4(ctx, `community_${lang}`);
+  }
   await page.close();
 
   // ---------------------------------------------------------------- off
