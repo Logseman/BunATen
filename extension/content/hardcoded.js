@@ -1365,6 +1365,13 @@
     mode = String(d.mode);
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
     if (d.serif) canvasSerif = JSON.stringify(String(d.serif));
+    // The canvas only uses a font that is already loaded. content/bridge.js asks for them, but
+    // from the extension's own world; in Safari the serif (used on the canvas before any page
+    // text needs it: the plates, the round name) still reached the table as sans. Asked for
+    // from the page as well.
+    if (document.fonts && document.fonts.load) {
+      for (const f of [...(d.fonts || []), ...(d.serif ? [d.serif] : [])]) for (const w of [400, 700]) document.fonts.load(`${w} 16px ${JSON.stringify(String(f))}`).catch(() => {});
+    }
     if (mode === 'community' && dict.size) startDom();
   }
   window.addEventListener('tenhou-i18n-mode', e => setMode(String(e.detail)));

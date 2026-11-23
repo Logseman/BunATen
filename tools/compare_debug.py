@@ -80,6 +80,20 @@ def report(d):
     if d["alerts"]:
         md.append(f"\n### alert() messages in Japanese ({len(d['alerts'])})\n")
         md.append(table([(a["text"], a["n"]) for a in d["alerts"]], ["text", "shown"]))
+    f = d.get("fonts")
+    if f:
+        md.append("\n### Fonts\n")
+        md.append("Which bundled fonts this browser can use on the page and on a canvas: text set in them "
+                  "measures differently from the fallback. (WebKit's own list can say \"unloaded\" for a font "
+                  "in use: the measurements are what count.)\n\n")
+        fams = sorted(set(f.get("canvas", {})) | set(f.get("page", {})) - {"error"})
+        md.append(table([(x, "yes" if f.get("checked", {}).get(x) else "no", "yes" if f.get("page", {}).get(x) else "**no**",
+                          "yes" if f.get("canvas", {}).get(x) else "**no**") for x in fams if x != "error"],
+                        ["font", "loaded (as the browser lists it)", "usable on the page", "usable on a canvas"]))
+        if f.get("faces"):
+            md.append("\nFaces: " + "; ".join(f["faces"]) + "\n")
+        if f.get("drawn"):
+            md.append("\nDrawn with:\n\n" + table(sorted(f["drawn"].items()), ["where | text", "font"]))
     md.append(f"\n### Text that doesn't fit ({len(d['overflow'])})\n")
     md.append(table([(o["text"], o["client"], o["where"], f"{o['dw']}×{o['dh']}", "cut off" if o["clipped"] else "spills out")
                      for o in sorted(d["overflow"], key=lambda o: -(o["dw"] + o["dh"]))],

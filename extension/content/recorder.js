@@ -17,6 +17,8 @@
 //   overflow  text wider or taller than its box;
 //   screens   for each screen (named by the ids of what is visible on it), every visible
 //             piece of text: where it is, its size relative to the window, how many lines.
+// The export adds a font check: which bundled fonts the browser loaded and can use on the
+// page and on a canvas, and the fonts the plates and round name were really drawn with.
 // A small counter at the bottom left shows the counts (clicks go through it); the popup's
 // Export saves it all as JSON (from this page, as a download) and Clear starts afresh.
 (() => {
@@ -83,10 +85,22 @@
 
   // ---- canvas and alert(): innermost wrappers (content/hardcoded.js wraps these after us)
   const C2D = globalThis.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  // the browser's own font setter and measureText, kept before content/hardcoded.js wraps them
+  // (its setter puts the bundled fonts in front of any font): for the font check in the export
+  const nativeFont = C2D && Object.getOwnPropertyDescriptor(C2D, 'font');
+  const nativeMeasure = C2D && C2D.measureText;
+  // The fonts some table text is really drawn with (plates, round name), whatever was asked
+  // for: a font missing in one browser shows up here. Kept per text, the latest font.
+  const DRAWN = /^(Dan \d+|Sin R\.?|Este|Sur|Oeste|Norte)\s*$/;
+  const drawnFonts = new Map();
   if (C2D) {
     for (const fn of ['fillText', 'strokeText']) {
       const orig = C2D[fn];
       C2D[fn] = function (text, ...rest) {
+        if (on && typeof text === 'string' && drawnFonts.size < 40 && DRAWN.test(text)) {
+          const c = this.canvas;
+          drawnFonts.set(`${c && c.style && c.style.marginTop ? 'centre' : 'table'}|${text.trim()}`, String(this.font));
+        }
         if (on && typeof text === 'string' && CJK.test(text)) {
           const c = this.canvas;
           // the table centre is its own small canvas, placed with margins (see content/hardcoded.js)
@@ -254,13 +268,41 @@
     return 'other';
   }
   let info = {};
+  // Which of the bundled fonts the browser can actually use, on the page and on a canvas: a
+  // font is usable when text set in it measures differently from the fallback alone.
+  const FAMILIES = ['TB Noto Sans', 'TB Noto Sans JP', 'TB Noto Serif', 'TB Noto Sans Kai', 'TB Noto Serif Kai'];
+  function fontCheck() {
+    const sample = 'Dan 2 · Sin R. · Este 1 · 0123456789';
+    const out = { faces: [], canvas: {}, page: {}, checked: {}, drawn: Object.fromEntries(drawnFonts) };
+    try {
+      out.faces = [...document.fonts].filter(f => /TB /.test(f.family)).map(f => `${f.family.replace(/"/g, '')} ${f.weight} ${f.status}`);
+      for (const f of FAMILIES) out.checked[f] = document.fonts.check(`16px "${f}"`);
+    } catch (e) { out.faces = [String(e)]; }
+    try {
+      const ctx = document.createElement('canvas').getContext('2d');
+      const width = font => { nativeFont.set.call(ctx, font); return nativeMeasure.call(ctx, sample).width; };
+      for (const fb of ['monospace']) { const base = width(`32px ${fb}`); for (const f of FAMILIES) out.canvas[f] = Math.abs(width(`32px "${f}", ${fb}`) - base) > 0.5; }
+    } catch (e) { out.canvas.error = String(e); }
+    try {
+      const span = document.createElement('span');
+      span.style.cssText = 'position:absolute;left:-9999px;top:0;font-size:32px;white-space:nowrap;visibility:hidden';
+      span.textContent = sample;
+      document.body.appendChild(span);
+      span.style.setProperty('font-family', 'monospace', 'important');
+      const base = span.getBoundingClientRect().width;
+      for (const f of FAMILIES) { span.style.setProperty('font-family', `"${f}", monospace`, 'important'); out.page[f] = Math.abs(span.getBoundingClientRect().width - base) > 0.5; }
+      span.remove();
+    } catch (e) { out.page.error = String(e); }
+    return out;
+  }
+
   function exportJson() {
     let lang = null;
     try { lang = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
     const out = Object.assign({}, rec, {
       exported: now(), browser: browserName(), userAgent: navigator.userAgent,
       clients: [...new Set(Object.values(rec.screens).map(x => x.client).concat(['/' + client + '/']))].sort(),
-      lang: lang || navigator.language, mode: info.mode, version: info.version,
+      lang: lang || navigator.language, mode: info.mode, version: info.version, fonts: fontCheck(),
       viewport: [window.innerWidth, window.innerHeight],
     });
     const stamp = out.exported.slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
