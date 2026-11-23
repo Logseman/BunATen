@@ -12,6 +12,7 @@ on:
       - 'extension/**'
       - 'tools/build_extension.py'
       - 'tools/build_safari.sh'
+      - 'tools/safari_variant.py'
       - '.github/workflows/safari.yml'
 
 permissions:
@@ -48,6 +49,15 @@ jobs:
           if [ -f dist/safari-converter.log ]; then
             { echo '### safari-web-extension-converter'; echo '```'; cat dist/safari-converter.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Keep the build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-build-logs
+          path: dist/safari-*.log
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Keep the app
         uses: actions/upload-artifact@v4
