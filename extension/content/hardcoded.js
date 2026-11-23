@@ -573,6 +573,11 @@
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
   const HEADER_CSS = `
+    /* Check boxes drawn as buttons (label.bth; the game: height 2em, 0.5em padding, one
+       line). A longer translation wraps ("Activar AutoGanar al arrancar la partida", in
+       Settings › Otros ajustes) and spilled out under the box: the box grows with it
+       instead. One line keeps the game's 2em. */
+    label.bth { height: auto; min-height: 2em; }
     button[name=rule].tbr { display: inline-flex; align-items: center; gap: 0.3em; }
     button[name=rule] .tbr-name { flex: 1; font-size: 55%; line-height: 1.1; white-space: normal; text-align: left; }
     button[name=rule] .tbr-counts { white-space: nowrap; }

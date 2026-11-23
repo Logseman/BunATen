@@ -152,7 +152,21 @@ async function walk([w, h]) {
         if (await cfg.count()) {
           const before = await visibleButtons(page);
           await safeClick(page, cfg); await sleep(1200);
-          await shot(client, 'settings');
+          // its pages, one after another with », until the first one comes round again
+          const pageText = () => page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.getBoundingClientRect().width > 0 && b.textContent.trim() === '»')
+            .map(b => (b.closest('form, div[class*="tbc"]') || b.parentElement).innerText.replace(/\s+/g, ' ').trim())[0] || '');
+          const seen = new Set();
+          for (let i = 0; i < 15; i++) {
+            const t = await pageText();
+            if (!t || seen.has(t)) break;
+            seen.add(t);
+            const title = (/^(.*?)\s*\/\s*\S+/.exec(t) || [0, `page${i + 1}`])[1];
+            await shot(client, `settings-${String(i + 1).padStart(2, '0')}-${title.replace(/\W+/g, '').slice(0, 20)}`);
+            const next = page.locator('button:visible', { hasText: /^»$/ }).first();
+            if (!(await next.count())) break;
+            await safeClick(page, next); await sleep(900);
+          }
+          if (!seen.size) await shot(client, 'settings');
           await closeOpened(page, before);
         }
       } else {
