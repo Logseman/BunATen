@@ -4,7 +4,8 @@
 #      tools/build_tables.py makes from data/ and translations/, and the scripts parse;
 #   2. the extension builds, and tools/test_extension.js passes against the live
 #      game for every language bundled, for the extension and for its Safari copy (in Chromium),
-#      and tools/test_firefox.js passes in Firefox. This needs tenhou.net to be up; a failure
+#      tools/test_firefox.js passes in Firefox, and tools/test_webkit.js passes for the Safari
+#      copy in WebKit. This needs tenhou.net to be up; a failure
 #      there can also mean Tenhou changed (see the "Watch Tenhou for changes" workflow).
 name: Checks
 
@@ -157,6 +158,57 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-screenshots-firefox
+          path: shots/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # The Safari copy in WebKit, Safari's engine: tools/test_webkit.js puts it together the way
+  # Safari runs it (Playwright's WebKit can't load extensions). Safari's own extension setup
+  # isn't covered: that needs Safari itself.
+  webkit:
+    name: Test the Safari copy in WebKit against the live game
+    needs: translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install
+        run: |
+          pip install fonttools brotli
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps webkit
+
+      - name: Build
+        run: |
+          python tools/build_extension.py
+          python tools/safari_variant.py dist/extension dist/extension-safari
+
+      - name: Test each bundled language
+        run: |
+          langs=$(python -c "import json; i = json.load(open('dist/extension/build-info.json')); print(' '.join(sorted(set(i['community']) | set(i['hardcoded']))))")
+          echo "languages: ${langs:-none}"
+          fail=0
+          for l in $langs; do
+            echo "::group::$l"
+            node tools/test_webkit.js dist/extension-safari --lang="$l" --shots="shots/webkit-$l" || fail=1
+            echo "::endgroup::"
+          done
+          exit $fail
+
+      - name: Keep the screenshots of a failed test
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-screenshots-webkit
           path: shots/
           retention-days: 14
           if-no-files-found: ignore

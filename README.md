@@ -52,6 +52,7 @@ tools/safari_variant.py    the Safari copy of the built extension (no main-world
 tools/build_safari.sh      wrap that copy in a macOS app with Xcode (used by safari.yml)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 tools/test_firefox.js      the same in Firefox, through geckodriver (the extension as a temporary add-on)
+tools/test_webkit.js       the Safari copy in WebKit (Safari's engine), put together as Safari runs it
 tools/test_results.js      every kind of hand result (limits, yakuman, All Green, draws) at several window
                            sizes, from a replay whose log is edited in the test browser; nothing is played
 tools/test_lobby.js        the screens behind a login (lobby sections, pickers, settings) at several window
@@ -211,7 +212,8 @@ on GitHub afterwards, e.g. to add known issues. A release is not published if
 3. The Python and JavaScript files parse.
 4. The extension builds and `tools/test_extension.js` passes, against the live
    game, for every bundled language (about two minutes each), and
-   `tools/test_firefox.js` passes in Firefox. Screenshots of a
+   `tools/test_firefox.js` passes in Firefox, and `tools/test_webkit.js` passes for the
+   Safari copy in WebKit. Screenshots of a
    failed run are attached to it. This step needs tenhou.net to be up.
 
 Run 1 and 2 locally before pushing:
@@ -445,10 +447,15 @@ from the extension. The Safari copy passes `tools/test_extension.js` in Chromium
 CI runs it there too. To tell which table you're seeing, open the settings dialog:
 the community table titles it *Ajustes*, Tenhou's *Configuración*.
 
-Status: tested in Chromium with `tools/test_extension.js` against the live game, on
-both the `/3/` client and the Desktop 4K client (`/4/`), for both copies, and in Firefox
-with `tools/test_firefox.js` (`brew install geckodriver` on a Mac; the test uses its own
-throwaway profile, muted). Played by
+Status: tested against the live game in all three browser engines, in CI:
+- Chromium, with `tools/test_extension.js`, on both the `/3/` client and the Desktop 4K
+  client (`/4/`), for both copies;
+- Firefox (Gecko), with `tools/test_firefox.js` (`brew install geckodriver` on a Mac; the
+  test uses its own throwaway profile, muted);
+- WebKit, with `tools/test_webkit.js`: the Safari copy put together the way Safari runs it
+  (Playwright's WebKit can't load extensions). Safari's own extension setup (its
+  `safari-web-extension://` files, the extension's isolated world) is not covered there:
+  check fonts in Safari itself with the debug recorder's export, which includes a font check. Played by
 hand, logged in, in Chrome, Safari (macOS) and Firefox: it works in all three. The
 manifest targets Firefox 128+, the first version with the APIs it uses (main-world
 content scripts, `declarativeNetRequest` redirects).

@@ -386,6 +386,11 @@ async function layoutT4(ctx, name) {
       if (c && c.style && c.style.marginTop && log.length < 600) log.push([String(t), String(this.font)]);
       return fill.call(this, t, ...rest);
     };
+    // the calls voiced on the table (/3/ span.tsv): their text and font, a moment after they show
+    const calls = window.__tbCalls = [];
+    new MutationObserver(rs => { for (const r of rs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.tagName === 'SPAN' && n.classList.contains('tsv'))
+      setTimeout(() => { if (calls.length < 50) calls.push([n.textContent.trim(), getComputedStyle(n).fontFamily]); }, 200); })
+      .observe(document, { subtree: true, childList: true });
   });
   page.on('pageerror', e => check(false, `page error: ${e.message} @ ${(e.stack || '').split('\n').slice(1, 3).map(l => l.trim().replace(/\(.*\//, '(')).join(' < ')}`));
   const table = watchTable(page);
@@ -436,6 +441,9 @@ async function layoutT4(ctx, name) {
     const drawn = (await page.evaluate(() => window.__tbCentre || [])).filter(([t]) => t.trim() === wind);
     const fonts = [...new Set(drawn.map(d => d[1]))];
     check(drawn.length > 0 && fonts.every(f => /^[\d.]+px "TB Noto Serif"/.test(f)), `/3/ centre: round name in Noto Serif (${JSON.stringify(wind)}: ${fonts.join(' / ') || 'not drawn'})`);
+    // the calls voiced on the table (Riichi, Tsumo in this replay's first hand) in serif
+    const calls = await page.evaluate(() => window.__tbCalls || []);
+    check(calls.length > 0 && calls.every(([, f]) => /^"?TB Noto Serif/.test(f)), `/3/ calls voiced on the table in Noto Serif: ${JSON.stringify(calls.map(c => c[0]))}${calls.some(([, f]) => !/^"?TB Noto Serif/.test(f)) ? ` (${calls.map(c => c[1]).join(' / ')})` : ''}`);
   }
   if (Object.keys(hard).length) {
     for (const k of ['對局', '立直', '符', '飜']) {

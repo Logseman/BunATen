@@ -17,6 +17,9 @@
 //
 // Usage: node tools/test_play.js --profile=DIR [dist/extension] [--lang=es] [--out=dist/play]
 //          [--game=4J Novato Este Kuitan Aka] [--size=1280x800] [--minutes=30]
+// The COM players in test games never call or riichi, and the game is only passed, so no call
+// is voiced on the table here: tools/test_extension.js and tools/test_webkit.js check those in
+// a replay (the same element in both).
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -54,6 +57,8 @@ function extensionId(dir) {
     channel: 'chromium', headless: true, viewport: { width: W, height: H }, locale: 'ja-JP',
     args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, '--mute-audio'] });
   const shots = [];
+  const buttons = [];
+  let calls = [];
   let n = 0, ended = false, why = '';
   try {
     const pp = await ctx.newPage();
@@ -62,6 +67,13 @@ function extensionId(dir) {
     await sleep(400);
     await pp.close();
     const page = ctx.pages()[0] || await ctx.newPage();
+    // the calls voiced on the table (span.tsv: Pon, Chii, Riichi...) as they show, with their font
+    await page.addInitScript(() => {
+      const calls = window.__tbCalls = [];
+      new MutationObserver(rs => { for (const r of rs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.tagName === 'SPAN' && n.classList.contains('tsv'))
+        setTimeout(() => { if (calls.length < 200) calls.push([n.textContent.trim(), getComputedStyle(n).fontFamily]); }, 150); })
+        .observe(document, { subtree: true, childList: true });
+    });
     ctx.on('page', p => { if (p !== page) setTimeout(() => p.close().catch(() => {}), 1500); });
     const shot = async what => {
       const f = `${String(++n).padStart(3, '0')}-${what.replace(/[^\w-]+/g, '_').slice(0, 40)}.png`;
@@ -111,10 +123,15 @@ function extensionId(dir) {
       if (sig !== last && Date.now() - lastShot > 1200) {
         last = sig; lastShot = Date.now();
         await shot(sig.replace(/#/g, '').trim().slice(0, 40) || 'table');
+        // call buttons on screen (not the voiced calls): their font
+        for (const b of await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && !e.closest('span.tsv') && e.getBoundingClientRect().width > 0 &&
+          (s => s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05)(getComputedStyle(e)) && !e.closest('[style*="display: none"], [style*="opacity: 0"]') &&
+          /^(Pon|Chii|Kan|Riichi|Ron|Tsumo|Kita|Llamar|.?Llamar)$/.test(e.textContent.trim())).map(e => [e.textContent.trim(), getComputedStyle(e).fontFamily])).catch(() => [])) buttons.push(b);
       }
       if (sig.includes(endText)) { await sleep(2500); await shot('end-of-game'); ended = true; }
       // back at the login screen or in the lobby: the game is over (or the server let us go)
-      const where = await page.evaluate(() => [...document.querySelectorAll('button[name=logout], button[name=clearid]')].filter(b => b.getBoundingClientRect().width > 0).map(b => b.name)[0] || '');
+      const where = await page.evaluate(() => [...document.querySelectorAll('button[name=logout], button[name=clearid], button[name=lang]')].filter(b => b.getBoundingClientRect().width > 0).map(b => b.name)[0] || '');
+      if (played && where === 'lang') { why = 'the game reloaded to the start notice (disconnected)'; break; }
       if (played && where) { why = where === 'logout' ? 'back in the lobby' : 'back at the login screen'; if (!ended && where === 'clearid') break; ended = ended || where === 'logout'; break; }
       if (ended) { await sleep(2000); const ok = okButton(); if (await ok.count()) await ok.click().catch(() => {}); await sleep(3000); break; }
       const a = await area();
@@ -126,6 +143,7 @@ function extensionId(dir) {
     const rec = await page.evaluate(([w, h, l]) => Object.assign(JSON.parse(sessionStorage.getItem('tb-debug') || 'null') || {}, {
       exported: new Date().toISOString(), browser: 'chrome', lang: l, mode: 'community', viewport: [w, h], clients: ['/3/'] }), [W, H, lang]);
     fs.writeFileSync(path.join(out, 'recorder.json'), JSON.stringify(rec, null, 1));
+    calls = await page.evaluate(() => window.__tbCalls || []).catch(() => []);
     await page.goto('about:blank'); // leave the game server before anything else signs in
   } finally {
     await ctx.close();
@@ -136,8 +154,13 @@ function extensionId(dir) {
     ...rec.missed.filter(m => !m.name && !m.expected && !/障害/.test(m.text)).map(m => `Japanese left: "${m.text}" at ${m.where}`),
     ...(rec.canvas || []).filter(c => !c.expected).map(c => `Japanese on the canvas (${c.where}): "${c.text}" (a player name is expected here)`),
     ...rec.overflow.map(o => `doesn't fit: "${o.text}" ${o.dw}×${o.dh}px at ${o.where}${o.clipped ? ' (cut off)' : ''}`),
+    // the calls voiced on the table in serif, the call buttons in sans (translated languages)
+    ...(lang === 'ja' ? [] : calls.filter(([, f]) => !/^"?TB Noto Serif/.test(f)).map(([t, f]) => `voiced call "${t}" not in serif: ${f}`)),
+    ...(lang === 'ja' ? [] : buttons.filter(([, f]) => /^"?TB Noto Serif/.test(f)).map(([t, f]) => `call button "${t}" in serif: ${f}`)),
   ];
+  const tally = list => [...list.reduce((m, [t, f]) => m.set(`${t} — ${f.split(',')[0]}`, (m.get(`${t} — ${f.split(',')[0]}`) || 0) + 1), new Map())].map(([k, v]) => `${k} (${v})`).join('; ') || 'none seen';
   const md = [`# T3 test game (${game}, ${W}x${H}, ${lang})\n`, `${ended ? 'Played to the end' : 'Not finished'}${why ? ` (${why})` : ''}. ${shots.length} screens.\n`,
+    `Voiced calls: ${tally(calls)}.\n`, `Call buttons: ${tally(buttons)}.\n`,
     `## Problems (${problems.length})\n`, ...problems.map(p => `- ${p}`), '\n## Screens\n', ...shots.map(s => `- [${s.what}](${s.file})`)];
   fs.writeFileSync(path.join(out, 'report.md'), md.join('\n') + '\n');
   console.log(`${ended ? 'played to the end' : 'not finished'}${why ? ` (${why})` : ''}; ${shots.length} screens, ${problems.length} problems; ${path.join(out, 'report.md')}`);
