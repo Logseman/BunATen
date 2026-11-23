@@ -1,0 +1,98 @@
+# Checks every pull request and every push to main:
+#   1. translations/ passes tools/check_translations.py --strict (placeholders,
+#      HTML, list shapes, known h: keys, file format), output/ is what
+#      tools/build_tables.py makes from data/ and translations/, and the scripts parse;
+#   2. the extension builds, and tools/test_extension.js passes against the live
+#      game for every language bundled. This needs tenhou.net to be up; a failure
+#      there can also mean Tenhou changed (see the "Watch Tenhou for changes" workflow).
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  translations:
+    name: Translations and sheets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install openpyxl
+
+      - name: Check translations/
+        run: python tools/check_translations.py --strict
+
+      - name: Check output/ is up to date
+        run: |
+          python tools/build_tables.py data "$RUNNER_TEMP/output" > /dev/null
+          # The .xlsx differs on every build (timestamps); the CSVs hold the same content.
+          if ! diff -r -x tenhou_translations.xlsx output "$RUNNER_TEMP/output"; then
+            echo "::error::output/ is out of date. Run: python3 tools/build_tables.py data output, and commit output/."
+            exit 1
+          fi
+
+      - name: Check the scripts parse
+        run: |
+          python -m py_compile tools/*.py
+          for f in tools/*.js extension/*.js extension/content/*.js; do node --check "$f"; done
+
+  extension:
+    name: Build and test against the live game
+    needs: translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install
+        run: |
+          pip install fonttools brotli
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Build
+        run: python tools/build_extension.py
+
+      - name: Test each bundled language
+        run: |
+          langs=$(python -c "import json; i = json.load(open('dist/extension/build-info.json')); print(' '.join(sorted(set(i['community']) | set(i['hardcoded']))))")
+          echo "languages: ${langs:-none}"
+          fail=0
+          for l in $langs; do
+            echo "::group::$l"
+            node tools/test_extension.js dist/extension --lang="$l" --shots="shots/$l" || fail=1
+            echo "::endgroup::"
+          done
+          exit $fail
+
+      - name: Keep the screenshots of a failed test
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-screenshots
+          path: shots/
+          retention-days: 14
+          if-no-files-found: ignore

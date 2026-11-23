@@ -11,7 +11,7 @@ Rows keyed "h:<text>" (text hardcoded in the game scripts) go to a separate
 means "show nothing". Only the browser extension uses this file.
 
 Checks each new text against the Japanese source and reports:
-  - placeholders ($DAN, $UNAME, ###) added or lost
+  - placeholders ($DAN, $UNAME, ###) added or lost (repeating one is fine)
   - unbalanced HTML tags
   - list items still missing for an ID that is being added
 
@@ -113,8 +113,10 @@ def main():
         if re.match(r"\s*\[(ja|en|original)\]\s", text):
             warnings.append(f"{key}: starts with a fallback marker copied from shown_in_game_now: {text[:30]!r}")
         src = ja[id_][int(idx)] if idx is not None else ja[id_]
-        if sorted(PLACEHOLDER.findall(src)) != sorted(PLACEHOLDER.findall(text)):
-            warnings.append(f"{key}: placeholders {PLACEHOLDER.findall(src)} in Japanese, {PLACEHOLDER.findall(text)} in the translation")
+        # The same set: a placeholder may be repeated ("…: $DAN … the rank of $DAN").
+        if set(PLACEHOLDER.findall(src)) != set(PLACEHOLDER.findall(text)):
+            warnings.append(f"{key}: placeholders {sorted(set(PLACEHOLDER.findall(src)))} in Japanese, "
+                            f"{sorted(set(PLACEHOLDER.findall(text)))} in the translation")
         for p in html_problems(text):
             warnings.append(f"{key}: {p}")
         new[key] = text
