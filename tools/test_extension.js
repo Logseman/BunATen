@@ -191,6 +191,12 @@ async function endOfGameT3(page, endText) {
   // step until the game shows the end-of-game heading: the game's own (the extension marks it
   // .tb-heading a frame later), in the translation or, untranslated, 終局. Never click past it.
   const origin = await page.evaluate(() => performance.timeOrigin);
+  // A dialog on screen (a hand's result): the text shown, else ''. After a click on one the
+  // game takes a moment (~250 ms after the last hand) to show the next screen, and a click
+  // in between can be taken for one on that screen, the end of game included: so wait for
+  // the dialog to change before clicking again.
+  const dialog = () => [...document.querySelectorAll('button')].some(b => b.getBoundingClientRect().width > 0)
+    ? document.body.innerText.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
   let state = '';
   for (let i = 0; i < 3000 && !state; i++) {
     state = await page.evaluate(([want, origin]) => {
@@ -198,7 +204,11 @@ async function endOfGameT3(page, endText) {
       return [...document.querySelectorAll('div[style*="cwTeX-Q-Kai-T"][style*="400%"], div.tb-heading')]
         .some(e => e.getBoundingClientRect().height > 0 && [want, '終局'].includes(e.textContent.trim())) ? 'end' : '';
     }, [endText, origin]).catch(() => 'left');
-    if (!state) { await page.mouse.click(1066, 408); await page.waitForTimeout(40); }
+    if (state) break;
+    const shown = await page.evaluate(dialog).catch(() => '');
+    await page.mouse.click(1066, 408);
+    if (shown) await page.waitForFunction(`(${dialog})() !== ${JSON.stringify(shown)}`, null, { timeout: 5000 }).catch(() => {});
+    else await page.waitForTimeout(40);
   }
   if (state === 'left') return { why: 'the game left the replay (back to its start notice) before the end screen' };
   if (!state) return { why: 'no end screen after 3000 steps' };
