@@ -52,6 +52,10 @@ tools/safari_variant.py    the Safari copy of the built extension (no main-world
 tools/build_safari.sh      wrap that copy in a macOS app with Xcode (used by safari.yml)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
 tools/test_firefox.js      the same in Firefox, through geckodriver (the extension as a temporary add-on)
+tools/test_results.js      every kind of hand result (limits, yakuman, All Green, draws) at several window
+                           sizes, from a replay whose log is edited in the test browser; nothing is played
+tools/test_lobby.js        the screens behind a login (lobby sections, pickers, settings) at several window
+                           sizes, with a test account signed in once in a kept profile; local only
 tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
 fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
@@ -481,6 +485,21 @@ it misses that Chrome doesn't, and screen by screen the text that differs, wraps
 more or fewer lines, overflows, or is more than 12% wider or narrower. Visit roughly
 the same screens in each browser, at a similar window size. Counts, times and player
 lists differ from one moment to the next, so there only the layout is compared.
+
+Two more tools cover what a single replay doesn't, with the recorder on and a screenshot of
+each screen, at six window sizes (1024×768 to 2560×1440):
+```bash
+node tools/test_results.js dist/extension          # dist/results/report.md
+node tools/test_lobby.js --profile=DIR --sign-in   # once: sign in to Tenhou in the window it opens
+node tools/test_lobby.js --profile=DIR dist/extension   # dist/lobby/report.md
+```
+`test_results.js` answers the replay's log request (`/0/log/?<id>`) with a copy whose first
+hand ends as each case says: mangan to sanbaiman, a counted yakuman, yakuman, All Green,
+double yakuman, the longest yakuman names, and each kind of draw. `test_lobby.js` walks
+both lobbies signed in: every section and tier, the game and mode pickers, the rules shown
+over the header while a Join button is hovered, the room list, settings and rankings. It
+never presses Join, log out or guest login. Tenhou allows one session per account, so it
+runs one session after another, and the account must not be online anywhere else.
 
 A Chrome reference for a given game log, without playing:
 ```bash

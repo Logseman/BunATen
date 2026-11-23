@@ -563,6 +563,11 @@
     div > a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
     #c28 { height: 1.6em !important; min-height: 0 !important; box-sizing: border-box; padding-right: 1.5em !important; } /* .btn sets a min-height */
     div:has(> div > a.bt3[href$="mjlog.html"]) > div.gray { text-align: center; }
+    /* win result, yaku (fitYaku): each on one line, the two halves staying halves; a
+       column wider than its half is scaled down, with the other */
+    table:has(> tbody > tr > td > table div.hn) { table-layout: fixed; }
+    table:has(> tbody > tr > td > table div.hn) > tbody > tr > td { padding: 0 0.4em; overflow: hidden; }
+    td > div.yk, td > div.hn { white-space: nowrap; }
     /* Herramientas as on /3/: buttons centred and larger */
     .tab7 { text-align: center; }
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
@@ -1153,14 +1158,20 @@
   // wrapped and its value sat between the two lines. Names stay on one line, values
   // line up on the right of each column, rows share a baseline; when a column is then
   // wider than its half, both columns are scaled down together.
+  // /4/ the same: there the rows are <td><div class=yk>name</div></td><td><div class=hn>
+  // value</div></td>, and a long name ("Escaleras Idénticas Dobles") wrapped, pushing the
+  // values past the dialog's edge (T4_CSS keeps them on one line, in fixed halves).
+  // Fitted again when the dialog is reused for another hand (keyed on its text).
+  const YAKU_ROW = T4 ? 'div.hn' : 'tr[id^=yaku]';
   function fitYaku(root) {
-    if (!T3 || lang === 'ja' || !root.querySelector) return;
-    const row = root.matches && root.matches('tr[id^=yaku]') ? root : root.querySelector('tr[id^=yaku]');
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelector) return;
+    const row = root.matches && root.matches(YAKU_ROW) ? root : root.querySelector(YAKU_ROW);
     const outer = row && row.closest('table') && row.closest('table').parentElement.closest('table');
-    if (!outer || outer.dataset.tby) return;
-    outer.dataset.tby = '1';
+    if (!outer || outer.dataset.tby === outer.textContent) return;
+    outer.dataset.tby = outer.textContent;
     requestAnimationFrame(() => {
       const cols = [...outer.querySelectorAll(':scope > tbody > tr > td > table')];
+      for (const t of cols) t.style.fontSize = '';
       let k = 1;
       for (const t of cols) {
         const cs = getComputedStyle(t.parentElement), room = t.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = t.offsetWidth;
