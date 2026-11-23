@@ -584,6 +584,12 @@
     button[name=rule] .tbr-q { color: #FC6; }
     div:has(> .select-wrapper > button[name=rule]) > * { vertical-align: middle; }
     .fixed-select:has(> .A[id^="#rule"]) { font-size: 50%; } /* the game-mode list under those buttons */
+    /* the Prueba pane's list of test games (rows #testplay-N: name, then "(4J, Este, ...)"
+       on a line of its own): as the game-mode list, with the description at the right,
+       small and grey, where that list has its counts */
+    .fixed-select:has(> .A[id^="#testplay"]) { font-size: 50% !important; } /* the game sets 80% on the element */
+    .fixed-select > .A[id^="#testplay"] { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+    .fixed-select > .A[id^="#testplay"] > .desc { font-size: 70%; color: #888; white-space: nowrap; pointer-events: none; }
     .fixed-select:has(> .A[id^="#ts-"]) { font-size: 45% !important; } /* replay: list of deals (game: 70%) */
     .fixed-select > .A[id^="#ts-"] { line-height: 1.3; } /* room for the boxes */
     .fixed-select > .A[id^="#ts-"] > .tbd-tsumo, .fixed-select > .A[id^="#ts-"] > .tbd-ron { color: #FFF; padding: 0 0.15em; }

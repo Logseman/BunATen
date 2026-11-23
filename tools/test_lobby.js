@@ -118,6 +118,21 @@ async function walk([w, h]) {
       await sleep(2500);
       try {
       if (client === '3') {
+        // the test-play pane, left of Partidas: its list of test games, opened and closed
+        // (a game is never picked here)
+        const prev = page.locator('button[name=panePrev]');
+        if (await prev.count()) {
+          await safeClick(page, prev); await sleep(1500);
+          await shot(client, 'Prueba');
+          const tp = page.locator('button[name=testplay]:visible');
+          if (await tp.count()) {
+            const before = await visibleButtons(page);
+            await safeClick(page, tp); await sleep(1200);
+            await shot(client, 'Prueba-list');
+            await closeOpened(page, before);
+          }
+          await safeClick(page, page.locator('button[name=paneNext]')); await sleep(1500);
+        }
         // sections: the arrows step through them (Partidas first)
         for (let s = 0; s < 6; s++) {
           const title = (await page.locator('#a30').innerText().catch(() => `pane${s}`)).replace(/[«»\s]+/g, '');
