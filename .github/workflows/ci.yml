@@ -3,7 +3,7 @@
 #      HTML, list shapes, known h: keys, file format), output/ is what
 #      tools/build_tables.py makes from data/ and translations/, and the scripts parse;
 #   2. the extension builds, and tools/test_extension.js passes against the live
-#      game for every language bundled. This needs tenhou.net to be up; a failure
+#      game for every language bundled, for the extension and for its Safari copy. This needs tenhou.net to be up; a failure
 #      there can also mean Tenhou changed (see the "Watch Tenhou for changes" workflow).
 name: Checks
 
@@ -84,6 +84,21 @@ jobs:
           for l in $langs; do
             echo "::group::$l"
             node tools/test_extension.js dist/extension --lang="$l" --shots="shots/$l" || fail=1
+            echo "::endgroup::"
+          done
+          exit $fail
+
+      # The Safari app wraps a copy of the extension (tools/safari_variant.py): no
+      # main-world content scripts, and the page script serves the string tables.
+      # The same test runs on it in Chromium.
+      - name: Test the Safari copy
+        run: |
+          python tools/safari_variant.py dist/extension dist/extension-safari
+          langs=$(python -c "import json; i = json.load(open('dist/extension/build-info.json')); print(' '.join(sorted(set(i['community']) | set(i['hardcoded']))))")
+          fail=0
+          for l in $langs; do
+            echo "::group::$l"
+            node tools/test_extension.js dist/extension-safari --lang="$l" --shots="shots/safari-$l" || fail=1
             echo "::endgroup::"
           done
           exit $fail

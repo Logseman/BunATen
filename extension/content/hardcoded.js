@@ -1,6 +1,7 @@
 // Translates text that is hardcoded in the Tenhou client scripts (yaku, ranks,
 // rule labels, seat winds, han/fu, dialog buttons...). The game's own string
-// tables are swapped by declarativeNetRequest rules; this covers the rest.
+// tables are swapped by declarativeNetRequest rules (in the Safari copy, by this script:
+// see PAGE_TABLES); this covers the rest.
 //
 // Runs in the page's JavaScript context (world: MAIN) at document_start so it
 // can wrap the canvas text functions before the game draws anything.
@@ -81,6 +82,58 @@
 
   let mode = null; // 'community' | 'off'; null until the bridge answers
   const cache = new Map();
+
+  // ---- string tables handed over by the page (the Safari copy)
+  // Chrome and Firefox swap the game's string table with a declarativeNetRequest redirect
+  // (rules/community.json). Safari does not follow it (WebKit's redirects to extension
+  // files), so the Safari copy (tools/safari_variant.py) marks the script that loads this
+  // file with data-tb-tables, and the table comes this way instead: content/bridge.js reads
+  // the community table from the extension, and the game's request for its table is
+  // answered with that text from a blob: URL (same origin: the game reads it as usual).
+  const PAGE_TABLES = !!(document.currentScript && document.currentScript.dataset.tbTables);
+  const TABLE_URL = /^https:\/\/cdn\.tenhou\.net\/4\/res\/lang\/string\d+_([a-z]{2,3})\.json(?:[?#].*)?$/;
+  const communityTables = new Map(); // lang -> Promise of the table's text, or null (none, or mode off)
+  function communityTable(l) {
+    if (!PAGE_TABLES) return Promise.resolve(null);
+    if (!communityTables.has(l)) communityTables.set(l, new Promise(resolve => {
+      const done = text => { window.removeEventListener('tenhou-i18n-table', got); clearTimeout(timer); resolve(text); };
+      const got = e => {
+        let d; try { d = JSON.parse(String(e.detail)); } catch (x) { return; }
+        if (d && d.lang === l) done(typeof d.text === 'string' ? d.text : null);
+      };
+      const timer = setTimeout(() => done(null), 5000); // no answer: Tenhou's own table
+      window.addEventListener('tenhou-i18n-table', got);
+      window.dispatchEvent(new CustomEvent('tenhou-i18n-table-request', { detail: l }));
+    }));
+    return communityTables.get(l);
+  }
+  // A string table as the game gets it: the community one when handed over, else Tenhou's.
+  const gameTable = l => communityTable(l).then(t => t !== null ? JSON.parse(t)
+    : fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()));
+  if (PAGE_TABLES) {
+    // The game loads its table with XMLHttpRequest: open("GET", url), then send().
+    // Hold that send until the bridge answers, then reopen on the community table's text.
+    const XHR = XMLHttpRequest.prototype, open = XHR.open, send = XHR.send, held = new WeakMap();
+    XHR.open = function (method, url, ...rest) {
+      const m = TABLE_URL.exec(String(url));
+      if (m) held.set(this, { lang: m[1], method, rest }); else held.delete(this);
+      return open.call(this, method, url, ...rest);
+    };
+    XHR.send = function (...body) {
+      const h = held.get(this);
+      if (!h) return send.apply(this, body);
+      held.delete(this);
+      communityTable(h.lang).then(text => {
+        if (text !== null) {
+          const u = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+          this.addEventListener('loadend', () => URL.revokeObjectURL(u), { once: true });
+          open.call(this, h.method, u, ...h.rest);
+          document.documentElement.dataset.tbTable = h.lang; // which table was handed over (for checks)
+        }
+        send.apply(this, body);
+      });
+    };
+  }
 
   function show(key) {
     const t = dict.get(key);
@@ -694,7 +747,7 @@
   function loadNoGamesText() {
     if (noGamesText !== null) return;
     noGamesText = '';
-    const get = l => fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()).then(t => t && t['211']);
+    const get = l => gameTable(l).then(t => t && t['211']);
     get(lang).then(t => t || get('en')).then(t => { noGamesText = t || ''; applyProFilter(); }).catch(() => {});
   }
   function addProFilter() {
@@ -810,7 +863,7 @@
   function loadWinCalls() {
     if (winCalls !== null) return;
     winCalls = new Set();
-    const get = l => fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()).then(t => t && t['190']);
+    const get = l => gameTable(l).then(t => t && t['190']);
     get(lang).then(v => v && v[6] ? v : get('en')).then(v => { if (v) for (const i of [6, 7]) if (v[i]) winCalls.add(String(v[i]).trim()); }).catch(() => {});
   }
   function markWinCall(el) {

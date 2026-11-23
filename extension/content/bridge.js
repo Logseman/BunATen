@@ -2,6 +2,7 @@
 //  - Tells content/hardcoded.js (page context, no access to extension storage)
 //    the popup's mode and which fonts to put first on the table canvas.
 //  - Applies the bundled Noto fonts to page text.
+//  - In the Safari copy, hands the page script the community string tables.
 // Fonts are only applied to languages this build brings translations for, never
 // to Japanese, and not when the extension is off: everyone else sees the game
 // exactly as it is.
@@ -50,8 +51,21 @@
     if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
-  api.storage.local.get({ mode: 'community' }).then(r => {
-    const mode = r.mode === 'off' ? 'off' : 'community'; // "ids" was removed after 0.1.0
+  const modeRead = api.storage.local.get({ mode: 'community' })
+    .then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
+
+  // The Safari copy's page script asks for a community string table (communityTable in
+  // content/hardcoded.js): its text, or null when none is bundled or the extension is off.
+  const COMMUNITY = new Set(globalThis.__TB_COMMUNITY__ || []); // from content/fonts.js
+  window.addEventListener('tenhou-i18n-table-request', e => {
+    const l = String(e.detail);
+    modeRead.then(mode => mode === 'community' && COMMUNITY.has(l)
+      ? fetch(api.runtime.getURL(`tables/community/${l}.json`)).then(r => (r.ok ? r.text() : null)).catch(() => null)
+      : null)
+      .then(text => window.dispatchEvent(new CustomEvent('tenhou-i18n-table', { detail: JSON.stringify({ lang: l, text }) })));
+  });
+
+  modeRead.then(mode => {
     const lang = gameLang();
     let families = null;
     if (mode !== 'off' && lang !== 'ja' && FONTS) {
