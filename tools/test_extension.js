@@ -376,6 +376,17 @@ async function layoutT4(ctx, name) {
   check(on.includes('community'), `popup: community mode (${on})`);
   if (debugOut) check(await setDebug(ctx, id, true), 'popup: debug recorder on');
   const page = await ctx.newPage();
+  // What the /3/ table centre is drawn with, as it reaches the canvas (this runs before the
+  // extension's wrappers, so it sees their result): [text, font] per draw, the first 600.
+  await page.addInitScript(() => {
+    const log = window.__tbCentre = [];
+    const C = CanvasRenderingContext2D.prototype, fill = C.fillText;
+    C.fillText = function (t, ...rest) {
+      const c = this.canvas;
+      if (c && c.style && c.style.marginTop && log.length < 600) log.push([String(t), String(this.font)]);
+      return fill.call(this, t, ...rest);
+    };
+  });
   page.on('pageerror', e => check(false, `page error: ${e.message} @ ${(e.stack || '').split('\n').slice(1, 3).map(l => l.trim().replace(/\(.*\//, '(')).join(' < ')}`));
   const table = watchTable(page);
   await page.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });
@@ -419,6 +430,13 @@ async function layoutT4(ctx, name) {
   }
 
   const r = await replay(page, `community_${lang}`);
+  // /3/ table centre: the round name ("Este" "1") in Noto Serif, at any window size
+  if (hard['東'] && lang !== 'ja' && Object.keys(info.fonts || {}).length) {
+    const wind = shown(hard['東']);
+    const drawn = (await page.evaluate(() => window.__tbCentre || [])).filter(([t]) => t.trim() === wind);
+    const fonts = [...new Set(drawn.map(d => d[1]))];
+    check(drawn.length > 0 && fonts.every(f => /^[\d.]+px "TB Noto Serif"/.test(f)), `/3/ centre: round name in Noto Serif (${JSON.stringify(wind)}: ${fonts.join(' / ') || 'not drawn'})`);
+  }
   if (Object.keys(hard).length) {
     for (const k of ['對局', '立直', '符', '飜']) {
       if (!hard[k]) continue;

@@ -212,6 +212,8 @@
   const DAN_FIT = 1.15; // a translated dan may be this much wider than the original
   const WALL_COUNT = /^\d{1,3} $/;
   const RULE_NAME = /^([三四].[東南])([\u3040-\u9FFF０-９]+)$/; // 四般東 + 喰赤速 (the rules part may be empty: no match)
+  const ROUND_WIND = /^[東南西北]$/; // the round name's first piece (a seat wind has a trailing space)
+  const roundPx = new WeakMap(); // centre canvas -> the round name's font size
   // the table centre is its own small canvas, placed with margins (the others fill the table)
   const isCentre = ctx => { const c = ctx.canvas; return !!(c && c.style && c.style.marginTop); };
   if (C2D) {
@@ -232,11 +234,15 @@
           this.shadowColor = '#FFCC66';
           try { return orig.call(this, wide, ...rest); } finally { this.shadowColor = sc; }
         }
-        // The round name ("Este" "1", the largest text there: 1.7 x the panel unit, against
-        // 1.2 for the scores) in the serif font, as the win and draw headings
+        // The round name ("Este" "1") in the serif font, as the win and draw headings. It is
+        // drawn piece by piece: the round wind (東, without the trailing space of a seat wind),
+        // the number and 局, all at one size. The wind gives that size; the pieces drawn at it
+        // go with it. (Not by its size against the canvas: the centre's proportions follow the
+        // window's, and at some sizes the name fell under any fixed share and stayed sans.)
         if (T3 && canvasSerif && mode === 'community' && fontProp && isCentre(this) && typeof text === 'string') {
           const c = this.canvas, f = fontProp.get.call(this), px = parseFloat((/(\d+(?:\.\d+)?)px/.exec(f) || [0, 0])[1]);
-          if (px / Math.min(c.width, c.height) > 0.24 && /TB Noto/.test(f)) {
+          if (ROUND_WIND.test(text)) roundPx.set(c, px);
+          if (px && px === roundPx.get(c) && /TB Noto/.test(f) && !RULE_NAME.test(text)) { // the rule name, on hover: below
             fontProp.set.call(this, f.replace(/(\d(?:\.\d+)?px\s+)/, `$1${canvasSerif}, `));
             try { const t = translate(text, false); return orig.call(this, typeof t === 'string' ? t.replace(NUM, '') : t, ...rest); }
             finally { fontProp.set.call(this, f); }
