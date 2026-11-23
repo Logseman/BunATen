@@ -161,7 +161,7 @@
     const settled = currentScreen && currentScreen.key === scr.key;
     currentScreen = scr;
     const vw = window.innerWidth || 1;
-    const boxes = new Set();
+    const boxes = new Map(); // box -> its text nodes
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) {
       const v = n.nodeValue;
@@ -173,20 +173,39 @@
         note('missed', `${where}|${text}`, () => ({ text, where, name, expected: SEAT_WIND.test(text) ? 'seat wind' : undefined }));
       }
       const b = box(p);
-      if (b) boxes.add(b);
+      if (b) { if (!boxes.has(b)) boxes.set(b, []); boxes.get(b).push(n); }
     }
     const scrRec = settled && (rec.screens[scr.key] || (Object.keys(rec.screens).length < LIMITS.screens &&
       (rec.screens[scr.key] = { label: scr.label, ids: scr.ids, client: '/' + client + '/', first: now(), els: {} })));
-    for (const b of boxes) {
+    const range = document.createRange();
+    for (const [b, texts] of boxes) {
       const s = style(b), r = b.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       const where = path(b), text = clip(norm(b.innerText || b.textContent || ''), 200);
-      // overflow: content wider or taller than the box (scrollers and cut-with-ellipsis aside)
-      const dw = b.scrollWidth - b.clientWidth, dh = b.scrollHeight - b.clientHeight;
+      // overflow: where the text itself is drawn, past the inside of its box (scrollers and
+      // cut-with-ellipsis aside). Not scrollWidth/Height: they also count the padding of a
+      // link inside the box and positioned children, which the player doesn't see as overflow.
+      let u = null;
+      for (const t of texts) {
+        range.selectNodeContents(t);
+        const q = range.getBoundingClientRect();
+        if (!q.width && !q.height) continue;
+        u = u ? { l: Math.min(u.l, q.left), t: Math.min(u.t, q.top), r: Math.max(u.r, q.right), b: Math.max(u.b, q.bottom) }
+          : { l: q.left, t: q.top, r: q.right, b: q.bottom };
+      }
+      // Both as drawn on screen (the /4/ table rotates and scales its plates and scores), the
+      // box with its border: text in a box's padding is still inside it for the player.
+      const dw = u ? Math.round(Math.max(0, r.left - u.l) + Math.max(0, u.r - r.right)) : 0;
+      const dh = u ? Math.round(Math.max(0, r.top - u.t) + Math.max(0, u.b - r.bottom)) : 0;
       const scrolls = /auto|scroll/.test(s.overflowX + s.overflowY);
-      // taller: by more than a few px of font metrics (Noto's ascent differs from the game's fonts)
-      const lh0 = parseFloat(s.lineHeight) || (parseFloat(s.fontSize) || 16) * 1.2;
-      const over = b.clientWidth > 0 && !scrolls && s.textOverflow !== 'ellipsis' && (dw > 2 || dh > Math.max(4, lh0 * 0.4));
+      // taller: by half a line or more. A glyph box is taller than a tight line height
+      // (Noto's ascent and descent), which is not overflow; a wrapped line is a whole line.
+      // Turned or scaled, either way can be the line's height.
+      const lh0 = (parseFloat(s.lineHeight) || (parseFloat(s.fontSize) || 16) * 1.2) * (r.height / (b.offsetHeight || r.height));
+      const turned = Math.abs(r.width - b.offsetWidth) > 1 || Math.abs(r.height - b.offsetHeight) > 1;
+      const slack = Math.max(4, lh0 * 0.5);
+      const over = b.clientWidth > 0 && !scrolls && s.textOverflow !== 'ellipsis' &&
+        (turned ? dw > slack || dh > slack : dw > 2 || dh > slack);
       if (over) {
         const clipped = /hidden|clip/.test(s.overflowX + s.overflowY);
         note('overflow', `${where}|${text}`, () => ({ text: clip(text, 120), where, dw, dh, clipped }));
