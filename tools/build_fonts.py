@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Cut the Noto source fonts in fonts/ down to what the extension needs.
 
+The extension's sans and serif are Noto Sans CJK and Noto Serif CJK (Latin included), with
+Noto Sans as a last fallback for the letters they lack.
+
 The sources are variable fonts covering whole scripts (2-17 MB each). The game
 only uses two weights, normal (400) and bold (700), and a few hundred
 characters per language, so each font is:
@@ -34,22 +37,29 @@ KANA_RANGES = [(0x3000, 0x303F), (0x3041, 0x3096), (0x30A1, 0x30FA), (0xFF01, 0x
 ASCII = [(0x20, 0x7E)]
 
 FONTS = {
-    # id: (family name used by the extension, source file, axes to keep)
-    "latin": ("TB Noto Sans", "NotoSans-VariableFont_wdthwght.ttf", {"wdth": 100, "wght": (400, 700)}),
+    # id: (family name used by the extension, source file, axes to keep[, font whose characters
+    # are left out]). The family names say what each one is for; the sources are the Noto CJK
+    # fonts (Noto Sans JP = Noto Sans CJK JP, Noto Serif JP = Noto Serif CJK JP), Latin included.
+    "latin": ("TB Noto Sans", "NotoSansJP-VariableFont_wght.ttf", {"wght": (400, 700)}),
     "ja": ("TB Noto Sans JP", "NotoSansJP-VariableFont_wght.ttf", {"wght": (400, 700)}),
     "zh": ("TB Noto Sans SC", "NotoSansSC-VariableFont_wght.ttf", {"wght": (400, 700)}),
     "ko": ("TB Noto Sans KR", "NotoSansKR-VariableFont_wght.ttf", {"wght": (400, 700)}),
-    # Not part of a stack: a few headers only (win value, round name, draw and end
-    # headings; see content/hardcoded.js), for every language with fonts.
-    "serif": ("TB Noto Serif", "NotoSerif-VariableFont_wdthwght.ttf", {"wdth": 100, "wght": (400, 700)}),
+    # The Noto CJK fonts have about half the Latin-script letters of Noto Sans (most of
+    # Vietnamese, rarer Latin, Greek and Cyrillic letters are missing): Noto Sans comes last in
+    # every stack, cut to just the characters the CJK font lacks, so a translation never falls
+    # back to a system font.
+    "latinfb": ("TB Noto Sans Latin", "NotoSans-VariableFont_wdthwght.ttf", {"wdth": 100, "wght": (400, 700)}, "latin"),
+    # Not part of a stack: headers, voiced calls, plates, round name and the win result's yaku
+    # (see content/hardcoded.js), for every language with fonts.
+    "serif": ("TB Noto Serif", "NotoSerifJP-VariableFont_wght.ttf", {"wght": (400, 700)}),
 }
 # Font order for each game language. Japanese players get no font change, and
 # only languages the extension brings translations for get fonts at all.
 # Any Japanese still on screen (text not translated yet) is drawn by Noto Sans JP.
 STACKS = {
-    "zh": ["latin", "zh", "ja"],
-    "ko": ["latin", "ko", "ja"],
-    "default": ["latin", "ja"],
+    "zh": ["latin", "zh", "ja", "latinfb"],
+    "ko": ["latin", "ko", "ja", "latinfb"],
+    "default": ["latin", "ja", "latinfb"],
 }
 LICENSE = "OFL.txt"
 
@@ -87,6 +97,7 @@ def needed_chars(tables, hardcoded_keys, hardcoded):
             other_cjk |= {c for c in _chars(*text_of(l)) if cjk.match(c)}
     return {
         "latin": _ranges(SCRIPT_RANGES),
+        "latinfb": _ranges(SCRIPT_RANGES),  # less what "latin" has (see build)
         "serif": _ranges(SCRIPT_RANGES),
         "ja": _chars(*text_of("ja"), *hardcoded_keys) | other_cjk | _ranges(KANA_RANGES) | _ranges(ASCII),
         "zh": _chars(*text_of("zh")) | _ranges(ASCII),
@@ -150,13 +161,17 @@ def build(fonts_dir, out_dir, cache_dir, chars, langs):
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(cache_dir, exist_ok=True)
     files, sizes = {}, {}
-    for fid, (family, src_name, axes) in FONTS.items():
+    for fid, (family, src_name, axes, *less) in FONTS.items():
         if fid not in wanted:
             continue
         src = os.path.join(fonts_dir, src_name)
         if not os.path.exists(src):
             print(f"warning: {src} missing; {family} not bundled", file=sys.stderr)
             continue
+        if less:  # a fallback: only what the font before it lacks
+            from fontTools.ttLib import TTFont
+            have = set(TTFont(os.path.join(fonts_dir, FONTS[less[0]][1]), lazy=True)["cmap"].getBestCmap())
+            chars = dict(chars, **{fid: {c for c in chars[fid] if ord(c) not in have}})
         key = hashlib.sha256(json.dumps([_sha(src), sorted(chars[fid]), sorted(axes.items())],
                                         ensure_ascii=False).encode()).hexdigest()[:24]
         cached = os.path.join(cache_dir, f"{fid}-{key}.woff2")
