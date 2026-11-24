@@ -61,7 +61,8 @@ tools/test_play.js         a T3 test game (Prueba pane, left of Partidas) played
                            with the recorder on: start, call prompts, draws, end of game; local only
 tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
 extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
-fonts/                     Noto Sans, Noto Sans JP/SC/KR source fonts (variable) and their licence, OFL.txt
+fonts/                     source fonts (variable): Noto Sans CJK JP/SC/KR (as Noto Sans JP/SC/KR),
+                           Noto Serif CJK JP (Noto Serif JP), Noto Sans and Noto Serif; licence OFL.txt
 translations/              community translations, bundled into the extension:
                              <lang>.json            the game's string table, in its own format
                              <lang>.hardcoded.json  text hardcoded in the game: {"立直": "Riichi", …}
@@ -304,14 +305,18 @@ Four mechanisms:
    As with the game's tables, a language without a translation for some text falls
    back to the English community translation, then to the original.
 
-3. **Fonts.** For every language the build brings translations for (Spanish in
-   0.2.0), text is drawn in Noto Sans, which covers Latin, Vietnamese, Cyrillic and
-   Greek consistently. Chinese and Korean add
-   Noto Sans SC/KR, and any Japanese still on screen uses Noto Sans JP. A few
-   headers use Noto Serif instead (the win value, the round name in the table
-   centre, the rank on the players' plates, the draw and end-of-game headings,
-   the Ron and Tsumo calls; about
-   145 KB). The touch is
+3. **Fonts.** For every language the build brings translations for (Spanish so far),
+   text is drawn in **Noto Sans CJK** (Noto Sans JP), Latin letters included, and a few
+   things in **Noto Serif CJK** (Noto Serif JP): the win value and the win result's yaku,
+   the round name in the table centre, the rank on the players' plates, the draw and
+   end-of-game headings, and the calls voiced on the table. The two are one family, so
+   headers and text match. Chinese and Korean add Noto Sans SC/KR (the same family) for
+   their own characters. The Noto CJK fonts have about half the Latin-script letters of
+   Noto Sans (most of Vietnamese and rarer Latin, Greek and Cyrillic letters are missing),
+   so Noto Sans comes last, cut to just those letters: a translation never falls back to a
+   system font, and nothing the CJK fonts can draw shows in it (0.5.0 and earlier: Noto
+   Sans and Noto Serif).
+   The touch is
    deliberately light:
    - **Japanese players see no change at all**, nor do languages without community
      translations in the build, nor anyone in Off mode;
@@ -326,17 +331,17 @@ Four mechanisms:
    - page text gets a style rule from `content/bridge.js`; on the table canvas, Noto is
      put in front of the font list the game sets (`content/hardcoded.js`).
 
-   The sources in `fonts/` (38 MB) are cut at build time to weights 400–700 (the game
-   only uses normal and bold) and to the characters needed, then converted to WOFF2.
-   Only the fonts the bundled languages use go in (0.2.0, Spanish: Noto Sans and
-   Noto Sans JP, 424 KB). With all four:
+   The sources in `fonts/` are cut at build time to weights 400–700 (the game only uses
+   normal and bold) and to the characters needed, then converted to WOFF2. Only the fonts
+   the bundled languages use go in (Spanish: 568 KB):
 
-   | Font | Characters kept | Size |
-   |---|---|---|
-   | Noto Sans | Latin, Vietnamese, Cyrillic, Greek: whole ranges | 141 KB |
-   | Noto Sans JP | all Japanese the game shows, plus all kana and full-width forms | 283 KB |
-   | Noto Sans SC | the Chinese text the extension serves | 164 KB |
-   | Noto Sans KR | the Korean text the extension serves | 87 KB |
+   | Font | Used as | Characters kept | Size |
+   |---|---|---|---|
+   | Noto Sans CJK JP | sans (`TB Noto Sans`) | Latin, Cyrillic, Greek ranges, as far as it has them | 75 KB |
+   | Noto Sans CJK JP | Japanese still on screen (`TB Noto Sans JP`) | all Japanese the game shows, plus all kana and full-width forms | 283 KB |
+   | Noto Sans | last fallback (`TB Noto Sans Latin`) | the letters of those ranges the CJK font lacks | 100 KB |
+   | Noto Serif CJK JP | serif (`TB Noto Serif`) | Latin, Cyrillic, Greek ranges, as far as it has them | 108 KB |
+   | Noto Sans CJK SC / KR | Chinese, Korean | the text the extension serves | 164 / 87 KB |
 
    Chinese and Korean are cut from the text actually served (community or Tenhou's), so
    they grow a little as communities translate more; rebuild after each change. Text

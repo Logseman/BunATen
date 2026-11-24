@@ -458,17 +458,22 @@
     .tbh-rt .tbh-r { color: #9AA8D9; font-weight: bold; }
     .tbh-rt .tbh-r > .gray { font-weight: normal; padding-right: 0.15em; }
     /* win result (fixWinTotal): the hand's value, then the points smaller below */
-    /* Noto Serif for a few headers: the win value, the round name and the plates' rank (/4/;
-       /3/ draws them on its canvas), the draw and end-of-game headings. At 85% like the other text set in the game's
-       calligraphy font; the !important rule in content/bridge.js is outweighed by the ids. */
+    /* The serif (Noto Serif CJK) for a few headers: the win value, the round name and the plates'
+       rank (/4/; /3/ draws them on its canvas), the draw and end-of-game headings; and the win
+       result's yaku (/3/ rows tr#yakuN, /4/ div.yk and div.hn: name and han). At 85% like the
+       other text set in the game's calligraphy font; the !important rule in content/bridge.js is
+       outweighed by the ids. Noto Sans (TB Noto Sans Latin) last, for letters the CJK fonts lack. */
     body .tbt-total .tbt-head:not(#tb-a):not(#tb-b), body .tbt-total .tbt-head:not(#tb-a):not(#tb-b) *,
+    body tr[id^=yaku] > td:not(#tb-a):not(#tb-b), body tr[id^=yaku] > td:not(#tb-a):not(#tb-b) *,
+    body td > div.yk:not(#tb-a):not(#tb-b), body td > div.yk:not(#tb-a):not(#tb-b) *,
+    body td > div.hn:not(#tb-a):not(#tb-b), body td > div.hn:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="400%"]:not(#tb-a):not(#tb-b) *,
     body div.tb-heading:not(#tb-a):not(#tb-b), body div.tb-heading:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b), body div.tb-plate:not(#tb-a):not(#tb-b) {
-      font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", icons2, serif !important; }
+      font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", "TB Noto Sans Latin Kai", icons2, serif !important; }
     /* the calls voiced on the table (markWinCall) are in the game's normal font: full size */
-    body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", icons2, serif !important; }
+    body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", "TB Noto Sans Latin", icons2, serif !important; }
     div.tb-heading { margin-bottom: 0.08em; } /* fitHeading: a little room before the standings */
     .tbt-total { line-height: 1.15; }
     .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
