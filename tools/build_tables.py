@@ -533,18 +533,33 @@ def main():
     def hard_used(a):
         return ["yes" if atoms[a][c] else "no" for c in ("client3", "client4")]
 
+    # Where each string appears (translations/where.csv: client, screen, description), for
+    # translators. A key with no description yet (new in a Tenhou update) gets empty cells.
+    where_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "translations", "where.csv")
+    where = {}
+    if os.path.exists(where_path):
+        with open(where_path, encoding="utf-8", newline="") as f:
+            where = {r["key"]: [r["client"], r["screen"], r["where"]] for r in csv.DictReader(f)}
+
+    def where_of(k):
+        return where.get(k, ["", "", ""])
+    WHERE_HEADER = ["client", "screen", "where_it_appears"]
+
     # ------------------------------------------------ master.csv
     master_rows = []
     for k in keys:
         id_ = id_of(k)
-        master_rows.append([k, area_of(id_)] + use_cols(id_) + [flat[l].get(k, "") if id_ in tables[l] else "" for l in LANGS] + [notes(k)])
+        master_rows.append([k, area_of(id_)] + where_of(k) + use_cols(id_) + [flat[l].get(k, "") if id_ in tables[l] else "" for l in LANGS] + [notes(k)])
     for a in hard_keys:
-        master_rows.append(["h:" + a, hard_area(a)] + hard_used(a) + [a] + [hard[l].get(a, "") for l in TARGETS] + [hard_notes(a)])
-    master_header = ["key", "area"] + use_headers + LANGS + ["notes"]
+        master_rows.append(["h:" + a, hard_area(a)] + where_of("h:" + a) + hard_used(a) + [a] + [hard[l].get(a, "") for l in TARGETS] + [hard_notes(a)])
+    master_header = ["key", "area"] + WHERE_HEADER + use_headers + LANGS + ["notes"]
+    undescribed = [r[0] for r in master_rows if not r[4]]
+    if undescribed:
+        print(f"note: {len(undescribed)} strings have no description in translations/where.csv yet, e.g. {undescribed[:3]}")
     write_csv(os.path.join(out, "master.csv"), master_header, master_rows)
 
     # ------------------------------------------------ translate/<lang>.csv
-    tr_header = ["key", "area", "ja (source)", "en (reference)", "current", "shown_in_game_now", "status", "notes", "new_translation", "comment"]
+    tr_header = ["key", "area"] + WHERE_HEADER + ["ja (source)", "en (reference)", "current", "shown_in_game_now", "status", "notes", "new_translation", "comment"]
     tr_rows = {}
     for l in TARGETS:
         rows = []
@@ -555,7 +570,7 @@ def main():
             shown_s = shown if isinstance(shown, str) else json.dumps(shown, ensure_ascii=False)
             if src != l:
                 shown_s = f"[{src}] {shown_s}"
-            rows.append([k, area_of(id_), flat["ja"].get(k, ""), flat["en"].get(k, ""), cur, shown_s, status[l][k], notes(k), "", ""])
+            rows.append([k, area_of(id_)] + where_of(k) + [flat["ja"].get(k, ""), flat["en"].get(k, ""), cur, shown_s, status[l][k], notes(k), "", ""])
         for a in hard_keys:
             cur = hard[l].get(a, "")
             en = hard["en"].get(a, "")
@@ -565,7 +580,7 @@ def main():
                 shown_s = "[en] " + ("" if en == "<empty>" else en)
             else:
                 shown_s = "[original] " + a
-            rows.append(["h:" + a, hard_area(a), a, en, cur, shown_s, "translated" if cur else "hardcoded",
+            rows.append(["h:" + a, hard_area(a)] + where_of("h:" + a) + [a, en, cur, shown_s, "translated" if cur else "hardcoded",
                          hard_notes(a, l), "", ""])
         tr_rows[l] = rows
         write_csv(os.path.join(out, "translate", f"{l}.csv"), tr_header, rows)
@@ -675,8 +690,8 @@ def write_xlsx(path, master_header, master_rows, tr_header, tr_rows, issues, hc_
         return s
 
     for l in TARGETS:
-        sheet(f"{l} ({LANG_NAMES[l]})", tr_header, tr_rows[l], [9, 22, 36, 36, 36, 36, 16, 26, 40, 24], status_col=6)
-    sheet("All languages", master_header, master_rows, [9, 22, 10, 10] + [28] * len(LANGS) + [26])
+        sheet(f"{l} ({LANG_NAMES[l]})", tr_header, tr_rows[l], [9, 22, 10, 24, 40, 36, 36, 36, 36, 16, 26, 40, 24], status_col=9)
+    sheet("All languages", master_header, master_rows, [9, 22, 10, 24, 40, 10, 10] + [28] * len(LANGS) + [26])
     sheet("Issues", ["lang", "key", "issue", "detail"], issues, [6, 9, 18, 90])
     sheet("Hardcoded (not translatable)", ["literal", "count_in_/3/", "count_in_/4/", "same_text_as_table_key", "code_context"],
           hc_rows, [40, 8, 8, 12, 100])

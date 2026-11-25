@@ -90,20 +90,27 @@ Open your language's sheet in `tenhou_translations.xlsx` (or `output/translate/<
 It has two kinds of rows:
 
 - **Numeric keys** (`10`, `15[0]`…, 277 rows): the game's string table.
-- **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 351 rows): text hardcoded in the game. Yaku come
+- **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 384 rows): text hardcoded in the game. Yaku come
   first in the game's own order, then hand values, ranks, labels, single characters,
   English labels and alert messages. Only players with the extension see these translations.
 
 | Column | Meaning |
 |---|---|
 | `key` | String ID. `15[0]`, `15[1]`… are items of one list (e.g. the three screen-orientation choices). `h:<text>` = hardcoded text |
-| `area` | Where in the UI the text appears |
+| `area` | The broad part of the UI |
+| `client` | Where it is used: `T3` (tenhou.net/3/, what most players use), `T4` (the Desktop 4K client, Premium only), or both. T3 matters most |
+| `screen` | The screen it is on (Login, Lobby › Registros, Settings › Interfaz, Win result…) |
+| `where_it_appears` | What the text is, there (a button, a heading, a note under an option…) |
 | `ja (source)` | The original Japanese |
 | `en (reference)` | The English text |
 | `current` | What your language's table has now (empty = missing) |
 | `shown_in_game_now` | What players actually see, after the fallback. `[en]` / `[ja]` means a fallback |
 | `status` | `translated`, `missing`, `same_as_en`, `same_as_ja`, `contains_japanese`, `empty`; `hardcoded` = an `h:` row with no translation yet |
 | `notes` | Placeholders and HTML tags to keep |
+
+The `client`, `screen` and `where_it_appears` columns come from `translations/where.csv`, one
+line per key. When a Tenhou update adds strings, `build_tables.py` says how many have no
+description yet; add a line for each (key, client, screen, where), so the next sheets carry it.
 | `new_translation` | **Write here.** Leave empty to keep `current` |
 | `comment` | Free notes for reviewers; ignored by the tools |
 
