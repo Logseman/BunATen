@@ -620,8 +620,8 @@ h:(４人打,Hardcoded: labels,yes,no,(４人打,(4P),,,,,,(4J),,,,source: <div 
 h:(４人打 東風 喰断アリ 赤アリ 祝儀),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 祝儀),"(4J, Este, Kuitan, Aka, Shugi)",,,,,,"(4J, Este, Kuitan, Aka, Shugi)",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 祝儀)</div></div><div class=A id='#testplay-; <empty> = show nothing
 h:(４人打 東風 喰断アリ 赤アリ 速),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ 速),"(4J, Este, Kuitan, Aka, Rápido) ",,,,,,"(4J, Este, Kuitan, Aka, Rápido) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
 h:(４人打 東風 喰断アリ 赤アリ),Hardcoded: labels,yes,no,(４人打 東風 喰断アリ 赤アリ),"(4J, Este, Kuitan, Aka) ",,,,,,"(4J, Este, Kuitan, Aka) ",,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ)</div></div><div class=A id='#testplay-; <empty> = show nothing
-h:+3局サドンデス,Hardcoded: labels,yes,no,+3局サドンデス,"Game length: 3 extra hands, sudden death",,,,,,"(3 manos extra, muerte súbita)",,,,<empty> = show nothing
-h:+4局サドンデス,Hardcoded: labels,yes,no,+4局サドンデス,"Game length: 4 extra hands, sudden death",,,,,,"(4 manos extra, muerte súbita)",,,,<empty> = show nothing
+h:+3局サドンデス,Hardcoded: labels,yes,no,+3局サドンデス,"(3 extra hands, sudden death)",,,,,,"(3 manos extra, muerte súbita)",,,,<empty> = show nothing
+h:+4局サドンデス,Hardcoded: labels,yes,no,+4局サドンデス,"(4 extra hands, sudden death)",,,,,,"(4 manos extra, muerte súbita)",,,,<empty> = show nothing
 h:0:東1局,Hardcoded: labels,yes,no,0:東1局,0: East 1,,,,,,0: Este 1,,,,source: 0:東1局 ... 7:南4局; <empty> = show nothing
 h:0:東1局 ... 7:南4局,Hardcoded: labels,yes,no,0:東1局 ... 7:南4局,0: East 1 … 7: South 4,,,,,,0: Este 1 … 7: Sur 4,,,,<empty> = show nothing
 h:0:自家,Hardcoded: labels,yes,no,0:自家,0: You,,,,,,0: Tú,,,,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing
@@ -761,7 +761,7 @@ h:四麻R,Hardcoded: labels,yes,no,四麻R,4P R:,,,,,,R de 4J:,,,,<empty> = show
 h:回答,Hardcoded: labels,yes,no,回答,Answer,,,,,,Respuesta,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
 h:固定,Hardcoded: labels,yes,yes,固定,Fix,,,,,,Fijar,,,,source: 固定 ; <empty> = show nothing
 h:大会C,Hardcoded: labels,yes,no,大会C,Private Tournament (C+#),,,,,,Torneo privado (C+núm.),,,,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing
-h:天鳳トレーニング,Hardcoded: labels,yes,no,天鳳トレーニング,Title: Tenhou exercises,,,,,,Ejercicios de Tenhou,,,,<empty> = show nothing
+h:天鳳トレーニング,Hardcoded: labels,yes,no,天鳳トレーニング,Tenhou exercises,,,,,,Ejercicios de Tenhou,,,,<empty> = show nothing
 h:対戦,Hardcoded: labels,yes,no,対戦,«Games»,,,,,,«Partidas»,,,,same Japanese as table key 269; <empty> = show nothing
 h:対戦中,Hardcoded: labels,yes,no,対戦中,In a game,,,,,,En partida,,,,<empty> = show nothing
 h:対面,Hardcoded: labels,yes,no,対面,Toimen,,,,,,Toimen,,,,<empty> = show nothing
