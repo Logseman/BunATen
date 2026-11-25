@@ -18,7 +18,7 @@
 // tools/compare_debug.py (e.g. a Chrome reference for a given --log).
 //
 // Usage: node tools/test_extension.js [dist/extension] [--lang=es]
-//                                     [--log=GAME_LOG_ID] [--shots=dir] [--debug-export=FILE]
+//                                     [--log=GAME_LOG_ID] [--shots=dir] [--debug-export=FILE] [--romaji]
 
 const fs = require('fs');
 const os = require('os');
@@ -33,6 +33,7 @@ const lang = opt('lang', 'es');
 const logId = opt('log', '2026112006gm-00a9-0000-692e9742');
 const shots = opt('shots', '');
 const debugOut = opt('debug-export', '');
+const romajiOpt = args.includes('--romaji'); // the popup's WRC romaji option on for the community run
 const GAME = 'https://tenhou.net/3/';
 const TABLE_RE = new RegExp(`/res/lang/string\\d+_${lang}\\.json`);
 const CJK = /[぀-ヿ㐀-鿿]/;
@@ -375,6 +376,14 @@ async function layoutT4(ctx, name) {
   let on = await setMode(ctx, id, 'community');
   check(on.includes('community'), `popup: community mode (${on})`);
   if (debugOut) check(await setDebug(ctx, id, true), 'popup: debug recorder on');
+  if (romajiOpt) {
+    const pp = await ctx.newPage();
+    await pp.goto(`chrome-extension://${id}/popup.html`);
+    await pp.setChecked('#romaji', true);
+    await pp.waitForTimeout(500);
+    check(await pp.evaluate(() => chrome.storage.local.get({ romaji: false }).then(r => r.romaji)), 'popup: WRC romaji on');
+    await pp.close();
+  }
   const page = await ctx.newPage();
   // What the /3/ table centre is drawn with, as it reaches the canvas (this runs before the
   // extension's wrappers, so it sees their result): [text, font] per draw, the first 600.
@@ -435,6 +444,13 @@ async function layoutT4(ctx, name) {
   }
 
   const r = await replay(page, `community_${lang}`);
+  // WRC romaji: the yaku in romaji instead of the translation (Latin-script languages only)
+  if (romajiOpt && dicts.romaji && hard['門前清自摸和']) {
+    const latin = ['en', 'fr', 'it', 'es', 'vi', 'pt', 'de'].includes(lang);
+    const ro = dicts.romaji['門前清自摸和'], tr = shown(hard['門前清自摸和']);
+    check(latin ? r.result.includes(ro) && !r.result.includes(tr) : r.result.includes(tr) && !r.result.includes(ro),
+      latin ? `WRC romaji: 門前清自摸和 shown as ${JSON.stringify(ro)}, not ${JSON.stringify(tr)}` : `WRC romaji not used for ${lang}: ${JSON.stringify(tr)}`);
+  }
   // /3/ table centre: the round name ("Este" "1") in Noto Serif, at any window size
   if (hard['東'] && lang !== 'ja' && Object.keys(info.fonts || {}).length) {
     const wind = shown(hard['東']);

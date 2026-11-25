@@ -28,7 +28,19 @@ async function setMode(mode) {
 (async () => {
   const form = document.getElementById('mode');
   form.elements.mode.value = await currentMode();
-  form.addEventListener('change', e => setMode(e.target.value));
+  // WRC romaji for the yaku and abortive draws: an option of community mode; the names are
+  // chosen when the game loads, so open Tenhou tabs reload.
+  const romaji = document.getElementById('romaji');
+  romaji.checked = !!(await api.storage.local.get({ romaji: false })).romaji;
+  const romajiRow = document.getElementById('romaji-row');
+  const showRomaji = () => { const on = form.elements.mode.value === 'community'; romaji.disabled = !on; romajiRow.classList.toggle('off', !on); };
+  showRomaji();
+  romaji.addEventListener('change', async e => {
+    e.stopPropagation(); // not a mode change
+    await api.storage.local.set({ romaji: romaji.checked });
+    for (const tab of await api.tabs.query({ url: TENHOU_TABS })) api.tabs.reload(tab.id);
+  });
+  form.addEventListener('change', e => { if (e.target.name !== 'mode') return; setMode(e.target.value); showRomaji(); });
   // Debug recorder (content/recorder.js): content/bridge.js passes changes on, no reload.
   const debug = document.getElementById('debug');
   debug.checked = !!(await api.storage.local.get({ debug: false })).debug;

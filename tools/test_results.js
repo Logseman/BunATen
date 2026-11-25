@@ -16,7 +16,7 @@
 //
 // Usage: node tools/test_results.js [dist/extension] [--lang=es] [--out=dist/results]
 //          [--sizes=1024x768,1280x800,1366x768,1512x897,1920x1080,2560x1440]
-//          [--cases=all|mangan,allgreen,...] [--clients=3,4] [--log=GAME_LOG_ID] [--jobs=3]
+//          [--cases=all|mangan,allgreen,...] [--clients=3,4] [--log=GAME_LOG_ID] [--jobs=3] [--romaji]
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -32,6 +32,7 @@ const logId = opt('log', '2026112006gm-00a9-0000-692e9742');
 const sizes = opt('sizes', '1024x768,1280x800,1366x768,1512x897,1920x1080,2560x1440').split(',').map(s => s.split('x').map(Number));
 const clients = opt('clients', '3,4').split(',');
 const jobs = Number(opt('jobs', '3'));
+const romajiOpt = args.includes('--romaji'); // the popup's WRC romaji option on
 const CJK = /[぀-ヿ㐀-鿿]/;
 
 // ---- the cases: how the first hand ends. `win` edits its AGARI tag's attributes; `draw`
@@ -125,6 +126,7 @@ async function runSize([w, h]) {
     const pp = await ctx.newPage();
     await pp.goto(`chrome-extension://${id}/popup.html`);
     await pp.setChecked('#debug', true);
+    if (romajiOpt) await pp.setChecked('#romaji', true);
     await pp.waitForTimeout(400);
     await pp.close();
     const page = await ctx.newPage();
