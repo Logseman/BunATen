@@ -472,9 +472,9 @@
     body div.tb-heading:not(#tb-a):not(#tb-b), body div.tb-heading:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b), body div[style*="cwTeX-Q-Kai-T"][style*="58px"]:not(#tb-a):not(#tb-b) *,
     body div[style*="cwTeX-Q-Kai-T"][style*="65px"]:not(#tb-a):not(#tb-b), body div.tb-plate:not(#tb-a):not(#tb-b) {
-      font-family: "TB Noto Serif Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", "TB Noto Sans Latin Kai", icons2, serif !important; }
+      font-family: "TB Noto Serif Kai", "TB Noto Serif Latin Kai", "TB Noto Sans Kai", "TB Noto Sans JP Kai", "TB Noto Sans Latin Kai", icons2, serif !important; }
     /* the calls voiced on the table (markWinCall) are in the game's normal font: full size */
-    body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Sans", "TB Noto Sans JP", "TB Noto Sans Latin", icons2, serif !important; }
+    body span.tb-serif:not(#tb-a):not(#tb-b) { font-family: "TB Noto Serif", "TB Noto Serif Latin", "TB Noto Sans", "TB Noto Sans JP", "TB Noto Sans Latin", icons2, serif !important; }
     div.tb-heading { margin-bottom: 0.08em; } /* fitHeading: a little room before the standings */
     .tbt-total { line-height: 1.15; }
     .tbt-total .tbt-head > .gray { margin: 0 0.3em 0 0.12em; }
@@ -1374,13 +1374,15 @@
     // (Tan'yao, Kyūshu Kyūhai) instead of the language's own names, for Latin-script languages.
     if (d.romaji && ROMAJI_LANGS.has(lang) && DICTS.romaji) { for (const [k, v] of Object.entries(DICTS.romaji)) dict.set(k, v); cache.clear(); }
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
-    if (d.serif) canvasSerif = JSON.stringify(String(d.serif));
+    // the serif and its Latin fallback (Noto Serif, for letters Noto Serif CJK lacks)
+    const serifs = Array.isArray(d.serif) ? d.serif : d.serif ? [d.serif] : [];
+    if (serifs.length) canvasSerif = serifs.map(f => JSON.stringify(String(f))).join(', ');
     // The canvas only uses a font that is already loaded. content/bridge.js asks for them, but
     // from the extension's own world; in Safari the serif (used on the canvas before any page
     // text needs it: the plates, the round name) still reached the table as sans. Asked for
     // from the page as well.
     if (document.fonts && document.fonts.load) {
-      for (const f of [...(d.fonts || []), ...(d.serif ? [d.serif] : [])]) for (const w of [400, 700]) document.fonts.load(`${w} 16px ${JSON.stringify(String(f))}`).catch(() => {});
+      for (const f of [...(d.fonts || []), ...serifs]) for (const w of [400, 700]) document.fonts.load(`${w} 16px ${JSON.stringify(String(f))}`).catch(() => {});
     }
     if (mode === 'community' && dict.size) startDom();
   }

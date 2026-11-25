@@ -320,8 +320,8 @@ Four mechanisms:
    headers and text match. Chinese and Korean add Noto Sans SC/KR (the same family) for
    their own characters. The Noto CJK fonts have about half the Latin-script letters of
    Noto Sans (most of Vietnamese and rarer Latin, Greek and Cyrillic letters are missing),
-   so Noto Sans comes last, cut to just those letters: a translation never falls back to a
-   system font, and nothing the CJK fonts can draw shows in it (0.5.0 and earlier: Noto
+   so Noto Sans comes last, cut to just those letters (and Noto Serif after Noto Serif CJK):
+   a translation never falls back to a system font, and nothing the CJK fonts can draw shows in it (0.5.0 and earlier: Noto
    Sans and Noto Serif).
    The touch is
    deliberately light:
@@ -340,7 +340,7 @@ Four mechanisms:
 
    The sources in `fonts/` are cut at build time to weights 400–700 (the game only uses
    normal and bold) and to the characters needed, then converted to WOFF2. Only the fonts
-   the bundled languages use go in (Spanish: 568 KB):
+   the bundled languages use go in (Spanish and English: 673 KB):
 
    | Font | Used as | Characters kept | Size |
    |---|---|---|---|
@@ -348,6 +348,7 @@ Four mechanisms:
    | Noto Sans CJK JP | Japanese still on screen (`TB Noto Sans JP`) | all Japanese the game shows, plus all kana and full-width forms | 283 KB |
    | Noto Sans | last fallback (`TB Noto Sans Latin`) | the letters of those ranges the CJK font lacks | 100 KB |
    | Noto Serif CJK JP | serif (`TB Noto Serif`) | Latin, Cyrillic, Greek ranges, as far as it has them | 108 KB |
+   | Noto Serif | serif fallback (`TB Noto Serif Latin`) | the letters of those ranges the CJK serif lacks (most of Vietnamese) | 105 KB |
    | Noto Sans CJK SC / KR | Chinese, Korean | the text the extension serves | 164 / 87 KB |
 
    Chinese and Korean are cut from the text actually served (community or Tenhou's), so
