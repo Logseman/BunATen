@@ -8,3 +8,4 @@ small, .hint, #langs { color: var(--muted); }
 .hint, #langs { font-size: 12px; margin: 8px 0 0; }
 label.debug { margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
 #debug-actions { margin: 6px 0 0; } #debug-actions button { font: inherit; }
+label.sub { padding-left: 22px; font-size: 12px; } label.sub small { display: block; } label.sub.off { opacity: .45; }

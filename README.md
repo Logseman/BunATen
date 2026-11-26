@@ -470,6 +470,17 @@ on; the Safari copy is derived from it. Where the browsers show something differ
 Safari and Firefox are fixed to match Chrome, unless Chrome itself is wrong (Japanese
 left on screen, text that doesn't fit).
 
+### WRC romaji for yaku and abortive draws
+
+Many players call the yaku by their Japanese names (Tan'yao, not "All Simples"). Under
+**Community translations** the popup offers **Yaku and abortive draws in WRC romaji**: the
+yaku, dora and abortive draws are then shown with the transcriptions of the WRC Rules 2025
+(section 13.3) instead of the language's own names, in the Latin-script languages (English,
+French, Italian, Spanish, Vietnamese, Portuguese, German). The names are in
+`translations/romaji/wrc.json`; the few Tenhou has and WRC doesn't (yakuhai by tile and
+wind, the double-yakuman variants, the dora) follow the same style. Open Tenhou tabs
+reload when it is switched.
+
 ### Debug recorder
 
 To find what is left (untranslated text, text that doesn't fit, a screen that differs
