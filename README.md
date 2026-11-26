@@ -305,7 +305,7 @@ Four mechanisms:
    As with the game's tables, a language without a translation for some text falls
    back to the English community translation, then to the original.
 
-3. **Fonts.** For every language the build brings translations for (Spanish so far),
+3. **Fonts.** For every language the build brings translations for (Spanish and English so far),
    text is drawn in **Noto Sans CJK** (Noto Sans JP), Latin letters included, and a few
    things in **Noto Serif CJK** (Noto Serif JP): the win value and the win result's yaku,
    the round name in the table centre, the rank on the players' plates, the draw and

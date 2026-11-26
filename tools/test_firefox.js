@@ -145,7 +145,9 @@ const SHOWN = sel => `return [...document.querySelectorAll(${JSON.stringify(sel)
   // the popup from the browser's own context; older geckodrivers don't have the switch
   const help = spawnSync(findGecko(), ['--help'], { encoding: 'utf8' });
   const sys = /allow-system-access/.test(help.stdout || '') ? ['--allow-system-access'] : [];
-  const gd = spawn(findGecko(), ['--port', String(PORT), ...sys], { stdio: 'ignore' });
+  // the BiDi WebSocket on a port of its own: Firefox's default (9222) is often taken by other
+  // debugging tools, and Firefox then can't open it
+  const gd = spawn(findGecko(), ['--port', String(PORT), '--websocket-port', String(PORT + 1), ...sys], { stdio: 'ignore' });
   gd.on('error', e => { console.error(`geckodriver: ${e.message}`); process.exit(2); });
   try {
     for (let i = 0; i < 100; i++) { try { await fetch(`http://127.0.0.1:${PORT}/status`); break; } catch (e) { await sleep(100); } }
