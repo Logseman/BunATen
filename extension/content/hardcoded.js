@@ -129,7 +129,10 @@
           const u = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
           this.addEventListener('loadend', () => URL.revokeObjectURL(u), { once: true });
           open.call(this, h.method, u, ...h.rest);
-          document.documentElement.dataset.tbTable = h.lang; // which table was handed over (for checks)
+          // which tables were handed over, for checks: the game loads English as well, as its
+          // fallback, so with a community English there are two ("es en")
+          const handedList = new Set((document.documentElement.dataset.tbTable || '').split(' ').filter(Boolean)).add(h.lang);
+          document.documentElement.dataset.tbTable = [...handedList].join(' ');
         }
         send.apply(this, body);
       });

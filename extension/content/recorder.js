@@ -217,7 +217,9 @@
       // Turned or scaled, either way can be the line's height.
       const lh0 = (parseFloat(s.lineHeight) || (parseFloat(s.fontSize) || 16) * 1.2) * (r.height / (b.offsetHeight || r.height));
       const turned = Math.abs(r.width - b.offsetWidth) > 1 || Math.abs(r.height - b.offsetHeight) > 1;
-      const slack = Math.max(4, lh0 * 0.5);
+      // at least 6px: the Noto CJK letters stand up to 5px past a small, tight line box (T4's
+      // smallest plate names) without looking wrong; a wrapped line is far taller
+      const slack = Math.max(6, lh0 * 0.5);
       const over = b.clientWidth > 0 && !scrolls && s.textOverflow !== 'ellipsis' &&
         (turned ? dw > slack || dh > slack : dw > 2 || dh > slack);
       if (over) {

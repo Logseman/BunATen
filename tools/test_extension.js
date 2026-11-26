@@ -71,10 +71,12 @@ const shot = async (page, name) => {
 // (In the Safari copy the page script answers it from a blob: URL; see PAGE_TABLES in
 // content/hardcoded.js.)
 function watchTable(page) {
-  const seen = { url: null, body: null };
+  // blobs: every table the page script handed over (the Safari copy hands English too, as the
+  // game's fallback); the check looks for the language's among them
+  const seen = { url: null, body: null, blobs: [] };
   page.on('response', async r => {
     if (r.request().resourceType() !== 'xhr') return;
-    if (r.url().startsWith('blob:https://tenhou.net/')) { const body = await r.text().catch(() => null); if (body && body.startsWith('{')) { seen.url = r.url(); seen.body = body; } return; }
+    if (r.url().startsWith('blob:https://tenhou.net/')) { const body = await r.text().catch(() => null); if (body && body.startsWith('{')) { seen.url = r.url(); seen.body = body; seen.blobs.push(body); } return; }
     const chain = [];
     for (let q = r.request(); q; q = q.redirectedFrom()) chain.push(q.url());
     if (chain.some(u => TABLE_RE.test(u))) { seen.url = r.url(); seen.body = await r.text().catch(() => null); }
@@ -433,7 +435,7 @@ async function layoutT4(ctx, name) {
     const want = fs.readFileSync(path.join(extDir, 'tables', 'community', `${lang}.json`), 'utf8');
     if (pageTables) {
       const handed = await page.evaluate(() => document.documentElement.dataset.tbTable);
-      check(table.url && table.url.startsWith('blob:') && table.body === want && handed === lang,
+      check(table.url && table.url.startsWith('blob:') && table.blobs.includes(want) && String(handed).split(' ').includes(lang),
         `${lang} table handed to the game by the page script, as in Safari (${table.url})`);
     } else {
       check(table.url && table.url.startsWith('chrome-extension://') && table.body === want,
