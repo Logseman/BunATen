@@ -25,7 +25,7 @@
 
   function applyFonts(families) {
     // the serif font (a few headers, see content/hardcoded.js) comes with any stack
-    const loaded = FONTS.serif ? families.concat(FONTS.serif) : families;
+    const loaded = families.concat(FONTS.serif || []); // FONTS.serif: the serif and its Latin fallback
     const faces = Object.values(FONTS.faces).filter(f => loaded.includes(f.family)).map(f =>
       `@font-face{font-family:"${f.family}";src:url("${api.runtime.getURL(f.file)}") format("woff2");` +
       'font-weight:400 700;font-style:normal;font-display:block;}').join('');

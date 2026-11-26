@@ -1,0 +1,662 @@
+key,client,screen,where
+h:Desktop4K版で開く,T3 + T4,Start notice,Link to the Desktop 4K edition (T4)
+h:アプリで開く,T3 + T4,Start notice,Link: open in the app
+h:NEW!,T3 + T4,Start notice,New! badge over the T4 link
+h:Chromeなどのモダンブラウザを使用してください。,T3 + T4,Start screen,Old browser: use a modern browser
+h:Microsoft Edge、Google Chromeなどのモダンブラウザを使用してください。,T3 + T4,Start screen,Old browser: use Edge or Chrome
+h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,T3 + T4,Start screen,Twitter's in-app browser can't save settings
+h:このブラウザ環境(プライベートブラウズなど)では、牌譜の記録やIDの保存などが行えません。,T3 + T4,Start screen,Private browsing: can't save logs or ID
+310,T3 + T4,Login,Button: guest login
+311,T3 + T4,Login,Button: register a new ID
+312,T3 + T4,Login,Button: log in with an ID
+313,T3 + T4,Login,"Prompt: player name, 8 characters max"
+314,T3 + T4,Login,Confirm creating an ID with this name
+327,T3 + T4,Login,Prompt: enter your 19-character ID
+328,T3 + T4,Login,Note: IDs made outside the app work
+329,T3 + T4,Login,Error: ID format
+330,T3 + T4,Login (Sala),Prompt: room number
+h:Email:,T3 + T4,Login (account),Email field
+h:LOGIN,T3 + T4,Login (account),Button: log in
+h:Password:,T3 + T4,Login (account),Password field
+320,T3 + T4,Login (saved ID),Button: change ID
+321,T3 + T4,Login (saved ID),Voice: male symbol
+322,T3 + T4,Login (saved ID),Voice: female symbol
+323,T3 + T4,Login (saved ID),Voice menu: male
+324,T3 + T4,Login (saved ID),Voice menu: female
+325,T3 + T4,Login (saved ID),Button: room (Sala)
+326,T3 + T4,Login (saved ID),Go to a private room
+331,T3 + T4,Login (saved ID),Confirm clearing the saved ID
+h:OK@login,T3,Login (saved ID),Start button (Empezar)
+340,T3 + T4,Login › Sala list,Ranked lobby
+341,T3 + T4,Login › Sala list,Its description (keep the HTML)
+342,T3 + T4,Login › Sala list,Event room 1
+343,T3 + T4,Login › Sala list,Its description
+344,T3 + T4,Login › Sala list,Event room 2
+345,T3 + T4,Login › Sala list,Its description
+346,T3 + T4,Login › Sala list,Event room 3
+347,T3 + T4,Login › Sala list,Its description
+348,T3 + T4,Login › Sala list,Private room by number
+349,T3 + T4,Login › Sala list,Its description
+350,T3 + T4,Login › Sala list,Create a new room
+351,T3 + T4,Login › Sala list,Its description
+h:イベントA,T3 + T4,Login › Sala list,Event A
+h:イベントB,T3 + T4,Login › Sala list,Event B
+h:個室L,T3,Login › Sala list,Private room (L + number)
+h:大会C,T3,Login › Sala list,Private tournament (C + number)
+218,T3 + T4,Lobby header,ID expiry label
+219,T3 + T4,Lobby header,Guests: register an ID to get a rank
+220,T3 + T4,Lobby header,Counter: players connected
+221,T3 + T4,Lobby header,Counter: players waiting
+222,T3 + T4,Lobby header,Counter: games finishing
+h:三麻:,T3 + T4,Lobby header,3-player label before the rating
+h:三麻R,T3,Lobby header,3-player rating label
+h:四麻:,T3 + T4,Lobby header,4-player label before the rating
+h:四麻R,T3,Lobby header,4-player rating label
+h:有効期限,T3 + T4,"Lobby header, shop",Expiry
+213,T3,Lobby,Warning for old Android browsers
+215,T3,Lobby,Images still loading
+268,T3 + T4,Lobby,In queue (trailing space kept)
+269,T3 + T4,Lobby,Games (counter label)
+270,T3 + T4,Lobby,Players counter unit (left empty in Spanish)
+300,T3 + T4,Lobby,Private room label
+301,T3 + T4,Lobby,Tournament label
+h:サンマ,T3 + T4,Lobby,3-player mahjong
+h:ランキング,T3 + T4,Lobby,Rankings
+h:三麻β,T3 + T4,Lobby,3-player (beta)
+h:個室,T3 + T4,Lobby,Private room
+h:公式卓,T3,Lobby,Official table
+h:待機中,T3,Lobby,Waiting…
+h:拡張,T3 + T4,Lobby,Expand
+h:準備中,T3,Lobby,Coming soon
+h:高宮プロ(βテスト版),T3,Lobby,Takamiya Pro AI (beta)
+h:FullScreen on/off,T3 + T4,Lobby,Full screen on/off
+230,T3,Lobby (Prueba pane),Tip: hide the browser bar
+231,T3,Lobby (Prueba pane),Tip: right-click to accept/pass/discard
+232,T3,Lobby (Prueba pane),Tip: use « » to change section
+217,T3 + T4,Lobby (pane left of Partidas),Test-play button (Prueba)
+h:※三麻上級卓,T3 + T4,Lobby game picker,Room: 3-player Avanzado
+h:※三麻特上卓,T3 + T4,Lobby game picker,Room: 3-player Experto
+h:※三麻雀荘戦,T3 + T4,Lobby game picker,Room: 3-player Shugi (paid)
+h:※三麻鳳凰卓,T3 + T4,Lobby game picker,Room: 3-player Fénix
+h:※喰断ナシON/OFF,T3 + T4,Lobby game picker,Switch: show tables without open tanyao/red fives
+h:※四麻上級卓,T3 + T4,Lobby game picker,Room: 4-player Avanzado
+h:※四麻特上卓,T3 + T4,Lobby game picker,Room: 4-player Experto
+h:※四麻雀荘戦,T3 + T4,Lobby game picker,Room: 4-player Shugi (paid)
+h:※四麻鳳凰卓,T3 + T4,Lobby game picker,Room: 4-player Fénix
+h:●「長押し」または「右クリック」から別タブで開く/URLのコピーなどが行えます,T3,Lobby lists,Tip: right-click to open or copy
+h:対戦中,T3,Lobby lists,In a game
+286,T3 + T4,Lobby › Herramientas,Button: manual
+287,T3 + T4,Lobby › Herramientas,Button: tile-efficiency trainer
+288,T3 + T4,Lobby › Herramientas,Button: pay subscription
+289,T3 + T4,Lobby › Herramientas,Open URL: enter a log/watch URL
+h:OpenURL,T3 + T4,Lobby › Herramientas,Button: open URL
+282,T3 + T4,Lobby › Mensuales,Section title (keep «»)
+283[0],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[1],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[2],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[3],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[4],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[5],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[6],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[7],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[8],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[9],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[10],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[11],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[12],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[13],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+283[14],T3 + T4,Lobby › Mensuales,"Stats table columns (keep the order; , | ( ) are escaped automatically)"
+280,T3 + T4,Lobby › Mensuales/Totales,Prompt: choose the rules to show
+210,T3 + T4,Lobby › Observar,Section title (keep «»)
+211,T3 + T4,Lobby › Observar,Empty list: no games to watch
+212,T3 + T4,Lobby › Observar,Help under the watch list
+216,T3 + T4,Lobby › Partidas,Join button
+223,T3 + T4,Lobby › Partidas,Requirements message: Avanzado tier
+224,T3 + T4,Lobby › Partidas,Requirements message: Experto tier
+225,T3 + T4,Lobby › Partidas,Requirements message: Fénix tier
+226,T3 + T4,Lobby › Partidas,Requirements message: Shugi (paid) rooms
+h:SELECT GAME,T3 + T4,Lobby › Partidas,Game picker button
+200,T3 + T4,Lobby › Registros,Section title (keep «»)
+201,T3 + T4,Lobby › Registros,Help under the game-log list
+202,T3 + T4,Lobby › Registros,Link: logs from all devices
+203,T3 + T4,Lobby › Registros,"Note: Premium only, last 10 days"
+204,T3 + T4,Lobby › Registros,Link: logs on this device
+h:Analyze/AI,T3 + T4,Lobby › Registros,Selector: analyse with AI
+240,T3 + T4,Lobby › Totales,Caption: 4-player ranked stats
+241,T3 + T4,Lobby › Totales,Caption: 3-player ranked stats
+284,T3 + T4,Lobby › Totales,Section title (keep «»)
+285[0],T3 + T4,Lobby › Totales,Stats table rows
+285[1],T3 + T4,Lobby › Totales,Stats table rows
+285[2],T3 + T4,Lobby › Totales,Stats table rows
+285[3],T3 + T4,Lobby › Totales,Stats table rows
+285[4],T3 + T4,Lobby › Totales,Stats table rows
+285[5],T3 + T4,Lobby › Totales,Stats table rows
+285[6],T3 + T4,Lobby › Totales,Stats table rows
+285[7],T3 + T4,Lobby › Totales,Stats table rows
+285[8],T3 + T4,Lobby › Totales,Stats table rows
+285[9],T3 + T4,Lobby › Totales,Stats table rows
+285[10],T3 + T4,Lobby › Totales,Stats table rows
+285[11],T3 + T4,Lobby › Totales,Stats table rows
+285[12],T3 + T4,Lobby › Totales,Stats table rows
+285[13],T3 + T4,Lobby › Totales,Stats table rows
+285[14],T3 + T4,Lobby › Totales,Stats table rows
+281[0],T3 + T4,Lobby › stats,Ordinal after a place (1º)
+281[1],T3 + T4,Lobby › stats,Ordinal after a place (1º)
+281[2],T3 + T4,Lobby › stats,Ordinal after a place (1º)
+281[3],T3 + T4,Lobby › stats,Ordinal after a place (1º)
+h:イベント卓,T3,"Lobby, rules",Event table
+h:３人,T3,"Lobby, rules",3 players
+h:４人,T3,"Lobby, rules",4 players
+h:LOGOUT@t3,T3,T3 Lobby,Narrow log-out button beside the section title
+h:対戦,T3,T3 Lobby,Section title: Partidas (keep «»)
+290,T4,T4 Lobby,Chat
+291,T4,T4 Lobby,Section title: tools (Herramientas)
+h:LOGOUT,T4,T4 Lobby,Button: log out
+h:Tools,T4,T4 Lobby,Section: tools
+214[0],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[1],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[2],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[3],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[4],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[5],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[6],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+214[7],T4,T4 Lobby › Partidas,Tier tabs and room names (Novato … Pavo real)
+h:東南戦,T3 + T4,Rules over the header,East + South game
+h:東風戦,T3 + T4,Rules over the header,East-only game
+h:１局,T3,Rules over the header,1 hand
+h:+3局サドンデス,T3,Rules over the header (Join hover),"Game length: 3 extra hands, sudden death"
+h:+4局サドンデス,T3,Rules over the header (Join hover),"Game length: 4 extra hands, sudden death"
+h:1枚2000点,T3,Rules over the header (Join hover),Chips: 1 chip = 2000 points
+h:1枚5000点,T3,Rules over the header (Join hover),Chips: 1 chip = 5000 points
+h:ウマ,T3,Rules over the header (Join hover),Uma (placement bonus)
+h:ナシ,T3,Rules over the header (Join hover),Off / not used
+h:先,T3,Rules over the header (Join hover),Kan dora revealed first (before the discard)
+h:和了止め,T3,Rules over the header (Join hover),Rule: agari-yame
+h:喰あり,T3 + T4,Rules over the header (Join hover),Calls allowed
+h:喰ナシ,T3 + T4,Rules over the header (Join hover),Calls not allowed
+h:喰断,T3,Rules over the header (Join hover),Open tanyao
+h:後,T3,Rules over the header (Join hover),Kan dora revealed after the discard
+h:明槓ドラ,T3,Rules over the header (Join hover),Kan dora timing
+h:東西場,T3,Rules over the header (Join hover),West round played
+h:聴牌止め,T3,Rules over the header (Join hover),Rule: tenpai-yame
+h:赤あり,T3 + T4,Rules over the header (Join hover),Red fives on
+h:赤ナシ,T3 + T4,Rules over the header (Join hover),No red fives
+h:三喰赤,T3 + T4,Rule names,"3-player, open tanyao, red fives"
+h:三喰赤速,T3 + T4,Rule names,… and fast
+h:光,T3 + T4,Rule names,"""Clear"" tables (no tile effects)"
+h:喰,T3 + T4,Rule names,Open tanyao (Kuitan) piece
+h:喰アリ赤,T3 + T4,Rule names,"Open tanyao, red fives"
+h:喰アリ赤光,T3 + T4,Rule names,… and clear
+h:喰アリ赤速,T3 + T4,Rule names,… and fast
+h:四上南@whole,T3 + T4,Rule names,"Classic table, whole name: 4J Avanzado South"
+h:四上東@whole,T3 + T4,Rule names,Classic table: 4J Avanzado East
+h:四特南@whole,T3 + T4,Rule names,Classic table: 4J Experto South
+h:四特東@whole,T3 + T4,Rule names,Classic table: 4J Experto East
+h:四般南@whole,T3 + T4,Rule names,Classic table: 4J Novato South
+h:四般東@whole,T3 + T4,Rule names,Classic table: 4J Novato East
+h:四鳳南@whole,T3 + T4,Rule names,Classic table: 4J Fénix South
+h:四鳳東@whole,T3 + T4,Rule names,Classic table: 4J Fénix East
+h:東天紅,T3 + T4,Rule names,Tōtenkō (3-player variant)
+h:東天紅 三麻β,T3 + T4,Rule names,Tōtenkō 3-player (beta)
+h:祝,T3 + T4,Rule names,Chips (shugi) piece
+h:祝０,T3 + T4,Rule names,0 chips per bonus
+h:祝２,T3 + T4,Rule names,2 chips per bonus
+h:祝５,T3 + T4,Rule names,5 chips per bonus
+h:赤,T3 + T4,Rule names,Red fives (Aka) piece
+h:速,T3 + T4,Rule names,Fast (Blitz) piece
+h:上,T3 + T4,Rule names,"Tier piece of a rule name (Avanzado), e.g. 四上東喰赤"
+h:孔,T3 + T4,Rule names,"Tier piece of a rule name (Pavo real), e.g. 四孔東喰赤"
+h:特,T3,Rule names,"Tier piece of a rule name (Experto), e.g. 四特東喰赤"
+h:琥,T3 + T4,Rule names,"Tier piece of a rule name (Ámbar), e.g. 四琥東喰赤"
+h:般,T3 + T4,Rule names,"Tier piece of a rule name (Novato), e.g. 四般東喰赤"
+h:若,T3 + T4,Rule names,"Tier piece of a rule name (Brote verde), e.g. 四若東喰赤"
+h:銀,T3 + T4,Rule names,"Tier piece of a rule name (Plata), e.g. 四銀東喰赤"
+h:鳳,T3,Rule names,"Tier piece of a rule name (Fénix), e.g. 四鳳東喰赤"
+h:三,T3 + T4,"Rule names (game pickers, lists, table centre)","""3-player"" piece of a rule name (三般東喰赤 → 3J Novato …)"
+h:四,T3 + T4,"Rule names (game pickers, lists, table centre)","""4-player"" piece of a rule name"
+h:東南,T3 + T4,"Rule names, Partidas grid",East + South game
+h:東風,T3 + T4,"Rule names, Partidas grid",East only
+h:(３人打 東天紅),T3 + T4,Prueba list,Description: 3-player Tōtenkō
+h:(３人打 東風 喰断アリ 赤アリ 祝儀),T3 + T4,Prueba list,"Description: 3-player, East only, open tanyao, red fives, chips"
+h:(３人打 東風 喰断アリ 赤アリ),T3 + T4,Prueba list,"Description: 3-player, East only, open tanyao, red fives"
+h:(４人打 東風 喰断アリ 赤アリ 祝儀),T3 + T4,Prueba list,"Description: 4-player, East only, chips"
+h:(４人打 東風 喰断アリ 赤アリ 速),T3 + T4,Prueba list,"Description: 4-player, East only, fast"
+h:(４人打 東風 喰断アリ 赤アリ),T3 + T4,Prueba list,"Description: 4-player, East only, open tanyao, red fives"
+h:東天紅),T3 + T4,Prueba list,End of a Tōtenkō description
+h:祝儀),T3 + T4,Prueba list,End of a description with chips
+h:赤アリ),T3 + T4,Prueba list,End of a description with red fives
+h:速),T3 + T4,Prueba list,End of a fast-game description
+h:(３人打,T3 + T4,"Prueba list, rule descriptions",Start of a 3-player rule description
+h:(４人打,T3 + T4,"Prueba list, rule descriptions",Start of a 4-player rule description
+h:■使用枚数,T3 + T4,Tournament / Tōtenkō result,Chips used
+h:■合計得点,T3 + T4,Tournament / Tōtenkō result,Total score
+250[0],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+250[1],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+250[2],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+250[3],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+250[4],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+250[5],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+250[6],T3 + T4,Tournament lobby,Weekdays (Sun–Sat)
+251,T3 + T4,Tournament lobby,Heading: schedule
+252,T3 + T4,Tournament lobby,Start
+253,T3 + T4,Tournament lobby,End
+254,T3 + T4,Tournament lobby,Heading: rules
+255,T3 + T4,Tournament lobby,Heading: ranking
+256,T3 + T4,Tournament lobby,Not used in this lobby
+257,T3 + T4,Tournament lobby,Ranking by best 3 consecutive games
+258,T3 + T4,Tournament lobby,Ranking by best 5 consecutive games
+259,T3 + T4,Tournament lobby,Heading: last 3
+260,T3 + T4,Tournament lobby,Heading: last 5
+261,T3 + T4,Tournament lobby,Heading: best score
+262,T3 + T4,Tournament lobby,Heading: chips (shugi)
+263,T3 + T4,Tournament lobby,None
+264,T3 + T4,Tournament lobby,Chip value 2000
+265,T3 + T4,Tournament lobby,Chip value 5000
+266,T3 + T4,Tournament lobby,Heading: entry fee
+267,T3 + T4,Tournament lobby,Heading: who can enter
+271,T3 + T4,Tournament lobby,Premium tournaments need an ID
+272,T3 + T4,Tournament lobby,Paid tournaments need an ID
+273,T3 + T4,Tournament lobby,Confirm paying the entry in days (### = days)
+274,T3 + T4,Tournament lobby,Button: pay entry
+275,T3 + T4,Tournament lobby,Button: join
+276,T3 + T4,Tournament lobby,Entry not allowed
+277,T3 + T4,Tournament lobby,Finished
+278[0],T3 + T4,Tournament lobby,Countdown: remaining days/hours/min/sec
+278[1],T3 + T4,Tournament lobby,Countdown: remaining days/hours/min/sec
+278[2],T3 + T4,Tournament lobby,Countdown: remaining days/hours/min/sec
+278[3],T3 + T4,Tournament lobby,Countdown: remaining days/hours/min/sec
+278[4],T3 + T4,Tournament lobby,Countdown: remaining days/hours/min/sec
+h:※予告なく仕様が変更される場合があります,T3 + T4,Tournament lobby,Conditions may change without notice
+h:【会員無料】,T3 + T4,Tournament lobby,Free for Premium members
+h:【無料】,T3 + T4,Tournament lobby,Free for everyone
+h:【購読中】,T3 + T4,Tournament lobby,Subscribers
+h:だれでもOK,T3 + T4,Tournament lobby,Anyone can join
+h:名,T3 + T4,Tournament lobby,Players (count unit)
+h:名(有効期限3日以上),T3 + T4,Tournament lobby,Players with 3+ days left
+h:有効期限3日以上,T3 + T4,Tournament lobby,3+ days of subscription left
+h:枚,T3 + T4,Tournament lobby,Chip count unit (left empty)
+h:枚∀,T3 + T4,Tournament lobby,Chips per opponent
+h:段位R指定なし,T3 + T4,Tournament lobby,No rank or rating limit
+h:点∀,T3 + T4,Tournament lobby,points per opponent
+h:無料,T3 + T4,Tournament lobby,Free
+h:限定,T3 + T4,Tournament lobby,Exclusive
+h:以上,T3 + T4,"Tournament lobby, requirements",… or higher
+h:以下,T3 + T4,"Tournament lobby, requirements",… or lower
+10,T3,Settings,"Title of the settings dialog (""… / Ajustes"")"
+11,T3 + T4,Settings,Page/tab name: display (Apariencia)
+12,T3 + T4,Settings,Page/tab name: input (Interfaz)
+13,T3 + T4,Settings,Page/tab name: sound effects (Sonidos)
+39,Not shown now,Settings,Connection option (not shown in current clients)
+40,Not shown now,Settings,Note on the special connection (not shown in current clients)
+41[0],Not shown now,Settings,Connection choices (not shown in current clients)
+41[1],Not shown now,Settings,Connection choices (not shown in current clients)
+42,T3 + T4,Settings,Page name: other settings (Otros ajustes)
+44,T3,Settings,Confirmation: reconnect to apply the change
+h:スキンβ,T3 + T4,Settings,Skin (beta)
+h:固定,T3 + T4,Settings,Fix / lock
+h:Analyzer URL:,T3 + T4,Settings,Analyser URL
+h:Custom URL,T3 + T4,Settings,Custom URL
+h:Voice:,T3 + T4,Settings,Voice
+14,T3,Settings › Apariencia,Screen orientation option
+15[0],T3,Settings › Apariencia,Orientation choices: rotate / portrait / landscape
+15[1],T3,Settings › Apariencia,Orientation choices: rotate / portrait / landscape
+15[2],T3,Settings › Apariencia,Orientation choices: rotate / portrait / landscape
+16,T3,Settings › Apariencia,Note under Orientation: mobile app only
+17,T3 + T4,Settings › Apariencia,Option: hide your ID (for streaming)
+18,T3 + T4,Settings › Apariencia,Note under Hide ID
+35,T3,Settings › Fichas,Note: default colours load faster (RGB)
+37,T3 + T4,Settings › Fichas,Page name: tiles
+38,T3 + T4,Settings › Fichas,Tile back colour
+19,T3,Settings › Interfaz,Option: tap/click assist
+20[0],T3,Settings › Interfaz,Click-assist choices
+20[1],T3,Settings › Interfaz,Click-assist choices
+20[2],T3,Settings › Interfaz,Click-assist choices
+21,T3,Settings › Interfaz,Note under click assist: portrait only
+22,T3,Settings › Interfaz,Option: Desktop mode (action toggles always under the hand)
+23,T3,Settings › Interfaz,Note under Desktop mode
+24,T3 + T4,Settings › Interfaz,Option: show the wall
+25[0],T3,Settings › Interfaz,Show-wall choices: default / on / off
+25[1],T3,Settings › Interfaz,Show-wall choices: default / on / off
+25[2],T3,Settings › Interfaz,Show-wall choices: default / on / off
+26,T3,Settings › Interfaz,Option: larger hand tiles
+27,T3,Settings › Interfaz,Note under larger tiles
+31,T3 + T4,Settings › Mesa,Page name: table
+32,T3 + T4,Settings › Mesa,Standard background (checkbox)
+33,T3 + T4,Settings › Mesa,Custom background image URL
+34,T3 + T4,Settings › Mesa,Note: default colours load faster (HSV)
+36,T3,Settings › Mesa / Fichas,Note: use a plain URL without parameters
+43,T3 + T4,Settings › Otros ajustes,Checkbox: AutoWin on at the start of each hand
+0,T3,Settings › Sonidos,Notice when the browser has no AudioContext (custom sounds unavailable)
+28,T3 + T4,Settings › Sonidos,Volume
+29,T3,Settings › Sonidos,Standard sound effects
+30,T3,Settings › Sonidos,Custom sound-set URL field (keep the link HTML)
+h:暗,T3 + T4,"Settings, rules",Dark
+h:B@fichas,T4,T4 Settings › Fichas,Row name: blue
+h:G@fichas,T4,T4 Settings › Fichas,Row name: green
+h:R@fichas,T4,T4 Settings › Fichas,Row name: red
+45,T4,T4 Settings › Interfaz,Option: sound when a call is possible
+46,T4,T4 Settings › Interfaz,Option: pass with right-click
+47,T4,T4 Settings › Interfaz,Option: discard the drawn tile with right-click
+48,T4,T4 Settings › Interfaz,Option: pass with double-click
+49,T4,T4 Settings › Interfaz,Option: discard the drawn tile with double-click
+50,T4,T4 Settings › Interfaz,Option: pass with ESC
+51,T4,T4 Settings › Interfaz,Option: discard the drawn tile with ESC
+h:A@mesa,T4,T4 Settings › Mesa,Row name for the A (vignette) selector (added by the extension)
+h:B@mesa,T4,T4 Settings › Mesa,Row name: B (darken)
+h:H@mesa,T4,T4 Settings › Mesa,Row name: H (hue)
+h:S@mesa,T4,T4 Settings › Mesa,Row name: S (saturation)
+h:V@mesa,T4,T4 Settings › Mesa,Row name: V (brightness)
+h:showPlayerInfo,T4,T4 Settings › Mesa,Show name/rank on plates
+159,T3,Game,Button: declare no-ten
+163,T3 + T4,Game,Show your waits
+364,T3 + T4,Game,Furiten indicator
+h:供託,T3 + T4,Game,Riichi deposits on the table
+150,T3,Game: action buttons,Button: call (open the call options)
+151,T3 + T4,Game: action buttons,Button: Tsumo (win on your own draw)
+152,T3 + T4,Game: action buttons,Button: Ron (win on a discard)
+153,T3 + T4,Game: action buttons,Button: Riichi
+154,T3 + T4,Game: action buttons,Button: abortive draw (nine terminals)
+156,T3 + T4,Game: bar under the hand,Leave the table
+157,T3 + T4,Game: bar under the hand,Toggle: don't call
+158,T3 + T4,Game: bar under the hand,Toggle: sort the hand automatically
+160,T3 + T4,Game: bar under the hand,Toggle: win automatically
+161,T3 + T4,Game: bar under the hand,Toggle: discard the drawn tile automatically
+162,T3 + T4,Game: bar under the hand,Toggle: dim the screen (labelled Tsumogiri in Spanish)
+182,T3 + T4,Game: call buttons,Pon
+183,T3 + T4,Game: call buttons,Chii
+184,T3 + T4,Game: call buttons,Kan
+185,T3 + T4,Game: call buttons,Kita (3-player)
+180,T3,Game: call options,Kan (option)
+181,T3,Game: call options,"Kita, 3-player (option)"
+190[0],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[1],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[2],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[3],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[4],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[5],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[6],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[7],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[8],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[9],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[10],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+190[11],T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty"
+h:局,T3 + T4,"Table centre, hand names","""Hand"" after the number: <empty> in Spanish (""Este 1"")"
+h:南,T3 + T4,"Table centre, rule names",South (round wind / rule length); trailing space kept
+h:東,T3 + T4,"Table centre, rule names",East (round wind / rule length); trailing space kept
+h:北,T3 + T4,"Table centre, rule names",Wind (round name); trailing space kept
+h:西,T3 + T4,"Table centre, rule names",Wind (round name); trailing space kept
+h:本場,T3 + T4,"Table centre, win result, hand list","Honba counter; {n} = the number (""Honba {n}"")"
+h:新人@plate,T3 + T4,Table plates,"Short ""no rank"" for the plate (Sin R.)"
+h:新人,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:９級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:８級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:７級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:６級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:５級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:４級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:３級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:２級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:１級,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:初段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:二段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:三段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:四段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:五段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:六段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:七段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:八段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:九段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:十段,T3 + T4,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:天鳳,T3,"Plates, lobby header, lists","Rank (dan/kyu) on the players' plates, the lobby header and player lists"
+h:門前,T3 + T4,Win result,Yaku-list word: closed hand (menzen)
+h:門前清自摸和,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:立直,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:一發,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:槍槓,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:嶺上開花,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:海底摸月,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:河底撈魚,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:平和,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:斷么九,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:一盃口,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:自風 東,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:自風 南,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:自風 西,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:自風 北,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:場風 東,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:場風 南,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:場風 西,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:場風 北,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:役牌 白,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:役牌 發,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:役牌 中,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:兩立直,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:七對子,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:混全帶么九,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:一氣通貫,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:三色同順,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:三色同刻,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:三槓子,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:對對和,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:三暗刻,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:小三元,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:混老頭,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:二盃口,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:純全帶么九,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:混一色,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:清一色,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:人和,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:天和,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:地和,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:大三元,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:四暗刻,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:四暗刻單騎,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:字一色,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:綠一色,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:清老頭,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:九蓮寶燈,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:純正九蓮寶燈,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:國士無雙,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:國士無雙13面,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:大四喜,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:小四喜,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:四槓子,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:ドラ,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:裏ドラ,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:赤ドラ,T3 + T4,Win result,Yaku name in the list of a winning hand (also the replay's hand list)
+h:親,T3 + T4,Win result,The dealer
+h:榮和,T3 + T4,Win result,"Win on a discard (ron), in yaku context"
+h:滿貫,T3 + T4,Win result,Limit name as the header of a winning hand (Mangan … Yakuman)
+h:跳滿,T3 + T4,Win result,Limit name as the header of a winning hand (Mangan … Yakuman)
+h:倍滿,T3 + T4,Win result,Limit name as the header of a winning hand (Mangan … Yakuman)
+h:三倍滿,T3 + T4,Win result,Limit name as the header of a winning hand (Mangan … Yakuman)
+h:役滿,T3 + T4,Win result,Limit name as the header of a winning hand (Mangan … Yakuman)
+h:1本場,T3,Win result,"""1 honba"""
+h:符,T3 + T4,Win result,fu
+h:飜,T3 + T4,Win result,Han
+h:ガリ,T3 + T4,Win result (Tōtenkō 3-player),Bonus: gari
+h:セット,T3 + T4,Win result (Tōtenkō 3-player),Bonus: gari set
+h:カラス,T3 + T4,Win result (Tōtenkō 3-player),Bonus: crow (no gari)
+h:全ガリ,T3 + T4,Win result (Tōtenkō 3-player),Bonus: all gari
+h:バンバン,T3 + T4,Win result (Tōtenkō 3-player),Bonus: banban
+h:三家和了,T3 + T4,Draw dialog,Abortive draw: triple ron
+h:九種九牌,T3 + T4,Draw dialog,Abortive draw: nine terminals
+h:四家立直,T3 + T4,Draw dialog,Abortive draw: four riichi
+h:四槓散了,T3 + T4,Draw dialog,Abortive draw: four kans
+h:四風連打,T3 + T4,Draw dialog,Abortive draw: four winds
+h:流局,T3 + T4,Draw dialog,Heading: exhaustive draw
+h:流局滿貫,T3 + T4,Draw dialog,Nagashi mangan
+h:終局,T4,End-of-game dialog,Heading: end of game
+155,T3,Replay,Button: edit the replay
+205,T3,Replay,"Help (?): clicks, wheel and keys to step through"
+2003,T3 + T4,Replay,Error: the log could not be loaded
+h:明槓,T3 + T4,Replay,Open kan
+h:暗槓,T3 + T4,Replay,Closed kan
+h:0:東1局,T3 + T4,Replay,Hand list entry: East 1
+h:0:東1局 ... 7:南4局,T3,Replay,Hand list range hint
+h:0:自家,T3 + T4,Replay,Player list: you
+h:0:自家 1:下家 2:対面 3:上家,T3,Replay,"Player list: you, right, across, left"
+h:1:下家,T3 + T4,Replay,Player list: player to your right
+h:2:対面,T3 + T4,Replay,Player list: player across
+h:3:上家,T3 + T4,Replay,Player list: player to your left
+h:7:南4局,T3 + T4,Replay,Hand list entry: South 4
+h:卓表示,T3 + T4,Replay,Table view
+h:手牌,T3 + T4,Replay,Hand
+h:河,T3 + T4,Replay,Discards
+h:私,T3 + T4,Replay,"""You"" in the anonymised replay"
+h:解説,T3 + T4,Replay,Commentary
+h:Aさん,T3 + T4,Replay (anonymised),"Player A (""Jugador A"")"
+h:Bさん,T3 + T4,Replay (anonymised),Player B
+h:Cさん,T3 + T4,Replay (anonymised),Player C
+h:Dさん,T3 + T4,Replay (anonymised),Player D
+h:カンマ区切,T3 + T4,Replay editor,Comma-separated
+"h:カンマ区切 例)8m,8p,r2p(リーチ2p)",T3,Replay editor,"Comma-separated, with an example"
+"h:例)8m,8p,r2p(リーチ2p)",T3 + T4,Replay editor,Example of tile notation
+h:表題,T3 + T4,Replay editor,Title / extra info
+h:補足,T3 + T4,Replay editor,Note
+h:對局,T3 + T4,Replay intro,Heading: game
+164,T3 + T4,Replay menu,Show all hands
+165,T3,Replay menu,Show the wall
+166,T3 + T4,Replay menu,Anonymise player names
+167,T3,Replay menu,Menu: whose view (player)
+168,T3,Replay menu,Menu: which hand
+169,T3,Replay menu,Menu: which turn
+h:上家,T3,"Replay, game",Player to your left
+h:下家,T3,"Replay, game",Player to your right
+h:対面,T3,"Replay, game",Player across
+h:自家,T3,"Replay, game",You (your seat)
+h:さん,T3 + T4,"Replay, lists","Suffix after an anonymised player (""Jugador"")"
+h:ツモ:,T3,T3 replay hand list,"""Tsumo:"" before the winner"
+h:ロン:,T3,T3 replay hand list,"""Ron:"" before the winner"
+h:放銃:,T3,T3 replay hand list,"""Against:"" before who dealt in"
+h:巡目,T4,T4 replay,Turn number suffix
+h:Player,T4,T4 replay,Menu: player
+h:Round,T4,T4 replay,Menu: hand (Lance)
+h:Step,T4,T4 replay,Menu: turn
+h:ツモ,T4,T4 replay hand list,Tsumo box
+h:ロン,T4,T4 replay hand list,Ron box
+h:放銃,T4,T4 replay hand list,Who dealt in
+h:L-click/→/wheel-down ... next,T4,T4 Replay help (?),Help lines (the whole help goes here)
+h:R-click/←/wheel-up ... prev,T4,T4 Replay help (?),Second help line (<empty>: merged into the one above)
+h:觀戰,T3 + T4,Watching,Heading when watching a game
+h:打ち切り,T3,Results,Game ended early
+h:段位変動,T3,Results,Rank change
+h:点数,T3 + T4,Results,Score
+h:位,T3 + T4,"Results, lists",Ordinal after a place (1º)
+h:点,T3 + T4,"Results, rules",points
+h:戦,T3 + T4,"Stats, lists",Games (count unit)
+h:副露,T3 + T4,"Stats, replay",Calls (open melds)
+h:この問題は有料会員に公開されています。,T3 + T4,Trainer (Entrenador),Exercise for Premium members
+h:トレーニング終了,T3 + T4,Trainer (Entrenador),End training
+h:レベル:,T3 + T4,Trainer (Entrenador),Level:
+h:他の問題に移動,T3 + T4,Trainer (Entrenador),Go to another exercise
+h:初中,T3,Trainer (Entrenador),Level: intermediate
+h:問題,T3 + T4,Trainer (Entrenador),Exercise
+h:問題数:,T3,Trainer (Entrenador),Number of exercises
+h:回答,T3 + T4,Trainer (Entrenador),Answer
+h:天鳳トレーニング,T3,Trainer (Entrenador),Title: Tenhou exercises
+h:左下のメニューからトレーニングを終了して,T3 + T4,Trainer (Entrenador),Leave training from the bottom-left menu
+h:毎月２～３回更新,T3 + T4,Trainer (Entrenador),Updated 2–3 times a month
+h: 問題,T3,Trainer (Entrenador),Exercise label after the game's icon (keep the icon character and space)
+362,T3,Shop,Choose a product and press Buy
+363,T3,Shop,Button: buy
+h:1日間,T3 + T4,Shop,Subscription: 1 day
+h:1日間 - 有効期限7日分,T3 + T4,Shop,Product: 1-day pass
+h:21日間,T3 + T4,Shop,Subscription: 21 days
+h:21日間 - 有効期限9日分,T3 + T4,Shop,Product: 21-day pass
+h:7日間,T3 + T4,Shop,Subscription: 7 days
+h:7日間 - 有効期限8日分,T3 + T4,Shop,Product: 7-day pass
+h:有効期限7日分,T3 + T4,Shop,7 days of subscription
+h:有効期限8日分,T3 + T4,Shop,8 days of subscription
+h:有効期限9日分,T3 + T4,Shop,9 days of subscription
+h:購読期間と料金を選択してください。,T3 + T4,Shop,Choose a subscription period
+h:購読終了:,T3,Shop,Subscription ends:
+h:SELECT PRODUCT,T3 + T4,Shop,Product picker
+h:日分,T3 + T4,"Shop, tournaments",Days (of subscription)
+360,T3 + T4,Promotion certificate,"4-player rank certificate ($DAN, $UNAME stay)"
+361,T3 + T4,Promotion certificate,3-player rank certificate
+h:プロ情報,T3 + T4,Profile,Professional player info
+h:認定,T4,T4 Profile,Certification
+365,T3 + T4,Dialog,Connection lost: reconnect? (keep <hr><small>)
+h:もう一度開いてください。,T3 + T4,Dialog,Please open it again
+h:再開,T3 + T4,Dialog,Continue
+h:同意する,T3,Dialog,I agree
+h:CONNECTION CLOSED,T3 + T4,Dialog,Heading: connection closed
+h:DOWNLOAD ERROR,T3 + T4,Dialog,Download error
+h:ログイン画面の「新規ID」からIDを取得してください,T3 + T4,Dialogs,"Get an ID from ""new ID"" on the login screen"
+h:会員ページ,T3 + T4,Dialogs,Account page link
+h:会費のお支払いをお願いいたします。,T3 + T4,Dialogs,Please pay the subscription
+h:詳細,T3 + T4,Dialogs,Details
+h:AGREE,T3 + T4,Dialogs,Button: agree
+h:CANCEL,T3 + T4,Dialogs,Button: cancel
+h:CLOSE,T3 + T4,Dialogs,Button: close
+h:Caution,T3 + T4,Dialogs,Heading: caution
+h:NEXT,T3 + T4,Dialogs,Button: next
+h:OK,T3 + T4,Dialogs,Button: OK
+h:JSONに不具合があるため読み込めませんでした,T3 + T4,Alert,Custom sound/skin JSON is broken
+h:パスワードをもう一度確認してください,T3,Alert,Check your password
+h:メールアドレスを確認してください。+記号や大文字は使用できません。,T3,Alert,Check your email address
+h:問題ファイルを読み込めませんでした,T3,Alert,Trainer: exercise file failed to load
+h:本機能はクローズド公開中のため使用できません,T3,Alert,Feature not available yet
+h:編集機能を利用するには有効期限の残り日数が90日以上必要です。,T3,Alert,Replay editor needs 90+ days of subscription
+1001,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1002,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1003,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1004,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1005,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1006,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1007,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1008,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1009,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1010,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1011,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1012,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1013,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1014,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1015,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1016,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1017,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1018,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1019,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1020,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1021,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1022,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1023,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1024,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1025,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1026,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1027,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1028,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1029,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1100,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1101,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1102,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1103,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+1200,T3 + T4,Server message (dialog),Message sent by Tenhou's server
+h:上にゆっくりスクロールしてください,T3 + T4,Mobile tip,Scroll up slowly
+h:ーーーー,T3 + T4,Lists,A dash placeholder (left empty)
+h:一,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:七,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:中,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:九,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:二,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:五,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:八,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:六,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:發,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:白,T3 + T4,Tile notation,"Tile character kept as it is (numbers, dragons)"
+h:公式ルール,T3 + T4,Rules,Official rules
+h:喰断アリ,T3 + T4,Rules,Open tanyao allowed
+h:東南公式ルール,T3,Rules,"Official rules, East + South"
+h:東風公式ルール,T3,Rules,"Official rules, East only"
+h:赤アリ,T3 + T4,Rules,Red fives allowed
+h:３人打,T3 + T4,Rules,3-player game
+h:３人打 東風戦,T3 + T4,Rules,3-player East-only
+h:４人打,T3 + T4,Rules,4-player game
+h:４人打 東風戦,T3 + T4,Rules,4-player East-only
+h:４人打 東風戦 公式ルール,T3 + T4,Rules,"4-player East-only, official rules"
+h:祝儀,T3,"Rules, lists",Shugi (chips)
+h:なし,T3 + T4,"Rules, settings",None / off
+h:Loading ...,T3 + T4,Screens,Loading…
+h:雀,T3,T3 Observar,Watch-list filter: paid (Shugi) games
+h:喰断ナシ,T4,T4 Partidas grid,"Row: no open tanyao, no red fives"

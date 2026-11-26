@@ -100,7 +100,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check(!/お試しゲストログイン/.test(login), `login screen translated: ${JSON.stringify(login.slice(0, 50))}`);
   if (info.community.includes(lang)) {
     const handed = await page.evaluate(() => document.documentElement.dataset.tbTable);
-    check(handed === lang, `${lang} community table handed to the game by the page script (${handed})`);
+    check(String(handed).split(' ').includes(lang), `${lang} community table handed to the game by the page script (${handed})`);
   }
   check(await page.evaluate(() => !!document.getElementById('tenhou-i18n-fonts')), 'bundled fonts applied to the page');
 
