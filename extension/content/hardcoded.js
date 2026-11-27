@@ -853,7 +853,8 @@
   // /3/ settings (the lobby's main box, #a29, holds one page at a time; the game pages through
   // whatever pages are in it):
   //  - Interfaz: its second page (Zoom a las fichas, Mostrar muro) joins the first, so the four
-  //    input options are on one page (the « » then step through six pages);
+  //    input options are on one page (the « » then step through six pages), Mostrar muro
+  //    before the zoom, whose note depends on it;
   //  - Mesa, Fichas: one row per colour selector with its name, as on /4/ (labelSettings), the
   //    letter inside the button ("H:0") hidden.
   // Text sizes are evened out by HEADER_CSS (#a29 holding the settings).
@@ -869,6 +870,13 @@
       a.append(document.createElement('br'));
       for (const n of [...b.childNodes].slice(1)) a.append(n); // all but its hidden title (span)
       b.remove();
+      // Mostrar muro before Zoom a las fichas: the zoom's note says it depends on the wall
+      const wall = a.querySelector('button[name=yam]'), zoom = a.querySelector('button[name=lth]');
+      const wallBox = wall && wall.parentElement, zoomBox = zoom && zoom.parentElement;
+      const wallLab = wallBox && wallBox.previousElementSibling, zoomLab = zoomBox && zoomBox.previousElementSibling;
+      if (wallLab && zoomLab && wallLab.classList.contains('bth') && zoomLab.classList.contains('bth')) {
+        zoomLab.before(wallLab, wallBox, document.createElement('br'), document.createElement('br'));
+      }
     }
     // Mesa: the background presets are named "<name><number>" ("Color de fondo1"); with one
     // preset the number says nothing and is dropped, from 2 on it gets a space
