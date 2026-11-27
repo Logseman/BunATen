@@ -582,6 +582,16 @@
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
   const HEADER_CSS = `
+    /* Settings (#a29 holding the settings pages): every page at one smaller size, so the
+       pages match and the merged Interfaz page fits in the game's 12em box */
+    #a29:has(button[name=cpt]) > div { font-size: 62%; line-height: 1.25; text-align: center !important; } /* centred (the game: left) */
+    #a29:has(button[name=cpt]) > div > br + br { display: none; } /* the blank line between options */
+    #a29:has(button[name=cpt]) > div > .gray { display: inline-block; margin-bottom: 0.5em; }
+    /* Mesa, Fichas: a row per colour selector, named; the letter in the button hidden */
+    .tbs3-row { margin: 0.15em 0; }
+    .tbs3-row > .tbs-label { display: inline-block; width: 5em; height: auto; vertical-align: middle; text-align: left; } /* the names line up, the rows centred */
+    .tbs3-row > .select-wrapper { vertical-align: middle; }
+    .tbs3-row button > .gray:first-child { display: none; }
     /* Check boxes drawn as buttons (label.bth; the game: height 2em, 0.5em padding, one
        line). A longer translation wraps ("Activar AutoGanar al arrancar la partida", in
        Settings › Otros ajustes) and spilled out under the box: the box grows with it
@@ -837,6 +847,46 @@
       lab.className = 'tbs-label'; lab.textContent = dict.has(key) ? show(key) : en;
       host.before(lab);
       host.after(document.createElement('br'));
+      host.classList.add('tbs-sel');
+    }
+  }
+  // /3/ settings (the lobby's main box, #a29, holds one page at a time; the game pages through
+  // whatever pages are in it):
+  //  - Interfaz: its second page (Zoom a las fichas, Mostrar muro) joins the first, so the four
+  //    input options are on one page (the « » then step through six pages);
+  //  - Mesa, Fichas: one row per colour selector with its name, as on /4/ (labelSettings), the
+  //    letter inside the button ("H:0") hidden.
+  // Text sizes are evened out by HEADER_CSS (#a29 holding the settings).
+  const T3_SETTING_LABELS = [['iH', 'H@mesa', 'Hue'], ['iS', 'S@mesa', 'Saturation'], ['iV', 'V@mesa', 'Brightness'],
+    ['hR', 'R@fichas', 'Red'], ['hG', 'G@fichas', 'Green'], ['hB', 'B@fichas', 'Blue']];
+  function fixT3Settings() {
+    if (!T3 || lang === 'ja') return;
+    const box = document.getElementById('a29');
+    if (!box || !box.querySelector('button[name=cpt]')) return;
+    const pageOf = name => { const b = box.querySelector(`button[name=${name}]`); return b && [...box.children].find(d => d.contains(b)); };
+    const a = pageOf('cpt'), b = pageOf('lth');
+    if (a && b && a !== b) {
+      a.append(document.createElement('br'));
+      for (const n of [...b.childNodes].slice(1)) a.append(n); // all but its hidden title (span)
+      b.remove();
+    }
+    // Mesa: the background presets are named "<name><number>" ("Color de fondo1"); with one
+    // preset the number says nothing and is dropped, from 2 on it gets a space
+    for (const el of document.querySelectorAll('button[name=tblimg], .fixed-select > [id^="#tblimg-"]')) {
+      const t = el.firstChild;
+      if (!t || t.nodeType !== Node.TEXT_NODE) continue;
+      const m = /^(.*\D)(\d+)$/.exec(t.nodeValue);
+      if (m) t.nodeValue = m[2] === '1' ? m[1] : `${m[1]} ${m[2]}`;
+    }
+    for (const [name, key, en] of T3_SETTING_LABELS) {
+      const btn = box.querySelector(`button[name=${name}]`), host = btn && btn.parentElement;
+      if (!host || host.classList.contains('tbs-sel')) continue;
+      const row = document.createElement('div');
+      row.className = 'tbs3-row';
+      const lab = document.createElement('span');
+      lab.className = 'bth tbs-label'; lab.textContent = dict.has(key) ? show(key) : en; // bth: the game's label size
+      host.before(row);
+      row.append(lab, host);
       host.classList.add('tbs-sel');
     }
   }
@@ -1356,7 +1406,7 @@
       if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
         if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
-      if (T3 && lang !== 'ja') spreadSwitches();
+      if (T3 && lang !== 'ja') { spreadSwitches(); fixT3Settings(); }
       if (T4 && lang !== 'ja') {
         addProFilter();
         addRankingButton();
