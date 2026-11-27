@@ -642,6 +642,9 @@
     div:has(> .select-wrapper > #rule3), div:has(> .select-wrapper > #rule4) { margin: 0.3em 0 0.1em !important; }
     #pftab > tbody > tr > td[colspan] { padding-top: 1em !important; } /* "Estadísticas para 4J…" caption */
     a.bt3[href$="mjlog.html"] { font-size: 75%; padding: 0.5em 0 !important; }
+    /* Registros, logs from all devices: the Premium note (string 203) is a line of the list at
+       the list's size; as small as the pane's other help text */
+    #hlist > div.bt3:not(:has(a, table, button)) { font-size: 75%; line-height: 1.35; color: #BBB; } /* the help text below: 75% */
     div:has(> a.bt3[href$="mjlog.html"]) ~ * { clear: both; } /* help text starts below the "Analizar con IA" selector */
     button[name=wgF0], button[name=wgF1], button[name=wgF2] { font-size: 120%; } /* watch-list filters (game: 175%) */
     button[name=exana] { font-size: 100%; height: 1.6em !important; padding-right: 1.5em !important; } /* as tall as the link beside it, text still larger */
