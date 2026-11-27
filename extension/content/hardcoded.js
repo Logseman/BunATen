@@ -108,9 +108,19 @@
     }));
     return communityTables.get(l);
   }
-  // A string table as the game gets it: the community one when handed over, else Tenhou's.
+  // The tables as the game itself loaded them (kept from its XMLHttpRequest). Firefox lets the
+  // game's own request follow the redirect to the extension's table, but refuses the same
+  // request made with fetch from the page (NetworkError), so this copy is the fallback.
+  const loadedTables = new Map(); // lang -> { promise, resolve }
+  const loadedTable = l => {
+    if (!loadedTables.has(l)) { let resolve; const promise = new Promise(r => { resolve = r; }); loadedTables.set(l, { promise, resolve }); }
+    return loadedTables.get(l);
+  };
+  // A string table as the game gets it: the community one when handed over, else the one the
+  // game loads (fetched again; if that fails, the game's own copy once it has it).
   const gameTable = l => communityTable(l).then(t => t !== null ? JSON.parse(t)
-    : fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()));
+    : fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(() => loadedTable(l).promise));
   if (PAGE_TABLES) {
     // The game loads its table with XMLHttpRequest: open("GET", url), then send().
     // Hold that send until the bridge answers, then reopen on the community table's text.
@@ -136,6 +146,19 @@
         }
         send.apply(this, body);
       });
+    };
+  }
+  {
+    const XHR = XMLHttpRequest.prototype, open = XHR.open;
+    XHR.open = function (method, url, ...rest) {
+      const m = TABLE_URL.exec(String(url));
+      if (m) this.addEventListener('load', () => {
+        try {
+          const r = this.response, t = r && typeof r === 'object' ? r : JSON.parse(this.responseText);
+          if (t && typeof t === 'object') loadedTable(m[1]).resolve(t);
+        } catch (e) { /* not a table */ }
+      }, { once: true });
+      return open.call(this, method, url, ...rest);
     };
   }
 
