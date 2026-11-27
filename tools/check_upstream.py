@@ -21,6 +21,7 @@ Usage: python3 tools/check_upstream.py [--data data] [--out report.md] [--save-d
 Exit status: 0 nothing changed, 1 something changed, 2 could not check.
 """
 import argparse
+import csv
 import glob
 import hashlib
 import json
@@ -122,6 +123,7 @@ def main():
 
     table_ids = set(json.load(open(os.path.join(raw_dir, "ja.json"), encoding="utf-8")))
     findings, seen = [], {}
+    new_keys = []  # keys Tenhou added: each needs a line in translations/where.csv
 
     def save(name, body):
         if a.save_dir:
@@ -147,6 +149,7 @@ def main():
             lp = local_script(raw_dir, client, old["url"])
             if lp:
                 added, removed, ref_add, ref_rm = text_diff(lp, body, table_ids)
+                new_keys += [f"h:{t}" for t in added]
                 lines += [f"- hardcoded text added (new `h:` keys): {fmt_list(added)}",
                           f"- hardcoded text removed: {fmt_list(removed)}",
                           f"- string IDs the script now references: {fmt_list(ref_add)}",
@@ -179,6 +182,7 @@ def main():
             lp = os.path.join(raw_dir, f"{lang}.json")
             old = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}
             added, removed, changed = table_diff(old, new)
+            new_keys += [str(i) for i in added]
             changed_tables.append(f"- **{lang}**: IDs added {fmt_list(added)}; removed {fmt_list(removed)}; "
                                   f"changed {fmt_list(changed)}")
             save(f"{lang}.json", body)
@@ -186,6 +190,17 @@ def main():
             findings.append("### String tables changed\n" + "\n".join(changed_tables) +
                             ("\n\nThe Japanese table changed: new or reworded text for every language."
                              if seen["ja"] != k_tables["ja"]["sha256"] else ""))
+        # where each new string appears, for the translators' sheets (build_tables.py)
+        where_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "translations", "where.csv")
+        described = set()
+        if os.path.exists(where_path):
+            with open(where_path, encoding="utf-8", newline="") as f:
+                described = {r["key"] for r in csv.DictReader(f)}
+        undescribed = sorted(set(k for k in new_keys if k not in described))
+        if undescribed:
+            findings.append("### Not yet in `translations/where.csv`\n"
+                            f"New strings with no description of where they appear: {fmt_list(undescribed)}. "
+                            "Add a line for each (key, client, screen, where), so the translators' sheets say where it is.")
     except (urllib.error.URLError, OSError, RuntimeError, ValueError) as e:
         print(f"error: could not check Tenhou: {e}", file=sys.stderr)
         sys.exit(2)
@@ -199,7 +214,8 @@ def main():
                   "\n\n### What to do\n"
                   "1. Re-extract: `node tools/extract_browser.js data --log=2026112006gm-00a9-0000-692e9742`, "
                   "then `python3 tools/build_tables.py data output`.\n"
-                  "2. Translate any new `h:` keys or string IDs, and rebuild `translations/` with `csv_to_json.py`.\n"
+                  "2. Describe where each new `h:` key or string ID appears in `translations/where.csv`, translate them, "
+                  "and rebuild `translations/` with `csv_to_json.py`.\n"
                   "3. Run `node tools/test_extension.js dist/extension --lang=<lang>` for each bundled language, "
                   "and check the lobby by hand after logging in.\n"
                   "4. Commit `data/` and `output/`; this check then reports no change.\n")
