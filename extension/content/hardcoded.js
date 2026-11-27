@@ -108,9 +108,19 @@
     }));
     return communityTables.get(l);
   }
-  // A string table as the game gets it: the community one when handed over, else Tenhou's.
+  // The tables as the game itself loaded them (kept from its XMLHttpRequest). Firefox lets the
+  // game's own request follow the redirect to the extension's table, but refuses the same
+  // request made with fetch from the page (NetworkError), so this copy is the fallback.
+  const loadedTables = new Map(); // lang -> { promise, resolve }
+  const loadedTable = l => {
+    if (!loadedTables.has(l)) { let resolve; const promise = new Promise(r => { resolve = r; }); loadedTables.set(l, { promise, resolve }); }
+    return loadedTables.get(l);
+  };
+  // A string table as the game gets it: the community one when handed over, else the one the
+  // game loads (fetched again; if that fails, the game's own copy once it has it).
   const gameTable = l => communityTable(l).then(t => t !== null ? JSON.parse(t)
-    : fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => r.json()));
+    : fetch(`https://cdn.tenhou.net/4/res/lang/string20220614_${l}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(() => loadedTable(l).promise));
   if (PAGE_TABLES) {
     // The game loads its table with XMLHttpRequest: open("GET", url), then send().
     // Hold that send until the bridge answers, then reopen on the community table's text.
@@ -136,6 +146,19 @@
         }
         send.apply(this, body);
       });
+    };
+  }
+  {
+    const XHR = XMLHttpRequest.prototype, open = XHR.open;
+    XHR.open = function (method, url, ...rest) {
+      const m = TABLE_URL.exec(String(url));
+      if (m) this.addEventListener('load', () => {
+        try {
+          const r = this.response, t = r && typeof r === 'object' ? r : JSON.parse(this.responseText);
+          if (t && typeof t === 'object') loadedTable(m[1]).resolve(t);
+        } catch (e) { /* not a table */ }
+      }, { once: true });
+      return open.call(this, method, url, ...rest);
     };
   }
 
@@ -493,6 +516,11 @@
   `;
   // /4/: the rules shown over the header (t4RuleHover), laid out like /3/'s.
   const T4_CSS = `
+    /* /4/ login: the guest button as wide as the two ID buttons below it (game: 80% of the box,
+       far wider than its text) */
+    .guest:has(> button[name=guestok]) { display: grid; grid-template-columns: auto auto; justify-content: center; }
+    .guest > br { display: none; }
+    .guest > button[name=guestok] { grid-column: 1 / -1; width: auto !important; }
     /* a translation with line breaks where the game had one line (the replay help): kept,
        and a little smaller, as it runs longer */
     .tb-ml { white-space: pre-line; }
@@ -923,6 +951,23 @@
     if (!(k > 0) || !isFinite(right)) return;
     const w = Math.floor(4 * k / 3), px = n => n + 'px';
     boxes.forEach((b, i) => { b.style.width = px(w); b.style.left = px(right - w * (i + 1)); b.dataset.tbw = px(w); });
+  }
+  // /4/ table, the switches under it: the game floats them right in the order NoLlamar,
+  // AutoGanar, Ordenar, AutoDescarte (shown right to left, with a gap after Ordenar). Put in
+  // /3/'s order, left to right Ordenar, AutoGanar, AutoDescarte, NoLlamar, evenly spaced.
+  const T4_SWITCHES = ['c39', 'c38', 'c37', 'c40']; // rightmost first, as the game floats them
+  function orderT4Switches() {
+    const box = document.getElementById('c33');
+    if (!box || box.dataset.tbOrder) return;
+    const pairs = T4_SWITCHES.map(id => { const i = document.getElementById(id), l = i && box.querySelector(`label[for=${id}]`); return i && l && i.parentElement === box ? [i, l] : null; });
+    if (pairs.some(p => !p)) return;
+    box.dataset.tbOrder = '1';
+    const mark = document.createComment('tb-switches');
+    pairs[0][0].before(mark);
+    const right = pairs[0][1].style.marginRight; // the game's margin on the rightmost one
+    for (const [i, l] of pairs) { l.style.marginRight = ''; mark.before(i, l); }
+    pairs[0][1].style.marginRight = right;
+    mark.remove();
   }
   // /4/ table, plates: the dan (65px) is an element sized for two characters; a longer
   // translated one ("Dan 10") is set smaller until it fits the plate (as the /3/ canvas
@@ -1419,6 +1464,7 @@
       if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
       if (T3 && lang !== 'ja') { spreadSwitches(); fixT3Settings(); }
       if (T4 && lang !== 'ja') {
+        orderT4Switches();
         addProFilter();
         addRankingButton();
         labelSettings();

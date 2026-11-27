@@ -8,7 +8,7 @@
 //      and the community string table comes from the extension (declarativeNetRequest);
 //   3. /3/ replay of a public game: hardcoded text translated, player names untouched, the
 //      win result's value as a header in Noto Serif, and the round name on the table centre
-//      in Noto Serif;
+//      in Noto Serif, and the calls voiced on the table in Noto Serif;
 //   4. /4/ replay: the player list as "Dan · R · name", the list of deals without ロン/放銃.
 // The game language is set the way its language button does (localStorage.lang), not with
 // the button: tools/test_extension.js covers the button.
@@ -175,6 +175,10 @@ const SHOWN = sel => `return [...document.querySelectorAll(${JSON.stringify(sel)
         if (c && c.style && c.style.marginTop && log.length < 600) log.push([String(t), String(this.font)]);
         return fill.call(this, t, ...rest);
       };
+      // the calls voiced on the table (/3/ span.tsv, /4/ span.s10) and their font
+      const calls = window.__tbCalls = [];
+      new MutationObserver(rs => { for (const r of rs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10')))
+        setTimeout(() => { if (calls.length < 50) calls.push([n.textContent.trim(), getComputedStyle(n).fontFamily]); }, 200); }).observe(document, { subtree: true, childList: true });
     }` });
     await bidi('session.subscribe', { events: ['network.beforeRequestSent'] });
 
@@ -272,6 +276,8 @@ const SHOWN = sel => `return [...document.querySelectorAll(${JSON.stringify(sel)
         const used = [...new Set(drawn.map(d => d[1]))];
         check(drawn.length > 0 && used.every(f => /^[\d.]+px "?TB Noto Serif"?,/.test(f)), `/3/ centre: round name in Noto Serif (${JSON.stringify(wind)}: ${used.join(' / ') || 'not drawn'})`);
       }
+      const calls = await js('return window.__tbCalls || []');
+      check(calls.length > 0 && calls.every(([, f]) => /^"?TB Noto Serif/.test(f)), `/3/ calls voiced on the table in Noto Serif: ${JSON.stringify(calls.map(c => c[0] + ': ' + c[1].split(',')[0]).slice(0, 3))}`);
     }
 
     // ------------------------------------------------------------ /4/ replay
@@ -292,6 +298,9 @@ const SHOWN = sel => `return [...document.querySelectorAll(${JSON.stringify(sel)
       check(deals.length > 0 && !deals.some(d => /ロン|放銃/.test(d)), `/4/ deals: no untranslated ロン/放銃 (${deals.length} rows)`);
       await shot('t4_deals');
       await click(5, 5); await sleep(500);
+      const calls4 = await js('return window.__tbCalls || []');
+      if (calls4.length) check(calls4.every(([, f]) => /^"?TB Noto Serif/.test(f)), `/4/ calls voiced on the table in Noto Serif: ${JSON.stringify(calls4.map(c => c[0] + ': ' + c[1].split(',')[0]).slice(0, 3))}`);
+      else console.log('note: no call voiced in the /4/ replay steps; /4/ calls not checked');
     }
 
     // ------------------------------------------------------------ debug export (/3/ and /4/ share the tab)

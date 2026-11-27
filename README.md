@@ -419,7 +419,10 @@ Four mechanisms:
 Popup modes (open Tenhou tabs reload automatically):
 
 - **Community translations**: as above, for every language with files in `translations/`.
+  The language is picked with the game's own language button.
 - **Off**: Tenhou's own text.
+
+The popup itself carries no explanations; this section and the two below are where they live.
 
 Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug recorder setting), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
