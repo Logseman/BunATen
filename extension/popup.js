@@ -61,11 +61,4 @@ async function setMode(mode) {
     if (clear.dataset.armed) { send('clear'); clear.textContent = 'Cleared'; delete clear.dataset.armed; return; }
     clear.dataset.armed = '1'; clear.textContent = 'Click again to clear';
   });
-  try {
-    const info = await (await fetch(api.runtime.getURL('build-info.json'))).json();
-    const langs = [...new Set([...info.community, ...info.hardcoded])].sort();
-    document.getElementById('langs').textContent = langs.length
-      ? `Community translations included: ${langs.join(', ')}`
-      : 'No community translations bundled yet.';
-  } catch (e) { /* build-info.json is optional */ }
 })();
