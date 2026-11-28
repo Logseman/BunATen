@@ -2,7 +2,7 @@
 
 ## Bunawhat?
 
-BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi mahjong client.
+BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi mahjong client.<br>
   <sub>*Bun* (文) and *A*: the two halves of the usual translation sign, on *Ten*hou.</sub>
 
 ## What is it for?
@@ -65,13 +65,6 @@ Changing the settings triggers a browser refresh. **Do not change the settings w
 
 You can also select whether to use Japanese names, per the WRC 2025 ruleset, for the Yaku and abortive draws.
 
-## Privacy and permissions
-
-BunATen sends nothing anywhere: no account IDs or analytics. The debug recorder's is ran locally.
-
-It needs access to `tenhou.net` and `cdn.tenhou.net` only (to serve the translations
-there), and to store its own settings. It only runs in the Tenhou game pages.
-
 ## Known limitations
 
 - **Not checked yet**: custom tournament lobbies, paid lobbies (jansō).
@@ -84,7 +77,15 @@ there), and to store its own settings. It only runs in the Tenhou game pages.
 
 ## Help translate
 
-Each language is a spreadsheet: no programming needed. Follow the [translators' guide](docs/translating.md).
+A spreadsheet is provided for each language, taking English as the reference. Follow the [translators' guide](docs/translating.md).
+
+## Privacy and permissions
+
+BunATen sends nothing anywhere: no account IDs or analytics. <br>
+The debug recorder runs on your browser and its output is a local file.
+
+BunATen needs access to `tenhou.net` and `cdn.tenhou.net` only (to serve the translations
+there), and to store its own settings.
 
 ## For developers
 
