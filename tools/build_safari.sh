@@ -12,12 +12,12 @@
 #   dist/extension-safari/            the Safari copy of the extension
 #   dist/safari/                      the generated Xcode project
 #   dist/safari-converter.log, dist/safari-xcodebuild.log
-#   dist/Tenhou-i18n-Safari-<version>.zip   the app, ad-hoc signed (no Apple developer account)
+#   dist/BunATen-Safari-<version>.zip   the app, ad-hoc signed (no Apple developer account)
 #
 # To use the app: unzip it, move it to /Applications, open it once, then in
 # Safari: Settings → Advanced → "Show features for web developers"; Settings →
 # Developer → "Allow unsigned extensions" (Safari forgets this at each quit);
-# Settings → Extensions → enable "Tenhou i18n" and allow it on tenhou.net and
+# Settings → Extensions → enable "BunATen" and allow it on tenhou.net and
 # cdn.tenhou.net.
 #
 # Usage: tools/build_safari.sh [dist/extension]
@@ -26,11 +26,11 @@ set -euo pipefail
 ext="${1:-dist/extension}"
 out="$(dirname "$ext")"
 proj="$out/safari"
-app_name="Tenhou i18n"
-# The converter names the app target after the app name ("Tenhou-i18n") under the
+app_name="BunATen"
+# The converter names the app target after the app name ("BunATen") under the
 # prefix of this identifier, and the extension under this identifier; they must
 # match exactly, case included, or the build fails (ValidateEmbeddedBinary).
-bundle_id="invalid.community.Tenhou-i18n"
+bundle_id="invalid.community.BunATen"
 
 if [ "$(uname)" != "Darwin" ]; then
   echo "error: this needs macOS with Xcode" >&2; exit 1
@@ -70,7 +70,7 @@ app=$(find "$proj/build/Build/Products/Release" -maxdepth 1 -name '*.app' | head
 if [ -z "$app" ]; then
   echo "error: xcodebuild made no .app" >&2; exit 1
 fi
-zip="$out/Tenhou-i18n-Safari-$version.zip"
+zip="$out/BunATen-Safari-$version.zip"
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
 echo "app: $app"

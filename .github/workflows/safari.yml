@@ -62,6 +62,6 @@ jobs:
       - name: Keep the app
         uses: actions/upload-artifact@v4
         with:
-          name: tenhou-i18n-safari
-          path: dist/Tenhou-i18n-Safari-*.zip
+          name: bunaten-safari
+          path: dist/BunATen-Safari-*.zip
           retention-days: 30

@@ -57,22 +57,23 @@ def main():
     out.append("- Follows the game's language button: pick the language in Tenhou's own menu.")
     out.append("")
     out.append("### Install (Chrome / Edge)")
-    out.append(f"1. Download `tenhou-i18n-{version}.zip` below and unzip it.")
+    out.append(f"1. Download `bunaten-{version}.zip` below and unzip it.")
     out.append("2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.")
     out.append("3. **Load unpacked** → choose the unzipped folder. Remove any older version first.")
     out.append("")
-    out.append("Firefox: `about:debugging` → *This Firefox* → *Load Temporary Add-on* → `manifest.json`. "
-               "Not tested in Firefox yet.")
+    out.append("Firefox (128+): `about:debugging` → *This Firefox* → *Load Temporary Add-on* → `manifest.json`, "
+               "then grant the site permissions in the add-on's settings. A temporary add-on is removed "
+               "when Firefox quits.")
     out.append("")
     out.append("### Install (Safari, macOS)")
-    out.append(f"`Tenhou-i18n-Safari-{version}.zip` is added below once its macOS build finishes. The app is not "
+    out.append(f"`BunATen-Safari-{version}.zip` is added below once its macOS build finishes. The app is not "
                "from the App Store and is signed without an Apple developer account, so Safari only runs it "
                "with *Allow unsigned extensions* on.")
-    out.append("1. Unzip it, move *Tenhou i18n* to Applications and open it once. If macOS refuses to open it: "
-               "`xattr -dr com.apple.quarantine \"/Applications/Tenhou i18n.app\"`.")
+    out.append("1. Unzip it, move *BunATen* to Applications and open it once. If macOS refuses to open it: "
+               "`xattr -dr com.apple.quarantine \"/Applications/BunATen.app\"`.")
     out.append("2. Safari → Settings → Advanced → *Show features for web developers*; then Settings → Developer → "
                "*Allow unsigned extensions* (Safari turns this off each time it quits).")
-    out.append("3. Settings → Extensions → enable *Tenhou i18n* and allow it on `tenhou.net` and `cdn.tenhou.net`.")
+    out.append("3. Settings → Extensions → enable *BunATen* and allow it on `tenhou.net` and `cdn.tenhou.net`.")
 
     prev = a.previous_tag or git("describe", "--tags", "--abbrev=0", "HEAD^")
     log = git("log", "--no-merges", "--format=- %s (%h)", f"{prev}..HEAD" if prev else "HEAD")

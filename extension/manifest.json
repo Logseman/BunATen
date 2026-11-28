@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Tenhou Community Translations (unofficial)",
-  "short_name": "Tenhou i18n",
+  "name": "BunATen: community translations for Tenhou (unofficial)",
+  "short_name": "BunATen",
   "version": "0.6.2",
   "description": "Shows the Tenhou web client in community-maintained translations, in whatever language is chosen with the game's own language button, including text the game itself never translates (yaku, ranks, rule names).",
   "icons": {
