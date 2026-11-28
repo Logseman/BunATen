@@ -8,7 +8,7 @@ We provide [CSV files](/output/translate) for each of the untranslated languages
 
 ## The spreadsheet
 
-There has two kinds of rows:
+There are two kinds of rows:
 
 - **Numeric keys** (`10`, `15[0]`…, 277 rows): the game's string table.
 - **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 384 rows): text hardcoded in the game. Yaku come
@@ -36,7 +36,7 @@ line per key.
 
 ##Notes
 
-- Keep placeholders exactly: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
+- Keep placeholders as they are: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
 - Don't edit the `key` column, and don't copy the `[ja]` / `[en]` / `[original]`
   prefixes from `shown_in_game_now`: they mark a fallback and would show in the game.
 - Some keys contain the game's icon (`h:\ue800 問題`, an invisible private-use
@@ -50,5 +50,4 @@ line per key.
   by piece (東, 2, 局), so `Este ` with a trailing space reads "Este 2".
   Single characters (四, 鳳, 喰, 赤…) are pieces of compact labels such as 四鳳南喰赤
   (4-player, Phoenix table, South round, open tanyao, red fives); keep them short.
-- To see a string in context, use its `area` column and the screenshots from step 1
-  of the [workflow](development.md#workflow) (each screen in each language), or take your own in the game.
+- To see a string in context, use its `area` column, or take your own references in the game.
