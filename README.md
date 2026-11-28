@@ -23,8 +23,8 @@ BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi ma
 
 ## Install
 
-Download the latest version from the [Releases](../../releases) page. BunATen is not in
-the browser stores yet, so it is installed by hand.
+Download the latest version from the [Releases](../../releases) page. <br>
+At this point BunATen needs to be installed manually on your browser.
 
 **Chrome / Edge**
 1. Download `bunaten-<version>.zip` and unzip it.
