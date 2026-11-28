@@ -13,13 +13,31 @@ BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi ma
 - It provides improvements on both the [Web client](https://tenhou.net/3/) and the [Desktop 4K one](https://tenhou.net/4/).
 - It follows the language settings in Tenhou itself, providing a native experience.
 
-## Screenshots
+## In-game screenshots
 
 <table>
   <tr><th>Stock Tenhou</th><th>Spanish translation</th></tr>
   <tr><td><img src="docs/img/result-before.png" alt="A win result in Tenhou's own Spanish: yaku, han, fu and points in Japanese; only Tsumo and OK translated" width="400"></td><td><img src="docs/img/result-after.png" alt="The same win result with BunATen in Spanish: 4 Han 30 fu, 2000-3900 puntos, Riichi, Mano 100% Oculta, Dragones Verdes" width="400"></td></tr>
   <tr><th>English translation</th><th>English with WRC romaji</th></tr>
   <tr><td><img src="docs/img/result-english.png" alt="The same win result with BunATen in English: 4 Han 30 fu, 2000-3900 points, Riichi, Fully Concealed Hand, Green Dragon Set" width="400"></td><td><img src="docs/img/result-romaji.png" alt="The same win result with BunATen in English and WRC romaji: Riichi, Menzen tsumo, Yakuhai: hatsu, Aka-dora, Ura-dora" width="400"></td></tr>
+</table>
+
+## Non-game UI screenshots
+
+The lobby and menus, signed in, with the game set to English.
+
+<table>
+  <tr><th>Stock Tenhou</th><th>BunATen</th></tr>
+  <tr><th colspan="2">Lobby</th></tr>
+  <tr><td><img src="docs/img/ui-lobby-stock.png" alt="The lobby: Tenhou's rule codes (四般東喰赤), SELECT GAME, 対戦 and LOGOUT" width="400"></td><td><img src="docs/img/ui-lobby-bunaten.png" alt="The lobby with BunATen: 4P Newbie East Kuitan Aka, Select game, «Games» and Log out, with a compact header" width="400"></td></tr>
+  <tr><th colspan="2">Rules shown while hovering Join</th></tr>
+  <tr><td><img src="docs/img/ui-rules-stock.png" alt="The rules line over the lobby while Join is hovered, in Japanese" width="400"></td><td><img src="docs/img/ui-rules-bunaten.png" alt="The same rules with BunATen: No Rank, East Only (4 extra hands, sudden death), Uma 10-20, and the yes/no rules in English" width="400"></td></tr>
+  <tr><th colspan="2">Game picker</th></tr>
+  <tr><td><img src="docs/img/ui-picker-stock.png" alt="The game picker: rule codes in Japanese, in large type" width="400"></td><td><img src="docs/img/ui-picker-bunaten.png" alt="The game picker with BunATen: full rule names in English (4P Newbie East Kuitan Aka Quick…), counts in a column" width="400"></td></tr>
+  <tr><th colspan="2">Tools</th></tr>
+  <tr><td><img src="docs/img/ui-tools-stock.png" alt="The Tools section: OpenURL, Documents, TileEfficiency, ランキング, Pay membership fee" width="400"></td><td><img src="docs/img/ui-tools-bunaten.png" alt="The Tools section with BunATen: Open URL, Manual, Efficiency trainer, Rankings, Buy Premium" width="400"></td></tr>
+  <tr><th colspan="2">Settings</th></tr>
+  <tr><td><img src="docs/img/ui-settings-stock.png" alt="The settings dialog: View / Setting, Screen Orientation, Hide ID" width="400"></td><td><img src="docs/img/ui-settings-bunaten.png" alt="The settings dialog with BunATen: Appearance / Settings, Screen orientation, Hide ID" width="400"></td></tr>
 </table>
 
 ## Languages
