@@ -12,7 +12,7 @@ Input:
                              needs pip install fonttools brotli, or pass --no-fonts)
 Output:
   dist/extension/            unpacked extension (load it in the browser)
-  dist/tenhou-i18n-<version>.zip
+  dist/bunaten-<version>.zip
 
 Each bundled table is served in place of
   https://cdn.tenhou.net/4/res/lang/string<date>_<lang>.json
@@ -153,7 +153,7 @@ def main():
     })
 
     os.makedirs(a.out, exist_ok=True)
-    zpath = os.path.join(a.out, f"tenhou-i18n-{manifest['version']}.zip")
+    zpath = os.path.join(a.out, f"bunaten-{manifest['version']}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for root, dirs, files in os.walk(ext):
             dirs[:] = [d for d in dirs if d != "_metadata"]  # written by Chrome when loaded unpacked

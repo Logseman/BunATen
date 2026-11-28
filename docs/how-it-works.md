@@ -1,0 +1,300 @@
+[← BunATen](../README.md)
+
+# How BunATen works
+
+## How the game's translations work
+
+Both clients download their UI text from three JSON tables at start-up:
+
+```
+https://cdn.tenhou.net/4/res/lang/string20220614_<lang>.json   for en, ja, and the selected language
+```
+
+`<lang>` is one of `ja en zh ko ru fr it es vi pt de` (the 11 entries of the
+in-game language menu). Each table maps a numeric string ID to a string, or to
+a list of strings. For each ID the game shows the selected language, else
+English, else Japanese, else `[str:<lang><id>]`. Japanese is the source; it has
+all 211 IDs.
+
+Much of what players see is **not** in these tables: yaku names, ranks
+(七段…), rule labels (東南, 喰赤…), seat winds, round names (東2局), han/fu/points,
+the dialog OK/CANCEL buttons and the start-up notice. That text is hardcoded in
+the game scripts and stays Japanese (or English) in every language; the game
+cannot load translations for it. The extension translates it on the page
+instead (see [The extension](#the-extension)). The raw literals are in
+`output/hardcoded_strings.csv`, for reporting to Tenhou.
+
+## The extension
+
+Manifest V3. It follows the game's own language setting: the player presses the
+language button in the Tenhou UI, the game stores the choice and reloads, and
+the extension serves that language. There is no separate language setting.
+
+Four mechanisms:
+
+1. **String tables.** A `declarativeNetRequest` rule redirects the game's request
+   for `string<date>_<lang>.json` to the community copy bundled in the extension.
+   The game itself loads it; nothing on the page is modified.
+2. **Hardcoded text.** A content script (`content/hardcoded.js`, in the page's
+   context from `document_start`) replaces hardcoded text with the
+   `<lang>.hardcoded.json` translation:
+   - page text, through a `MutationObserver`. A text node is translated when it is
+     exactly a known key, or when it is made only of known keys plus numbers and
+     punctuation (四鳳南喰赤 → "4J Fénix Sur Kuitan Rojos"). Any unknown Japanese,
+     such as a sentence or a player's name, leaves the node unchanged. Player-name
+     elements (`popup_un*`) and inputs are never touched;
+   - canvas text (table centre, name plates), by wrapping `fillText`,
+     `strokeText` and `measureText`. Exact matches only;
+   - `alert()` messages, exact matches only.
+
+   Two rules on top of the dictionary:
+   - **Seat winds are never translated.** A wind next to a player's name or
+     score (`<span>東</span> Bさん`, `東 25000`, canvas `"東 "`) stays as the game
+     shows it; a round wind (`東1局`, canvas `東` + `1` + `局`) and rule labels
+     (四鳳南喰赤) use the translation. On the canvas the round name is drawn piece
+     by piece, so give winds a trailing space (`"Este "`) to read "Este 1".
+   - **Two numbers are never glued together.** A piece translated to `<empty>`
+     between two numbers (局 in 東1局0本場) leaves a space instead.
+   - **`{n}` moves a number after a word.** In a translation, `{n}` stands for the
+     number just before the piece: 本場 = `Honba {n}` turns 東1局0本場 into
+     "Este 1 Honba 0" (with 局 = `<empty>`). Where no number precedes it, `{n}`
+     is dropped.
+   - **Spacing between composed pieces.** Two translated pieces that would touch
+     get a space ("Solo Este" + "(4 manos…)" → "Solo Este (4 manos…)"), except
+     before an ordinal sign: 位 = `º` turns 1位 into "1º".
+
+   - **Desktop 4K client (`/4/`).** It loads the same tables as `/3/`. There the
+     extension drops «…» marks (wanted around section names on `/3/`), and the
+     lobby tabs, which the game cuts to two characters ("Me" for "Mensuales"),
+     show the whole name. So do the settings tabs; the settings popup is wider
+     (30.5em instead of 18em) to keep them on one row, and the table
+     and tiles tab's one-letter selectors (H S V A B, R G B) get a named row each
+     from the label keys `H@mesa` …, `R@fichas` … (`LABEL_KEYS` in
+     `tools/build_tables.py`); the tab pages grow to fit them.
+     On `/3/`, «» stay on the pane titles but are dropped from the row prefixes
+     of the log and watch lists ("Registros | 11/20 | …").
+
+   - **Context keys.** A key like `OK@login` translates the same text in one
+     place only (here, the start button on the login screen), falling back to
+     the plain key (`OK`) elsewhere or when a language leaves it empty. The
+     places are listed in `CONTEXTS` (`content/hardcoded.js`) and `CONTEXT_KEYS`
+     (`tools/build_tables.py`).
+   - **Whole-name keys.** A key like `四般東@whole` applies only when that text
+     stands alone as a whole name, never as the start of a longer one. The
+     classic tables (no open tanyao, no red fives) are named by leaving 喰 and 赤
+     out, so `四般東@whole` = "4J Novato Este No Kuitan No Aka" leaves 四般東喰赤
+     to be composed as usual. The keys are listed in `WHOLE_KEYS`
+     (`tools/build_tables.py`).
+
+   The replay viewer's anonymised players (`Aさん` … `Dさん`) are keys of their
+   own, so a language can put the letter where it belongs ("Jugador B").
+
+   As with the game's tables, a language without a translation for some text falls
+   back to the English community translation, then to the original.
+
+3. **Fonts.** For every language the build brings translations for (Spanish and English so far),
+   text is drawn in **Noto Sans CJK** (Noto Sans JP), Latin letters included, and a few
+   things in **Noto Serif CJK** (Noto Serif JP): the win value and the win result's yaku,
+   the round name in the table centre, the rank on the players' plates, the draw and
+   end-of-game headings, and the calls voiced on the table. The two are one family, so
+   headers and text match. Chinese and Korean add Noto Sans SC/KR (the same family) for
+   their own characters. The Noto CJK fonts have about half the Latin-script letters of
+   Noto Sans (most of Vietnamese and rarer Latin, Greek and Cyrillic letters are missing),
+   so Noto Sans comes last, cut to just those letters (and Noto Serif after Noto Serif CJK):
+   a translation never falls back to a system font, and nothing the CJK fonts can draw shows in it (0.5.0 and earlier: Noto
+   Sans and Noto Serif).
+   The touch is
+   deliberately light:
+   - **Japanese players see no change at all**, nor do languages without community
+     translations in the build, nor anyone in Off mode;
+   - only the font family changes, never weights or layout, and sizes with one
+     exception: text the game sets in its calligraphy font (cwTeX-Q-Kai-T: the
+     table centre, the dan on the plates; canvas on `/3/`, page elements on `/4/`,
+     where `content/bridge.js` adds 85% copies of the fonts) is drawn at 85%, since
+     that font's Latin letters and digits are smaller than Noto's at the same size;
+     a translated dan wider than its plate is drawn smaller to fit;
+   - the game's fonts stay in the list after Noto, so its icons (a private icon font)
+     still appear, and elements drawn in the icon font alone are left untouched;
+   - page text gets a style rule from `content/bridge.js`; on the table canvas, Noto is
+     put in front of the font list the game sets (`content/hardcoded.js`).
+
+   The sources in `fonts/` are cut at build time to weights 400–700 (the game only uses
+   normal and bold) and to the characters needed, then converted to WOFF2. Only the fonts
+   the bundled languages use go in (Spanish and English: 673 KB):
+
+   | Font | Used as | Characters kept | Size |
+   |---|---|---|---|
+   | Noto Sans CJK JP | sans (`TB Noto Sans`) | Latin, Cyrillic, Greek ranges, as far as it has them | 75 KB |
+   | Noto Sans CJK JP | Japanese still on screen (`TB Noto Sans JP`) | all Japanese the game shows, plus all kana and full-width forms | 283 KB |
+   | Noto Sans | last fallback (`TB Noto Sans Latin`) | the letters of those ranges the CJK font lacks | 100 KB |
+   | Noto Serif CJK JP | serif (`TB Noto Serif`) | Latin, Cyrillic, Greek ranges, as far as it has them | 108 KB |
+   | Noto Serif | serif fallback (`TB Noto Serif Latin`) | the letters of those ranges the CJK serif lacks (most of Vietnamese) | 105 KB |
+   | Noto Sans CJK SC / KR | Chinese, Korean | the text the extension serves | 164 / 87 KB |
+
+   Chinese and Korean are cut from the text actually served (community or Tenhou's), so
+   they grow a little as communities translate more; rebuild after each change. Text
+   not known at build time (player names, chat) falls back to the system font for any
+   character a cut-down font lacks. The fonts are under the SIL Open Font License;
+   `fonts/OFL.txt` ships inside the extension. The CJK fonts reserve only the name
+   "Source", which the cut-down fonts don't use.
+
+4. **Lobby layout** (translated languages only; Japanese players see the
+   game unchanged). Translated text is longer than the Japanese it replaces, so
+   `content/hardcoded.js` adds a small stylesheet and rearranges a few elements.
+   On `/3/` all of the below; on `/4/` the header, which shares its rows with
+   `/3/` (`GRID_CSS`), and the rules on hover: the 4K client has no such feature,
+   so `t4RuleHover` builds the same text as `/3/` for the hovered Entrar button
+   of the grid (the dan bonus from the dans in the header); the table as on
+   `/3/` (centre and plates at 85%, dans fitted, the centre counters, the rule
+   name on two lines, the win result's header and points); and the «Partidas»
+   grid: rule names smaller, column titles bold, space between the buttons,
+   queue counts in amber and player counts in white as on `/3/`; in Mensuales and
+   Totales the game-mode selector on one line with the same colours, the list
+   it opens as on `/3/` (half size, counts in a column, classic tables greyed),
+   and the Totales caption centred; Observar (and Registros) rows as on `/3/`, the
+   row's url hidden (right-click on the row still copies it), the filters smaller,
+   and the first filter cycling － 4J 3J Ⓟ as on `/3/` (Ⓟ: games with a player whose
+   name starts with a circled letter, Tenhou's professionals; `/4/` has no such
+   option, so the extension adds it and hides the other rows); Registros as on
+   `/3/` (smaller link and AI selector, help text centred); Herramientas as on
+   `/3/` (buttons centred and larger, and the Rankings button `/4/` lacks):
+   - header: one grid of two lines, padded from the sides: the counts
+     (Conectados, Esperando, Terminando) with the 4J rating, the username and
+     Caduca with the 3J one, each line on one baseline. The username is the
+     largest text; counts and Caduca small, the date ending under the last digit
+     of Terminando's count; each rating row as `4J: R 1376 · Dan 2 · 535/800pt`
+     (4J/3J in bold), its columns lined up, the rating in light blue (#9AA8D9);
+   - rules shown while a join button is hovered: dan bonus and game length on
+     the first line, then scoring (uma, honba, kan dora), then the yes/no rules,
+     smaller, with a space between label and value; they take the header's
+     place without changing its height, so the rooms don't move;
+   - rule selectors: the rule name small, the queue count in amber (#FC6), the
+     playing count unchanged; each Entrar button aligned with its selector;
+     the game-mode list they open at half size, counts in a right-hand column,
+     the classic tables (no Kuitan, no Aka; shown by the 喰断ナシ switch) on a
+     light grey background;
+   - message dialogs (text only: Conexión cerrada, room requirements…) in a
+     narrower box at 120% instead of 150%; lists and forms keep their size;
+   - Mensuales/Totales tables: labels at 85%, on one line;
+   - Registros/Observar lists: the section name no longer repeated on each row;
+     the date or time, then the rule, smaller and grey; watch-list players as
+     `name · rank · R rating` on one line (long names cut with "…");
+     the log-pane link, the AI selector and the watch filters smaller;
+   - the table (`/3/`), while playing, watching or replaying:
+     - bottom bar: AutoGanar, AutoDescarte and NoLlamar share the four slots on
+       the right, so their labels don't run into each other;
+     - plates: a dan wider than its plate is drawn smaller; unranked reads
+       `新人@plate` (es "Sin R.");
+     - centre: the tiles left spaced from the honba count with an amber glow, the
+       riichi counter apart from the honba one; the rule name shown on hover
+       translated, on two lines (players, tier and length; then the rules);
+     - win result: the value as a header ("4 Han 30 fu", or the limit name in light
+       blue, Yakuman in amber, and in green for an All Green), the points on a
+       smaller line below ("4000 puntos por rival"); yaku names on one line with
+       their values aligned, both columns scaled down together when needed,
+       yakuman names in amber;
+     - replay and watch menus: the lists of deals, turns and players smaller; the
+       player list as `Dan 4 · R 1823 · Name` (the game's bold for the top dans kept).
+
+## Popup
+
+Popup modes (open Tenhou tabs reload automatically):
+
+- **Community translations**: as above, for every language with files in `translations/`.
+  The language is picked with the game's own language button.
+- **Off**: Tenhou's own text.
+
+The popup itself carries no explanations; the [README](../README.md#using-it) and this
+page are where they live.
+
+Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug recorder setting), host access to
+`tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
+
+## WRC romaji for yaku and abortive draws
+
+Many players call the yaku by their Japanese names (Tan'yao, not "All Simples"). Under
+**Community translations** the popup offers **Yaku and abortive draws in WRC romaji**: the
+yaku, dora and abortive draws are then shown with the transcriptions of the WRC Rules 2025
+(section 13.3) instead of the language's own names, in the Latin-script languages (English,
+French, Italian, Spanish, Vietnamese, Portuguese, German). The names are in
+`translations/romaji/wrc.json`; the few Tenhou has and WRC doesn't (yakuhai by tile and
+wind, the double-yakuman variants, the dora) follow the same style. Open Tenhou tabs
+reload when it is switched.
+
+## Debug recorder
+
+To find what is left (untranslated text, text that doesn't fit, a screen that differs
+from Chrome's), tick **Debug recorder** in the popup and use the game as usual. It
+can be switched on and off mid-game; nothing reloads. A small counter at the bottom
+left shows what it has noted (clicks go through it). **Export** in the popup saves it
+as a JSON file; **Clear** starts afresh. Nothing is sent anywhere, and nothing is
+recorded while the game is in Japanese.
+
+`content/recorder.js` runs in the page before `content/hardcoded.js`, so it sees the
+text as shown, after translation. Every 1.5 s it notes:
+- page text still in Japanese, and where it is. Player names and seat winds are
+  marked apart: they stay in Japanese on purpose;
+- canvas text drawn in Japanese, and `alert()` messages in Japanese;
+- text wider or taller than its box;
+- each screen (named by the ids of what is visible, the same in every browser): every
+  visible piece of text, its position and size relative to the window, and how many
+  lines it takes.
+
+Comparing exports between browsers, and the layout tests built on the recorder, are
+in [development.md](development.md#debug-recorder-and-layout-tests).
+
+## Safari
+
+Safari has no `"world": "MAIN"` for manifest content scripts, so the Safari app
+wraps a copy made by `tools/safari_variant.py`. In it, `content/recorder.js`, `content/dicts.js` and
+`content/hardcoded.js` become one web-accessible `content/page.js`, which an
+isolated-world loader adds to the page at `document_start`.
+
+Safari also does not follow the `declarativeNetRequest` redirect that serves the
+string tables (WebKit's redirects to extension files): with it alone, the game showed
+Tenhou's own Spanish table ("Espera", "Últimas", "Expira") while yaku, ranks and the
+layout were the extension's. In the Safari copy the page script answers the game's
+request for its table itself, with the community table that `content/bridge.js` reads
+from the extension. The Safari copy passes `tools/test_extension.js` in Chromium, and
+CI runs it there too. To tell which table you're seeing, open the settings dialog:
+the community table titles it *Ajustes*, Tenhou's *Configuración*.
+
+## Browser support
+
+Status: tested against the live game in all three browser engines, in CI:
+- Chromium, with `tools/test_extension.js`, on both the `/3/` client and the Desktop 4K
+  client (`/4/`), for both copies;
+- Firefox (Gecko), with `tools/test_firefox.js` (`brew install geckodriver` on a Mac; the
+  test uses its own throwaway profile, muted);
+- WebKit, with `tools/test_webkit.js`: the Safari copy put together the way Safari runs it
+  (Playwright's WebKit can't load extensions). Safari's own extension setup (its
+  `safari-web-extension://` files, the extension's isolated world) is not covered there:
+  check fonts in Safari itself with the debug recorder's export, which includes a font check. Played by
+hand, logged in, in Chrome, Safari (macOS) and Firefox: it works in all three. The
+manifest targets Firefox 128+, the first version with the APIs it uses (main-world
+content scripts, `declarativeNetRequest` redirects).
+
+**Chrome is the reference.** The Chrome version is the one the extension was built up
+on; the Safari copy is derived from it. Where the browsers show something differently,
+Safari and Firefox are fixed to match Chrome, unless Chrome itself is wrong (Japanese
+left on screen, text that doesn't fit).
+
+## Limits
+
+What it cannot translate:
+- the start-up notice (news fetched from `/ads/eventinfo.js`, changes often) and
+  text inside images (banners, tile faces);
+- screens behind a login (lobby, rule lists, stats) were not exercised by the
+  automated test. The same mechanism applies there, and their hardcoded text is in
+  the sheets, but check them by hand after logging in.
+
+Known edge cases:
+- a chat message made only of game terms (e.g. "立直") would be translated too;
+- a real player name that is exactly a dictionary key (e.g. a player called "東")
+  would be translated where the game draws names on the canvas. Names in page
+  text are never touched.
+
+If Tenhou publishes a new table (a new date in the file name) or a new script,
+the rules still match, so a community table could hide new or changed strings.
+The daily check (see [Checks](development.md#checks)) opens an issue when that happens; re-run
+step 1 of the [workflow](development.md#workflow) then.
