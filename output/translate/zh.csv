@@ -87,7 +87,7 @@
 190[9],Call (naki) labels,T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty",,,,,translated,item 10 of 12 in a list,,
 190[10],Call (naki) labels,T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty",キタ,Kita,拔,拔,translated,item 11 of 12 in a list,,
 190[11],Call (naki) labels,T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty",パオ,Pao,包牌,包牌,translated,item 12 of 12 in a list,,
-200,Game logs (牌譜),T3 + T4,Lobby › Registros,Section title (keep «»),牌譜,«GAME LOGS»,牌谱,牌谱,translated,,,
+200,Game logs (牌譜),T3 + T4,Lobby › Registros,Section title (keep «»),牌譜,«Game Logs»,牌谱,牌谱,translated,,,
 201,Game logs (牌譜),T3 + T4,Lobby › Registros,Help under the game-log list,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br><br>牌譜の検索やダウンロードはこちらから行えます<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,"You can right click the URL in order to copy it. <br><br>
 You can find and download game logs from <a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a>",●[长按]或[右键单击]以获得牌谱链接<br><br>牌谱的搜索或下载请点击下面的链接<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,●[长按]或[右键单击]以获得牌谱链接<br><br>牌谱的搜索或下载请点击下面的链接<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,translated,"contains HTML: <a>,<br>",,
 202,Game logs (牌譜),T3 + T4,Lobby › Registros,Link: logs from all devices,すべての端末の牌譜一覧を表示,See game logs from all devices,显示该账号的所有牌谱,显示该账号的所有牌谱,translated,,,
@@ -98,7 +98,7 @@ Right click - Back<br>
 Hold button - Auto-advance<br>
 Click middle panel - Show score diff<br>
 You can also use the mouse wheel.",- 右/左击 … 前进/后退<br>- 长按 … 自动播放<br>- 中央计分板 … 显示点差<br>,- 右/左击 … 前进/后退<br>- 长按 … 自动播放<br>- 中央计分板 … 显示点差<br>,translated,contains HTML: <br>,,
-210,Spectating (観戦),T3 + T4,Lobby › Observar,Section title (keep «»),観戦,«WATCH GAMES»,观战,观战,translated,,,
+210,Spectating (観戦),T3 + T4,Lobby › Observar,Section title (keep «»),観戦,«Watch Games»,观战,观战,translated,,,
 211,Spectating (観戦),T3 + T4,Lobby › Observar,Empty list: no games to watch,観戦可能な対戦はありません,There are no games to watch,没有可以观看的对局,没有可以观看的对局,translated,,,
 212,Spectating (観戦),T3 + T4,Lobby › Observar,Help under the watch list,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br>●観戦は５分遅れ<br>,"You can right-click to copy the URL and paste it in another browser tab.<br>
 There’s a 5 minute delay to avoid cheating.",●[长按]或[右键单击]以获得观战链接<br>●观战有五分钟延迟<br>,●[长按]或[右键单击]以获得观战链接<br>●观战有五分钟延迟<br>,translated,contains HTML: <br>,,

@@ -87,7 +87,7 @@
 190[9],Call (naki) labels,T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty",,,,,translated,item 10 of 12 in a list,,
 190[10],Call (naki) labels,T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty",キタ,Kita,Кита,Кита,translated,item 11 of 12 in a list,,
 190[11],Call (naki) labels,T3 + T4,Game: voiced calls,"Call words voiced big on the table (Pon, Kan, Chii, Ron, Tsumo, Riichi, Kita, Pao); empty items stay empty",パオ,Pao,Пао,Пао,translated,item 12 of 12 in a list,,
-200,Game logs (牌譜),T3 + T4,Lobby › Registros,Section title (keep «»),牌譜,«GAME LOGS»,LOG,LOG,translated,,,
+200,Game logs (牌譜),T3 + T4,Lobby › Registros,Section title (keep «»),牌譜,«Game Logs»,LOG,LOG,translated,,,
 201,Game logs (牌譜),T3 + T4,Lobby › Registros,Help under the game-log list,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br><br>牌譜の検索やダウンロードはこちらから行えます<br><a href='https://tenhou.net/mjlog.html' target=_blank >https://tenhou.net/mjlog.html</a><br>,"You can right click the URL in order to copy it. <br><br>
 You can find and download game logs from <a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a>","*Ссылку можно скопировать удерживанием левой клавиши мыши или правым кликом.<br><br>Поиск и загрузка игровых логов здесь. <br><a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a><br>","*Ссылку можно скопировать удерживанием левой клавиши мыши или правым кликом.<br><br>Поиск и загрузка игровых логов здесь. <br><a href=""https://tenhou.net/mjlog.html"" target=_blank >https://tenhou.net/mjlog.html</a><br>",translated,"contains HTML: <a>,<br>",,
 202,Game logs (牌譜),T3 + T4,Lobby › Registros,Link: logs from all devices,すべての端末の牌譜一覧を表示,See game logs from all devices,Показать все игровые логи на всех устройствах,Показать все игровые логи на всех устройствах,translated,,,
@@ -98,7 +98,7 @@ Right click - Back<br>
 Hold button - Auto-advance<br>
 Click middle panel - Show score diff<br>
 You can also use the mouse wheel.",- Левый/правый клик… Дальше/Назад<br>-Длительное нажатие … Автоповтор<br>- Центральная панель … Показать разницу в очках<br>,- Левый/правый клик… Дальше/Назад<br>-Длительное нажатие … Автоповтор<br>- Центральная панель … Показать разницу в очках<br>,translated,contains HTML: <br>,,
-210,Spectating (観戦),T3 + T4,Lobby › Observar,Section title (keep «»),観戦,«WATCH GAMES»,ПРОСМОТР,ПРОСМОТР,translated,,,
+210,Spectating (観戦),T3 + T4,Lobby › Observar,Section title (keep «»),観戦,«Watch Games»,ПРОСМОТР,ПРОСМОТР,translated,,,
 211,Spectating (観戦),T3 + T4,Lobby › Observar,Empty list: no games to watch,観戦可能な対戦はありません,There are no games to watch,Игр для просмотра нет.,Игр для просмотра нет.,translated,,,
 212,Spectating (観戦),T3 + T4,Lobby › Observar,Help under the watch list,●「長押し」または「右クリック」からURLをコピーしたり、別タブで開くことができます<br>●観戦は５分遅れ<br>,"You can right-click to copy the URL and paste it in another browser tab.<br>
 There’s a 5 minute delay to avoid cheating.","*Ссылку можно скопировать удерживанием левой клавиши мыши, или правым кликом, и открыть в новом окне.<br>*Отставание игры 5 минут.<br>","*Ссылку можно скопировать удерживанием левой клавиши мыши, или правым кликом, и открыть в новом окне.<br>*Отставание игры 5 минут.<br>",translated,contains HTML: <br>,,
