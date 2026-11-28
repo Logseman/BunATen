@@ -28,7 +28,7 @@ There are two kinds of rows:
 | `shown_in_game_now` | What players actually see, after the fallback. `[en]` / `[ja]` means a fallback |
 | `status` | `translated`, `missing`, `same_as_en`, `same_as_ja`, `contains_japanese`, `empty`; `hardcoded` = an `h:` row with no translation yet |
 | `notes` | Placeholders and HTML tags to keep |
-| `new_translation` | **ONLY WRITE HERE.** Leave empty to keep `current` |
+| `new_translation` | **ONLY WRITE HERE.** Leave empty to keep `current`: fill in only the rows you change |
 | `comment` | Free notes for reviewers; ignored by the tools |
 
 The `client`, `screen` and `where_it_appears` columns come from `translations/where.csv`, one
@@ -45,6 +45,7 @@ line per key.
 - Save as `.xlsx` or `.csv`.
 - Keep HTML tags (`<br>`, `<b>…</b>`, `<small>…</small>`, `<a href=…>…</a>`) untouched.
 - `same_as_en` is only a hint: many players keep terms like Pon, Chii and Riichi.
+- An empty `new_translation` never erases anything; there is no need to copy `current` into it.
 - `h:` rows: write `<empty>` to make a piece disappear (e.g. 局 in "東2局" if your
   language says "East 2"). Spaces you type are kept: the table centre is drawn piece
   by piece (東, 2, 局), so `Este ` with a trailing space reads "Este 2".
