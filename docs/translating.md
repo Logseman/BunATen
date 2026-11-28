@@ -2,20 +2,13 @@
 
 # Translating BunATen
 
-BunATen shows Tenhou in a community's own translation. Each language has two parts:
-the game's own string table (the text Tenhou already translates, often partially or
-with mistakes), and the text the game hardcodes in Japanese (yaku, han/fu, ranks, rule
-names, the table centre…), which only BunATen translates.
+BunATen has documented each and every text string in Tenhou's UI.
 
-You don't need to know any programming: the work is a spreadsheet. Open an issue
-saying which language you'd like to take on, and you'll get the current sheet for it.
-Your finished sheet is turned into the files the extension ships (see the
-[workflow](development.md#workflow)).
+We provide [CSV files](/output/translate) for each of the untranslated languages.
 
 ## The spreadsheet
 
-Open your language's sheet in `tenhou_translations.xlsx` (or `output/translate/<lang>.csv`).
-It has two kinds of rows:
+There has two kinds of rows:
 
 - **Numeric keys** (`10`, `15[0]`…, 277 rows): the game's string table.
 - **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 384 rows): text hardcoded in the game. Yaku come
@@ -35,21 +28,22 @@ It has two kinds of rows:
 | `shown_in_game_now` | What players actually see, after the fallback. `[en]` / `[ja]` means a fallback |
 | `status` | `translated`, `missing`, `same_as_en`, `same_as_ja`, `contains_japanese`, `empty`; `hardcoded` = an `h:` row with no translation yet |
 | `notes` | Placeholders and HTML tags to keep |
-| `new_translation` | **Write here.** Leave empty to keep `current` |
+| `new_translation` | **ONLY WRITE HERE.** Leave empty to keep `current` |
 | `comment` | Free notes for reviewers; ignored by the tools |
 
 The `client`, `screen` and `where_it_appears` columns come from `translations/where.csv`, one
-line per key. When a Tenhou update adds strings, `build_tables.py` says how many have no
-description yet; add a line for each (key, client, screen, where), so the next sheets carry it.
+line per key. 
+
+##Notes
 
 - Keep placeholders exactly: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
 - Don't edit the `key` column, and don't copy the `[ja]` / `[en]` / `[original]`
   prefixes from `shown_in_game_now`: they mark a fallback and would show in the game.
-  Columns may be reordered; the tools find them by header.
 - Some keys contain the game's icon (`h:\ue800 問題`, an invisible private-use
   character). Keep it at the start of the translation, or the icon disappears.
-- Save as `.xlsx` or `.csv` (from Numbers: File → Export To → Excel).
-- Keep HTML tags (`<br>`, `<b>…</b>`, `<small>…</small>`, `<a href=…>…</a>`) and close what you open.
+- Columns may be reordered for ease of use.
+- Save as `.xlsx` or `.csv`.
+- Keep HTML tags (`<br>`, `<b>…</b>`, `<small>…</small>`, `<a href=…>…</a>`) untouched.
 - `same_as_en` is only a hint: many players keep terms like Pon, Chii and Riichi.
 - `h:` rows: write `<empty>` to make a piece disappear (e.g. 局 in "東2局" if your
   language says "East 2"). Spaces you type are kept: the table centre is drawn piece
