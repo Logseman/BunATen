@@ -1,34 +1,17 @@
 # BunATen
 
-**Tenhou in your language, all of it.** BunATen is a browser extension that shows the
-[Tenhou](https://tenhou.net/3/) riichi mahjong client in community-made translations,
-including the parts the game itself never translates: yaku, han and fu, ranks, rule
-names, the table centre.
+## Bunawhat?
 
-<sub>*Bun* (文) and *A*: the two halves of the usual translation sign, on *Ten*hou.
-Unofficial and independent; not affiliated with or endorsed by C-EGG, which runs Tenhou.</sub>
+BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi mahjong client.
+<sub>*Bun* (文) and *A*: the two halves of the usual translation sign, on *Ten*hou.</sub>
 
-| Tenhou in Spanish, as shipped | The same screen with BunATen |
-|---|---|
-| <img src="docs/img/result-before.png" alt="A win result in Tenhou's Spanish setting: yaku, han, fu and points are all in Japanese; only Tsumo and OK are translated" width="400"> | <img src="docs/img/result-after.png" alt="The same win result with BunATen: 4 Han 30 fu, 2000-3900 puntos, and the yaku listed in Spanish" width="400"> |
+## What is it for?
 
-## What it does
-
-- **Follows the game's own language button.** Pick your language in Tenhou's menu, as
-  usual; there is no separate setting.
-- **Translates the hardcoded text.** Tenhou's language files cover menus and dialogs,
-  but yaku, hand values, ranks (七段…), rule labels (四鳳南喰赤…), round names (東2局) and
-  many buttons are built into the game in Japanese. BunATen translates them in place.
-- **Fixes the layout for longer text.** Translations are longer than Japanese, so the
-  lobby header, rule pickers, lists, result screens and the table centre are rearranged to
-  fit, and the text is set in Noto fonts that cover every language.
-- **Works on both clients**: the standard web client (`tenhou.net/3/`) and the Desktop 4K
-  client (`tenhou.net/4/`).
-- **Optional WRC romaji**: yaku and abortive draws in the WRC Rules 2025 transcriptions
-  (Tan'yao, Pinfu…) instead of translated names.
-
-What it leaves alone: **player names** and **seat winds** are never translated, and
-**Japanese players see no change at all**.
+- It **cleans up Tenhou's UI**, allowing for sensible spacing and better readability.
+- It presents **translations for every UI text string** in Tenhou (except usernames and winds in the playing screen).
+- It makes settings and toggles **more consistent and easier to understand**.
+- It provides improvements on **both the [Web client](https://tenhou.net/3/) and the [Desktop 4K one](https://tenhou.net/4/)**.
+- It follows the **language settings in Tenhou itself**, providing a native experience.
 
 ## Languages
 
@@ -36,7 +19,7 @@ What it leaves alone: **player names** and **seat winds** are never translated, 
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet: Tenhou's own translation, with the hardcoded text in Japanese. [Help translate](#help-translate) |
+| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet. [Help translate](#help-translate) |
 
 ## Install
 
@@ -75,51 +58,33 @@ Store, so a few extra steps are needed.
 
 ## Using it
 
-Open Tenhou and pick your language with the game's language button. That's all.
+1. With the extension installed, open Tenhou.
+2. Turn on "Community translations".
+  
+Changing the settings triggers a browser refresh. **Do not change the settings while in-game**!
 
-The toolbar button opens a small panel:
-
-- **Community translations**: BunATen is on.
-  - **Yaku and abortive draws in WRC romaji**: use the WRC romaji names instead of the
-    translated ones (Latin-script languages).
-- **Off**: Tenhou exactly as it ships.
-- **Debug recorder**: notes what's still untranslated or doesn't fit while you play, for
-  [bug reports](#reporting-a-problem). **Export** saves it as a file; **Clear** starts
-  afresh.
-
-Open Tenhou tabs reload by themselves when you change the mode.
+You can also select whether to use Japanese names, per the WRC 2025 ruleset, for the Yaku and abortive draws.
 
 ## Privacy and permissions
 
-BunATen sends nothing anywhere: no accounts, no analytics. The debug recorder's notes stay
-in your browser until you export them yourself.
+BunATen sends nothing anywhere: no account IDs or analytics. The debug recorder's is ran locally.
 
-It asks for access to `tenhou.net` and `cdn.tenhou.net` only (to serve the translations
-there), and for storage of its own settings. It runs only on the Tenhou game pages.
+It needs access to `tenhou.net` and `cdn.tenhou.net` only (to serve the translations
+there), and to store its own settings. It only runs in the Tenhou game pages.
 
 ## Known limitations
 
-- **Not translated**: the start-up news notice (it changes often) and text inside images
-  (banners, tile faces).
-- **Not checked yet**: custom tournament lobbies.
-- A chat message made up only of game terms (for example "立直") is translated too.
-- A player whose name is exactly a game term (for example a player called "東") may see it
-  translated where the game draws names on the table.
-- When Tenhou updates its game, new text may show in Japanese until BunATen catches up.
-  A daily check spots these updates.
+- **Not checked yet**: custom tournament lobbies, paid lobbies (jansō).
+- A chat message made up only of game terms (for example "立直") may be translated.
+- A player whose name is exactly a game term (for example a player called "東") may have their name translated.
 
 ## Reporting a problem
 
-[Open an issue](../../issues/new) with your browser, the language, the window size and a
-screenshot. If you can, turn on the **Debug recorder**, go back to the screen, and attach
-the file from **Export**: it shows exactly what was left untranslated or didn't fit.
+[Open an issue](../../issues/new) with your browser, the language, and a screenshot. Ideally you should attach a **Debug recorder** report.
 
 ## Help translate
 
-Each language is a spreadsheet: no programming needed. You can start from Tenhou's
-existing translation, fix what's wrong and fill in what's missing, including the yaku,
-ranks and rule names the game hardcodes. Open an issue to say which language you'd like
-to take on, and see the [translators' guide](docs/translating.md).
+Each language is a spreadsheet: no programming needed. Follow the [translators' guide](docs/translating.md).
 
 ## For developers
 
@@ -131,7 +96,7 @@ to take on, and see the [translators' guide](docs/translating.md).
 
 ## Credits
 
-- Fonts: [Noto Sans and Noto Serif](https://fonts.google.com/noto) (including their CJK
+- **Fonts**: [Noto Sans and Noto Serif](https://fonts.google.com/noto) (including their CJK
   versions), under the SIL Open Font License (`fonts/OFL.txt`).
-- Romaji: the transcriptions of the World Riichi Championship Rules 2025.
-- Tenhou (天鳳) is made and run by C-EGG.
+- **Romaji**: the transcriptions of the World Riichi Championship Rules 2025.
+- **Tenhou (天鳳)** is made and run by C-EGG.
