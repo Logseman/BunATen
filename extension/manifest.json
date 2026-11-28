@@ -10,6 +10,11 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "minimum_chrome_version": "121",
   "permissions": [
     "declarativeNetRequest",
     "storage"
