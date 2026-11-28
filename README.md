@@ -53,10 +53,10 @@ The lobby and menus, signed in, with the game set to English.
 Download the latest version from the [Releases](../../releases) page. <br>
 At this point BunATen needs to be installed manually on your browser.
 
-<details><summary><b>Chrome/Chromium flavours</b></summary>
+<details><summary><b>Chrome/Chromium flavours</b> (Chrome 121 or later)</summary>
   
 1. Make sure to remove any older version first.<br>
-2. Download `bunaten-<version>.zip` and unzip it.<be>
+2. Download `bunaten-<version>.zip` and unzip it.<br>
 3. Open `chrome://extensions` (or `edge://extensions`) and turn on <b>Developer mode</b>.<br>
 4. Click <b>Load unpacked</b> and choose the unzipped folder.
    </details>

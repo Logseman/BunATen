@@ -32,7 +32,7 @@ tools/test_lobby.js        the screens behind a login (lobby sections, pickers, 
 tools/test_play.js         a T3 test game (Prueba pane, left of Partidas) played to the end by right-clicks,
                            with the recorder on: start, call prompts, draws, end of game; local only
 tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
-extension/                 extension source (Manifest V3: manifest, popup, content scripts, icons)
+extension/                 extension source (Manifest V3: manifest, popup, background script, content scripts, icons)
 fonts/                     source fonts (variable): Noto Sans CJK JP/SC/KR (as Noto Sans JP/SC/KR),
                            Noto Serif CJK JP (Noto Serif JP), Noto Sans and Noto Serif; licence OFL.txt
 translations/              community translations, bundled into the extension:

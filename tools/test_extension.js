@@ -124,6 +124,16 @@ async function setMode(ctx, id, mode) {
   return on;
 }
 
+// The rulesets enabled, read from the extension's popup page.
+async function enabledRulesets(ctx, id) {
+  const p = await ctx.newPage();
+  await p.goto(`chrome-extension://${id}/popup.html`);
+  await p.waitForTimeout(1000); // background.js runs as the extension starts
+  const on = await p.evaluate(() => chrome.declarativeNetRequest.getEnabledRulesets());
+  await p.close();
+  return on;
+}
+
 // The popup's "Debug recorder" checkbox (content/recorder.js).
 async function setDebug(ctx, id, on) {
   const p = await ctx.newPage();
@@ -366,13 +376,14 @@ async function layoutT4(ctx, name) {
   if (hard.OK) okLabels = ['OK', shown(hard.OK)];
 
   const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tenhou-ext-'));
-  const ctx = await chromium.launchPersistentContext(userDir, {
+  const launch = () => chromium.launchPersistentContext(userDir, {
     channel: 'chromium', // full Chromium in new headless mode: needed for extensions
     headless: true,
     viewport: { width: 1280, height: 800 },
     locale: 'ja-JP', // so the game starts in Japanese, as for a new player
     args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, '--mute-audio'], // no game sounds
   });
+  let ctx = await launch();
 
   // ---------------------------------------------------------------- community
   let on = await setMode(ctx, id, 'community');
@@ -487,6 +498,13 @@ async function layoutT4(ctx, name) {
   // ---------------------------------------------------------------- off
   on = await setMode(ctx, id, 'off');
   check(on.length === 0, `popup: off (${on})`);
+  // Off survives the extension being loaded again (a restart here; an update or a reload
+  // for players): the browser turns the manifest's rulesets back on, and background.js
+  // turns them off again to match the saved mode.
+  await ctx.close();
+  ctx = await launch();
+  on = await enabledRulesets(ctx, id);
+  check(on.length === 0, `off after the extension is loaded again (${on})`);
   const p3 = await ctx.newPage();
   const t3 = watchTable(p3);
   await p3.goto(GAME, { waitUntil: 'networkidle', timeout: 60000 });

@@ -204,6 +204,14 @@ Popup modes (open Tenhou tabs reload automatically):
   The language is picked with the game's own language button.
 - **Off**: Tenhou's own text.
 
+The mode is kept in two places: in `storage.local`, which the content scripts read, and
+in the enabled rulesets, which redirect the string tables. Browsers set a manifest's
+rulesets back to the manifest's setting (`community` on) when the extension is updated
+or loaded again, while `storage.local` keeps the mode, so `background.js` sets the
+rulesets to match the saved mode whenever the extension or the browser starts. Without
+it, Off would serve the community tables again after an update, with the popup still
+showing Off. `tools/test_extension.js` checks this (Off, then the browser restarted).
+
 The popup itself carries no explanations; the [README](../README.md#using-it) and this
 page are where they live.
 
