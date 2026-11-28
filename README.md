@@ -3,15 +3,15 @@
 ## Bunawhat?
 
 BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi mahjong client.
-<sub>*Bun* (文) and *A*: the two halves of the usual translation sign, on *Ten*hou.</sub>
+  <sub>*Bun* (文) and *A*: the two halves of the usual translation sign, on *Ten*hou.</sub>
 
 ## What is it for?
 
-- It **cleans up Tenhou's UI**, allowing for sensible spacing and better readability.
-- It presents **translations for every UI text string** in Tenhou (except usernames and winds in the playing screen).
-- It makes settings and toggles **more consistent and easier to understand**.
-- It provides improvements on **both the [Web client](https://tenhou.net/3/) and the [Desktop 4K one](https://tenhou.net/4/)**.
-- It follows the **language settings in Tenhou itself**, providing a native experience.
+- It cleans up Tenhou's UI, allowing for sensible spacing and better readability.
+- It presents translations for every UI text string in Tenhou (except usernames and winds in the playing screen).
+- It makes settings and toggles more consistent and easier to understand.
+- It provides improvements on both the [Web client](https://tenhou.net/3/) and the [Desktop 4K one](https://tenhou.net/4/).
+- It follows the language settings in Tenhou itself, providing a native experience.
 
 ## Languages
 
@@ -19,7 +19,7 @@ BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi ma
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet. [Help translate](#help-translate) |
+| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet. [Help translate](#help-translate). |
 
 ## Install
 
