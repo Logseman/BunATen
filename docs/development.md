@@ -15,6 +15,7 @@ tools/build_extension.py   translations/ + fonts/ -> dist/extension/ and a .zip
 tools/build_fonts.py       cut the Noto fonts down to the text the extension serves (used by build_extension.py)
 tools/release_notes.py     release notes for a build (used by the release workflow)
 tools/check_translations.py  check translations/ before it ships (used by CI and the release workflow)
+tools/test_csv_to_json.py  unedited sheets convert back to translations/ unchanged (used by CI)
 tools/check_upstream.py    compare what Tenhou serves now with data/manifest.json (used by the watch workflow)
 .github/workflows/         ci.yml: checks every pull request and push (see Checks)
                            release.yml: builds and publishes a release for each new version
@@ -83,7 +84,18 @@ Requirements: Node 18+, Python 3.9+, `pip install openpyxl fonttools brotli`, an
    ```bash
    python3 tools/csv_to_json.py output/tenhou_translations.xlsx --lang es
    ```
-   With no edits, the table output is byte-identical to the one Tenhou serves.
+   It starts from the language's current table, the one the sheet's `current` column
+   shows: `translations/<lang>.json` (and `<lang>.hardcoded.json`) if the language has
+   one, else Tenhou's `data/raw/<lang>.json`. Only filled-in `new_translation` cells
+   change it; an empty cell keeps the current text. So with no edits the output is
+   byte-identical to the table it started from: the committed community files, or the
+   table Tenhou serves (except that `, | ( )` in the stats-table IDs are always
+   escaped; Tenhou's Portuguese table has some in ID 285). If the sheet is older than
+   `translations/` (its `current` column differs from the file), empty cells keep the
+   file's newer text, and a filled-in cell that replaces such text is reported.
+   `python3 tools/test_csv_to_json.py` checks that the unedited sheets give the
+   committed files back and a partly filled-in one changes only its filled-in cells
+   (CI runs it).
    Re-run step 2 afterwards so the sheets' `current` column shows the new text.
 5. Optional: check the new table in the real game before shipping (table only; for
    the hardcoded text, load the built extension):
@@ -142,16 +154,25 @@ on GitHub afterwards, e.g. to add known issues. A release is not published if
 2. `output/` is up to date: `tools/build_tables.py` run again gives the same files
    (the `.xlsx` aside, whose timestamps change). If not, run step 2 of the workflow
    and commit `output/`.
-3. The Python and JavaScript files parse.
-4. The extension builds and `tools/test_extension.js` passes, against the live
+3. `tools/test_csv_to_json.py`: each language's unedited sheet (`.csv` and `.xlsx`)
+   converts back to its `translations/` files byte for byte, and filling in a few
+   cells changes only those.
+4. The Python and JavaScript files parse.
+5. The extension builds and `tools/test_extension.js` passes, against the live
    game, for every bundled language (about two minutes each), and
    `tools/test_firefox.js` passes in Firefox, and `tools/test_webkit.js` passes for the
    Safari copy in WebKit. Screenshots of a
    failed run are attached to it. This step needs tenhou.net to be up.
 
-Run 1 and 2 locally before pushing:
+Run 1 to 3 locally before pushing:
 ```bash
 python3 tools/check_translations.py --strict
+```
+```bash
+python3 tools/build_tables.py data output
+```
+```bash
+python3 tools/test_csv_to_json.py
 ```
 
 **Every day** (`.github/workflows/upstream.yml`), `tools/check_upstream.py` compares

@@ -1,14 +1,24 @@
 #!/usr/bin/env python3
 """Turn a filled-in translator CSV back into a string table the game can load.
 
-Starts from the table currently served for that language, applies every
-non-empty `new_translation` cell, rebuilds lists ("15[0]", "15[1]"... -> "15": [...])
-and writes JSON in the same compact format the game uses
-(string20220614_<lang>.json).
+Starts from the language's current table -- the community one in
+translations/<lang>.json if there is one, else the one Tenhou serves
+(data/raw/<lang>.json); that is also what the sheet's `current` column shows --
+applies every non-empty `new_translation` cell, rebuilds lists
+("15[0]", "15[1]"... -> "15": [...]) and writes JSON in the same compact format the
+game uses (string20220614_<lang>.json). An empty `new_translation` keeps the current
+text, so a sheet with only some cells filled in changes only those; with none filled
+in, the output is byte-identical to the table it started from.
+
+If the sheet is older than translations/<lang>.json (its `current` column differs
+from the file), unfilled rows keep the file's newer text, and a filled-in cell that
+would replace text changed since the sheet was made is reported.
 
 Rows keyed "h:<text>" (text hardcoded in the game scripts) go to a separate
 <lang>.hardcoded.json next to it: {"立直": "Riichi", ...}. The value "<empty>"
-means "show nothing". Only the browser extension uses this file.
+means "show nothing". Only the browser extension uses this file. An empty
+`new_translation` keeps the text in translations/<lang>.hardcoded.json (or, with no
+such file, the sheet's `current`); keys the sheet no longer has are dropped.
 
 Checks each new text against the Japanese source and reports:
   - placeholders ($DAN, $UNAME, ###) added or lost (repeating one is fine)
@@ -34,7 +44,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_tables import PLACEHOLDER, escape_template, html_problems, key_sort, unescape_template  # noqa: E402
+from build_tables import PLACEHOLDER, escape_template, flatten, html_problems, key_sort, unescape_template  # noqa: E402
 
 
 def load(path):
@@ -63,7 +73,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("csv", help="translate/<lang>.csv, or tenhou_translations.xlsx, with new_translation filled in")
     ap.add_argument("--lang", help="language code (default: from the file name; required for .xlsx)")
-    ap.add_argument("--raw", default="data/raw", help="directory with the current <lang>.json tables")
+    ap.add_argument("--raw", default="data/raw", help="directory with Tenhou's <lang>.json tables")
+    ap.add_argument("--translations", default="translations",
+                    help="directory with the community <lang>.json / <lang>.hardcoded.json to start from")
     ap.add_argument("-o", "--out", help="output file (default: translations/<lang>.json)")
     ap.add_argument("--strict", action="store_true", help="exit 1 if there are warnings")
     a = ap.parse_args()
@@ -74,9 +86,17 @@ def main():
     lang = a.lang or os.path.splitext(os.path.basename(a.csv))[0]
     ja = load(os.path.join(a.raw, "ja.json"))
     en = load(os.path.join(a.raw, "en.json"))
-    cur_path = os.path.join(a.raw, f"{lang}.json")
-    table = load(cur_path) if os.path.exists(cur_path) else {}
+    # Start from what the sheet's `current` column shows (build_tables.py): the
+    # community table if there is one, else Tenhou's.
+    base_path = os.path.join(a.translations, f"{lang}.json")
+    if not os.path.exists(base_path):
+        base_path = os.path.join(a.raw, f"{lang}.json")
+    table = load(base_path) if os.path.exists(base_path) else {}
     unescape_template(table)  # compared with the plain text in the sheet; escaped again on writing
+    base_flat = flatten(table)[0]
+    hard_path = os.path.join(a.translations, f"{lang}.hardcoded.json")
+    hard_base = load(hard_path) if os.path.exists(hard_path) else None
+    print(f"{lang}: starting from {base_path}" + (f" and {hard_path}" if hard_base is not None else ""))
 
     warnings, errors, changed = [], [], 0
     rebuilt = set()
@@ -86,19 +106,39 @@ def main():
 
     new = {}
     hard = {}  # hardcoded text: Japanese (or English) original -> translation
+    has_current = "current" in rows[0]
+    stale = []  # unfilled rows whose `current` is older than the file: the file's text is kept
+
+    def check_stale(key, current, have, text):
+        """Compare the sheet's `current` with the text the conversion starts from."""
+        if not has_current or (current or "") == (have or ""):
+            return
+        if text is None or text.strip() == "":
+            stale.append(key)
+        elif text != have:
+            warnings.append(f"{key}: changed in {base_path if not key.startswith('h:') else hard_path} "
+                            f"since this sheet was made ({(current or '')[:30]!r} -> {(have or '')[:30]!r}); "
+                            f"new_translation replaces it")
+
     for r in rows:
         key, text = r["key"].strip(), r["new_translation"]
         if key.startswith("h:"):
             # Kept exactly as typed: a trailing space can matter (canvas text is
             # drawn piece by piece, e.g. "東" + "2" + "局").
-            value = text if text and text.strip() else (r.get("current") or "")
+            if hard_base is not None:
+                have = hard_base.get(key[2:])
+                check_stale(key, r.get("current"), have, text)
+            else:
+                have = r.get("current") or ""
+            value = text if text and text.strip() else (have or "")
             if re.match(r"\s*\[(ja|en|original)\]\s", value):
                 warnings.append(f"{key}: starts with a fallback marker copied from shown_in_game_now: {value[:30]!r}")
             if value.strip():
                 hard[key[2:]] = value
             continue
+        check_stale(key, r.get("current"), base_flat.get(key), text)
         if text is None or text.strip() == "":
-            continue
+            continue  # keep the current text
         m = re.fullmatch(r"(\d+)(?:\[(\d+)\])?", key)
         if not m:
             errors.append(f"{key}: not a valid key")
@@ -152,6 +192,10 @@ def main():
                 warnings.append(f"{id_}: list was missing or the wrong length; {', '.join(todo)} "
                                 f"were filled from English/Japanese, translate them too")
 
+    if stale:
+        print(f"{lang}: this sheet is older than {a.translations}/: for {len(stale)} unfilled rows "
+              f"(e.g. {', '.join(stale[:3])}) its `current` differs from the file, whose text was kept. "
+              f"Re-run build_tables.py for a fresh sheet.")
     for e in errors:
         print("ERROR  ", e, file=sys.stderr)
     for w in warnings:

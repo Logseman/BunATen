@@ -48,6 +48,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check sheets convert back unchanged
+        run: python tools/test_csv_to_json.py
+
       - name: Check the scripts parse
         run: |
           python -m py_compile tools/*.py
