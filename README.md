@@ -35,9 +35,9 @@ The lobby and menus, signed in, with the game set to English.
   <tr><th colspan="2">Game picker</th></tr>
   <tr><td><img src="docs/img/ui-picker-stock.png" alt="The game picker: rule codes in Japanese, in large type" width="400"></td><td><img src="docs/img/ui-picker-bunaten.png" alt="The game picker with BunATen: full rule names in English (4P Newbie East Kuitan Aka Quick…), counts in a column" width="400"></td></tr>
   <tr><th colspan="2">Tools</th></tr>
-  <tr><td><img src="docs/img/ui-tools-stock.png" alt="The Tools section: OpenURL, Documents, TileEfficiency, ランキング, Pay membership fee" width="400"></td><td><img src="docs/img/ui-tools-bunaten.png" alt="The Tools section with BunATen: Open URL, Manual, Efficiency trainer, Rankings, Buy Premium" width="400"></td></tr>
-  <tr><th colspan="2">Settings</th></tr>
-  <tr><td><img src="docs/img/ui-settings-stock.png" alt="The settings dialog: View / Setting, Screen Orientation, Hide ID" width="400"></td><td><img src="docs/img/ui-settings-bunaten.png" alt="The settings dialog with BunATen: Appearance / Settings, Screen orientation, Hide ID" width="400"></td></tr>
+  <tr><td><img src="docs/img/ui-tools-stock.png" alt="The Tools section: OpenURL, Documents, TileEfficiency, ランキング, Pay membership fee" width="400"></td><td><img src="docs/img/ui-tools-bunaten.png" alt="The Tools section with BunATen: Open URL, Manual and Efficiency trainer on one row, Rankings and Buy Premium on another, centred" width="400"></td></tr>
+  <tr><th colspan="2">Settings: Tiles</th></tr>
+  <tr><td><img src="docs/img/ui-tiles-stock.png" alt="The Tiles settings page: Tile back color, with three unlabelled R, G and B selectors" width="400"></td><td><img src="docs/img/ui-tiles-bunaten.png" alt="The Tiles settings page with BunATen: Tile back color, with a named row each for Red, Green and Blue" width="400"></td></tr>
 </table>
 
 ## Languages
