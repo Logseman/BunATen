@@ -610,6 +610,18 @@
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
   `;
   const HEADER_CSS = `
+    /* Start screen with a saved ID: Start on a row of its own, above Change ID, the voice
+       and Lobby/Room (the game puts all four on one row; the longer labels wrap it, leaving
+       Start alone below) */
+    #pane0:has(> button[name=clearid]) { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; }
+    #pane0:has(> button[name=clearid]) > button[name=ok] { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+    /* Tools (Herramientas): the buttons centred in the space between the header and the
+       section bar (the game: pushed down 2.5em, so the longer labels wrapped into a third row
+       that ran over the bar), each of the game's two groups on one centred row */
+    #a29:has(> div:not([style*="display: none"]) > div > button[name=openurl]) { display: flex; flex-direction: column; }
+    #a29 > div:has(> div > button[name=openurl]) { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.35em; padding-top: 0 !important; }
+    #a29 > div:has(> div > button[name=openurl]) > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2em; padding: 0 !important; font-size: 88%; }
+    #a29 > div:has(> div > button[name=openurl]) > div > button { margin: 0; }
     /* Settings (#a29 holding the settings pages): every page at one smaller size, so the
        pages match and the merged Interfaz page fits in the game's 12em box */
     #a29:has(button[name=cpt]) > div { font-size: 62%; line-height: 1.25; text-align: center !important; } /* centred (the game: left) */
