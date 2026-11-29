@@ -101,7 +101,8 @@ You can also select whether to use Japanese names, per the WRC 2025 ruleset, for
 
 ## Reporting a problem
 
-[Open an issue](../../issues/new) with your browser, the language, and a screenshot. Ideally you should attach a **Debug recorder** report.
+[Open an issue](../../issues/new) with your browser, the language, and a screenshot. <br>
+Ideally you should attach a **Debug recorder** report.
 
 ## Help translate
 
