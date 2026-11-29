@@ -38,8 +38,10 @@ def main():
     out = []
     if langs:
         names = ", ".join(f"{LANG_NAMES.get(l, l)} (`{l}`)" for l in langs)
-        out.append(f"Community translations in this build: **{names}**. Japanese players and all "
-                   "other languages see the game exactly as Tenhou ships it.")
+        out.append(f"Community translations in this build: **{names}**. Other languages keep Tenhou's own "
+                   "translation, with BunATen's layout changes and English for the text Tenhou never "
+                   "translates (yaku, ranks, some buttons). Japanese players see the game exactly as "
+                   "Tenhou ships it.")
     else:
         out.append("No community translations in this build: the game looks as Tenhou ships it.")
     out.append("")

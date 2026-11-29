@@ -46,7 +46,7 @@ The lobby and menus, signed in, with the game set to English.
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet. [Help translate](#help-translate). |
+| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet: Tenhou's own translation, with BunATen's layout changes; some buttons and the text Tenhou never translates (yaku, ranks…) appear in English. [Help translate](#help-translate). |
 
 ## Install
 
