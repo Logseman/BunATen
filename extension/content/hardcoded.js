@@ -451,32 +451,35 @@
   // Shared by /3/ and /4/ (same rows, nested a little differently): markHeader tags
   // the outer table .tbh-grid and the ratings cell .tbh-rt.
   const GRID_CSS = `
-    /* The whole header as one grid of two lines, padded from the sides:
-         Conectados: 2763  Esperando: 356  Terminando: 331      4J: R 1500 · Dan 2 · 535/800pt
-         TB1Debug                     Caduca: 2026.11.23      3J: R 1500 · Sin Rango · 0/20pt
-       Each line shares a baseline. "Caduca: date" ends where Terminando's count ends.
-       Counts and Caduca small, so the username stands out. The game's nested tables
-       (left block, ratings) are unwrapped with display: contents. */
-    .tbh-grid { display: grid; grid-template-columns: repeat(6, auto) 1fr repeat(6, auto);
+    /* The whole header as one grid of two lines, padded from the sides; the player's own
+       details together on the right, the room's counts on the left:
+                                                 TB1Debug   4J: R 1500 · Dan 2 · 535/800pt
+         Conectados: 2763  Esperando: 356  Terminando: 331
+                                       Caduca: 2026.11.23   3J: R 1500 · Sin Rango · 0/20pt
+       The counts are centred over both lines; the username and Caduca end where the ratings
+       begin, each on the baseline of its rating. Counts and Caduca small, so the username
+       stands out. The game's nested tables (left block, ratings) are unwrapped with
+       display: contents. */
+    .tbh-grid { display: grid; grid-template-columns: repeat(6, auto) 1fr auto repeat(6, auto);
       align-items: baseline; justify-items: start; row-gap: 0.15em; padding: 0 1em; box-sizing: border-box; width: 100%; }
     .tbh-grid :is(tbody, tr, table), .tbh-grid td:not(.tbh-rt td) { display: contents; }
     .tbh-grid td:has(> #lnn0), #expdisp { font-size: 70%; } /* inherited through display: contents */
-    .tbh-grid td:has(> #lnn0) > * { grid-row: 1; }
+    .tbh-grid td:has(> #lnn0) > * { grid-row: 1 / 3; align-self: center; }
     .tbh-grid td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
     .tbh-grid td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
     .tbh-grid td:has(> #lnn0) > #lnn3 { padding-right: 0; }
-    .tbh-grid #iddisp { grid-row: 2; grid-column: 1 / 8; } /* spans into the free column, so a long name doesn't widen the counts */
-    .tbh-grid #expdisp { grid-row: 2; grid-column: 3 / 7; justify-self: end; }
+    .tbh-grid #iddisp { grid-row: 1; grid-column: 8; justify-self: end; padding-right: 0.8em; }
+    .tbh-grid #expdisp { grid-row: 2; grid-column: 8; justify-self: end; padding-right: 0.8em; }
     .tbh-rt tr:nth-child(1) > td { grid-row: 1; }
     .tbh-rt tr:nth-child(2) > td { grid-row: 2; }
-    .tbh-rt tr > td:nth-child(1) { grid-column: 8; } .tbh-rt tr > td:nth-child(2) { grid-column: 9; }
-    .tbh-rt tr > td:nth-child(3) { grid-column: 10; } .tbh-rt tr > td:nth-child(4) { grid-column: 11; }
-    .tbh-rt tr > td:nth-child(5) { grid-column: 12; } .tbh-rt tr > td:nth-child(6) { grid-column: 13; }
+    .tbh-rt tr > td:nth-child(1) { grid-column: 9; } .tbh-rt tr > td:nth-child(2) { grid-column: 10; }
+    .tbh-rt tr > td:nth-child(3) { grid-column: 11; } .tbh-rt tr > td:nth-child(4) { grid-column: 12; }
+    .tbh-rt tr > td:nth-child(5) { grid-column: 13; } .tbh-rt tr > td:nth-child(6) { grid-column: 14; }
     /* no rank (a guest): instead of the ratings, the game's
        notice that a new ID is needed (string 219, two lines with a <br> in the game's own
        languages), over both lines, small and on the right, wrapped when the translation is
        one long line. Without this it took the first line at full size and pushed into the counts. */
-    .tbh-rt tr > td.tbh-none { grid-row: 1 / 3; grid-column: 8 / 14; justify-self: end; align-self: center;
+    .tbh-rt tr > td.tbh-none { grid-row: 1 / 3; grid-column: 9 / 15; justify-self: end; align-self: center;
       max-width: 14em; margin-left: 1.5em; font-size: 80%; line-height: 1.2;
       white-space: normal; text-align: right; text-wrap: balance; }
     .tbh-rt .tbh-lab { font-weight: bold; padding-right: 0.3em; }
