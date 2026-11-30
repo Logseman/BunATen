@@ -98,6 +98,7 @@ Under **Tiles** (web client only, not the Desktop 4K one) you can change how the
 
 - **Faces**: *Stock* keeps Tenhou's tiles; *MJ* draws them with a brighter, public-domain set.
 - **Lighten tiles**: lighter faces and tops, with either set.
+- **Numbers on tiles**: 1–9 in the top corner of the suit tiles and E/S/W/N on the winds, with either set.
 
 ## Known limitations
 

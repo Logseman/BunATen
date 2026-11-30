@@ -227,6 +227,11 @@ client draws its tiles another way and is left as it is):
   public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
   the White dragon stays Tenhou's blank tile).
 - **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
+- **Numbers on tiles**: 1–9 in the top right corner of the suit tiles (the red fives in red)
+  and E/S/W/N on the winds, with either set, in bold Noto Sans (the bundled `fonts/latin.woff2`,
+  loaded by the page). Each number sits in a square cleared of the drawing: the square is cut
+  from the blank White tile (lightened like the rest), so it keeps the face's own shading;
+  where a drawing reaches the corner, the square cuts into it.
 
 Both apply in community mode only; Off leaves the tiles as Tenhou serves them, whatever the
 options say. Changing them reloads open Tenhou tabs.

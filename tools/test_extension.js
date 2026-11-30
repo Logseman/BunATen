@@ -6,7 +6,7 @@
 //   2. community mode: the language's string table comes from the extension (if
 //      bundled) and hardcoded text (yaku, ranks, han/fu...) is translated, in a
 //      replay of a public game, without touching player names; with the popup's tile
-//      options on (MJ faces, lightened), the replay's tile sheets are rebuilt
+//      options on (MJ faces, lightened, numbers), the replay's tile sheets are rebuilt
 //   3. layout (translated languages): the /3/ win result, menus and end of game, and the
 //      /4/ plates, menus and win result, as the extension rearranges them
 //   4. off mode: Tenhou's own text, nothing changed (the tile options set in 2 ignored)
@@ -398,15 +398,16 @@ async function layoutT4(ctx, name) {
     check(await pp.evaluate(() => chrome.storage.local.get({ romaji: false }).then(r => r.romaji)), 'popup: WRC romaji on');
     await pp.close();
   }
-  // the tile options (content/tiles.js): MJ faces and lightened tiles, checked in the replay
+  // the tile options (content/tiles.js): MJ faces, lightened, with numbers; checked in the replay
   {
     const pp = await ctx.newPage();
     await pp.goto(`chrome-extension://${id}/popup.html`);
     await pp.selectOption('#tiles', 'mj');
     await pp.setChecked('#lighten', true);
+    await pp.setChecked('#numbers', true);
     await pp.waitForTimeout(500);
-    const t = await pp.evaluate(() => chrome.storage.local.get({ tiles: 'stock', lighten: false }));
-    check(t.tiles === 'mj' && t.lighten === true, `popup: tiles MJ, lightened (${JSON.stringify(t)})`);
+    const t = await pp.evaluate(() => chrome.storage.local.get({ tiles: 'stock', lighten: false, numbers: false }));
+    check(t.tiles === 'mj' && t.lighten === true && t.numbers === true, `popup: tiles MJ, lightened, with numbers (${JSON.stringify(t)})`);
     await pp.close();
   }
   const page = await ctx.newPage();
@@ -471,7 +472,7 @@ async function layoutT4(ctx, name) {
   const r = await replay(page, `community_${lang}`);
   // the tile sheets the game loaded, rebuilt by content/tiles.js (faces and their tint sheets)
   const rebuilt = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles || 0));
-  check(rebuilt >= 5, `/3/ tiles: sheets rebuilt for MJ faces and lightening (${rebuilt})`);
+  check(rebuilt >= 5, `/3/ tiles: sheets rebuilt for MJ faces, lightening and numbers (${rebuilt})`);
   // WRC romaji: the yaku in romaji instead of the translation (Latin-script languages only)
   if (romajiOpt && dicts.romaji && hard['門前清自摸和']) {
     const latin = ['en', 'fr', 'it', 'es', 'vi', 'pt', 'de'].includes(lang);

@@ -1,6 +1,8 @@
 // Page-context script: the popup's tile options for the /3/ client.
 //   - "Tiles: MJ": the tile faces drawn with the MJ set (tiles/mj/*.svg, public domain)
 //   - "Lighten tiles": the faces and the tiles' upper side lighter
+//   - "Numbers on tiles": 1-9 in the top right corner of the suit tiles, E S W N on the winds,
+//     each in a square cleared of the drawing
 // Both only change the images the game loads for its tiles; Off mode and the default
 // options leave them as Tenhou serves them.
 //
@@ -19,6 +21,8 @@
   if (!/^\/3\//.test(location.pathname)) return;
   const SHEET = /^https:\/\/cdn\.tenhou\.net\/5\/img\/vieww([0-4])(00|95)(\d{3})\.png(?:[?#].*)?$/;
   const LIGHT_FACE = 0.5, LIGHT_TOP = 0.5, MARGIN = 0.03;
+  const NUM_SIZE = 0.24, NUM_PAD = 0.04; // the index's square: its side and its distance from the face's corner, of the face's own height
+  const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000';
   const ROT = { 0: 0, 1: -90, 2: 180, 3: 90, 4: 0 }; // degrees clockwise per view
   const HONOURS = { 1: 'Ton', 2: 'Nan', 3: 'Sha', 4: 'Pei', 5: 'Haku', 6: 'Hatsu', 7: 'Chun' };
   const SUIT = ['Man', 'Pin', 'Sou'];
@@ -35,7 +39,17 @@
     window.addEventListener('tenhou-i18n-tiles', got);
     window.dispatchEvent(new CustomEvent('tenhou-i18n-tiles-request'));
   });
-  const active = s => s.tiles === 'mj' || s.lighten;
+  const active = s => s.tiles === 'mj' || s.lighten || s.numbers;
+  // The index's text: 1-9 on the suits (the red five in red), E S W N on the winds.
+  const indexOf = (row, col) => row < 3 ? { text: String(col || 5), red: col === 0 } : col >= 1 && col <= 4 ? { text: 'ESWN'[col - 1], red: false } : null;
+  // The index font: the bundled Noto Sans (fonts/latin.woff2), loaded once.
+  let indexFont = null;
+  const indexFontReady = s => {
+    if (!indexFont) indexFont = s.numberFont
+      ? new FontFace('TB Tile Index', `url("${s.numberFont}")`, { weight: '400 700' }).load().then(f => { document.fonts.add(f); }).catch(() => {})
+      : Promise.resolve();
+    return indexFont;
+  };
 
   const loadImage = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const faceImages = new Map(); // name -> Promise<Image>
@@ -96,6 +110,16 @@
     const base = [orig[ci], orig[ci + 1], orig[ci + 2]];
     const box = { x: x0, y: fy0, w: x1 - x0 + 1, h: fy1 - fy0 + 1 };
     const rot = ROT[view], turned = rot === 90 || rot === -90;
+    if (s.numbers) await indexFontReady(s);
+    // A blank tile as the cells get it (the White tile, lightened like them): the squares
+    // behind the numbers are cut from it, so they keep the face's own shading.
+    let blank = null;
+    if (s.numbers) {
+      blank = document.createElement('canvas'); blank.width = cw; blank.height = ch;
+      const bg = blank.getContext('2d');
+      bg.drawImage(sheet, 5 * cw, 3 * ch, cw, ch, 0, 0, cw, ch);
+      if (s.lighten) { const im = bg.getImageData(0, 0, cw, ch); shift(im.data, base, LIGHT_FACE, false); bg.putImageData(im, 0, 0); }
+    }
     for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) {
       const name = faceName(r, c);
       if (!name) continue; // the game's helper cells stay as they are
@@ -120,17 +144,43 @@
           g.putImageData(im, cx, cy + fy0);
         }
       }
-      if (s.tiles !== 'mj') continue;
-      const img = await faceImage(s, name);
-      if (!img) continue;
-      const iw = img.naturalWidth || 75, ih = img.naturalHeight || 95;
       const fw = turned ? box.h : box.w, fh = turned ? box.w : box.h; // the face's own width and height
-      const k = Math.min(fw / iw, fh / ih) * (1 - MARGIN);
-      g.save();
-      g.translate(cx + box.x + box.w / 2, cy + box.y + box.h / 2);
-      g.rotate(rot * Math.PI / 180);
-      g.drawImage(img, -iw * k / 2, -ih * k / 2, iw * k, ih * k);
-      g.restore();
+      const idx = s.numbers && indexOf(r, c);
+      // the number's square, in the face's own frame (origin at the face's centre)
+      const S = Math.max(8, Math.round(fh * (s.numSize || NUM_SIZE))), pad = fh * NUM_PAD;
+      const sq = { x: fw / 2 - pad - S, y: -fh / 2 + pad, w: S, h: S };
+      if (s.tiles === 'mj') {
+        const img = await faceImage(s, name);
+        if (img) {
+          const iw = img.naturalWidth || 75, ih = img.naturalHeight || 95;
+          const k = Math.min(fw / iw, fh / ih) * (1 - MARGIN);
+          const place = { x: -iw * k / 2, y: -ih * k / 2, k };
+          g.save();
+          g.translate(cx + box.x + box.w / 2, cy + box.y + box.h / 2);
+          g.rotate(rot * Math.PI / 180);
+          g.drawImage(img, place.x, place.y, iw * place.k, ih * place.k);
+          g.restore();
+        }
+      }
+      if (idx) {
+        // A square in the face's top right corner (in the face's own frame, turned with it),
+        // cleared of the drawing, with the number in it.
+        const fx = sq.x + S / 2, fy = sq.y + S / 2; // the square's centre, face frame
+        const ox = cx + box.x + box.w / 2, oy = cy + box.y + box.h / 2, a = rot * Math.PI / 180;
+        const qx = ox + fx * Math.cos(a) - fy * Math.sin(a), qy = oy + fx * Math.sin(a) + fy * Math.cos(a); // its centre, sheet
+        const rx = Math.round(qx - S / 2), ry = Math.round(qy - S / 2);
+        g.drawImage(blank, rx - cx, ry - cy, S, S, rx, ry, S, S);
+        g.save();
+        g.translate(qx, qy);
+        g.rotate(a);
+        g.font = `700 ${Math.round(S * 0.92)}px "TB Tile Index", "Noto Sans", sans-serif`;
+        g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+        const m = g.measureText(idx.text);
+        const asc = m.actualBoundingBoxAscent || S * 0.66, desc = m.actualBoundingBoxDescent || 0;
+        g.fillStyle = idx.red ? NUM_RED : NUM_INK;
+        g.fillText(idx.text, 0, (asc - desc) / 2);
+        g.restore();
+      }
     }
     return cv;
   }

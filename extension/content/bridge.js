@@ -54,7 +54,7 @@
     if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
-  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false, tiles: 'stock', lighten: false });
+  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false, tiles: 'stock', lighten: false, numbers: false });
   const modeRead = stored.then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
 
   // The Safari copy's page script asks for a community string table (communityTable in
@@ -91,6 +91,12 @@
   window.addEventListener('tenhou-i18n-tiles-request', sendTiles);
   modeRead.then(mode => stored.then(async r => {
     const t = { tiles: mode !== 'off' && r.tiles === 'mj' ? 'mj' : 'stock', lighten: mode !== 'off' && !!r.lighten };
+    if (mode !== 'off' && r.numbers) {
+      t.numbers = true;
+      // the numbers' font: the bundled Noto Sans (Latin range), loaded by the page
+      const f = FONTS && FONTS.faces && FONTS.faces.latin;
+      t.numberFont = f ? api.runtime.getURL(f.file) : null;
+    }
     if (t.tiles === 'mj') {
       const svgs = await Promise.all(TILE_FACES.map(n => fetch(api.runtime.getURL(`tiles/mj/${n}.svg`)).then(x => (x.ok ? x.text() : null)).catch(() => null)));
       t.faces = Object.fromEntries(TILE_FACES.map((n, i) => [n, svgs[i]]).filter(([, v]) => v));
