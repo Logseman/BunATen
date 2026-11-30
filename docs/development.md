@@ -129,8 +129,8 @@ Every build gets a downloadable release on GitHub automatically
 (`.github/workflows/release.yml`). When `main` receives a commit whose
 `extension/manifest.json` has a version that has no release yet, GitHub builds
 the extension and publishes release `v<version>` with
-`bunaten-<version>.zip` (Chrome, Edge) and `bunaten-firefox-<version>.zip` attached (and, from a
-macOS job, `BunATen-Safari-<version>.zip`);
+`Bunaten-Chromium-<version>.zip` (Chrome, Edge) and `Bunaten-Gecko-<version>.zip` attached (and, from a
+macOS job, `Bunaten-Webkit-<version>.zip`);
 the notes (from `tools/release_notes.py`) are the change log only, the commits since the
 last release: what BunATen does and how to install it is in the README. Pushes that keep
 the version are skipped.

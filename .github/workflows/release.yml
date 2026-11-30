@@ -70,8 +70,8 @@ jobs:
         run: |
           pip install fonttools brotli
           python tools/build_extension.py
-          test -f "dist/bunaten-${{ steps.version.outputs.version }}.zip"
-          test -f "dist/bunaten-firefox-${{ steps.version.outputs.version }}.zip"
+          test -f "dist/Bunaten-Chromium-${{ steps.version.outputs.version }}.zip"
+          test -f "dist/Bunaten-Gecko-${{ steps.version.outputs.version }}.zip"
 
       - name: Publish the release
         if: steps.check.outputs.exists == 'false'
@@ -81,13 +81,13 @@ jobs:
           python tools/release_notes.py > notes.md
           pre=""
           case "$v" in 0.*) pre="--prerelease" ;; esac
-          gh release create "$tag" "dist/bunaten-$v.zip" "dist/bunaten-firefox-$v.zip" \
+          gh release create "$tag" "dist/Bunaten-Chromium-$v.zip" "dist/Bunaten-Gecko-$v.zip" \
             --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md $pre
 
       - name: Does the release have the Safari app?
         id: safari
         run: |
-          name="BunATen-Safari-${{ steps.version.outputs.version }}.zip"
+          name="Bunaten-Webkit-${{ steps.version.outputs.version }}.zip"
           if gh release view "${{ steps.check.outputs.tag }}" --json assets --jq '.assets[].name' | grep -qxF "$name"; then
             echo "missing=false" >> "$GITHUB_OUTPUT"
           else
@@ -121,4 +121,4 @@ jobs:
           bash tools/build_safari.sh dist/extension
 
       - name: Add it to the release
-        run: gh release upload "$TAG" "dist/BunATen-Safari-$VERSION.zip"
+        run: gh release upload "$TAG" "dist/Bunaten-Webkit-$VERSION.zip"

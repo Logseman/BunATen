@@ -12,7 +12,7 @@
 #   dist/extension-safari/            the Safari copy of the extension
 #   dist/safari/                      the generated Xcode project
 #   dist/safari-converter.log, dist/safari-xcodebuild.log
-#   dist/BunATen-Safari-<version>.zip   the app, ad-hoc signed (no Apple developer account)
+#   dist/Bunaten-Webkit-<version>.zip   the app, ad-hoc signed (no Apple developer account)
 #
 # To use the app: unzip it, move it to /Applications, open it once, then in
 # Safari: Settings → Advanced → "Show features for web developers"; Settings →
@@ -70,7 +70,7 @@ app=$(find "$proj/build/Build/Products/Release" -maxdepth 1 -name '*.app' | head
 if [ -z "$app" ]; then
   echo "error: xcodebuild made no .app" >&2; exit 1
 fi
-zip="$out/BunATen-Safari-$version.zip"
+zip="$out/Bunaten-Webkit-$version.zip"
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
 echo "app: $app"

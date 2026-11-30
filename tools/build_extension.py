@@ -12,9 +12,9 @@ Input:
                              needs pip install fonttools brotli, or pass --no-fonts)
 Output:
   dist/extension/            unpacked extension for Chrome and Edge (load it in the browser)
-  dist/bunaten-<version>.zip
+  dist/Bunaten-Chromium-<version>.zip
   dist/extension-firefox/    the same for Firefox
-  dist/bunaten-firefox-<version>.zip
+  dist/Bunaten-Gecko-<version>.zip
 
 extension/manifest.json declares the background script both ways; each build keeps its
 browser's: Chrome a service worker (and no Firefox settings), Firefox a background script
@@ -179,7 +179,7 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     zips = []
-    for d, name in ((ext, f"bunaten-{manifest['version']}.zip"), (ext_ff, f"bunaten-firefox-{manifest['version']}.zip")):
+    for d, name in ((ext, f"Bunaten-Chromium-{manifest['version']}.zip"), (ext_ff, f"Bunaten-Gecko-{manifest['version']}.zip")):
         zpath = os.path.join(a.out, name)
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for root, dirs, files in os.walk(d):
