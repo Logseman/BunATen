@@ -129,7 +129,8 @@ Every build gets a downloadable release on GitHub automatically
 (`.github/workflows/release.yml`). When `main` receives a commit whose
 `extension/manifest.json` has a version that has no release yet, GitHub builds
 the extension and publishes release `v<version>` with
-`bunaten-<version>.zip` attached (and, from a macOS job, `BunATen-Safari-<version>.zip`);
+`bunaten-<version>.zip` (Chrome, Edge) and `bunaten-firefox-<version>.zip` attached (and, from a
+macOS job, `BunATen-Safari-<version>.zip`);
 the notes (from `tools/release_notes.py`) are the change log only, the commits since the
 last release: what BunATen does and how to install it is in the README. Pushes that keep
 the version are skipped.
@@ -196,7 +197,7 @@ python3 tools/check_upstream.py
 
 Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode →
 *Load unpacked* → `dist/extension`. Firefox → `about:debugging` → *This Firefox* →
-*Load Temporary Add-on* → `dist/extension/manifest.json`. Firefox asks for host
+*Load Temporary Add-on* → `dist/extension-firefox/manifest.json`. Firefox asks for host
 permissions separately; grant them in the add-on's settings.
 
 Safari (macOS) only loads extensions packaged inside an app. To get the app:

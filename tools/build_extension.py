@@ -11,8 +11,15 @@ Input:
   fonts/                     Noto source fonts + OFL.txt (cut down by build_fonts.py;
                              needs pip install fonttools brotli, or pass --no-fonts)
 Output:
-  dist/extension/            unpacked extension (load it in the browser)
+  dist/extension/            unpacked extension for Chrome and Edge (load it in the browser)
   dist/bunaten-<version>.zip
+  dist/extension-firefox/    the same for Firefox
+  dist/bunaten-firefox-<version>.zip
+
+extension/manifest.json declares the background script both ways; each build keeps its
+browser's: Chrome a service worker (and no Firefox settings), Firefox a background script
+(Firefox has no service workers in extensions; and no Chrome minimum version). The Safari
+app is made from the Chrome build (tools/safari_variant.py, tools/build_safari.sh).
 
 Each bundled table is served in place of
   https://cdn.tenhou.net/4/res/lang/string<date>_<lang>.json
@@ -152,17 +159,38 @@ def main():
         "community_sha256": {l: h for l, (_, h) in sorted(community.items())},
     })
 
+    # One build per browser, each with only its own manifest keys (a key meant for the other
+    # browser is a warning on its extensions page).
+    ext_ff = os.path.join(a.out, "extension-firefox")
+    if os.path.exists(ext_ff):
+        shutil.rmtree(ext_ff)
+    shutil.copytree(ext, ext_ff, ignore=shutil.ignore_patterns("_metadata"))
+    bg = manifest.get("background", {})
+    chrome = {k: v for k, v in manifest.items() if k != "browser_specific_settings"}
+    firefox = {k: v for k, v in manifest.items() if k != "minimum_chrome_version"}
+    if bg:
+        worker = bg.get("service_worker") or (bg.get("scripts") or [None])[0]
+        chrome["background"] = {"service_worker": worker}
+        firefox["background"] = {"scripts": bg.get("scripts") or [worker]}
+    for d, m in ((ext, chrome), (ext_ff, firefox)):
+        with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8") as f:
+            json.dump(m, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
     os.makedirs(a.out, exist_ok=True)
-    zpath = os.path.join(a.out, f"bunaten-{manifest['version']}.zip")
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for root, dirs, files in os.walk(ext):
-            dirs[:] = [d for d in dirs if d != "_metadata"]  # written by Chrome when loaded unpacked
-            for f in sorted(files):
-                full = os.path.join(root, f)
-                z.write(full, os.path.relpath(full, ext))
+    zips = []
+    for d, name in ((ext, f"bunaten-{manifest['version']}.zip"), (ext_ff, f"bunaten-firefox-{manifest['version']}.zip")):
+        zpath = os.path.join(a.out, name)
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+            for root, dirs, files in os.walk(d):
+                dirs[:] = [x for x in dirs if x != "_metadata"]  # written by Chrome when loaded unpacked
+                for f in sorted(files):
+                    full = os.path.join(root, f)
+                    z.write(full, os.path.relpath(full, d))
+        zips.append(zpath)
     print(f"community translations: {', '.join(sorted(community)) or 'none'}")
     print(f"hardcoded-text translations: {', '.join(f'{l} ({len(d)})' for l, d in sorted(hard.items())) or 'none'}")
-    print(f"unpacked: {ext}\nzip:      {zpath}")
+    print(f"unpacked: {ext} (Chrome, Edge), {ext_ff} (Firefox)\nzip:      {zips[0]}\n          {zips[1]}")
 
 
 if __name__ == "__main__":

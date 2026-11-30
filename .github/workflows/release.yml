@@ -71,6 +71,7 @@ jobs:
           pip install fonttools brotli
           python tools/build_extension.py
           test -f "dist/bunaten-${{ steps.version.outputs.version }}.zip"
+          test -f "dist/bunaten-firefox-${{ steps.version.outputs.version }}.zip"
 
       - name: Publish the release
         if: steps.check.outputs.exists == 'false'
@@ -80,7 +81,7 @@ jobs:
           python tools/release_notes.py > notes.md
           pre=""
           case "$v" in 0.*) pre="--prerelease" ;; esac
-          gh release create "$tag" "dist/bunaten-$v.zip" \
+          gh release create "$tag" "dist/bunaten-$v.zip" "dist/bunaten-firefox-$v.zip" \
             --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md $pre
 
       - name: Does the release have the Safari app?

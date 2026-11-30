@@ -64,7 +64,7 @@ At this point BunATen needs to be installed manually on your browser.
 
 <details><summary><b>Firefox/Gecko flavours</b></summary>
 
-1. Download `bunaten-<version>.zip` and unzip it.<br>
+1. Download `bunaten-firefox-<version>.zip` and unzip it.<br>
 2. Open `about:debugging` → *This Firefox* → **Load Temporary Add-on** and choose
    `manifest.json` in the unzipped folder.<br>
 3. In the add-on's settings, Make sure it is allowed on `tenhou.net` and

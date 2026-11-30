@@ -20,7 +20,7 @@
 // With --debug-export=FILE, the popup's debug recorder (content/recorder.js) is on, and what
 // it noted on /3/ and /4/ is saved to FILE, for tools/compare_debug.py against Chrome's.
 //
-// Usage: node tools/test_firefox.js [dist/extension] [--lang=es] [--log=GAME_LOG_ID]
+// Usage: node tools/test_firefox.js [dist/extension-firefox] [--lang=es] [--log=GAME_LOG_ID]
 //                                   [--shots=dir] [--debug-export=FILE] [--headed]
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
@@ -29,7 +29,7 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const a = args.find(x => x.startsWith(`--${name}=`)); return a ? a.slice(name.length + 3) : def; };
-const extDir = path.resolve(args.find(a => !a.startsWith('--')) || 'dist/extension');
+const extDir = path.resolve(args.find(a => !a.startsWith('--')) || 'dist/extension-firefox');
 const lang = opt('lang', 'es');
 const logId = opt('log', '2026112006gm-00a9-0000-692e9742');
 const shots = opt('shots', '');
