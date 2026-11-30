@@ -5,6 +5,7 @@
 //  - In the Safari copy, hands the page script the community string tables.
 //  - Tells content/recorder.js whether the popup's "Debug recorder" is on, and
 //    content/hardcoded.js whether to use the WRC romaji for yaku and abortive draws.
+//  - Tells content/tiles.js the popup's tile options, with the MJ faces when they are chosen.
 // Fonts are only applied to languages this build brings translations for, never
 // to Japanese, and not when the extension is off: everyone else sees the game
 // exactly as it is.
@@ -53,7 +54,7 @@
     if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
-  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false });
+  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false, tiles: 'stock', lighten: false });
   const modeRead = stored.then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
 
   // The Safari copy's page script asks for a community string table (communityTable in
@@ -81,6 +82,22 @@
       send();
     });
   });
+  // The popup's tile options for content/tiles.js (none when the extension is off), with the
+  // MJ faces (tiles/mj/*.svg) when they are chosen. Answered when asked, and sent once ready.
+  const TILE_FACES = ['Man', 'Pin', 'Sou'].flatMap(s => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `${n}${s}`).concat(`5${s}-Aka`))
+    .concat(['Ton', 'Nan', 'Sha', 'Pei', 'Haku', 'Hatsu', 'Chun']);
+  let tilesMsg = null;
+  const sendTiles = () => tilesMsg && window.dispatchEvent(new CustomEvent('tenhou-i18n-tiles', { detail: tilesMsg }));
+  window.addEventListener('tenhou-i18n-tiles-request', sendTiles);
+  modeRead.then(mode => stored.then(async r => {
+    const t = { tiles: mode !== 'off' && r.tiles === 'mj' ? 'mj' : 'stock', lighten: mode !== 'off' && !!r.lighten };
+    if (t.tiles === 'mj') {
+      const svgs = await Promise.all(TILE_FACES.map(n => fetch(api.runtime.getURL(`tiles/mj/${n}.svg`)).then(x => (x.ok ? x.text() : null)).catch(() => null)));
+      t.faces = Object.fromEntries(TILE_FACES.map((n, i) => [n, svgs[i]]).filter(([, v]) => v));
+    }
+    tilesMsg = JSON.stringify(t);
+    sendTiles();
+  }));
   // The popup's Export and Clear for the recorder.
   api.runtime.onMessage.addListener(m => {
     if (m && (m.debug === 'export' || m.debug === 'clear')) window.dispatchEvent(new CustomEvent(`tenhou-i18n-debug-${m.debug}`));

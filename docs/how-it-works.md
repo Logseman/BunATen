@@ -218,6 +218,46 @@ page are where they live.
 Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug recorder setting), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
 
+## Tiles
+
+The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`; the Desktop 4K
+client draws its tiles another way and is left as it is):
+
+- **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
+  public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed).
+- **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
+
+Both apply in community mode only; Off leaves the tiles as Tenhou serves them, whatever the
+options say. Changing them reloads open Tenhou tabs.
+
+How the game draws tiles: it loads PNG sheets from `https://cdn.tenhou.net/5/img/vieww<view><set><size>.png`.
+
+- Set `00` holds the faces, 10 × 4 cells: rows man, pin, sou, honours; column 0 the red
+  five, 1–9 the numbers; honours East, South, West, North, White, Green, Red in columns
+  1–7 (the other cells are the game's own helpers and are never touched).
+- One sheet per view: 4 the hand, 0 your discards, 2 the player across (faces turned
+  180°), 1 and 3 the side players (turned 90°, toward the table's centre). `<size>` is the
+  tile width the game picked for the window, so each sheet comes in several sizes.
+- Each cell is a whole tile: a face and a thickness, both computed from the tile width
+  (`Q` in the game script: thickness `⌊12w/31⌋` in the hand, on top; at the bottom in the
+  other views). The game repaints the thickness of every tile from the blank White tile,
+  tinted in the tile-back colour against the set `95` sheet of the same view and size.
+
+`content/tiles.js` catches the game's `img.src` for those sheets (the getter keeps
+answering with Tenhou's URL, and the image reports itself incomplete until its sheet is
+ready, so the game waits as for a slow download), fetches Tenhou's sheet and rebuilds it:
+
+- MJ: each cell is redrawn from the blank White tile, with the face drawn inside the
+  face area only, turned for the view, 3% from its edges.
+- Lighten: every pixel of the face moves up by the same amount (half the way from the
+  face colour to white), so the dark edges keep their contrast and the tiles stay apart.
+  With Tenhou's faces, only the face's own colour moves, not the printed design. The
+  thickness is lightened the same way in light pixels only (the tile back's own colour
+  stays), on the White tile and in the set `95` sheet alike, so the game's tint still works.
+
+The rebuilt sheet is handed to the game as a `blob:` URL; `data-tb-tiles` on `<html>`
+counts the sheets rebuilt (used by `tools/test_extension.js`).
+
 ## WRC romaji for yaku and abortive draws
 
 Many players call the yaku by their Japanese names (Tan'yao, not "All Simples"). Under

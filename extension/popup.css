@@ -7,3 +7,7 @@ label { display: block; padding: 4px 0; cursor: pointer; }
 label.debug { margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
 #debug-actions { margin: 6px 0 0; } #debug-actions button { font: inherit; }
 label.sub { padding-left: 22px; font-size: 12px; } label.sub.off { opacity: .45; }
+fieldset { margin: 10px 0 0; padding: 8px 0 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+legend { padding: 0; font-weight: 600; } legend .note { font-weight: 400; color: var(--muted); font-size: 12px; }
+fieldset.off { opacity: .45; }
+label.row select { margin-left: 6px; font: inherit; }

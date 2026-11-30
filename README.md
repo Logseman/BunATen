@@ -94,6 +94,11 @@ Changing the settings triggers a browser refresh. **Do not change the settings w
 
 You can also select whether to use Japanese names, per the WRC 2025 ruleset, for the Yaku and abortive draws.
 
+Under **Tiles** (web client only, not the Desktop 4K one) you can change how the tiles look:
+
+- **Faces**: *Stock* keeps Tenhou's tiles; *MJ* draws them with a brighter, public-domain set.
+- **Lighten tiles**: lighter faces and tops, with either set.
+
 ## Known limitations
 
 - **Not checked yet**: custom tournament lobbies, paid lobbies (jansō).
@@ -130,4 +135,7 @@ there), and to store its own settings.
 - **Fonts**: [Noto Sans and Noto Serif](https://fonts.google.com/noto) (including their CJK
   versions), under the SIL Open Font License (`fonts/OFL.txt`).
 - **Romaji**: the transcriptions of the World Riichi Championship Rules 2025.
+- **MJ tiles**: drawn by [Shizhao](https://commons.wikimedia.org/wiki/User:Shizhao) and released into the public domain
+  ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Planar_illustrations_of_Mahjong_tiles), the `MJ…` files);
+  the card behind each drawing removed, red fives added.
 - **Tenhou (天鳳)** is made and run by C-EGG.
