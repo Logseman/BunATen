@@ -128,9 +128,10 @@ Every build gets a downloadable release on GitHub automatically
 (`.github/workflows/release.yml`). When `main` receives a commit whose
 `extension/manifest.json` has a version that has no release yet, GitHub builds
 the extension and publishes release `v<version>` with
-`tenhou-i18n-<version>.zip` attached; the notes (from `tools/release_notes.py`)
-list the languages included, install steps and the commits since the last
-release. Pushes that keep the version are skipped.
+`bunaten-<version>.zip` attached (and, from a macOS job, `BunATen-Safari-<version>.zip`);
+the notes (from `tools/release_notes.py`) are the change log only, the commits since the
+last release: what BunATen does and how to install it is in the README. Pushes that keep
+the version are skipped.
 
 To release a new build: raise `"version"` in `extension/manifest.json` and push.
 Versions 0.x are marked as pre-releases. The repository is private, so only
