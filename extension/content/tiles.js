@@ -21,7 +21,7 @@
   if (!/^\/3\//.test(location.pathname)) return;
   const SHEET = /^https:\/\/cdn\.tenhou\.net\/5\/img\/vieww([0-4])(00|95)(\d{3})\.png(?:[?#].*)?$/;
   const LIGHT_FACE = 0.5, LIGHT_TOP = 0.5, MARGIN = 0.03;
-  const NUM_SIZE = 0.24, NUM_PAD = 0.04; // the index's square: its side and its distance from the face's corner, of the face's own height
+  const NUM_SIZE = 0.24, NUM_PAD = 0.01; // the index's square: its side and its distance from the face's corner, of the face's own height
   const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000';
   const ROT = { 0: 0, 1: -90, 2: 180, 3: 90, 4: 0 }; // degrees clockwise per view
   const HONOURS = { 1: 'Ton', 2: 'Nan', 3: 'Sha', 4: 'Pei', 5: 'Haku', 6: 'Hatsu', 7: 'Chun' };
@@ -109,6 +109,14 @@
     const ci = at(5 * cw + Math.floor(cw / 2), 3 * ch + Math.floor((fy0 + fy1) / 2));
     const base = [orig[ci], orig[ci + 1], orig[ci + 2]];
     const box = { x: x0, y: fy0, w: x1 - x0 + 1, h: fy1 - fy0 + 1 };
+    // The whole face, for the numbers' squares: up to the tile's dark rim (the bright area
+    // above stops where the face starts to curve, and Tenhou's drawings reach into the curve).
+    let ex0 = cw, ex1 = 0;
+    for (let y = fy0; y <= fy1; y++) for (let x = 0; x < cw; x++) {
+      const b = at(5 * cw + x, 3 * ch + y);
+      if (orig[b + 3] > 200 && orig[b] + orig[b + 1] + orig[b + 2] > 450) { ex0 = Math.min(ex0, x); ex1 = Math.max(ex1, x); }
+    }
+    const full = ex1 >= ex0 ? { x: ex0, y: fy0, w: ex1 - ex0 + 1, h: fy1 - fy0 + 1 } : box;
     const rot = ROT[view], turned = rot === 90 || rot === -90;
     if (s.numbers) await indexFontReady(s);
     // A blank tile as the cells get it (the White tile, lightened like them): the squares
@@ -146,9 +154,10 @@
       }
       const fw = turned ? box.h : box.w, fh = turned ? box.w : box.h; // the face's own width and height
       const idx = s.numbers && indexOf(r, c);
-      // the number's square, in the face's own frame (origin at the face's centre)
-      const S = Math.max(8, Math.round(fh * (s.numSize || NUM_SIZE))), pad = fh * NUM_PAD;
-      const sq = { x: fw / 2 - pad - S, y: -fh / 2 + pad, w: S, h: S };
+      // the number's square, in the frame of the whole face (origin at its centre), in its corner
+      const FW = turned ? full.h : full.w, FH = turned ? full.w : full.h;
+      const S = Math.max(8, Math.round(fh * (s.numSize || NUM_SIZE))), pad = FH * NUM_PAD;
+      const sq = { x: FW / 2 - pad - S, y: -FH / 2 + pad, w: S, h: S };
       if (s.tiles === 'mj') {
         const img = await faceImage(s, name);
         if (img) {
@@ -166,7 +175,7 @@
         // A square in the face's top right corner (in the face's own frame, turned with it),
         // cleared of the drawing, with the number in it.
         const fx = sq.x + S / 2, fy = sq.y + S / 2; // the square's centre, face frame
-        const ox = cx + box.x + box.w / 2, oy = cy + box.y + box.h / 2, a = rot * Math.PI / 180;
+        const ox = cx + full.x + full.w / 2, oy = cy + full.y + full.h / 2, a = rot * Math.PI / 180;
         const qx = ox + fx * Math.cos(a) - fy * Math.sin(a), qy = oy + fx * Math.sin(a) + fy * Math.cos(a); // its centre, sheet
         const rx = Math.round(qx - S / 2), ry = Math.round(qy - S / 2);
         g.drawImage(blank, rx - cx, ry - cy, S, S, rx, ry, S, S);
