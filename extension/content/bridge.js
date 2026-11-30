@@ -85,7 +85,7 @@
   // The popup's tile options for content/tiles.js (none when the extension is off), with the
   // MJ faces (tiles/mj/*.svg) when they are chosen. Answered when asked, and sent once ready.
   const TILE_FACES = ['Man', 'Pin', 'Sou'].flatMap(s => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `${n}${s}`).concat(`5${s}-Aka`))
-    .concat(['Ton', 'Nan', 'Sha', 'Pei', 'Haku', 'Hatsu', 'Chun']);
+    .concat(['Ton', 'Nan', 'Sha', 'Pei', 'Hatsu', 'Chun']); // White: Tenhou's own blank tile
   let tilesMsg = null;
   const sendTiles = () => tilesMsg && window.dispatchEvent(new CustomEvent('tenhou-i18n-tiles', { detail: tilesMsg }));
   window.addEventListener('tenhou-i18n-tiles-request', sendTiles);

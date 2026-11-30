@@ -120,7 +120,7 @@
           g.putImageData(im, cx, cy + fy0);
         }
       }
-      if (s.tiles !== 'mj' || name === 'Haku' && !(s.faces && s.faces.Haku)) continue;
+      if (s.tiles !== 'mj') continue;
       const img = await faceImage(s, name);
       if (!img) continue;
       const iw = img.naturalWidth || 75, ih = img.naturalHeight || 95;

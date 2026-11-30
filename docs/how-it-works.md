@@ -224,7 +224,8 @@ The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`; the Des
 client draws its tiles another way and is left as it is):
 
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
-  public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed).
+  public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
+  the White dragon stays Tenhou's blank tile).
 - **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
 
 Both apply in community mode only; Off leaves the tiles as Tenhou serves them, whatever the
