@@ -34,7 +34,7 @@ There are two kinds of rows:
 The `client`, `screen` and `where_it_appears` columns come from `translations/where.csv`, one
 line per key. 
 
-##Notes
+## Notes
 
 - Keep placeholders as they are: `$DAN`, `$UNAME`, `$YYYY`, `$MM`, `$DD`, `###`.
 - Don't edit the `key` column, and don't copy the `[ja]` / `[en]` / `[original]`
