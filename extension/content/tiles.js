@@ -30,7 +30,6 @@
   const LIGHT_FACE = 0.5, LIGHT_TOP = 0.5, MARGIN = 0.03;
   const NUM_SIZE = 0.24, NUM_PAD = 0.01; // the index's square: its side and its distance from the face's corner, of the face's own height
   const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000';
-  const BACK_CROP = 0.01; // of the backs' picture, cut from each side: its edge (rounded corners)
   const ROT = { 0: 0, 1: -90, 2: 180, 3: 90, 4: 0 }; // degrees clockwise per view
   const HONOURS = { 1: 'Ton', 2: 'Nan', 3: 'Sha', 4: 'Pei', 5: 'Haku', 6: 'Hatsu', 7: 'Chun' };
   const SUIT = ['Man', 'Pin', 'Sou'];
@@ -288,11 +287,8 @@
         g.canvas.width = bw; g.canvas.height = bh;
         g.imageSmoothingQuality = 'high';
         g.translate(bw / 2, bh / 2);
-        // the picture without its outer edge (its own rounded corners: the tile has its own)
-        const iw = art.img.naturalWidth, ih = art.img.naturalHeight, cx = iw * BACK_CROP, cy = ih * BACK_CROP;
-        const src = [cx, cy, iw - 2 * cx, ih - 2 * cy];
-        if (baseView === 1) { g.rotate(-Math.PI / 2); g.drawImage(art.img, ...src, -bh / 2, -bw / 2, bh, bw); }
-        else g.drawImage(art.img, ...src, -bw / 2, -bh / 2, bw, bh);
+        if (baseView === 1) { g.rotate(-Math.PI / 2); g.drawImage(art.img, -bh / 2, -bw / 2, bh, bw); }
+        else g.drawImage(art.img, -bw / 2, -bh / 2, bw, bh);
         const A = g.getImageData(0, 0, bw, bh).data;
         for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
           const p = y * w + x, m = mask[p];
