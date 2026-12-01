@@ -98,7 +98,8 @@ Under **Tiles** (web client only, not the Desktop 4K one) you can change how the
 
 - **Faces**: *Stock* keeps Tenhou's tiles; *MJ* draws them with a brighter, public-domain set.
 - **Backs**: *Stock* keeps Tenhou's plain backs; *EMA* puts the European Mahjong Association's emblem
-  on the face-down tiles, on a yellow back. Tenhou's tile-back colour then only tints the tiles' sides.
+  on the face-down tiles, on a yellow back; the back's layer on the sides of the face-up tiles turns
+  yellow too. Tenhou's own tile-back colour setting then has no effect.
 - **Lighten tiles**: lighter faces and tops, with either set.
 - **Numbers on tiles**: 1–9 in the top corner of the suit tiles and E/S/W/N on the winds, with either set.
 

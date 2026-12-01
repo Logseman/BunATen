@@ -23,13 +23,18 @@
 // hands are sheets of their own (set 48, views 5 and 7), where the back is only a strip. Each
 // back is tinted in the tile-back colour against its set 98 twin (view 4's 98 sheet is view
 // 2's twin): back + (twin - back) x colour. A picture back makes its twin the same image, so
-// the tint leaves it as it is.
+// the tint leaves it as it is. The face-up tiles' sides end in a black stripe, the back's own
+// layer, drawn in every cell (the set 95 tint changes nothing there: Tenhou's set 95 sheet is
+// the White tile itself); with a picture back it takes the picture's colour, and the set 95
+// sheets become the rebuilt White tile, so the game copies that side to every tile unchanged.
 (() => {
   if (!/^\/3\//.test(location.pathname)) return;
   const SHEET = /^https:\/\/cdn\.tenhou\.net\/5\/img\/vieww([0-7])(00|95|98|48)(\d{3})\.png(?:[?#].*)?$/;
   const LIGHT_FACE = 0.5, LIGHT_TOP = 0.5, MARGIN = 0.03;
   const NUM_SIZE = 0.24, NUM_PAD = 0.01; // the index's square: its side and its distance from the face's corner, of the face's own height
   const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000';
+  const BACK_TONE = 1; // the backs' colour darkened by this factor (on the picture: its pixels of that colour, not the emblem's)
+  const BACK_SIDE = 0.46; // the back's layer on a face-up tile's side, of the back's colour (as on the face-down tiles' edge)
   const ROT = { 0: 0, 1: -90, 2: 180, 3: 90, 4: 0 }; // degrees clockwise per view
   const HONOURS = { 1: 'Ton', 2: 'Nan', 3: 'Sha', 4: 'Pei', 5: 'Haku', 6: 'Hatsu', 7: 'Chun' };
   const SUIT = ['Man', 'Pin', 'Sou'];
@@ -243,7 +248,10 @@
     for (let y = Math.floor(h * 0.3); y < h * 0.7; y++) for (const x of [Math.floor(w * 0.06), Math.floor(w * 0.94)]) {
       const i = (y * w + x) * 4; for (let k = 0; k < 3; k++) sum[k] += d.data[i + k]; n++;
     }
-    return { img, colour: sum.map(v => v / n) };
+    const colour = sum.map(v => v / n);
+    // how much a pixel of the picture is darkened: fully where it has the back's colour, not at all far from it
+    const toneAt = (A, a) => 1 - (1 - BACK_TONE) * Math.max(0, Math.min(1, 1 - (Math.abs(A[a] - colour[0]) + Math.abs(A[a + 1] - colour[1]) + Math.abs(A[a + 2] - colour[2])) / 150));
+    return { img, colour: colour.map(v => v * BACK_TONE), toneAt };
   }).catch(() => null));
 
   // A face-down tile with the picture: one cell, the size of its set 98 twin. `base`: where the
@@ -289,13 +297,13 @@
         g.translate(bw / 2, bh / 2);
         if (baseView === 1) { g.rotate(-Math.PI / 2); g.drawImage(art.img, -bh / 2, -bw / 2, bh, bw); }
         else g.drawImage(art.img, -bw / 2, -bh / 2, bw, bh);
-        const A = g.getImageData(0, 0, bw, bh).data;
+        const A = g.getImageData(0, 0, bw, bh).data, toneAt = art.toneAt;
         for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
           const p = y * w + x, m = mask[p];
           if (!m) continue;
           const i = p * 4, a = ((y - y0) * bw + (x - x0)) * 4;
           const shade = Math.max(0.75, Math.min(1.15, lum(t, i) / ref));
-          for (let c = 0; c < 3; c++) o[i + c] = o[i + c] * (1 - m) + Math.min(255, A[a + c] * shade) * m;
+          for (let c = 0; c < 3; c++) o[i + c] = o[i + c] * (1 - m) + Math.min(255, A[a + c] * shade * toneAt(A, a)) * m;
         }
       }
       const cv = document.createElement('canvas');
@@ -310,19 +318,53 @@
   // Which back a set 98 or 48 image belongs to: [view, set] of its base.
   const backOf = (view, set) => set === '48' ? [view, '48'] : view === 5 || view === 7 ? [view, '48'] : view === 4 ? [2, '00'] : view <= 1 ? [view, '00'] : null;
 
-  // A sheet as these options want it: a blob: URL, or null for the game's own.
-  async function rebuilt(url, view, set, size, s) {
-    if (set === '95' && !s.lighten) return null;
-    if (set === '00' && view > 2 && s.tiles !== 'mj' && !s.lighten && !s.numbers) return null; // backs only: no back in these
-    let cv;
-    if (set === '98' || set === '48') {
-      const of = s.back && backOf(view, set);
-      if (!of) return null;
-      cv = await backTile(of[0], of[1], size, s);
-    } else {
-      const sheet = await fetchImage(url);
-      cv = set === '00' ? await faceSheet(sheet, view, s) : tintSheet(sheet);
-      if (cv && set === '00' && s.back && view <= 2) {
+  // With a picture back: the black stripe at the end of every face-up tile's side (the back's
+  // layer, in the thickness rows) in the picture's colour, darkened like the face-down tiles'
+  // edge. Near-black pixels only, blended by how dark they are (the stripe's soft edge).
+  async function backSides(cv, view, s) {
+    const art = await backPicture(s);
+    if (!art) return;
+    const g = cv.getContext('2d'), cw = cv.width / 10, ch = cv.height / 4;
+    const Y = thickness(view, cw), ty0 = view === 4 ? 0 : ch - Y;
+    const side = art.colour.map(v => v * BACK_SIDE);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) {
+      if (r === 3 && c === 0) continue; // the face-down tile
+      const im = g.getImageData(c * cw, r * ch + ty0, cw, Y), d = im.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (!d[i + 3]) continue;
+        const a = Math.max(0, Math.min(1, 1 - lum(d, i) / 60));
+        if (a) for (let k = 0; k < 3; k++) d[i + k] += (side[k] - d[i + k]) * a;
+      }
+      g.putImageData(im, c * cw, r * ch + ty0);
+    }
+  }
+
+  // A sheet as these options want it, as a canvas (null: the game's own). Face sheets are kept,
+  // for their set 95 sheets.
+  const sheets = new Map(); // URL -> Promise<canvas | null>
+  function sheetCanvas(url, view, set, size, s) {
+    if (!sheets.has(url)) sheets.set(url, (async () => {
+      if (set === '98' || set === '48') {
+        const of = s.back && backOf(view, set);
+        return of ? backTile(of[0], of[1], size, s) : null;
+      }
+      if (set === '95') {
+        // with a picture back: the rebuilt White tile of the face sheet it goes with (views 0, 1, 4)
+        if (s.back) {
+          const face = await sheetCanvas(IMG(view, '00', size), view, '00', size, s);
+          if (!face) return null;
+          const cw = face.width / 10, ch = face.height / 4, cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(face, 5 * cw, 3 * ch, cw, ch, 0, 0, cw, ch);
+          return cv;
+        }
+        return s.lighten ? tintSheet(await fetchImage(url)) : null;
+      }
+      if (view > 2 && !s.back && s.tiles !== 'mj' && !s.lighten && !s.numbers) return null;
+      const cv = await faceSheet(await fetchImage(url), view, s);
+      if (!cv || !s.back) return cv;
+      await backSides(cv, view, s);
+      if (view <= 2) {
         const back = await backTile(view, '00', size, s);
         if (back) {
           const g = cv.getContext('2d'), ch = cv.height / 4;
@@ -330,7 +372,14 @@
           g.drawImage(back, 0, 3 * ch);
         }
       }
-    }
+      return cv;
+    })().catch(() => null));
+    return sheets.get(url);
+  }
+
+  // A sheet as these options want it: a blob: URL, or null for the game's own.
+  async function rebuilt(url, view, set, size, s) {
+    const cv = await sheetCanvas(url, view, set, size, s);
     if (!cv) return null;
     const out = await new Promise(ok => cv.toBlob(ok, 'image/png'));
     if (!out) return null;
