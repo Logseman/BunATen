@@ -41,6 +41,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const dictSrc = read('content/dicts.js');
   const dicts = JSON.parse(dictSrc.slice(dictSrc.indexOf('{'), dictSrc.lastIndexOf('}') + 1));
   const hard = Object.assign({}, dicts.langs.en || {}, lang !== 'en' ? dicts.langs[lang] || {} : {});
+  // the yaku as the page shows them: WRC romaji, or the game's own names in Chinese and Korean
+  if (lang !== 'ja' && dicts.romaji) for (const [k, v] of Object.entries(dicts.romaji)) hard[k] = ['zh', 'ko'].includes(lang) ? k : v;
   const shown = v => (v === '<empty>' ? '' : String(v || '').trim());
   const okLabels = ['OK', shown(hard.OK) || 'OK'];
 
@@ -134,7 +136,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const k of ['對局', '立直', '符', '飜']) {
     if (!hard[k]) continue;
     const src = k === '對局' ? intro : result;
-    check(src.includes(shown(hard[k])) && !src.includes(k), `hardcoded ${k} shown as ${JSON.stringify(shown(hard[k]))}`);
+    check(src.includes(shown(hard[k])) && (hard[k] === k || !src.includes(k)), `hardcoded ${k} shown as ${JSON.stringify(shown(hard[k]))}`);
   }
   check(names.length === 4 && names.every(n => /さん$|^私$/.test(n)), `player names untouched: ${JSON.stringify(names)}`);
   if (lang !== 'ja' && Object.keys(info.fonts || {}).length) {

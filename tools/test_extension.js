@@ -373,6 +373,9 @@ async function layoutT4(ctx, name) {
   const dictSrc = fs.readFileSync(path.join(extDir, 'content', 'dicts.js'), 'utf8');
   const dicts = JSON.parse(dictSrc.slice(dictSrc.indexOf('{'), dictSrc.lastIndexOf('}') + 1));
   const hard = Object.assign({}, dicts.langs.en || {}, lang !== 'en' ? dicts.langs[lang] || {} : {});
+  // the yaku as the page shows them: WRC romaji, or the game's own names in Chinese and Korean (the
+  // language's own names with --local-yaku, where it has them)
+  if (lang !== 'ja' && dicts.romaji && !(localYakuOpt && dicts.langs[lang])) for (const [k, v] of Object.entries(dicts.romaji)) hard[k] = ['zh', 'ko'].includes(lang) ? k : v;
   const shown = v => (v === '<empty>' ? '' : v.trim());
   if (hard.OK) okLabels = ['OK', shown(hard.OK)];
 
@@ -473,11 +476,12 @@ async function layoutT4(ctx, name) {
   // the tile sheets the game loaded, rebuilt by content/tiles.js (faces and their tint sheets)
   const rebuilt = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles || 0));
   check(rebuilt >= 5, `/3/ tiles: sheets rebuilt for MJ faces, lightening and numbers (${rebuilt})`);
-  // Yaku in WRC romaji, unless "Translated yaku names" is on and the language has its own names
+  // Yaku in WRC romaji; the game's own names in Chinese and Korean; the language's own names
+  // with "Translated yaku names", where it has them
   if (lang !== 'ja' && dicts.romaji && dicts.romaji['門前清自摸和']) {
-    const ro = dicts.romaji['門前清自摸和'], own = (dicts.langs[lang] || {})['門前清自摸和'];
-    if (localYakuOpt && own) check(r.result.includes(shown(own)) && !r.result.includes(ro), `translated yaku names: 門前清自摸和 shown as ${JSON.stringify(shown(own))}, not ${JSON.stringify(ro)}`);
-    else check(r.result.includes(ro), `WRC romaji: 門前清自摸和 shown as ${JSON.stringify(ro)}`);
+    const want = shown(hard['門前清自摸和']), ro = dicts.romaji['門前清自摸和'];
+    const how = ['zh', 'ko'].includes(lang) ? "the game's own yaku names" : want === ro ? 'WRC romaji' : 'translated yaku names';
+    check(r.result.includes(want) && (want === ro || !r.result.includes(ro)), `${how}: 門前清自摸和 shown as ${JSON.stringify(want)}`);
   }
   // /3/ table centre: the round name ("Este" "1") in Noto Serif, at any window size
   if (hard['東'] && lang !== 'ja' && Object.keys(info.fonts || {}).length) {
@@ -495,7 +499,7 @@ async function layoutT4(ctx, name) {
       const src = k === '對局' ? r.intro : r.result;
       check(src.includes(shown(hard[k])), `hardcoded ${k} shown as ${JSON.stringify(shown(hard[k]))}`);
     }
-    const leftover = ['對局', '立直', '符', '飜'].filter(k => hard[k] && (k === '對局' ? r.intro : r.result).includes(k));
+    const leftover = ['對局', '立直', '符', '飜'].filter(k => hard[k] && hard[k] !== k && (k === '對局' ? r.intro : r.result).includes(k));
     check(!leftover.length, `no untranslated ${leftover.join(' ') || 'yaku/han/fu'} left where a translation exists`);
   } else {
     check(r.intro.includes('對局'), `no hardcoded-text translations for ${lang}: game text unchanged`);

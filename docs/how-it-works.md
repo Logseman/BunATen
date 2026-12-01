@@ -267,8 +267,9 @@ counts the sheets rebuilt (used by `tools/test_extension.js`).
 ## Yaku and abortive draws in WRC romaji
 
 Players call the yaku by their Japanese names (Tan'yao, not "All Simples"), and the WRC and the
-EMA have no official translations of them. So in every language but Japanese, the yaku, dora and
-abortive draws are shown with the transcriptions of the WRC Rules 2025 (section 13.3). The names
+EMA have no official translations of them. So the yaku, dora and abortive draws are shown with
+the transcriptions of the WRC Rules 2025 (section 13.3), except in Japanese, Chinese and Korean,
+which keep the game's own names (Chinese characters; `KANJI_YAKU` in `content/hardcoded.js`). The names
 are in `translations/romaji/wrc.json`; the few Tenhou has and WRC doesn't (yakuhai by tile and
 wind, the double-yakuman variants, the dora) follow the same style.
 

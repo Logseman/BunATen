@@ -92,7 +92,7 @@ At this point BunATen needs to be installed manually on your browser.
   
 Changing the settings triggers a browser refresh. **Do not change the settings while in-game**!
 
-Yaku and abortive draws are shown by their Japanese names, in the romaji of the WRC Rules 2025 (Tan'yao, Kyūshu Kyūhai), as the WRC and the EMA use them: there are no official translations. In the languages whose translation names them (English, Spanish), **Translated yaku names** shows those names instead.
+Yaku and abortive draws are shown by their Japanese names, in the romaji of the WRC Rules 2025 (Tan'yao, Kyūshu Kyūhai), as the WRC and the EMA use them: there are no official translations. Chinese and Korean keep the game's own names, in Chinese characters. In the languages whose translation names them (English, Spanish), **Translated yaku names** shows those names instead.
 
 Under **Tiles** (web client only, not the Desktop 4K one) you can change how the tiles look:
 
