@@ -102,7 +102,7 @@
       const svgs = await Promise.all(TILE_FACES.map(n => fetch(api.runtime.getURL(`tiles/mj/${n}.svg`)).then(x => (x.ok ? x.text() : null)).catch(() => null)));
       t.faces = Object.fromEntries(TILE_FACES.map((n, i) => [n, svgs[i]]).filter(([, v]) => v));
     }
-    const BACKS = ['ema', 'europe'];
+    const BACKS = ['ema'];
     if (mode !== 'off' && BACKS.includes(r.back)) {
       const blob = await fetch(api.runtime.getURL(`tiles/backs/${r.back}.png`)).then(x => (x.ok ? x.blob() : null)).catch(() => null);
       const image = blob && await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(blob); });
