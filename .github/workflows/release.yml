@@ -5,11 +5,15 @@
 # A second job builds the Safari app on macOS (tools/build_safari.sh) and adds it
 # to the release when the release does not have it yet: run this workflow by hand
 # to add it to a release whose macOS build failed or came before this job.
+# Only a push that changes extension/manifest.json can raise the version, so only
+# those run it (a minute of Actions time saved on every other push).
 name: Release extension
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'extension/manifest.json'
   workflow_dispatch:
 
 permissions:

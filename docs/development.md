@@ -134,10 +134,13 @@ macOS job, `Bunaten-Webkit-<version>.zip`);
 the notes (from `tools/release_notes.py`) are the change log only: the commits since the last
 release that change what players get (the extension, its translations and fonts, and what the
 build makes them from; not docs, README, workflows or tests, nor bare version bumps). What
-BunATen does and how to install it is in the README. Pushes that keep
-the version are skipped.
+BunATen does and how to install it is in the README. Only a push that changes
+`extension/manifest.json` starts the workflow, and it does nothing when that version is
+already released. So if a release fails (say `check_translations.py --strict` fails),
+the next push does not retry it: fix the cause, then run the workflow by hand.
 
-To release a new build: raise `"version"` in `extension/manifest.json` and push.
+To release a new build: raise `"version"` in `extension/manifest.json`, add the version
+to `CHANGELOG.md` (written for players, like the sections already there) and push.
 Versions 0.x are marked as pre-releases. The repository is private, so only
 people with access can download releases. The workflow can also be started by
 hand (*Actions → Release extension → Run workflow*). Release notes can be edited
@@ -146,7 +149,11 @@ on GitHub afterwards, e.g. to add known issues. A release is not published if
 
 ## Checks
 
-**On every pull request and push to `main`** (`.github/workflows/ci.yml`):
+**On pull requests** (`.github/workflows/ci.yml`). To save Actions minutes: a draft
+pull request gets steps 1 to 4 only; step 5 runs once it is marked ready for review,
+and on each push after that. A push to `main` is not checked again (start the workflow
+by hand to check `main`), and a change to the documentation only (the Markdown files at
+the top level, `docs/` and `translations/README.md`) runs no workflow at all.
 
 1. `python3 tools/check_translations.py --strict`: the files in `translations/`, with
    the rules `csv_to_json.py` applies when it converts a sheet, so a hand edit is

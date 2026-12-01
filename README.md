@@ -51,7 +51,7 @@ The lobby and menus, signed in, with the game set to English.
 
 ## Install
 
-Download the latest version from the [Releases](../../releases) page. <br>
+Download the latest version from the [Releases](../../releases) page; what each version changed is in the [changelog](CHANGELOG.md). <br>
 At this point BunATen needs to be installed manually on your browser.
 
 <details><summary><b>Chrome/Chromium flavours</b> (Chrome 121 or later)</summary>
