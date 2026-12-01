@@ -1,4 +1,4 @@
-# Checks every pull request and every push to main:
+# Checks pull requests (Linux runners only):
 #   1. translations/ passes tools/check_translations.py --strict (placeholders,
 #      HTML, list shapes, known h: keys, file format), output/ is what
 #      tools/build_tables.py makes from data/ and translations/, and the scripts parse;
@@ -7,12 +7,22 @@
 #      tools/test_firefox.js passes in Firefox, and tools/test_webkit.js passes for the Safari
 #      copy in WebKit. This needs tenhou.net to be up; a failure
 #      there can also mean Tenhou changed (see the "Watch Tenhou for changes" workflow).
+# To save Actions minutes:
+# - a draft pull request gets check 1 only (about a minute); the live-game tests (2, about
+#   ten minutes in all) run once it is marked ready for review, and on each push after that;
+# - a push to main is not checked again: what it merges was checked in its pull request.
+#   Run the workflow by hand to check main;
+# - a change to the documentation only (the Markdown files at the top level, docs/ and
+#   translations/README.md) runs nothing; output/coverage.md is generated, so it still does.
 name: Checks
 
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+      - 'translations/README.md'
   workflow_dispatch:
 
 permissions:
@@ -59,6 +69,7 @@ jobs:
   extension:
     name: Build and test against the live game
     needs: translations
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -123,6 +134,7 @@ jobs:
   firefox:
     name: Test in Firefox against the live game
     needs: translations
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -171,6 +183,7 @@ jobs:
   webkit:
     name: Test the Safari copy in WebKit against the live game
     needs: translations
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

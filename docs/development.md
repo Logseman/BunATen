@@ -146,7 +146,11 @@ on GitHub afterwards, e.g. to add known issues. A release is not published if
 
 ## Checks
 
-**On every pull request and push to `main`** (`.github/workflows/ci.yml`):
+**On pull requests** (`.github/workflows/ci.yml`). To save Actions minutes: a draft
+pull request gets steps 1 to 4 only; step 5 runs once it is marked ready for review,
+and on each push after that. A push to `main` is not checked again (start the workflow
+by hand to check `main`), and a change to the documentation only (the Markdown files at
+the top level, `docs/` and `translations/README.md`) runs no workflow at all.
 
 1. `python3 tools/check_translations.py --strict`: the files in `translations/`, with
    the rules `csv_to_json.py` applies when it converts a sheet, so a hand edit is
