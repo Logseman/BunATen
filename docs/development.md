@@ -131,8 +131,10 @@ Every build gets a downloadable release on GitHub automatically
 the extension and publishes release `v<version>` with
 `Bunaten-Chromium-<version>.zip` (Chrome, Edge) and `Bunaten-Gecko-<version>.zip` attached (and, from a
 macOS job, `Bunaten-Webkit-<version>.zip`);
-the notes (from `tools/release_notes.py`) are the change log only, the commits since the
-last release: what BunATen does and how to install it is in the README. Pushes that keep
+the notes (from `tools/release_notes.py`) are the change log only: the commits since the last
+release that change what players get (the extension, its translations and fonts, and what the
+build makes them from; not docs, README, workflows or tests, nor bare version bumps). What
+BunATen does and how to install it is in the README. Pushes that keep
 the version are skipped.
 
 To release a new build: raise `"version"` in `extension/manifest.json` and push.
