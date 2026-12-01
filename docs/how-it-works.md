@@ -226,9 +226,10 @@ client draws its tiles another way and is left as it is):
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
   public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
   the White dragon stays Tenhou's blank tile).
-- **Backs: Stock / EMA**: Tenhou's plain backs, or a picture on the face-down tiles
-  (`extension/tiles/backs/ema.png`, 480×544: the back of an upright tile, edge to edge, at twice
-  the largest size the game draws it). `content/bridge.js` hands it to the page as a `data:` URL,
+- **Backs: Stock / EMA / Europe**: Tenhou's plain backs, or a picture on the face-down tiles
+  (`extension/tiles/backs/ema.png` or `europe.png`, 480×544: the back of an upright tile, edge to
+  edge, at twice the largest size the game draws it; `europe.png` is the Flag of Europe's ring of
+  stars, at 90% of the flag's scale, centred on its blue). `content/bridge.js` hands it to the page as a `data:` URL,
   so the page's canvas can still be read back.
 - **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
 - **Numbers on tiles**: 1–9 in the top right corner of the suit tiles (the red fives in red)

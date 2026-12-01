@@ -47,7 +47,7 @@ async function setMode(mode) {
   const tileOpts = document.getElementById('tile-opts');
   const t = await api.storage.local.get({ tiles: 'stock', back: 'stock', lighten: false, numbers: false });
   tiles.value = t.tiles === 'mj' ? 'mj' : 'stock';
-  back.value = t.back === 'ema' ? 'ema' : 'stock';
+  back.value = ['ema', 'europe'].includes(t.back) ? t.back : 'stock';
   lighten.checked = !!t.lighten;
   numbers.checked = !!t.numbers;
   const showTiles = () => { const on = form.elements.mode.value === 'community'; tiles.disabled = back.disabled = lighten.disabled = numbers.disabled = !on; tileOpts.classList.toggle('off', !on); };
