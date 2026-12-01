@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BunATen: community translations for Tenhou (unofficial)",
   "short_name": "BunATen",
-  "version": "0.6.4",
+  "version": "0.7.0",
   "description": "Shows the Tenhou web client in community-maintained translations, in whatever language is chosen with the game's own language button, including text the game itself never translates (yaku, ranks, rule names).",
   "icons": {
     "16": "icons/icon16.png",
@@ -36,7 +36,8 @@
     {
       "resources": [
         "tables/*",
-        "fonts/*"
+        "fonts/*",
+        "tiles/*"
       ],
       "matches": [
         "https://tenhou.net/*"
@@ -52,7 +53,8 @@
       "js": [
         "content/recorder.js",
         "content/dicts.js",
-        "content/hardcoded.js"
+        "content/hardcoded.js",
+        "content/tiles.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"

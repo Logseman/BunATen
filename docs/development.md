@@ -34,6 +34,7 @@ tools/test_play.js         a T3 test game (Prueba pane, left of Partidas) played
                            with the recorder on: start, call prompts, draws, end of game; local only
 tools/compare_debug.py     report on debug-recorder exports, and compare a browser with Chrome
 extension/                 extension source (Manifest V3: manifest, popup, background script, content scripts, icons)
+extension/tiles/mj/        the MJ tile faces (SVG, public domain), one per tile: 1Man…9Sou, 5Man-Aka…, Ton Nan Sha Pei, Hatsu Chun (the White dragon is Tenhou's own blank tile)
 fonts/                     source fonts (variable): Noto Sans CJK JP/SC/KR (as Noto Sans JP/SC/KR),
                            Noto Serif CJK JP (Noto Serif JP), Noto Sans and Noto Serif; licence OFL.txt
 translations/              community translations, bundled into the extension:
@@ -128,9 +129,11 @@ Every build gets a downloadable release on GitHub automatically
 (`.github/workflows/release.yml`). When `main` receives a commit whose
 `extension/manifest.json` has a version that has no release yet, GitHub builds
 the extension and publishes release `v<version>` with
-`tenhou-i18n-<version>.zip` attached; the notes (from `tools/release_notes.py`)
-list the languages included, install steps and the commits since the last
-release. Pushes that keep the version are skipped.
+`Bunaten-Chromium-<version>.zip` (Chrome, Edge) and `Bunaten-Gecko-<version>.zip` attached (and, from a
+macOS job, `Bunaten-Webkit-<version>.zip`);
+the notes (from `tools/release_notes.py`) are the change log only, the commits since the
+last release: what BunATen does and how to install it is in the README. Pushes that keep
+the version are skipped.
 
 To release a new build: raise `"version"` in `extension/manifest.json` and push.
 Versions 0.x are marked as pre-releases. The repository is private, so only
@@ -194,7 +197,7 @@ python3 tools/check_upstream.py
 
 Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode →
 *Load unpacked* → `dist/extension`. Firefox → `about:debugging` → *This Firefox* →
-*Load Temporary Add-on* → `dist/extension/manifest.json`. Firefox asks for host
+*Load Temporary Add-on* → `dist/extension-firefox/manifest.json`. Firefox asks for host
 permissions separately; grant them in the add-on's settings.
 
 Safari (macOS) only loads extensions packaged inside an app. To get the app:

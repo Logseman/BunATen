@@ -12,7 +12,7 @@
 | Italian (`it`) | 199/211 | 221/277 | 19 | 29 | 7 | 4 |
 | Spanish (`es`, community) | 211/211 | 251/277 | 0 | 26 | 0 | 2 |
 | Vietnamese (`vi`) | 198/211 | 227/277 | 22 | 20 | 3 | 6 |
-| Portuguese (`pt`) | 198/211 | 227/277 | 22 | 20 | 7 | 4 |
+| Portuguese (`pt`, community) | 198/211 | 227/277 | 22 | 20 | 7 | 4 |
 | German (`de`) | 198/211 | 231/277 | 22 | 18 | 6 | 3 |
 
 Issue counts: array_length 1, broken_html 6, contains_japanese 25, empty 10, missing 100, placeholder 14, same_as_ja 24

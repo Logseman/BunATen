@@ -46,7 +46,8 @@ The lobby and menus, signed in, with the game set to English.
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Chinese, Korean, Russian, French, Italian, Vietnamese, Portuguese, German | Not yet. [Help translate](#help-translate). |
+| Portuguese | Tenhou's own translation, with one fix: its Total Stats titles left the lobby empty after login for players with stats. Otherwise as the row below. |
+| Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet: Tenhou's own translation, with BunATen's layout changes; some buttons and the text Tenhou never translates (yaku, ranks…) appear in English. [Help translate](#help-translate). |
 
 ## Install
 
@@ -56,14 +57,14 @@ At this point BunATen needs to be installed manually on your browser.
 <details><summary><b>Chrome/Chromium flavours</b> (Chrome 121 or later)</summary>
   
 1. Make sure to remove any older version first.<br>
-2. Download `bunaten-<version>.zip` and unzip it.<br>
+2. Download `Bunaten-Chromium-<version>.zip` and unzip it.<br>
 3. Open `chrome://extensions` (or `edge://extensions`) and turn on <b>Developer mode</b>.<br>
 4. Click <b>Load unpacked</b> and choose the unzipped folder.
    </details>
 
 <details><summary><b>Firefox/Gecko flavours</b></summary>
 
-1. Download `bunaten-<version>.zip` and unzip it.<br>
+1. Download `Bunaten-Gecko-<version>.zip` and unzip it.<br>
 2. Open `about:debugging` → *This Firefox* → **Load Temporary Add-on** and choose
    `manifest.json` in the unzipped folder.<br>
 3. In the add-on's settings, Make sure it is allowed on `tenhou.net` and
@@ -74,7 +75,7 @@ At this point BunATen needs to be installed manually on your browser.
 <details>
 <summary><b>Safari</b></summary>
 
-  1. Download `BunATen-Safari-<version>.zip`, unzip it, move *BunATen* to Applications and
+  1. Download `Bunaten-Webkit-<version>.zip`, unzip it, move *BunATen* to Applications and
    open it once. If macOS refuses to open it, go to the Privacy and Security menu and allow it to run, or write
    `xattr -dr com.apple.quarantine "/Applications/BunATen.app"` in the Terminal app.
 2. In Safari: Settings → Advanced → turn on *Show features for web developers*; then
@@ -92,6 +93,12 @@ At this point BunATen needs to be installed manually on your browser.
 Changing the settings triggers a browser refresh. **Do not change the settings while in-game**!
 
 You can also select whether to use Japanese names, per the WRC 2025 ruleset, for the Yaku and abortive draws.
+
+Under **Tiles** (web client only, not the Desktop 4K one) you can change how the tiles look:
+
+- **Faces**: *Stock* keeps Tenhou's tiles; *MJ* draws them with a brighter, public-domain set.
+- **Lighten tiles**: lighter faces and tops, with either set.
+- **Numbers on tiles**: 1–9 in the top corner of the suit tiles and E/S/W/N on the winds, with either set.
 
 ## Known limitations
 
@@ -129,4 +136,7 @@ there), and to store its own settings.
 - **Fonts**: [Noto Sans and Noto Serif](https://fonts.google.com/noto) (including their CJK
   versions), under the SIL Open Font License (`fonts/OFL.txt`).
 - **Romaji**: the transcriptions of the World Riichi Championship Rules 2025.
+- **MJ tiles**: drawn by [Shizhao](https://commons.wikimedia.org/wiki/User:Shizhao) and released into the public domain
+  ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Planar_illustrations_of_Mahjong_tiles), the `MJ…` files);
+  the card behind each drawing removed, red fives added.
 - **Tenhou (天鳳)** is made and run by C-EGG.
