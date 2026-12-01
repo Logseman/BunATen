@@ -40,22 +40,24 @@ async function setMode(mode) {
     await api.storage.local.set({ romaji: romaji.checked });
     for (const tab of await api.tabs.query({ url: TENHOU_TABS })) api.tabs.reload(tab.id);
   });
-  // Tiles (content/tiles.js, the /3/ client): the faces (Tenhou's, or the MJ set), whether
-  // they are lightened, and whether they show numbers; options of community mode, read when the game loads, so open Tenhou
+  // Tiles (content/tiles.js, the /3/ client): the faces (Tenhou's, or the MJ set), the backs
+  // (Tenhou's, or a picture from tiles/backs/), whether they are lightened, and whether they show numbers; options of community mode, read when the game loads, so open Tenhou
   // tabs reload.
-  const tiles = document.getElementById('tiles'), lighten = document.getElementById('lighten'), numbers = document.getElementById('numbers');
+  const tiles = document.getElementById('tiles'), back = document.getElementById('back'), lighten = document.getElementById('lighten'), numbers = document.getElementById('numbers');
   const tileOpts = document.getElementById('tile-opts');
-  const t = await api.storage.local.get({ tiles: 'stock', lighten: false, numbers: false });
+  const t = await api.storage.local.get({ tiles: 'stock', back: 'stock', lighten: false, numbers: false });
   tiles.value = t.tiles === 'mj' ? 'mj' : 'stock';
+  back.value = t.back === 'ema' ? 'ema' : 'stock';
   lighten.checked = !!t.lighten;
   numbers.checked = !!t.numbers;
-  const showTiles = () => { const on = form.elements.mode.value === 'community'; tiles.disabled = lighten.disabled = numbers.disabled = !on; tileOpts.classList.toggle('off', !on); };
+  const showTiles = () => { const on = form.elements.mode.value === 'community'; tiles.disabled = back.disabled = lighten.disabled = numbers.disabled = !on; tileOpts.classList.toggle('off', !on); };
   showTiles();
   const saveTiles = async () => {
-    await api.storage.local.set({ tiles: tiles.value, lighten: lighten.checked, numbers: numbers.checked });
+    await api.storage.local.set({ tiles: tiles.value, back: back.value, lighten: lighten.checked, numbers: numbers.checked });
     for (const tab of await api.tabs.query({ url: TENHOU_TABS })) api.tabs.reload(tab.id);
   };
   tiles.addEventListener('change', saveTiles);
+  back.addEventListener('change', saveTiles);
   lighten.addEventListener('change', saveTiles);
   numbers.addEventListener('change', saveTiles);
   form.addEventListener('change', e => { if (e.target.name !== 'mode') return; setMode(e.target.value); showRomaji(); showTiles(); });

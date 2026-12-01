@@ -54,7 +54,7 @@
     if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
-  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false, tiles: 'stock', lighten: false, numbers: false });
+  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false, tiles: 'stock', back: 'stock', lighten: false, numbers: false });
   const modeRead = stored.then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
 
   // The Safari copy's page script asks for a community string table (communityTable in
@@ -83,7 +83,8 @@
     });
   });
   // The popup's tile options for content/tiles.js (none when the extension is off), with the
-  // MJ faces (tiles/mj/*.svg) when they are chosen. Answered when asked, and sent once ready.
+  // MJ faces (tiles/mj/*.svg) and the backs' picture (tiles/backs/*.png, as a data: URL, so the
+  // page's canvas can still be read back) when they are chosen. Answered when asked, and sent once ready.
   const TILE_FACES = ['Man', 'Pin', 'Sou'].flatMap(s => [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `${n}${s}`).concat(`5${s}-Aka`))
     .concat(['Ton', 'Nan', 'Sha', 'Pei', 'Hatsu', 'Chun']); // White: Tenhou's own blank tile
   let tilesMsg = null;
@@ -100,6 +101,12 @@
     if (t.tiles === 'mj') {
       const svgs = await Promise.all(TILE_FACES.map(n => fetch(api.runtime.getURL(`tiles/mj/${n}.svg`)).then(x => (x.ok ? x.text() : null)).catch(() => null)));
       t.faces = Object.fromEntries(TILE_FACES.map((n, i) => [n, svgs[i]]).filter(([, v]) => v));
+    }
+    const BACKS = ['ema'];
+    if (mode !== 'off' && BACKS.includes(r.back)) {
+      const blob = await fetch(api.runtime.getURL(`tiles/backs/${r.back}.png`)).then(x => (x.ok ? x.blob() : null)).catch(() => null);
+      const image = blob && await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(blob); });
+      if (image) t.back = { name: r.back, image };
     }
     tilesMsg = JSON.stringify(t);
     sendTiles();

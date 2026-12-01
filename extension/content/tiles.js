@@ -3,6 +3,7 @@
 //   - "Lighten tiles": the faces and the tiles' upper side lighter
 //   - "Numbers on tiles": 1-9 in the top right corner of the suit tiles, E S W N on the winds,
 //     each in a square cleared of the drawing
+//   - "Backs": the face-down tiles with a picture (tiles/backs/*.png) instead of Tenhou's plain back
 // Both only change the images the game loads for its tiles; Off mode and the default
 // options leave them as Tenhou serves them.
 //
@@ -17,9 +18,15 @@
 // the thickness of every tile from the blank White tile (row 3, column 5), tinted in the
 // tile-back colour against the set 95 sheet of the same view and size; so the White tile's
 // thickness and the set 95 sheet must change together, and nothing may be drawn in it.
+// Face-down tiles: cell row 3, column 0 of the set 00 sheets of views 0 (flat, bottom and top),
+// 1 (flat, both sides) and 2 (standing, the hand across, seen from behind); the standing side
+// hands are sheets of their own (set 48, views 5 and 7), where the back is only a strip. Each
+// back is tinted in the tile-back colour against its set 98 twin (view 4's 98 sheet is view
+// 2's twin): back + (twin - back) x colour. A picture back makes its twin the same image, so
+// the tint leaves it as it is.
 (() => {
   if (!/^\/3\//.test(location.pathname)) return;
-  const SHEET = /^https:\/\/cdn\.tenhou\.net\/5\/img\/vieww([0-4])(00|95)(\d{3})\.png(?:[?#].*)?$/;
+  const SHEET = /^https:\/\/cdn\.tenhou\.net\/5\/img\/vieww([0-7])(00|95|98|48)(\d{3})\.png(?:[?#].*)?$/;
   const LIGHT_FACE = 0.5, LIGHT_TOP = 0.5, MARGIN = 0.03;
   const NUM_SIZE = 0.24, NUM_PAD = 0.01; // the index's square: its side and its distance from the face's corner, of the face's own height
   const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000';
@@ -39,7 +46,7 @@
     window.addEventListener('tenhou-i18n-tiles', got);
     window.dispatchEvent(new CustomEvent('tenhou-i18n-tiles-request'));
   });
-  const active = s => s.tiles === 'mj' || s.lighten || s.numbers;
+  const active = s => s.tiles === 'mj' || s.lighten || s.numbers || !!s.back;
   // The index's text: 1-9 on the suits (the red five in red), E S W N on the winds.
   const indexOf = (row, col) => row < 3 ? { text: String(col || 5), red: col === 0 } : col >= 1 && col <= 4 ? { text: 'ESWN'[col - 1], red: false } : null;
   // The index font: the bundled Noto Sans (fonts/latin.woff2), loaded once.
@@ -208,15 +215,122 @@
     return cv;
   }
 
+  // Tenhou's images, fetched once each (the face sheets are needed again for the backs).
+  const fetched = new Map(); // URL -> Promise<Image>
+  const fetchImage = url => {
+    if (!fetched.has(url)) fetched.set(url, (async () => {
+      const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      const blobUrl = URL.createObjectURL(await res.blob());
+      try { return await loadImage(blobUrl); } finally { URL.revokeObjectURL(blobUrl); }
+    })());
+    return fetched.get(url);
+  };
+  const IMG = (view, set, size) => `https://cdn.tenhou.net/5/img/vieww${view}${set}${size}.png`;
+  const pixels = (img, sx, sy, w, h) => {
+    const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    g.canvas.width = w; g.canvas.height = h;
+    g.drawImage(img, sx, sy, w, h, 0, 0, w, h);
+    return g.getImageData(0, 0, w, h);
+  };
+  const lum = (d, i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+
+  // The backs' picture and its colour (the edges' average, for what the picture can't cover).
+  let backArt = null;
+  const backPicture = s => backArt || (backArt = loadImage(s.back.image).then(img => {
+    const d = pixels(img, 0, 0, img.naturalWidth, img.naturalHeight), w = d.width, h = d.height, sum = [0, 0, 0];
+    let n = 0;
+    for (let y = Math.floor(h * 0.3); y < h * 0.7; y++) for (const x of [Math.floor(w * 0.06), Math.floor(w * 0.94)]) {
+      const i = (y * w + x) * 4; for (let k = 0; k < 3; k++) sum[k] += d.data[i + k]; n++;
+    }
+    return { img, colour: sum.map(v => v / n) };
+  }).catch(() => null));
+
+  // A face-down tile with the picture: one cell, the size of its set 98 twin. `base`: where the
+  // game takes the back from (a set 00 sheet, or a set 48 one), `twin`: its set 98 image.
+  //   - everywhere the twin differs, the game's own tint in the picture's colour (so the tile's
+  //     edges and the standing side hands' strip take that colour, with Tenhou's shading);
+  //   - on the back itself (where the twin is far from the plain back), the picture, stretched
+  //     over it like the tile is (the table is seen at an angle), turned for the side players,
+  //     and shaded like the twin.
+  const backs = new Map(); // base URL -> Promise<canvas | null>
+  function backTile(baseView, baseSet, size, s) {
+    const key = IMG(baseView, baseSet, size);
+    if (!backs.has(key)) backs.set(key, (async () => {
+      const art = await backPicture(s);
+      if (!art) return null;
+      const twinView = baseSet === '00' && baseView === 2 ? 4 : baseView;
+      const [base, twin] = await Promise.all([fetchImage(key), fetchImage(IMG(twinView, '98', size))]);
+      const w = twin.naturalWidth, h = twin.naturalHeight;
+      const sy = baseSet === '00' ? 3 * base.naturalHeight / 4 : 0;
+      if (baseSet === '00' && (base.naturalWidth / 10 !== w || base.naturalHeight / 4 !== h)) return null; // not the sheets this expects
+      const B = pixels(base, 0, sy, w, h), T = pixels(twin, 0, 0, w, h), b = B.data, t = T.data;
+      const out = new ImageData(w, h), o = out.data, k = art.colour.map(v => v / 255);
+      const mask = new Float32Array(w * h);
+      let x0 = w, x1 = -1, y0 = h, y1 = -1, ref = 0, refN = 0;
+      for (let p = 0, i = 0; p < w * h; p++, i += 4) {
+        for (let c = 0; c < 3; c++) o[i + c] = b[i + c] + (t[i + c] - b[i + c]) * k[c];
+        o[i + 3] = b[i + 3];
+        if (baseSet === '48' || !b[i + 3]) continue;
+        const m = Math.max(0, Math.min(1, (lum(t, i) - lum(b, i) - 90) / 60));
+        mask[p] = m;
+        if (m > 0.5) {
+          const x = p % w, y = (p - x) / w;
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+          ref += lum(t, i); refN++;
+        }
+      }
+      if (x1 >= x0) {
+        ref /= refN;
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        const g = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        g.canvas.width = bw; g.canvas.height = bh;
+        g.imageSmoothingQuality = 'high';
+        g.translate(bw / 2, bh / 2);
+        if (baseView === 1) { g.rotate(-Math.PI / 2); g.drawImage(art.img, -bh / 2, -bw / 2, bh, bw); }
+        else g.drawImage(art.img, -bw / 2, -bh / 2, bw, bh);
+        const A = g.getImageData(0, 0, bw, bh).data;
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+          const p = y * w + x, m = mask[p];
+          if (!m) continue;
+          const i = p * 4, a = ((y - y0) * bw + (x - x0)) * 4;
+          const shade = Math.max(0.75, Math.min(1.15, lum(t, i) / ref));
+          for (let c = 0; c < 3; c++) o[i + c] = o[i + c] * (1 - m) + Math.min(255, A[a + c] * shade) * m;
+        }
+      }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').putImageData(out, 0, 0);
+      const html = document.documentElement;
+      html.dataset.tbBacks = String((Number(html.dataset.tbBacks) || 0) + 1); // for checks: backs drawn
+      return cv;
+    })().catch(() => null));
+    return backs.get(key);
+  }
+  // Which back a set 98 or 48 image belongs to: [view, set] of its base.
+  const backOf = (view, set) => set === '48' ? [view, '48'] : view === 5 || view === 7 ? [view, '48'] : view === 4 ? [2, '00'] : view <= 1 ? [view, '00'] : null;
+
   // A sheet as these options want it: a blob: URL, or null for the game's own.
-  async function rebuilt(url, view, set, s) {
+  async function rebuilt(url, view, set, size, s) {
     if (set === '95' && !s.lighten) return null;
-    const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
-    if (!res.ok) return null;
-    const blobUrl = URL.createObjectURL(await res.blob());
-    let sheet;
-    try { sheet = await loadImage(blobUrl); } finally { URL.revokeObjectURL(blobUrl); }
-    const cv = set === '00' ? await faceSheet(sheet, view, s) : tintSheet(sheet);
+    if (set === '00' && view > 2 && s.tiles !== 'mj' && !s.lighten && !s.numbers) return null; // backs only: no back in these
+    let cv;
+    if (set === '98' || set === '48') {
+      const of = s.back && backOf(view, set);
+      if (!of) return null;
+      cv = await backTile(of[0], of[1], size, s);
+    } else {
+      const sheet = await fetchImage(url);
+      cv = set === '00' ? await faceSheet(sheet, view, s) : tintSheet(sheet);
+      if (cv && set === '00' && s.back && view <= 2) {
+        const back = await backTile(view, '00', size, s);
+        if (back) {
+          const g = cv.getContext('2d'), ch = cv.height / 4;
+          g.clearRect(0, 3 * ch, back.width, ch);
+          g.drawImage(back, 0, 3 * ch);
+        }
+      }
+    }
     if (!cv) return null;
     const out = await new Promise(ok => cv.toBlob(ok, 'image/png'));
     if (!out) return null;
@@ -250,7 +364,7 @@
       asked.set(this, url);
       pending.add(this);
       if (!cache.has(url)) {
-        cache.set(url, settings.then(s => active(s) ? rebuilt(url, Number(m[1]), m[2], s) : null)
+        cache.set(url, settings.then(s => active(s) ? rebuilt(url, Number(m[1]), m[2], m[3], s) : null)
           .catch(() => null).then(u => u || url));
       }
       cache.get(url).then(u => {
