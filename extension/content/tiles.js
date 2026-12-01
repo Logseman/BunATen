@@ -33,7 +33,6 @@
   const LIGHT_FACE = 0.5, LIGHT_TOP = 0.5, MARGIN = 0.03;
   const NUM_SIZE = 0.24, NUM_PAD = 0.01; // the index's square: its side and its distance from the face's corner, of the face's own height
   const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000';
-  const BACK_TONE = 1; // the backs' colour darkened by this factor (on the picture: its pixels of that colour, not the emblem's)
   const BACK_SIDE = 0.46; // the back's layer on a face-up tile's side, of the back's colour (as on the face-down tiles' edge)
   const ROT = { 0: 0, 1: -90, 2: 180, 3: 90, 4: 0 }; // degrees clockwise per view
   const HONOURS = { 1: 'Ton', 2: 'Nan', 3: 'Sha', 4: 'Pei', 5: 'Haku', 6: 'Hatsu', 7: 'Chun' };
@@ -248,10 +247,7 @@
     for (let y = Math.floor(h * 0.3); y < h * 0.7; y++) for (const x of [Math.floor(w * 0.06), Math.floor(w * 0.94)]) {
       const i = (y * w + x) * 4; for (let k = 0; k < 3; k++) sum[k] += d.data[i + k]; n++;
     }
-    const colour = sum.map(v => v / n);
-    // how much a pixel of the picture is darkened: fully where it has the back's colour, not at all far from it
-    const toneAt = (A, a) => 1 - (1 - BACK_TONE) * Math.max(0, Math.min(1, 1 - (Math.abs(A[a] - colour[0]) + Math.abs(A[a + 1] - colour[1]) + Math.abs(A[a + 2] - colour[2])) / 150));
-    return { img, colour: colour.map(v => v * BACK_TONE), toneAt };
+    return { img, colour: sum.map(v => v / n) };
   }).catch(() => null));
 
   // A face-down tile with the picture: one cell, the size of its set 98 twin. `base`: where the
@@ -297,13 +293,13 @@
         g.translate(bw / 2, bh / 2);
         if (baseView === 1) { g.rotate(-Math.PI / 2); g.drawImage(art.img, -bh / 2, -bw / 2, bh, bw); }
         else g.drawImage(art.img, -bw / 2, -bh / 2, bw, bh);
-        const A = g.getImageData(0, 0, bw, bh).data, toneAt = art.toneAt;
+        const A = g.getImageData(0, 0, bw, bh).data;
         for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
           const p = y * w + x, m = mask[p];
           if (!m) continue;
           const i = p * 4, a = ((y - y0) * bw + (x - x0)) * 4;
           const shade = Math.max(0.75, Math.min(1.15, lum(t, i) / ref));
-          for (let c = 0; c < 3; c++) o[i + c] = o[i + c] * (1 - m) + Math.min(255, A[a + c] * shade * toneAt(A, a)) * m;
+          for (let c = 0; c < 3; c++) o[i + c] = o[i + c] * (1 - m) + Math.min(255, A[a + c] * shade) * m;
         }
       }
       const cv = document.createElement('canvas');

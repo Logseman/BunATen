@@ -97,9 +97,9 @@ You can also select whether to use Japanese names, per the WRC 2025 ruleset, for
 Under **Tiles** (web client only, not the Desktop 4K one) you can change how the tiles look:
 
 - **Faces**: *Stock* keeps Tenhou's tiles; *MJ* draws them with a brighter, public-domain set.
-- **Backs**: *Stock* keeps Tenhou's plain backs; *EMA* puts the European Mahjong Association's emblem
-  on the face-down tiles, on a yellow back; the back's layer on the sides of the face-up tiles turns
-  yellow too. Tenhou's own tile-back colour setting then has no effect.
+- **Backs**: *Stock* keeps Tenhou's plain backs; *EMA* puts the European Mahjong Association's lettering
+  on the face-down tiles, in blue on a mustard-yellow back; the back's layer on the sides of the
+  face-up tiles turns yellow too. Tenhou's own tile-back colour setting then has no effect.
 - **Lighten tiles**: lighter faces and tops, with either set.
 - **Numbers on tiles**: 1–9 in the top corner of the suit tiles and E/S/W/N on the winds, with either set.
 
@@ -142,5 +142,5 @@ there), and to store its own settings.
 - **MJ tiles**: drawn by [Shizhao](https://commons.wikimedia.org/wiki/User:Shizhao) and released into the public domain
   ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Planar_illustrations_of_Mahjong_tiles), the `MJ…` files);
   the card behind each drawing removed, red fives added.
-- **EMA backs**: the emblem of the [European Mahjong Association](https://mahjong-europe.org/).
+- **EMA backs**: the lettering of the [European Mahjong Association](https://mahjong-europe.org/)'s logo.
 - **Tenhou (天鳳)** is made and run by C-EGG.

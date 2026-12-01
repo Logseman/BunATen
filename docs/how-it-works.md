@@ -228,7 +228,7 @@ client draws its tiles another way and is left as it is):
   the White dragon stays Tenhou's blank tile).
 - **Backs: Stock / EMA**: Tenhou's plain backs, or a picture on the face-down tiles
   (`extension/tiles/backs/ema.png`, 480×544: the back of an upright tile, edge to edge, at twice
-  the largest size the game draws it). `content/bridge.js` hands it to the page as a `data:` URL,
+  the largest size the game draws it; the EMA's lettering in blue on mustard yellow). `content/bridge.js` hands it to the page as a `data:` URL,
   so the page's canvas can still be read back.
 - **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
 - **Numbers on tiles**: 1–9 in the top right corner of the suit tiles (the red fives in red)
@@ -280,8 +280,7 @@ ready, so the game waits as for a slow download), fetches Tenhou's sheet and reb
   get the same tile, so the game's tint in the player's tile-back colour changes nothing on
   them. The black stripe on the face-up tiles' sides takes the picture's colour too, at
   `BACK_SIDE` (46%) of it, as dark as the face-down tiles' edge; the set `95` sheets become the
-  rebuilt White tile, so the game copies that side to every tile unchanged. `BACK_TONE`
-  darkens the back's colour, on the picture only where it has that colour (not the emblem).
+  rebuilt White tile, so the game copies that side to every tile unchanged.
 
 The rebuilt sheet is handed to the game as a `blob:` URL; `data-tb-tiles` on `<html>`
 counts the sheets rebuilt and `data-tb-backs` the backs drawn (used by `tools/test_extension.js`).
