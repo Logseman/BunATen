@@ -469,7 +469,7 @@
     .tbh-grid td:has(> #lnn0):not(#tb-x) { display: block; grid-row: 1 / 3; grid-column: 1; align-self: center;
       text-align: left; line-height: 1.45; }
     .tbh-grid td:has(> #lnn0) > :is(:first-child, #lnn0) { font-size: 125%; } /* of the counts' 70% */
-    .tbh-grid td:has(> #lnn0) > #lnn0::after { content: "\A"; white-space: pre; }
+    .tbh-grid td:has(> #lnn0) > #lnn0::after { content: "\\A"; white-space: pre; } /* a line break; doubled backslash, as this is a JS template literal */
     .tbh-grid td:has(> #lnn0) > .gray, #expdisp > .gray { margin-right: 0.3em; }
     .tbh-grid td:has(> #lnn0) > [id^=lnn] { padding-right: 0.7em; }
     .tbh-grid td:has(> #lnn0) > #lnn3 { padding-right: 0; }
