@@ -134,10 +134,13 @@ macOS job, `Bunaten-Webkit-<version>.zip`);
 the notes (from `tools/release_notes.py`) are the change log only: the commits since the last
 release that change what players get (the extension, its translations and fonts, and what the
 build makes them from; not docs, README, workflows or tests, nor bare version bumps). What
-BunATen does and how to install it is in the README. Pushes that keep
-the version are skipped.
+BunATen does and how to install it is in the README. Only a push that changes
+`extension/manifest.json` starts the workflow, and it does nothing when that version is
+already released. So if a release fails (say `check_translations.py --strict` fails),
+the next push does not retry it: fix the cause, then run the workflow by hand.
 
-To release a new build: raise `"version"` in `extension/manifest.json` and push.
+To release a new build: raise `"version"` in `extension/manifest.json`, add the version
+to `CHANGELOG.md` (written for players, like the sections already there) and push.
 Versions 0.x are marked as pre-releases. The repository is private, so only
 people with access can download releases. The workflow can also be started by
 hand (*Actions → Release extension → Run workflow*). Release notes can be edited

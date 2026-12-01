@@ -5,7 +5,7 @@ brings something new, the last one for fixes and polish. Each section below is o
 version, newest first, with the fix versions that followed it.
 
 Dates are when each version number was set on `main`. Downloads are on the [Releases](../../releases)
-page. Only v0.6.3 and later are still published there.
+page for v0.6.3 and for v0.7.0 onwards; the other versions have none.
 
 The project was called Tenhou-Beyond until 0.6.3.
 
