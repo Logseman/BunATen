@@ -20,7 +20,7 @@ tools/check_upstream.py    compare what Tenhou serves now with data/manifest.jso
 .github/workflows/         ci.yml: checks every pull request and push (see Checks)
                            release.yml: builds and publishes a release for each new version
                            upstream.yml: daily check for Tenhou changes, opens an issue
-                           safari.yml: builds the Safari app on macOS, attaches it to the run
+                           safari.yml: builds the Safari app on macOS, attaches it to the run (by hand)
 tools/safari_variant.py    the Safari copy of the built extension (no main-world content scripts)
 tools/build_safari.sh      wrap that copy in a macOS app with Xcode (used by safari.yml)
 tools/test_extension.js    load the built extension in Chromium and check it against the live game
@@ -201,13 +201,13 @@ Install for testing: Chrome / Edge → `chrome://extensions` → Developer mode 
 permissions separately; grant them in the add-on's settings.
 
 Safari (macOS) only loads extensions packaged inside an app. To get the app:
-- from a release: `Tenhou-i18n-Safari-<version>.zip`, next to the Chrome zip (the
+- from a release: `Bunaten-Webkit-<version>.zip`, next to the Chromium and Gecko zips (the
   release workflow builds it on macOS and adds it once that build finishes);
 - for any branch, without a Mac with Xcode: *Actions → Build for Safari → Run workflow*, then download
-  `tenhou-i18n-safari` from the run (the workflow also runs on pull requests that touch
-  the extension);
+  `Bunaten-Webkit` from the run (it runs only when started by hand: macOS minutes count ten
+  times, so the app is otherwise built at release time);
 - with Xcode: `python3 tools/build_extension.py`, then `tools/build_safari.sh`, which
-  writes `dist/Tenhou-i18n-Safari-<version>.zip`.
+  writes `dist/Bunaten-Webkit-<version>.zip`.
 
 Then unzip the app, move it to Applications, and open it once. In Safari, turn on
 Settings → Advanced → *Show features for web developers*, then Settings → Developer →

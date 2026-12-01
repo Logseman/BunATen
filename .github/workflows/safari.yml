@@ -1,19 +1,13 @@
 # Builds the extension as a Safari app on a macOS runner (tools/build_safari.sh)
 # and attaches it to the run, for testing on a Mac without Xcode. The app is
 # ad-hoc signed: Safari loads it with Settings → Developer → "Allow unsigned
-# extensions". Runs by hand, and on pull requests that touch the extension or
-# this build.
+# extensions". Runs by hand only: macOS minutes count ten times, so the app is
+# otherwise built at release time (release.yml). The Safari copy is tested on every
+# pull request in WebKit, on Linux (ci.yml).
 name: Build for Safari
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'extension/**'
-      - 'tools/build_extension.py'
-      - 'tools/build_safari.sh'
-      - 'tools/safari_variant.py'
-      - '.github/workflows/safari.yml'
 
 permissions:
   contents: read
