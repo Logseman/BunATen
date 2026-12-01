@@ -19,7 +19,7 @@
 // tools/compare_debug.py (e.g. a Chrome reference for a given --log).
 //
 // Usage: node tools/test_extension.js [dist/extension] [--lang=es]
-//                                     [--log=GAME_LOG_ID] [--shots=dir] [--debug-export=FILE] [--romaji]
+//                                     [--log=GAME_LOG_ID] [--shots=dir] [--debug-export=FILE] [--local-yaku]
 
 const fs = require('fs');
 const os = require('os');
@@ -34,7 +34,7 @@ const lang = opt('lang', 'es');
 const logId = opt('log', '2026112006gm-00a9-0000-692e9742');
 const shots = opt('shots', '');
 const debugOut = opt('debug-export', '');
-const romajiOpt = args.includes('--romaji'); // the popup's WRC romaji option on for the community run
+const localYakuOpt = args.includes('--local-yaku'); // the popup's "Translated yaku names" on for the community run
 const GAME = 'https://tenhou.net/3/';
 const TABLE_RE = new RegExp(`/res/lang/string\\d+_${lang}\\.json`);
 const CJK = /[぀-ヿ㐀-鿿]/;
@@ -390,12 +390,12 @@ async function layoutT4(ctx, name) {
   let on = await setMode(ctx, id, 'community');
   check(on.includes('community'), `popup: community mode (${on})`);
   if (debugOut) check(await setDebug(ctx, id, true), 'popup: debug recorder on');
-  if (romajiOpt) {
+  if (localYakuOpt) {
     const pp = await ctx.newPage();
     await pp.goto(`chrome-extension://${id}/popup.html`);
-    await pp.setChecked('#romaji', true);
+    await pp.setChecked('#local-yaku', true);
     await pp.waitForTimeout(500);
-    check(await pp.evaluate(() => chrome.storage.local.get({ romaji: false }).then(r => r.romaji)), 'popup: WRC romaji on');
+    check(await pp.evaluate(() => chrome.storage.local.get({ localYaku: false }).then(r => r.localYaku)), 'popup: translated yaku names on');
     await pp.close();
   }
   // the tile options (content/tiles.js): MJ faces, lightened, with numbers; checked in the replay
@@ -473,12 +473,11 @@ async function layoutT4(ctx, name) {
   // the tile sheets the game loaded, rebuilt by content/tiles.js (faces and their tint sheets)
   const rebuilt = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles || 0));
   check(rebuilt >= 5, `/3/ tiles: sheets rebuilt for MJ faces, lightening and numbers (${rebuilt})`);
-  // WRC romaji: the yaku in romaji instead of the translation (Latin-script languages only)
-  if (romajiOpt && dicts.romaji && hard['門前清自摸和']) {
-    const latin = ['en', 'fr', 'it', 'es', 'vi', 'pt', 'de'].includes(lang);
-    const ro = dicts.romaji['門前清自摸和'], tr = shown(hard['門前清自摸和']);
-    check(latin ? r.result.includes(ro) && !r.result.includes(tr) : r.result.includes(tr) && !r.result.includes(ro),
-      latin ? `WRC romaji: 門前清自摸和 shown as ${JSON.stringify(ro)}, not ${JSON.stringify(tr)}` : `WRC romaji not used for ${lang}: ${JSON.stringify(tr)}`);
+  // Yaku in WRC romaji, unless "Translated yaku names" is on and the language has its own names
+  if (lang !== 'ja' && dicts.romaji && dicts.romaji['門前清自摸和']) {
+    const ro = dicts.romaji['門前清自摸和'], own = (dicts.langs[lang] || {})['門前清自摸和'];
+    if (localYakuOpt && own) check(r.result.includes(shown(own)) && !r.result.includes(ro), `translated yaku names: 門前清自摸和 shown as ${JSON.stringify(shown(own))}, not ${JSON.stringify(ro)}`);
+    else check(r.result.includes(ro), `WRC romaji: 門前清自摸和 shown as ${JSON.stringify(ro)}`);
   }
   // /3/ table centre: the round name ("Este" "1") in Noto Serif, at any window size
   if (hard['東'] && lang !== 'ja' && Object.keys(info.fonts || {}).length) {

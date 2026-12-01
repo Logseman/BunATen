@@ -16,9 +16,9 @@ BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi ma
 ## In-game screenshots
 
 <table>
-  <tr><th>Stock Tenhou</th><th>Spanish translation</th></tr>
+  <tr><th>Stock Tenhou</th><th>Spanish translation, translated yaku names</th></tr>
   <tr><td><img src="docs/img/result-before.png" alt="A win result in Tenhou's own Spanish: yaku, han, fu and points in Japanese; only Tsumo and OK translated" width="400"></td><td><img src="docs/img/result-after.png" alt="The same win result with BunATen in Spanish: 4 Han 30 fu, 2000-3900 puntos, Riichi, Mano 100% Oculta, Dragones Verdes" width="400"></td></tr>
-  <tr><th>English translation</th><th>English with WRC romaji</th></tr>
+  <tr><th>English translation, translated yaku names</th><th>English with yaku in WRC romaji (the default)</th></tr>
   <tr><td><img src="docs/img/result-english.png" alt="The same win result with BunATen in English: 4 Han 30 fu, 2000-3900 points, Riichi, Fully Concealed Hand, Green Dragon Set" width="400"></td><td><img src="docs/img/result-romaji.png" alt="The same win result with BunATen in English and WRC romaji: Riichi, Menzen tsumo, Yakuhai: hatsu, Aka-dora, Ura-dora" width="400"></td></tr>
 </table>
 
@@ -92,7 +92,7 @@ At this point BunATen needs to be installed manually on your browser.
   
 Changing the settings triggers a browser refresh. **Do not change the settings while in-game**!
 
-You can also select whether to use Japanese names, per the WRC 2025 ruleset, for the Yaku and abortive draws.
+Yaku and abortive draws are shown by their Japanese names, in the romaji of the WRC Rules 2025 (Tan'yao, Kyūshu Kyūhai), as the WRC and the EMA use them: there are no official translations. In the languages whose translation names them (English, Spanish), **Translated yaku names** shows those names instead.
 
 Under **Tiles** (web client only, not the Desktop 4K one) you can change how the tiles look:
 

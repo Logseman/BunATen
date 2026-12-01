@@ -4,7 +4,7 @@
 //  - Applies the bundled Noto fonts to page text.
 //  - In the Safari copy, hands the page script the community string tables.
 //  - Tells content/recorder.js whether the popup's "Debug recorder" is on, and
-//    content/hardcoded.js whether to use the WRC romaji for yaku and abortive draws.
+//    content/hardcoded.js whether yaku and abortive draws keep their WRC romaji or take the translation.
 //  - Tells content/tiles.js the popup's tile options, with the MJ faces when they are chosen.
 // Fonts are only applied to languages this build brings translations for, never
 // to Japanese, and not when the extension is off: everyone else sees the game
@@ -54,7 +54,7 @@
     if (document.fonts) for (const f of loaded) for (const w of [400, 700]) document.fonts.load(`${w} 16px "${f}"`).catch(() => {});
   }
 
-  const stored = api.storage.local.get({ mode: 'community', debug: false, romaji: false, tiles: 'stock', lighten: false, numbers: false });
+  const stored = api.storage.local.get({ mode: 'community', debug: false, localYaku: false, tiles: 'stock', lighten: false, numbers: false });
   const modeRead = stored.then(r => r.mode === 'off' ? 'off' : 'community'); // "ids" was removed after 0.1.0
 
   // The Safari copy's page script asks for a community string table (communityTable in
@@ -78,7 +78,7 @@
     stored.then(r => {
       // debug: the popup's "Debug recorder" (content/recorder.js); version: for its export
       msg = JSON.stringify({ mode, fonts: families, serif: families && FONTS.serif || null,
-        debug: !!r.debug, romaji: !!r.romaji, version: api.runtime.getManifest().version });
+        debug: !!r.debug, localYaku: !!r.localYaku, version: api.runtime.getManifest().version });
       send();
     });
   });

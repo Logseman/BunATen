@@ -81,7 +81,6 @@
   const spaced = !['ja', 'zh'].includes(lang);
 
   let mode = null; // 'community' | 'off'; null until the bridge answers
-  const ROMAJI_LANGS = new Set(['en', 'fr', 'it', 'es', 'vi', 'pt', 'de']); // Latin script
   const cache = new Map();
 
   // ---- string tables handed over by the page (the Safari copy)
@@ -1500,9 +1499,11 @@
     let d;
     try { d = JSON.parse(detail); } catch (e) { return; }
     mode = String(d.mode);
-    // The popup's "WRC romaji" option: yaku and abortive draws by their WRC transcriptions
-    // (Tan'yao, Kyūshu Kyūhai) instead of the language's own names, for Latin-script languages.
-    if (d.romaji && ROMAJI_LANGS.has(lang) && DICTS.romaji) { for (const [k, v] of Object.entries(DICTS.romaji)) dict.set(k, v); cache.clear(); }
+    // Yaku and abortive draws: by their WRC transcriptions (Tan'yao, Kyūshu Kyūhai), as the WRC
+    // and the EMA name them (there are no official translations), in every language but
+    // Japanese; the popup's "Translated yaku names" shows a language's own names instead,
+    // where its community translation has them (English, Spanish).
+    if (lang !== 'ja' && DICTS.romaji && !(d.localYaku && DICTS.langs[lang])) { for (const [k, v] of Object.entries(DICTS.romaji)) dict.set(k, v); cache.clear(); }
     if (Array.isArray(d.fonts) && d.fonts.length) canvasFonts = d.fonts.map(f => JSON.stringify(String(f))).join(',');
     // the serif and its Latin fallback (Noto Serif, for letters Noto Serif CJK lacks)
     const serifs = Array.isArray(d.serif) ? d.serif : d.serif ? [d.serif] : [];
