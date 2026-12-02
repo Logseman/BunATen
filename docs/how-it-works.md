@@ -226,6 +226,10 @@ client draws its tiles another way and is left as it is):
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
   public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
   the White dragon stays Tenhou's blank tile).
+- **Backs: Stock / EMA**: Tenhou's plain backs, or a picture on the face-down tiles
+  (`extension/tiles/backs/ema.png`, 480×544: the back of an upright tile, edge to edge, at twice
+  the largest size the game draws it; the EMA's lettering in blue on mustard yellow). `content/bridge.js` hands it to the page as a `data:` URL,
+  so the page's canvas can still be read back.
 - **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
 - **Numbers on tiles**: 1–9 in the top right corner of the suit tiles (the red fives in red)
   and E/S/W/N on the winds, with either set, in bold Noto Sans (the bundled `fonts/latin.woff2`,
@@ -247,7 +251,15 @@ How the game draws tiles: it loads PNG sheets from `https://cdn.tenhou.net/5/img
 - Each cell is a whole tile: a face and a thickness, both computed from the tile width
   (`Q` in the game script: thickness `⌊12w/31⌋` in the hand, on top; at the bottom in the
   other views). The game repaints the thickness of every tile from the blank White tile,
-  tinted in the tile-back colour against the set `95` sheet of the same view and size.
+  tinted in the tile-back colour against the set `95` sheet of the same view and size. Tenhou's
+  set `95` sheets are that White tile itself, so the tint changes nothing: the black stripe at
+  the end of each tile's side (the back's layer) is drawn into every cell.
+- Face-down tiles: cell row 3, column 0 of the set `00` sheets of views 0 (lying flat, bottom
+  and top), 1 (lying flat, both sides) and 2 (standing: the hand across, seen from behind).
+  The standing side hands have sheets of their own, set `48` of views 5 and 7, where the back
+  is only a strip. Each back is tinted in the tile-back colour against its set `98` twin, the
+  same back in a light colour (view 4's `98` sheet is view 2's twin): back + (twin − back) ×
+  colour.
 
 `content/tiles.js` catches the game's `img.src` for those sheets (the getter keeps
 answering with Tenhou's URL, and the image reports itself incomplete until its sheet is
@@ -260,9 +272,18 @@ ready, so the game waits as for a slow download), fetches Tenhou's sheet and reb
   With Tenhou's faces, only the face's own colour moves, not the printed design. The
   thickness is lightened the same way in light pixels only (the tile back's own colour
   stays), on the White tile and in the set `95` sheet alike, so the game's tint still works.
+- Backs: each face-down tile is first tinted the way the game would, in the picture's colour
+  (the average of its left and right edges), so the tile's edges and the side hands' strips
+  take that colour with Tenhou's shading. The picture then covers the back itself (where the
+  twin is far lighter than the plain back), stretched over it as the tile is (the table is
+  seen at an angle), turned for the side players, and shaded like the twin. The `98` twins
+  get the same tile, so the game's tint in the player's tile-back colour changes nothing on
+  them. The black stripe on the face-up tiles' sides takes the picture's colour too, at
+  `BACK_SIDE` (46%) of it, as dark as the face-down tiles' edge; the set `95` sheets become the
+  rebuilt White tile, so the game copies that side to every tile unchanged.
 
 The rebuilt sheet is handed to the game as a `blob:` URL; `data-tb-tiles` on `<html>`
-counts the sheets rebuilt (used by `tools/test_extension.js`).
+counts the sheets rebuilt and `data-tb-backs` the backs drawn (used by `tools/test_extension.js`).
 
 ## Yaku and abortive draws in WRC romaji
 

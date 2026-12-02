@@ -6,7 +6,7 @@
 //   2. community mode: the language's string table comes from the extension (if
 //      bundled) and hardcoded text (yaku, ranks, han/fu...) is translated, in a
 //      replay of a public game, without touching player names; with the popup's tile
-//      options on (MJ faces, lightened, numbers), the replay's tile sheets are rebuilt
+//      options on (MJ faces, EMA backs, lightened, numbers), the replay's tile sheets are rebuilt
 //   3. layout (translated languages): the /3/ win result, menus and end of game, and the
 //      /4/ plates, menus and win result, as the extension rearranges them
 //   4. off mode: Tenhou's own text, nothing changed (the tile options set in 2 ignored)
@@ -401,16 +401,17 @@ async function layoutT4(ctx, name) {
     check(await pp.evaluate(() => chrome.storage.local.get({ localYaku: false }).then(r => r.localYaku)), 'popup: translated yaku names on');
     await pp.close();
   }
-  // the tile options (content/tiles.js): MJ faces, lightened, with numbers; checked in the replay
+  // the tile options (content/tiles.js): MJ faces, EMA backs, lightened, with numbers; checked in the replay
   {
     const pp = await ctx.newPage();
     await pp.goto(`chrome-extension://${id}/popup.html`);
     await pp.selectOption('#tiles', 'mj');
+    await pp.selectOption('#back', 'ema');
     await pp.setChecked('#lighten', true);
     await pp.setChecked('#numbers', true);
     await pp.waitForTimeout(500);
-    const t = await pp.evaluate(() => chrome.storage.local.get({ tiles: 'stock', lighten: false, numbers: false }));
-    check(t.tiles === 'mj' && t.lighten === true && t.numbers === true, `popup: tiles MJ, lightened, with numbers (${JSON.stringify(t)})`);
+    const t = await pp.evaluate(() => chrome.storage.local.get({ tiles: 'stock', back: 'stock', lighten: false, numbers: false }));
+    check(t.tiles === 'mj' && t.back === 'ema' && t.lighten === true && t.numbers === true, `popup: tiles MJ, EMA backs, lightened, with numbers (${JSON.stringify(t)})`);
     await pp.close();
   }
   const page = await ctx.newPage();
@@ -476,6 +477,9 @@ async function layoutT4(ctx, name) {
   // the tile sheets the game loaded, rebuilt by content/tiles.js (faces and their tint sheets)
   const rebuilt = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles || 0));
   check(rebuilt >= 5, `/3/ tiles: sheets rebuilt for MJ faces, lightening and numbers (${rebuilt})`);
+  // the face-down tiles with the EMA picture: flat (bottom and top, sides), standing (across, sides)
+  const backs = Number(await page.evaluate(() => document.documentElement.dataset.tbBacks || 0));
+  check(backs >= 5, `/3/ tiles: EMA backs drawn for the flat and standing face-down tiles (${backs})`);
   // Yaku in WRC romaji; the game's own names in Chinese and Korean; the language's own names
   // with "Translated yaku names", where it has them
   if (lang !== 'ja' && dicts.romaji && dicts.romaji['門前清自摸和']) {
@@ -535,7 +539,7 @@ async function layoutT4(ctx, name) {
   check((await text(p3)).includes('對局'), `hardcoded text left as the game has it${err ? ` (replay: ${err})` : ''}`);
   if (!err) await closeIntro(p3);
   await p3.waitForTimeout(1500);
-  check(!(await p3.evaluate(() => document.documentElement.dataset.tbTiles)), 'off: tile sheets as Tenhou serves them (tile options ignored)');
+  check(!(await p3.evaluate(() => document.documentElement.dataset.tbTiles || document.documentElement.dataset.tbBacks)), 'off: tile sheets as Tenhou serves them (tile options ignored)');
 
   await ctx.close();
   fs.rmSync(userDir, { recursive: true, force: true });

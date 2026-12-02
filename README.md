@@ -96,6 +96,7 @@ Yaku and abortive draws are shown by their Japanese names, in the romaji of the 
 Under **Tiles** you can change how the tiles look:
 
 - **Faces**
+- **Backs**
 - **Lighten tiles**
 - **Numbers on tiles**
 
@@ -138,4 +139,5 @@ there), and to store its own settings.
 - **MJ tiles**: drawn by [Shizhao](https://commons.wikimedia.org/wiki/User:Shizhao) and released into the public domain
   ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Planar_illustrations_of_Mahjong_tiles), the `MJ…` files);
   the card behind each drawing removed, red fives added.
+- **EMA backs**: the lettering of the [European Mahjong Association](https://mahjong-europe.org/)'s logo.
 - **Tenhou (天鳳)** is made and run by C-EGG.
