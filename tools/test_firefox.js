@@ -136,6 +136,8 @@ const SHOWN = sel => `return [...document.querySelectorAll(${JSON.stringify(sel)
   const dictSrc = fs.readFileSync(path.join(extDir, 'content', 'dicts.js'), 'utf8');
   const dicts = JSON.parse(dictSrc.slice(dictSrc.indexOf('{'), dictSrc.lastIndexOf('}') + 1));
   const hard = Object.assign({}, dicts.langs.en || {}, lang !== 'en' ? dicts.langs[lang] || {} : {});
+  // the yaku as the page shows them: WRC romaji, or the game's own names in Chinese and Korean
+  if (lang !== 'ja' && dicts.romaji) for (const [k, v] of Object.entries(dicts.romaji)) hard[k] = ['zh', 'ko'].includes(lang) ? k : v;
   const shown = v => (v === '<empty>' ? '' : v.trim());
   if (hard.OK) okLabels = ['OK', shown(hard.OK)];
   const uuid = '5b2c4c1e-7a3e-4f7a-9d55-3c0b6a1f2e10'; // fixed, so the popup's address is known
@@ -263,7 +265,7 @@ const SHOWN = sel => `return [...document.querySelectorAll(${JSON.stringify(sel)
         const src = k === '對局' ? intro : result;
         check(src.includes(shown(hard[k])), `hardcoded ${k} shown as ${JSON.stringify(shown(hard[k]))}`);
       }
-      const leftover = ['對局', '立直', '符', '飜'].filter(k => hard[k] && (k === '對局' ? intro : result).includes(k));
+      const leftover = ['對局', '立直', '符', '飜'].filter(k => hard[k] && hard[k] !== k && (k === '對局' ? intro : result).includes(k));
       check(!leftover.length, `no untranslated ${leftover.join(' ') || 'yaku/han/fu'} left where a translation exists`);
     }
     check(names.length === 4 && names.every(n => /さん$|^私$/.test(n)), `player names untouched: ${JSON.stringify(names)}`);
