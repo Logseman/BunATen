@@ -264,16 +264,19 @@ ready, so the game waits as for a slow download), fetches Tenhou's sheet and reb
 The rebuilt sheet is handed to the game as a `blob:` URL; `data-tb-tiles` on `<html>`
 counts the sheets rebuilt (used by `tools/test_extension.js`).
 
-## WRC romaji for yaku and abortive draws
+## Yaku and abortive draws in WRC romaji
 
-Many players call the yaku by their Japanese names (Tan'yao, not "All Simples"). Under
-**Community translations** the popup offers **Yaku and abortive draws in WRC romaji**: the
-yaku, dora and abortive draws are then shown with the transcriptions of the WRC Rules 2025
-(section 13.3) instead of the language's own names, in the Latin-script languages (English,
-French, Italian, Spanish, Vietnamese, Portuguese, German). The names are in
-`translations/romaji/wrc.json`; the few Tenhou has and WRC doesn't (yakuhai by tile and
-wind, the double-yakuman variants, the dora) follow the same style. Open Tenhou tabs
-reload when it is switched.
+Players call the yaku by their Japanese names (Tan'yao, not "All Simples"), and the WRC and the
+EMA have no official translations of them. So the yaku, dora and abortive draws are shown with
+the transcriptions of the WRC Rules 2025 (section 13.3), except in Japanese, Chinese and Korean,
+which keep the game's own names (Chinese characters; `KANJI_YAKU` in `content/hardcoded.js`). The names
+are in `translations/romaji/wrc.json`; the few Tenhou has and WRC doesn't (yakuhai by tile and
+wind, the double-yakuman variants, the dora) follow the same style.
+
+A language whose community translation names them (its `translations/<lang>.hardcoded.json`:
+English and Spanish) can show those names instead: under **Community translations** the popup
+offers **Translated yaku names**, listing those languages (from `build-info.json`). It has no
+effect in the other languages. Open Tenhou tabs reload when it is switched.
 
 ## Debug recorder
 
