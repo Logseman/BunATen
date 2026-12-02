@@ -739,14 +739,13 @@
     #a29 > div > :is(#csmain, #csranking) { grid-area: 1 / 1 / 2 / -1; height: auto !important; line-height: 1.3; }
     #a29 > div > #csmain { align-self: stretch; display: flex; flex-direction: column; }
     #a29 > div > #csranking { font-size: 110%; } /* a block (its lines are bare text), centred in the pane by the grid */
-    #csmain > table { margin: auto !important; font-size: 110%; line-height: 1.35; } /* centred in the room under the title, a little larger */
-    #csmain > table > tbody > tr > td + td { padding-left: 3em !important; } /* between the two columns (game: 1em) */
+    #csmain > table { margin: auto !important; font-size: 105%; line-height: 1.35; } /* centred in the room under the title, a little larger */
+    #csmain > table td { white-space: nowrap; } /* "Cualquiera se puede unir" wrapped */
+    #csmain > table > tbody > tr > td + td { padding-left: 2em !important; } /* between the two columns (game: 1em) */
     #csmain td[style*="padding-top"] { padding-top: 0.55em !important; } /* before each section (game: 0.25em) */
     #csmain > table table td:first-child:not([colspan]) { padding-right: 0.6em; } /* Start / End and their dates */
     #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
     #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
-    :is(#lnj0, #lnj1, #lnj2) { margin-left: 0.3em; }
-    :is(#lng0, #lng1, #lng2) { margin-left: 0.3em; }
     :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 1.8em; } /* the queue apart from the games */
   `;
 

@@ -56,7 +56,7 @@ h:有効期限,T3 + T4,"Lobby header, shop",Expiry
 213,T3,Lobby,Warning for old Android browsers
 215,T3,Lobby,Images still loading
 268,T3 + T4,Lobby,In queue (trailing space kept)
-269,T3 + T4,Lobby,Games (counter label)
+269,T3 + T4,"Lobby, tournaments",In game (counter label: players in a game now; next to 268 IN QUEUE)
 270,T3 + T4,Lobby,Players counter unit (left empty in Spanish)
 300,T3 + T4,Lobby,Private room label
 301,T3 + T4,Lobby,Tournament label

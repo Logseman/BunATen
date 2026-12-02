@@ -154,7 +154,7 @@ The supported minimum Android version is 4.4. Please update your browser or use 
 266,Tournaments and events,T3 + T4,Tournament lobby,Heading: entry fee,【参加費】,【JOIN FEE】,【GEBÜHR】,【GEBÜHR】,translated,,,
 267,Tournaments and events,T3 + T4,Tournament lobby,Heading: who can enter,【参加対象】,【CONDITIONS】,【KONDITIONEN】,【KONDITIONEN】,translated,,,
 268,Tournaments and events,T3 + T4,Lobby,In queue (trailing space kept),予約,IN QUEUE ,WARTET,WARTET,translated,,,
-269,Tournaments and events,T3 + T4,Lobby,Games (counter label),対戦,GAMES ,SPIELT,SPIELT,translated,,,
+269,Tournaments and events,T3 + T4,"Lobby, tournaments",In game (counter label: players in a game now; next to 268 IN QUEUE),対戦,IN GAME ,SPIELT,SPIELT,translated,,,
 270,Tournaments and events,T3 + T4,Lobby,Players counter unit (left empty in Spanish),人,<span></span>,LEUTE,LEUTE,translated,contains HTML: <span>,,
 271,Tournaments and events,T3 + T4,Tournament lobby,Premium tournaments need an ID,有料会員向けの大会に参加するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,You need to have an ID to play Premium tournaments. You can create it in the login screen.,ID für Premium-Meisterschaften nötig. Bitte erstelle eine neue ID auf dem Login-Panel.,ID für Premium-Meisterschaften nötig. Bitte erstelle eine neue ID auf dem Login-Panel.,translated,,,
 272,Tournaments and events,T3 + T4,Tournament lobby,Paid tournaments need an ID,参加費が有料の大会に参加するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,You need to have an ID to play tournaments with an entry fee. You can create it in the login screen.,Für Meisterschaften mit Gebühren ist eine ID nötig. Bitte erstelle eine neue ID auf dem Login-Panel.,Für Meisterschaften mit Gebühren ist eine ID nötig. Bitte erstelle eine neue ID auf dem Login-Panel.,translated,,,
