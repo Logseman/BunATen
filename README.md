@@ -1,9 +1,9 @@
 # BunATen
 
-## Bunawhat?
+## Buna-what?
 
 BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi mahjong client.<br>
-  <sub>*Bun* (文) and *A*: the two halves of the usual translation sign, on *Ten*hou.</sub>
+  <sub>*Bun* (文) and *A*: the two halves of the standard translation sign, on *Ten*hou.</sub>
 
 ## What is it for?
 
@@ -46,15 +46,14 @@ The lobby and menus, signed in, with the game set to English.
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Portuguese | Tenhou's own translation, with one fix: its Total Stats titles left the lobby empty after login for players with stats. Otherwise as the row below. |
-| Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet: Tenhou's own translation, with BunATen's layout changes; some buttons and the text Tenhou never translates (yaku, ranks…) appear in English. [Help translate](#help-translate). |
+| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English. [Help translate](#help-translate). |
 
 ## Install
 
 Download the latest version from the [Releases](../../releases) page; what each version changed is in the [changelog](CHANGELOG.md). <br>
 At this point BunATen needs to be installed manually on your browser.
 
-<details><summary><b>Chrome/Chromium flavours</b> (Chrome 121 or later)</summary>
+<details><summary><b>Chrome/Chromium flavours</b></summary>
   
 1. Make sure to remove any older version first.<br>
 2. Download `Bunaten-Chromium-<version>.zip` and unzip it.<br>
@@ -94,11 +93,11 @@ Changing the settings triggers a browser refresh. **Do not change the settings w
 
 Yaku and abortive draws are shown by their Japanese names, in the romaji of the WRC Rules 2025 (Tan'yao, Kyūshu Kyūhai), as the WRC and the EMA use them: there are no official translations. Chinese and Korean keep the game's own names, in Chinese characters. In the languages whose translation names them (English, Spanish), **Translated yaku names** shows those names instead.
 
-Under **Tiles** (web client only, not the Desktop 4K one) you can change how the tiles look:
+Under **Tiles** you can change how the tiles look:
 
-- **Faces**: *Stock* keeps Tenhou's tiles; *MJ* draws them with a brighter, public-domain set.
-- **Lighten tiles**: lighter faces and tops, with either set.
-- **Numbers on tiles**: 1–9 in the top corner of the suit tiles and E/S/W/N on the winds, with either set.
+- **Faces**
+- **Lighten tiles**
+- **Numbers on tiles**
 
 ## Known limitations
 
