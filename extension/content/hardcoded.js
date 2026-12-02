@@ -205,7 +205,7 @@
       }
       if (ok && parts.some(p => p[1] && dict.has(p[0]))) {
         let out = '';
-        let prevTranslated = false;
+        let prevTranslated = false, glued = false;
         for (let j = 0; j < parts.length; j++) {
           const [p, known] = parts[j];
           let piece = known ? show(p) : p;
@@ -219,10 +219,12 @@
           const translated = known && dict.has(p);
           // also before an opening bracket: "Solo Este" + "(4 manos…)" -> "Solo Este (4 manos…)"
           // but never before an ordinal indicator: "1" + 位 (º) -> "1º"
-          if (spaced && out && piece && (translated || prevTranslated) && !ORDINAL.test(piece[0]) &&
+          // nor after a key ending in the Latin letter its translation ends in, which the lobby
+          // number follows as in Japanese: 大会C + "0022" -> "Torneo C0022"
+          if (spaced && out && piece && (translated || prevTranslated) && !ORDINAL.test(piece[0]) && !(glued && !translated) &&
               WORD.test(out[out.length - 1]) && (WORD.test(piece[0]) || (translated && piece[0] === '('))) out += ' ';
           out += piece;
-          if (piece) prevTranslated = translated;
+          if (piece) { prevTranslated = translated; glued = translated && /[A-Za-z]$/.test(p) && piece.endsWith(p[p.length - 1]); }
         }
         res = m[1] + out + m[3];
       }
@@ -724,6 +726,11 @@
     #a31 > div > .tbx-rest { display: block; font-size: 62%; line-height: 1.15; }
     #a31 > div > .tbx-rest > .nobr { margin: 0 0.45em; }
     #a31 > div .nobr > .gray:first-child { margin-right: 0.3em; }
+    /* tournament lobby (#csmain, #csranking): the 【】 around the section names half-width
+       (the font's halt feature), so 【RULES】 lines up with the rules under it; a dot
+       between the rules (fixCsRules) */
+    :is(#csmain, #csranking) .gray { font-feature-settings: "halt"; }
+    #csmain .tbc-sep { padding: 0 0.2em; }
   `;
 
   // Tag the header for GRID_CSS: the outer table (left block + ratings) .tbh-grid, the
@@ -1438,6 +1445,49 @@
     el.style.maxWidth = '';
     if (w > room && room > 0) el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
   }
+  // /3/ tournament lobby (#csmain): the rules are one string of joined words (東南戦 喰あり赤あり
+  // 速), which translated ran together ("East + South Calls allowed Red dora"). Each word in a
+  // span of its own, a dot between them, before the walk translates them (client3_1912.js: x()).
+  const CS_RULE = /東[南風](?:戦|サンマ)|喰ナシ|喰あり|赤ナシ|赤あり|速|暗|祝/g;
+  function fixCsRules(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const cs = root.id === 'csmain' || (root.closest && root.closest('#csmain')) ? root : root.querySelector('#csmain');
+    if (!cs) return;
+    for (const td of cs.querySelectorAll('td[colspan="3"]')) {
+      const t = td.lastChild;
+      if (!t || t.nodeType !== Node.TEXT_NODE) continue;
+      const words = t.textContent.match(CS_RULE);
+      if (!words || words.join('') !== t.textContent.replace(/\s/g, '')) continue;
+      const parts = [];
+      words.forEach((w, i) => {
+        if (i) { const s = document.createElement('span'); s.className = 'gray tbc-sep'; s.textContent = '·'; parts.push(s); }
+        const s = document.createElement('span'); s.className = 'tbc-rule'; s.textContent = w; parts.push(s);
+      });
+      t.replaceWith(...parts);
+    }
+  }
+  // /3/ tournament ranking (#csranking): with no rank yet the game shows "- -" and the
+  // ordinal ending of its language ("- -th", in large type): the placeholder alone.
+  function fixCsRank(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    const cs = root.id === 'csranking' ? root : root.closest && root.closest('#csranking');
+    if (!cs) return;
+    for (const d of cs.querySelectorAll('div[style*="375%"]')) if (/^-\s*-\D+$/.test(d.textContent.trim())) d.textContent = '- -';
+  }
+  // /3/ lobby: the name of the pane shown (#a30: «Partidas», Sala oficial, Torneo C0022…),
+  // laid over the two arrows at 300% and sized for a few Japanese characters: one line,
+  // set smaller when it is wider than the arrows, and kept centred on them.
+  function fitPaneName(el) {
+    if (!T3 || lang === 'ja' || !el.isConnected) return;
+    if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '300%';
+    el.style.fontSize = el.dataset.tbfs;
+    el.style.whiteSpace = 'nowrap';
+    el.style.height = '';
+    const h = el.offsetHeight, room = el.clientWidth * 0.94, w = el.scrollWidth;
+    if (!(w > room && room > 0)) return;
+    el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
+    if (getComputedStyle(el).position === 'absolute') { el.style.height = h + 'px'; el.style.boxSizing = 'border-box'; el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center'; }
+  }
   function fitHeadings(root) {
     if (!root.querySelectorAll) return;
     for (const h of root.matches && root.matches(HEADING) ? [root] : root.querySelectorAll(HEADING)) requestAnimationFrame(() => fitHeading(h));
@@ -1449,6 +1499,7 @@
     fixTabs(root);
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
+    fixCsRules(root); // likewise
     fixT4Deals(root);
     if (T4 && lang !== 'ja' && root.matches && root.matches('div[style*="font-size:40%"]') && root.parentElement && root.parentElement.matches('[style*="cwTeX-Q-Kai-T"]')) fixT4RuleName(root);
     fixT3Deals(root);
@@ -1483,6 +1534,8 @@
         if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
       if (T3 && lang !== 'ja') { spreadSwitches(); fixT3Settings(); }
+      if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'a30') requestAnimationFrame(() => fitPaneName(r.target));
+      if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csranking') fixCsRank(r.target);
       if (T4 && lang !== 'ja') {
         orderT4Switches();
         addProFilter();

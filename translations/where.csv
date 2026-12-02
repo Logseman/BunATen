@@ -41,8 +41,8 @@ h:OK@login,T3,Login (saved ID),Start button (Empezar)
 351,T3 + T4,Login › Sala list,Its description
 h:イベントA,T3 + T4,Login › Sala list,Event A
 h:イベントB,T3 + T4,Login › Sala list,Event B
-h:個室L,T3,Login › Sala list,Private room (L + number)
-h:大会C,T3,Login › Sala list,Private tournament (C + number)
+h:個室L,T3,"Login, lobby › pane name","Private lobby; the lobby number follows it with no space (個室L1234), so end the translation with the L"
+h:大会C,T3,"Login, lobby › pane name","Tournament lobby, private or official; the lobby number follows it with no space (大会C0022), so end the translation with the C"
 218,T3 + T4,Lobby header,ID expiry label
 219,T3 + T4,Lobby header,Guests: register an ID to get a rank
 220,T3 + T4,Lobby header,Counter: players connected

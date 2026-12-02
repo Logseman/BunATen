@@ -719,7 +719,7 @@ h:位,Hardcoded: labels,T3 + T4,"Results, lists",Ordinal after a place (1º),yes
 "h:例)8m,8p,r2p(リーチ2p)",Hardcoded: labels,T3 + T4,Replay editor,Example of tile notation,yes,no,"例)8m,8p,r2p(リーチ2p)","e.g. 8m, 8p, r2p – riichi in 2p",,,,,,"p.ej.: 8m, 8p, r2p (riichi en 2p)",,,,"source: カンマ区切 例)8m,8p,r2p(リーチ2p); <empty> = show nothing"
 h:供託,Hardcoded: labels,T3 + T4,Game,Riichi deposits on the table,yes,no,供託,Riichi sticks,,,,,,Depósitos de riichi,,,,source: </td></tr><tr><td class=bth width=1>本場</td><td><input name=honba></td></tr><tr><; <empty> = show nothing
 h:個室,Hardcoded: labels,T3 + T4,Lobby,Private room,no,yes,個室,Private Lobby,,,,,,Sala privada,,,,same Japanese as table key 300; source: 0>個室; <empty> = show nothing
-h:個室L,Hardcoded: labels,T3,Login › Sala list,Private room (L + number),yes,no,個室L,Private Lobby (L+#),,,,,,Sala Privada (L+núm.),,,,<empty> = show nothing
+h:個室L,Hardcoded: labels,T3,"Login, lobby › pane name","Private lobby; the lobby number follows it with no space (個室L1234), so end the translation with the L",yes,no,個室L,Private Lobby L,,,,,,Sala Privada L,,,,<empty> = show nothing
 h:先,Hardcoded: labels,T3,Rules over the header (Join hover),Kan dora revealed first (before the discard),yes,no,先,First,,,,,,Antes,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:光,Hardcoded: labels,T3 + T4,Rule names,"""Clear"" tables (no tile effects)",yes,yes,光,Blitz,,,,,,Blitz,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:公式ルール,Hardcoded: labels,T3 + T4,Rules,Official rules,yes,no,公式ルール,Official rules,,,,,,Reglas oficiales,,,,source: '>４人打 東風戦 公式ルール</div>; <empty> = show nothing
@@ -760,7 +760,7 @@ h:四麻:,Hardcoded: labels,T3 + T4,Lobby header,4-player label before the ratin
 h:四麻R,Hardcoded: labels,T3,Lobby header,4-player rating label,yes,no,四麻R,4P R:,,,,,,R de 4J:,,,,<empty> = show nothing
 h:回答,Hardcoded: labels,T3 + T4,Trainer (Entrenador),Answer,yes,no,回答,Answer,,,,,,Respuesta,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
 h:固定,Hardcoded: labels,T3 + T4,Settings,Fix / lock,yes,yes,固定,Fix,,,,,,Fijar,,,,source: 固定 ; <empty> = show nothing
-h:大会C,Hardcoded: labels,T3,Login › Sala list,Private tournament (C + number),yes,no,大会C,Private Tournament (C+#),,,,,,Torneo privado (C+núm.),,,,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing
+h:大会C,Hardcoded: labels,T3,"Login, lobby › pane name","Tournament lobby, private or official; the lobby number follows it with no space (大会C0022), so end the translation with the C",yes,no,大会C,Tournament C,,,,,,Torneo C,,,,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing
 h:天鳳トレーニング,Hardcoded: labels,T3,Trainer (Entrenador),Title: Tenhou exercises,yes,no,天鳳トレーニング,Tenhou exercises,,,,,,Ejercicios de Tenhou,,,,<empty> = show nothing
 h:対戦,Hardcoded: labels,T3,T3 Lobby,Section title: Partidas (keep «»),yes,no,対戦,«Games»,,,,,,«Partidas»,,,,same Japanese as table key 269; <empty> = show nothing
 h:対戦中,Hardcoded: labels,T3,Lobby lists,In a game,yes,no,対戦中,In a game,,,,,,En partida,,,,<empty> = show nothing
