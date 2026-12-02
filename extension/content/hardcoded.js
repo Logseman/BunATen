@@ -36,6 +36,7 @@
     ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
     ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
     ['div[style*="65px"][style*="cwTeX-Q-Kai-T"]', 'plate'], // /4/ table: the dan on a player's plate
+    ['button[name=chatInput]', 'chat'], // private and tournament lobbies: the button (···) that opens the chat input
   ];
   function contextKey(el, text) {
     for (const [sel, ctx] of CONTEXTS) {
@@ -748,6 +749,13 @@
     #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
     #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
     :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 1.8em; } /* the queue apart from the games */
+    /* the tournament chat pane: the chat box, then the counts, the join button and the chat
+       button (fixCsChat) on one row */
+    #a29 > div:has(> button.tbc-chat) { display: grid; grid-template-columns: 1fr auto auto auto 1fr; grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
+    #a29 > div:has(> button.tbc-chat) > div { grid-area: 1 / 1 / 2 / -1; align-self: stretch; height: auto !important; margin-bottom: 0 !important; }
+    #a29 > div:has(> button.tbc-chat) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
+    #a29 > div:has(> button.tbc-chat) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
+    #a29 > div > button.tbc-chat { grid-area: 2 / 4; position: static !important; margin-left: 0.8em; align-self: center; font-size: 130% !important; padding: 0.2em 0.6em; }
   `;
 
   // Tag the header for GRID_CSS: the outer table (left block + ratings) .tbh-grid, the
@@ -1533,6 +1541,18 @@
     }
     outer.replaceWith(dl);
   }
+  // /3/ tournament chat pane (d4): the game pins the chat button under the chat box's right
+  // corner, over the row of counts and join button, which a longer label ran into ("Fin"
+  // under "CHAT"). Moved into that row, after the join button (the game finds it by name).
+  function fixCsChat(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    for (const b of root.querySelectorAll('button[name=chatInput]')) {
+      const box = b.parentElement, pane = box && box.parentElement, join = pane && pane.querySelector(':scope > button[name=join]');
+      if (!join || !pane.querySelector('#lnj2')) continue; // private lobbies: another row
+      b.classList.add('tbc-chat');
+      join.after(b);
+    }
+  }
   // Tournament lobby conditions (/3/ and /4/): 固定 4 名 is a lobby limited to a fixed list of
   // 4 players; 固定 alone is the settings' "Fix" ("Fix 4 Players"). It is dropped there, and
   // 名 carries the meaning ("4 invited players").
@@ -1566,6 +1586,7 @@
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
     fixCsRules(root); // likewise
+    fixCsChat(root);
     fixT4Deals(root);
     if (T4 && lang !== 'ja' && root.matches && root.matches('div[style*="font-size:40%"]') && root.parentElement && root.parentElement.matches('[style*="cwTeX-Q-Kai-T"]')) fixT4RuleName(root);
     fixT3Deals(root);

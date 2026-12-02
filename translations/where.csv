@@ -589,6 +589,8 @@ h:会費のお支払いをお願いいたします。,T3 + T4,Dialogs,Please pay
 h:詳細,T3 + T4,Dialogs,Details
 h:AGREE,T3 + T4,Dialogs,Button: agree
 h:CANCEL,T3 + T4,Dialogs,Button: cancel
+h:CHAT:,T3 + T4,"Private and tournament lobbies › chat","Label of the field for a chat message, in the dialog the chat button opens ('Message:')"
+h:···@chat,T3 + T4,"Private and tournament lobbies › chat","The button that opens the chat input; the game shows three dots ('CHAT')"
 h:CLOSE,T3 + T4,Dialogs,Button: close
 h:Caution,T3 + T4,Dialogs,Heading: caution
 h:NEXT,T3 + T4,Dialogs,Button: next
