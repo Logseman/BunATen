@@ -731,6 +731,23 @@
        between the rules (fixCsRules) */
     :is(#csmain, #csranking) .gray { font-feature-settings: "halt"; }
     #csmain .tbc-sep { padding: 0 0.2em; }
+    /* the tournament panes (the game: the details in a 9em box, then the counts and the
+       button on one line, crowded at the top of the pane): the details over the pane's
+       height, centred in it, with more room between lines and columns; under them the two
+       counts apart and the button beside them, on one row */
+    #a29 > div:has(> :is(#csmain, #csranking)) { display: grid; grid-template-columns: 1fr auto auto 1fr; grid-template-rows: 1fr auto; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
+    #a29 > div > :is(#csmain, #csranking) { grid-area: 1 / 1 / 2 / -1; height: auto !important; line-height: 1.3; }
+    #a29 > div > #csmain { align-self: stretch; display: flex; flex-direction: column; }
+    #a29 > div > #csranking { font-size: 110%; } /* a block (its lines are bare text), centred in the pane by the grid */
+    #csmain > table { margin: auto !important; font-size: 110%; line-height: 1.35; } /* centred in the room under the title, a little larger */
+    #csmain > table > tbody > tr > td + td { padding-left: 3em !important; } /* between the two columns (game: 1em) */
+    #csmain td[style*="padding-top"] { padding-top: 0.55em !important; } /* before each section (game: 0.25em) */
+    #csmain > table table td:first-child:not([colspan]) { padding-right: 0.6em; } /* Start / End and their dates */
+    #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
+    #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
+    :is(#lnj0, #lnj1, #lnj2) { margin-left: 0.3em; }
+    :is(#lng0, #lng1, #lng2) { margin-left: 0.3em; }
+    :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 1.8em; } /* the queue apart from the games */
   `;
 
   // Tag the header for GRID_CSS: the outer table (left block + ratings) .tbh-grid, the
@@ -1445,14 +1462,21 @@
     el.style.maxWidth = '';
     if (w > room && room > 0) el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
   }
-  // /3/ tournament lobby (#csmain): the rules are one string of joined words (東南戦 喰あり赤あり
-  // 速), which translated ran together ("East + South Calls allowed Red dora"). Each word in a
-  // span of its own, a dot between them, before the walk translates them (client3_1912.js: x()).
+  // /3/ tournament lobby (#csmain), before the walk translates it (client3_1912.js: x()):
+  // - the rules are one string of joined words (東南戦 喰あり赤あり 速), which translated ran
+  //   together ("East + South Kuitan Red dora"): each word in a span of its own, a dot between;
+  // - the join fee, 有効期限150日分 (paid with 150 days of membership), read "Expiration date
+  //   150 Days": the number and 日分 alone ("150 days of membership").
   const CS_RULE = /東[南風](?:戦|サンマ)|喰ナシ|喰あり|赤ナシ|赤あり|速|暗|祝/g;
   function fixCsRules(root) {
     if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
     const cs = root.id === 'csmain' || (root.closest && root.closest('#csmain')) ? root : root.querySelector('#csmain');
     if (!cs) return;
+    const tw = document.createTreeWalker(cs, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      if (/^有効期限\d+日分$/.test(n.textContent)) n.textContent = n.textContent.slice(4);
+      else if (/】JST$/.test(n.textContent)) n.textContent = n.textContent.replace(/JST$/, ' JST'); // 【SCHEDULE】 JST
+    }
     for (const td of cs.querySelectorAll('td[colspan="3"]')) {
       const t = td.lastChild;
       if (!t || t.nodeType !== Node.TEXT_NODE) continue;

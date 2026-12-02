@@ -172,8 +172,8 @@ h:ウマ,T3,Rules over the header (Join hover),Uma (placement bonus)
 h:ナシ,T3,Rules over the header (Join hover),Off / not used
 h:先,T3,Rules over the header (Join hover),Kan dora revealed first (before the discard)
 h:和了止め,T3,Rules over the header (Join hover),Rule: agari-yame
-h:喰あり,T3 + T4,Rules over the header (Join hover),Calls allowed
-h:喰ナシ,T3 + T4,Rules over the header (Join hover),Calls not allowed
+h:喰あり,T3 + T4,"Rules over the header (Join hover), tournament lobby","Kuitan (open tanyao) allowed"
+h:喰ナシ,T3 + T4,"Rules over the header (Join hover), tournament lobby","No kuitan (open tanyao)"
 h:喰断,T3,Rules over the header (Join hover),Open tanyao
 h:後,T3,Rules over the header (Join hover),Kan dora revealed after the discard
 h:明槓ドラ,T3,Rules over the header (Join hover),Kan dora timing
@@ -572,7 +572,7 @@ h:有効期限9日分,T3 + T4,Shop,9 days of subscription
 h:購読期間と料金を選択してください。,T3 + T4,Shop,Choose a subscription period
 h:購読終了:,T3,Shop,Subscription ends:
 h:SELECT PRODUCT,T3 + T4,Shop,Product picker
-h:日分,T3 + T4,"Shop, tournaments",Days (of subscription)
+h:日分,T3 + T4,Tournament lobby › join fee,"Days of membership, after the number: the join fee is paid with that many days of the account's membership (150日分)"
 360,T3 + T4,Promotion certificate,"4-player rank certificate ($DAN, $UNAME stay)"
 361,T3 + T4,Promotion certificate,3-player rank certificate
 h:プロ情報,T3 + T4,Profile,Professional player info

@@ -736,11 +736,11 @@ h:和了止め,Hardcoded: labels,T3,Rules over the header (Join hover),Rule: aga
 h:問題,Hardcoded: labels,T3 + T4,Trainer (Entrenador),Exercise,yes,no,問題,Exercise,,,,,,Ejercicio,,,,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing
 h:問題数:,Hardcoded: labels,T3,Trainer (Entrenador),Number of exercises,yes,no,問題数:,Number of exercises,,,,,,Número de ejercicios,,,,<empty> = show nothing
 h:喰,Hardcoded: labels,T3 + T4,Rule names,Open tanyao (Kuitan) piece,yes,yes,喰,Kuitan,,,,,,Kuitan,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:喰あり,Hardcoded: labels,T3 + T4,Rules over the header (Join hover),Calls allowed,yes,yes,喰あり,Calls allowed,,,,,,Permitir robos,,,,<empty> = show nothing
+h:喰あり,Hardcoded: labels,T3 + T4,"Rules over the header (Join hover), tournament lobby",Kuitan (open tanyao) allowed,yes,yes,喰あり,Kuitan,,,,,,Kuitan,,,,<empty> = show nothing
 h:喰アリ赤,Hardcoded: labels,T3 + T4,Rule names,"Open tanyao, red fives",no,yes,喰アリ赤,"Kuitan, Aka",,,,,,"Kuitan, Aka",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
 h:喰アリ赤光,Hardcoded: labels,T3 + T4,Rule names,… and clear,no,yes,喰アリ赤光,"Kuitan, Aka, Blitz",,,,,,"Kuitan, Aka, Blitz",,,,source: 喰アリ赤光+|; <empty> = show nothing
 h:喰アリ赤速,Hardcoded: labels,T3 + T4,Rule names,… and fast,no,yes,喰アリ赤速,"Kuitan, Aka, Quick",,,,,,"Kuitan, Aka, Rápido",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
-h:喰ナシ,Hardcoded: labels,T3 + T4,Rules over the header (Join hover),Calls not allowed,yes,yes,喰ナシ,Calls not allowed,,,,,,No permitir robos,,,,<empty> = show nothing
+h:喰ナシ,Hardcoded: labels,T3 + T4,"Rules over the header (Join hover), tournament lobby",No kuitan (open tanyao),yes,yes,喰ナシ,No Kuitan,,,,,,Sin Kuitan,,,,<empty> = show nothing
 h:喰断,Hardcoded: labels,T3,Rules over the header (Join hover),Open tanyao,yes,no,喰断,Kuitan,,,,,,Kuitan,,,,<empty> = show nothing
 h:喰断アリ,Hardcoded: labels,T3 + T4,Rules,Open tanyao allowed,yes,no,喰断アリ,Allow Kuitan,,,,,,Permitir Kuitan,,,,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing
 h:喰断ナシ,Hardcoded: labels,T4,T4 Partidas grid,"Row: no open tanyao, no red fives",no,yes,喰断ナシ,No Kuitan/Aka,,,,,,"Sin Kuitan, Sin Aka",,,,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing"
@@ -778,7 +778,7 @@ h:拡張,Hardcoded: labels,T3 + T4,Lobby,Expand,yes,yes,拡張,Expand,,,,,,Expan
 h:放銃,Hardcoded: labels,T4,T4 replay hand list,Who dealt in,no,yes,放銃,Ron,,,,,,Ron,,,,<empty> = show nothing
 h:放銃:,Hardcoded: labels,T3,T3 replay hand list,"""Against:"" before who dealt in",yes,no,放銃:,Against:,,,,,,Contra ,,,,<empty> = show nothing
 h:新人@plate,Hardcoded: labels,T3 + T4,Table plates,"Short ""no rank"" for the plate (Sin R.)",yes,yes,新人@plate,No R.,,,,,,Sin R.,,,,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing"
-h:日分,Hardcoded: labels,T3 + T4,"Shop, tournaments",Days (of subscription),yes,yes,日分,Days,,,,,,Días,,,,<empty> = show nothing
+h:日分,Hardcoded: labels,T3 + T4,Tournament lobby › join fee,"Days of membership, after the number: the join fee is paid with that many days of the account's membership (150日分)",yes,yes,日分,days of membership,,,,,,días de suscripción,,,,<empty> = show nothing
 h:明槓ドラ,Hardcoded: labels,T3,Rules over the header (Join hover),Kan dora timing,yes,no,明槓ドラ,Dora after kan,,,,,,Dora tras kan,,,,<empty> = show nothing
 h:暗,Hardcoded: labels,T3 + T4,"Settings, rules",Dark,yes,yes,暗,Darkened,,,,,,Oculto,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:有効期限,Hardcoded: labels,T3 + T4,"Lobby header, shop",Expiry,yes,yes,有効期限,Expiration date,,,,,,Caducidad,,,,same Japanese as table key 218; <empty> = show nothing
