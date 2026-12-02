@@ -271,8 +271,8 @@ h:【会員無料】,T3 + T4,Tournament lobby,Free for Premium members
 h:【無料】,T3 + T4,Tournament lobby,Free for everyone
 h:【購読中】,T3 + T4,Tournament lobby,Subscribers
 h:だれでもOK,T3 + T4,Tournament lobby,Anyone can join
-h:名,T3 + T4,Tournament lobby,Players (count unit)
-h:名(有効期限3日以上),T3 + T4,Tournament lobby,"After 固定 N: N players, each with 3 or more days of membership left"
+h:名,T3 + T4,Tournament lobby › conditions,"After 固定 N: the lobby is limited to a fixed list of N players (固定 itself is dropped there): '4 invited players'"
+h:名(有効期限3日以上),T3 + T4,Tournament lobby,"After 固定 N: the N players of the lobby's fixed list, each with 3 or more days of membership left (固定 itself is dropped there)"
 h:有効期限3日以上,T3 + T4,Tournament lobby,Condition: 3 or more days of membership left
 h:枚,T3 + T4,Tournament lobby,Chip count unit (left empty)
 h:枚∀,T3 + T4,Tournament lobby,Chips per opponent

@@ -735,15 +735,16 @@
        button on one line, crowded at the top of the pane): the details over the pane's
        height, centred in it, with more room between lines and columns; under them the two
        counts apart and the button beside them, on one row */
-    #a29 > div:has(> :is(#csmain, #csranking)) { display: grid; grid-template-columns: 1fr auto auto 1fr; grid-template-rows: 1fr auto; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
+    #a29 > div:has(> :is(#csmain, #csranking)) { display: grid; grid-template-columns: 1fr auto auto 1fr; grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
     #a29 > div > :is(#csmain, #csranking) { grid-area: 1 / 1 / 2 / -1; height: auto !important; line-height: 1.3; }
     #a29 > div > #csmain { align-self: stretch; display: flex; flex-direction: column; }
     #a29 > div > #csranking { font-size: 110%; } /* a block (its lines are bare text), centred in the pane by the grid */
-    #csmain > table { margin: auto !important; font-size: 105%; line-height: 1.35; } /* centred in the room under the title, a little larger */
-    #csmain > table td { white-space: nowrap; } /* "Cualquiera se puede unir" wrapped */
-    #csmain > table > tbody > tr > td + td { padding-left: 2em !important; } /* between the two columns (game: 1em) */
-    #csmain td[style*="padding-top"] { padding-top: 0.55em !important; } /* before each section (game: 0.25em) */
-    #csmain > table table td:first-child:not([colspan]) { padding-right: 0.6em; } /* Start / End and their dates */
+    #csmain > table { margin: auto !important; } /* the game's layout, if layoutCs left it */
+    /* layoutCs: the sections as one list, names on the left, centred in the room under the title */
+    #csmain > .tbc-dl { margin: auto; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 1.2em; row-gap: 0.4em; align-items: baseline; text-align: left; font-size: 105%; line-height: 1.3; }
+    #csmain .tbc-k { white-space: nowrap; }
+    #csmain .tbc-sched { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em; }
+    #csmain .tbc-note { font-size: 85%; }
     #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
     #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
     :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 1.8em; } /* the queue apart from the games */
@@ -1497,6 +1498,48 @@
     if (!cs) return;
     for (const d of cs.querySelectorAll('div[style*="375%"]')) if (/^-\s*-\D+$/.test(d.textContent.trim())) d.textContent = '- -';
   }
+  // /3/ tournament lobby (#csmain), once translated: the game's two columns of sections
+  // (schedule and rules | fee and conditions), which wrapped a long condition, as one list
+  // down the pane: each section's name, then its lines ("Start date", "End date"; the rules;
+  // the fee; the conditions). Built from the game's own nodes; left as it is if they differ.
+  function layoutCs(cs) {
+    if (!T3 || lang === 'ja' || cs.querySelector(':scope > .tbc-dl')) return;
+    const outer = cs.querySelector(':scope > table');
+    const inner = outer ? outer.querySelectorAll(':scope > tbody > tr > td > table') : [];
+    if (inner.length !== 2) return;
+    const [ra, rb] = [inner[0].rows, inner[1].rows];
+    if (ra.length < 4 || rb.length < 2) return;
+    const cell = r => r && r.cells[0], date = r => r && r.cells[r.cells.length - 1];
+    const parts = [cell(ra[0]), cell(ra[1]), date(ra[1]), cell(ra[2]), date(ra[2]), cell(ra[3]), cell(rb[0]), cell(rb[1])];
+    if (parts.some(c => !c) || [parts[0], parts[5], parts[6], parts[7]].some(c => !c.firstElementChild || !c.firstElementChild.classList.contains('gray'))) return;
+    // a cell's nodes after its name, without the line breaks at either end
+    const rest = td => {
+      const ns = [...td.childNodes].slice(1);
+      while (ns.length && (ns[0].nodeName === 'BR' || (ns[0].nodeType === Node.TEXT_NODE && !ns[0].textContent.trim()))) ns.shift();
+      while (ns.length && (ns[ns.length - 1].nodeName === 'BR' || (ns[ns.length - 1].nodeType === Node.TEXT_NODE && !ns[ns.length - 1].textContent.trim()))) ns.pop();
+      return ns;
+    };
+    const el = (cls, nodes) => { const e = document.createElement('div'); e.className = cls; e.append(...nodes); return e; };
+    const dl = el('tbc-dl', []);
+    const sched = el('tbc-sched', [...parts[1].childNodes, el('', [...parts[2].childNodes]), ...parts[3].childNodes, el('', [...parts[4].childNodes])]);
+    dl.append(el('tbc-k', [...parts[0].childNodes].filter(n => n.nodeName !== 'BR')), sched);
+    for (const td of [parts[5], parts[6], parts[7]]) dl.append(el('tbc-k', [td.firstElementChild]), el('tbc-v', rest(td)));
+    // a condition's note in brackets on a line of its own: "4 invited players" / "(3 or more days…)"
+    for (const v of dl.querySelectorAll('.tbc-v')) for (const n of [...v.childNodes]) {
+      const m = n.nodeType === Node.TEXT_NODE && /^(.*\S)\s*([(（].+[)）])\s*$/.exec(n.textContent);
+      if (!m) continue;
+      const note = document.createElement('span'); note.className = 'gray tbc-note'; note.textContent = m[2];
+      n.replaceWith(m[1], document.createElement('br'), note);
+    }
+    outer.replaceWith(dl);
+  }
+  // Tournament lobby conditions (/3/ and /4/): 固定 4 名 is a lobby limited to a fixed list of
+  // 4 players; 固定 alone is the settings' "Fix" ("Fix 4 Players"). It is dropped there, and
+  // 名 carries the meaning ("4 invited players").
+  function fixFixedPlayers(n) {
+    if (!(T3 || T4) || lang === 'ja' || !/^固定 \d+ 名/.test(n.textContent)) return;
+    n.textContent = n.textContent.slice(3);
+  }
   // /3/ lobby: the name of the pane shown (#a30: «Partidas», Sala oficial, Torneo C0022…),
   // laid over the two arrows at 300% and sized for a few Japanese characters: one line,
   // set smaller when it is wider than the arrows, and kept centred on them.
@@ -1529,7 +1572,7 @@
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode());) fixNode(n);
+    for (let n; (n = w.nextNode());) { fixFixedPlayers(n); fixNode(n); }
     fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
@@ -1553,6 +1596,7 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csmain') layoutCs(r.target);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
         if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
