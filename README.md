@@ -120,7 +120,7 @@ A spreadsheet is provided for each language, taking English as the reference. Fo
 ## Privacy and permissions
 
 BunATen sends nothing anywhere: no account IDs or analytics. <br>
-The debug recorder runs on your browser and its output is a local file.
+The debug recorder runs on your browser and its output is a local file. <br>
 BunATen needs access to `tenhou.net` and `cdn.tenhou.net` only.
 
 ## For developers
