@@ -57,7 +57,7 @@
 155,In-game buttons and toggles,T3,Replay,Button: edit the replay,yes,no,編集,Edit,导出,편집,Изменить,Editer,Modifica,Editar,Edit,Editar,Ändern,
 156,In-game buttons and toggles,T3 + T4,Game: bar under the hand,Leave the table,yes,yes,終了,Exit,关闭,종료,Выход,Sortir,Esci,Salir,Thoát,Sair,Ende,
 157,In-game buttons and toggles,T3 + T4,Game: bar under the hand,Toggle: don't call,yes,yes,鳴きなし,NoCall,不吃碰杠,울지않음,Не объявлять,Muet,Chiuso,NoLlamar,Bỏ gọi,Mão fechada,Ruf aus,
-158,In-game buttons and toggles,T3 + T4,Game: bar under the hand,Toggle: sort the hand automatically,yes,yes,自動理牌,AutoSort,自动理牌,자동패정리,Сортировка,Trier,Ordina,Ordenar,Xếp bài,Organizar,Ordnen,
+158,In-game buttons and toggles,T3 + T4,Game: bar under the hand,Toggle: sort the hand automatically,yes,yes,自動理牌,AutoSort,自动理牌,자동패정리,Сортировка,Trier,Ordina,AutoOrdenar,Xếp bài,Organizar,Ordnen,
 159,In-game buttons and toggles,T3,Game,Button: declare no-ten,yes,no,不聴宣言,CallNoten,NO 听,노텐선언,Нотэн,Noten,Noten,CantarNoten,Báo Noten,No-Ten,No-Ten,
 160,In-game buttons and toggles,T3 + T4,Game: bar under the hand,Toggle: win automatically,yes,yes,自動和了,AutoWin,自动和了,자동화료,Автопобеда,Autogain,AutoVinci,AutoGanar,Tự thắng,Batida,AutoSieg,
 161,In-game buttons and toggles,T3 + T4,Game: bar under the hand,Toggle: discard the drawn tile automatically,yes,yes,ツモ切り,AutoDrop,自动摸切,츠모기리,Цумо гири,Jeter,Scarta tutto,AutoDescarte,Bốc đánh,Descartar,Abwurf,
@@ -896,7 +896,7 @@ h:LOGOUT,Hardcoded: English labels,T4,T4 Lobby,Button: log out,yes,yes,LOGOUT,Lo
 h:Loading ...,Hardcoded: English labels,T3 + T4,Screens,Loading…,yes,no,Loading ...,Loading…,,,,,,Cargando…,,,,<empty> = show nothing
 h:NEW!,Hardcoded: English labels,T3 + T4,Start notice,New! badge over the T4 link,yes,no,NEW!,NEW!,,,,,,¡Novedad!,,,,<empty> = show nothing
 h:NEXT,Hardcoded: English labels,T3 + T4,Dialogs,Button: next,yes,no,NEXT,Next,,,,,,Siguiente,,,,<empty> = show nothing
-h:OK,Hardcoded: English labels,T3 + T4,Dialogs,Button: OK,yes,yes,OK,Accept,,,,,,Aceptar,,,,<empty> = show nothing
+h:OK,Hardcoded: English labels,T3 + T4,Dialogs,Button: OK,yes,yes,OK,OK,,,,,,Aceptar,,,,<empty> = show nothing
 h:OpenURL,Hardcoded: English labels,T3 + T4,Lobby › Herramientas,Button: open URL,yes,yes,OpenURL,Open URL,,,,,,Abrir URL,,,,<empty> = show nothing
 h:Password:,Hardcoded: English labels,T3 + T4,Login (account),Password field,yes,no,Password:,Password:,,,,,,Contraseña:,,,,<empty> = show nothing
 h:Player,Hardcoded: English labels,T4,T4 replay,Menu: player,no,yes,Player,Player,,,,,,Jugador,,,,<empty> = show nothing

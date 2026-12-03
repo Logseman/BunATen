@@ -764,7 +764,7 @@ h:LOGOUT,Hardcoded: English labels,T4,T4 Lobby,Button: log out,LOGOUT,Log out,Lo
 h:Loading ...,Hardcoded: English labels,T3 + T4,Screens,Loading…,Loading ...,Loading…,Loading…,Loading…,translated,<empty> = show nothing,,
 h:NEW!,Hardcoded: English labels,T3 + T4,Start notice,New! badge over the T4 link,NEW!,NEW!,NEW!,NEW!,translated,<empty> = show nothing,,
 h:NEXT,Hardcoded: English labels,T3 + T4,Dialogs,Button: next,NEXT,Next,Next,Next,translated,<empty> = show nothing,,
-h:OK,Hardcoded: English labels,T3 + T4,Dialogs,Button: OK,OK,Accept,Accept,Accept,translated,<empty> = show nothing,,
+h:OK,Hardcoded: English labels,T3 + T4,Dialogs,Button: OK,OK,OK,OK,OK,translated,<empty> = show nothing,,
 h:OpenURL,Hardcoded: English labels,T3 + T4,Lobby › Herramientas,Button: open URL,OpenURL,Open URL,Open URL,Open URL,translated,<empty> = show nothing,,
 h:Password:,Hardcoded: English labels,T3 + T4,Login (account),Password field,Password:,Password:,Password:,Password:,translated,<empty> = show nothing,,
 h:Player,Hardcoded: English labels,T4,T4 replay,Menu: player,Player,Player,Player,Player,translated,<empty> = show nothing,,
