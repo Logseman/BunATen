@@ -798,7 +798,7 @@ h:東西場,Hardcoded: labels,T3,Rules over the header (Join hover),West round p
 h:東風,Hardcoded: labels,T3 + T4,"Rule names, Partidas grid",East only,yes,yes,東風,East Only,,,,,,Solo Este,,,,<empty> = show nothing
 h:東風公式ルール,Hardcoded: labels,T3,Rules,"Official rules, East only",yes,no,東風公式ルール,Official rules (East),,,,,,Reglas oficiales (Este),,,,<empty> = show nothing
 h:東風戦,Hardcoded: labels,T3 + T4,Rules over the header,East-only game,yes,yes,東風戦,East Only,,,,,,Solo Este,,,,<empty> = show nothing
-h:枚,Hardcoded: labels,T3 + T4,Tournament lobby,Chip count unit (left empty),yes,yes,枚,<span></span>,,,,,,<span></span>,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:枚,Hardcoded: labels,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚); shown as text, so no HTML: <empty> to show nothing",yes,yes,枚,<empty>,,,,,,<empty>,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
 h:枚∀,Hardcoded: labels,T3 + T4,Tournament lobby,Chips per opponent,yes,yes,枚∀,per rival,,,,,,por rival,,,,<empty> = show nothing
 h:段位R指定なし,Hardcoded: labels,T3 + T4,Tournament lobby,No rank or rating limit,yes,yes,段位R指定なし,No rank restriction,,,,,,Sin restricción de rango,,,,<empty> = show nothing
 h:段位変動,Hardcoded: labels,T3,Results,Rank change,yes,no,段位変動,Rank change,,,,,,Cambio de rango,,,,<empty> = show nothing
@@ -882,10 +882,10 @@ h:Custom URL,Hardcoded: English labels,T3 + T4,Settings,Custom URL,yes,yes,Custo
 h:DOWNLOAD ERROR,Hardcoded: English labels,T3 + T4,Dialog,Download error,yes,yes,DOWNLOAD ERROR,Download error,,,,,,Error de descarga,,,,<empty> = show nothing
 h:Email:,Hardcoded: English labels,T3 + T4,Login (account),Email field,yes,no,Email:,Email:,,,,,,Email:,,,,<empty> = show nothing
 h:FullScreen on/off,Hardcoded: English labels,T3 + T4,Lobby,Full screen on/off,no,yes,FullScreen on/off,Fullscreen (Yes/No),,,,,,Pantalla completa Sí/No,,,,<empty> = show nothing
-h:L-click/→/wheel-down ... next,Hardcoded: English labels,T4,T4 Replay help (?),Help lines (the whole help goes here),no,yes,L-click/→/wheel-down ... next,"Left click - Next<br>
-Right click - Back<br>
-Hold button - Auto-advance<br>
-Click middle panel - Show score diff<br>
+h:L-click/→/wheel-down ... next,Hardcoded: English labels,T4,T4 Replay help (?),Help lines (the whole help goes here),no,yes,L-click/→/wheel-down ... next,"Left click - Next
+Right click - Back
+Hold button - Auto-advance
+Click middle panel - Show score diff
 You can also use the mouse wheel.",,,,,,"Clic izquierdo - Siguiente
 Clic derecho - Anterior
 Mantener pulsado - Auto-avance

@@ -20,6 +20,8 @@ translations/<lang>.hardcoded.json (text hardcoded in the game):
   - every key is a known h: key (output/hardcoded_keys.json)             warning
   - no fallback marker; the game's icon kept at the start where the key has
     it (h:\\ue800 問題)                                                    warning
+  - no HTML tags: the extension writes these as text, so a tag shows as it is
+    ("0<span></span>"); <empty> shows nothing, a line break is a new line     warning
   - written in the format csv_to_json.py writes (sorted, indent 1)       warning
 
 Usage: python3 tools/check_translations.py [--strict] [--translations DIR] [--raw DIR] [--keys FILE]
@@ -92,6 +94,9 @@ def check_table(lang, path, ja, served, errors, warnings):
                         "regenerate it with csv_to_json.py")
 
 
+HARD_TAG = re.compile(r"<\s*/?\s*[a-zA-Z][a-zA-Z0-9]*(\s[^>]*)?/?>")
+
+
 def check_hardcoded(path, known, errors, warnings):
     raw = open(path, encoding="utf-8").read()
     try:
@@ -109,6 +114,9 @@ def check_hardcoded(path, known, errors, warnings):
     for k, v in d.items():
         if FALLBACK.match(v):
             warnings.append(f"{path}: h:{k} starts with a fallback marker copied from the sheet: {v[:30]!r}")
+        if v != "<empty>" and HARD_TAG.search(v):
+            warnings.append(f"{path}: h:{k!r}: HTML in the translation ({HARD_TAG.search(v).group(0)}) is shown as text "
+                            "(the extension writes hardcoded text as text); use <empty> for nothing, a new line for <br>")
         if PUA.match(k) and v != "<empty>" and not v.startswith(k[0]):
             warnings.append(f"{path}: h:{k!r}: the game's icon (U+{ord(k[0]):04X}) is missing from the start "
                             "of the translation, so the icon disappears")

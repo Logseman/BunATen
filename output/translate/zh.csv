@@ -654,7 +654,7 @@ h:東西場,Hardcoded: labels,T3,Rules over the header (Join hover),West round p
 h:東風,Hardcoded: labels,T3 + T4,"Rule names, Partidas grid",East only,東風,East Only,,[en] East Only,hardcoded,<empty> = show nothing,,
 h:東風公式ルール,Hardcoded: labels,T3,Rules,"Official rules, East only",東風公式ルール,Official rules (East),,[en] Official rules (East),hardcoded,<empty> = show nothing,,
 h:東風戦,Hardcoded: labels,T3 + T4,Rules over the header,East-only game,東風戦,East Only,,[en] East Only,hardcoded,<empty> = show nothing,,
-h:枚,Hardcoded: labels,T3 + T4,Tournament lobby,Chip count unit (left empty),枚,<span></span>,,[en] <span></span>,hardcoded,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
+h:枚,Hardcoded: labels,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚); shown as text, so no HTML: <empty> to show nothing",枚,<empty>,,[en] ,hardcoded,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:枚∀,Hardcoded: labels,T3 + T4,Tournament lobby,Chips per opponent,枚∀,per rival,,[en] per rival,hardcoded,<empty> = show nothing,,
 h:段位R指定なし,Hardcoded: labels,T3 + T4,Tournament lobby,No rank or rating limit,段位R指定なし,No rank restriction,,[en] No rank restriction,hardcoded,<empty> = show nothing,,
 h:段位変動,Hardcoded: labels,T3,Results,Rank change,段位変動,Rank change,,[en] Rank change,hardcoded,<empty> = show nothing,,
@@ -738,14 +738,14 @@ h:Custom URL,Hardcoded: English labels,T3 + T4,Settings,Custom URL,Custom URL,Cu
 h:DOWNLOAD ERROR,Hardcoded: English labels,T3 + T4,Dialog,Download error,DOWNLOAD ERROR,Download error,,[en] Download error,hardcoded,<empty> = show nothing,,
 h:Email:,Hardcoded: English labels,T3 + T4,Login (account),Email field,Email:,Email:,,[en] Email:,hardcoded,<empty> = show nothing,,
 h:FullScreen on/off,Hardcoded: English labels,T3 + T4,Lobby,Full screen on/off,FullScreen on/off,Fullscreen (Yes/No),,[en] Fullscreen (Yes/No),hardcoded,<empty> = show nothing,,
-h:L-click/→/wheel-down ... next,Hardcoded: English labels,T4,T4 Replay help (?),Help lines (the whole help goes here),L-click/→/wheel-down ... next,"Left click - Next<br>
-Right click - Back<br>
-Hold button - Auto-advance<br>
-Click middle panel - Show score diff<br>
-You can also use the mouse wheel.",,"[en] Left click - Next<br>
-Right click - Back<br>
-Hold button - Auto-advance<br>
-Click middle panel - Show score diff<br>
+h:L-click/→/wheel-down ... next,Hardcoded: English labels,T4,T4 Replay help (?),Help lines (the whole help goes here),L-click/→/wheel-down ... next,"Left click - Next
+Right click - Back
+Hold button - Auto-advance
+Click middle panel - Show score diff
+You can also use the mouse wheel.",,"[en] Left click - Next
+Right click - Back
+Hold button - Auto-advance
+Click middle panel - Show score diff
 You can also use the mouse wheel.",hardcoded,<empty> = show nothing,,
 h:LOGIN,Hardcoded: English labels,T3 + T4,Login (account),Button: log in,LOGIN,Log in,,[en] Log in,hardcoded,<empty> = show nothing,,
 h:LOGOUT,Hardcoded: English labels,T4,T4 Lobby,Button: log out,LOGOUT,Log out,,[en] Log out,hardcoded,<empty> = show nothing,,
