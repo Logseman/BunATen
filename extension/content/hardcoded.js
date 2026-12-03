@@ -36,6 +36,7 @@
     ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
     ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
     ['div[style*="65px"][style*="cwTeX-Q-Kai-T"]', 'plate'], // /4/ table: the dan on a player's plate
+    ['button[name=chatInput], button[name=c60]', 'chat'], // private and tournament lobbies: the button (···) that opens the chat input (/3/, /4/)
   ];
   function contextKey(el, text) {
     for (const [sel, ctx] of CONTEXTS) {
@@ -166,6 +167,15 @@
     const t = dict.get(key);
     return t === undefined ? key : t === EMPTY ? '' : t;
   }
+  // A counter with two forms, "chip|chips" (枚): the first after a count of one (1, +1, -1),
+  // the second after any other number or none. `before`: the text before it.
+  const PLURAL = /^([^|]*)\|([^|]*)$/;
+  function counted(t, before) {
+    const m = PLURAL.exec(t);
+    if (!m) return t;
+    const n = /([+-]?\d+(?:\.\d+)?)\s*$/.exec(before || '');
+    return n && Math.abs(parseFloat(n[1])) === 1 ? m[1] : m[2];
+  }
 
   // Exact match, or (when compose is true) a string made only of known pieces
   // plus digits/punctuation, e.g. 四鳳南喰赤 or 東2局. Text with any unknown
@@ -205,10 +215,11 @@
       }
       if (ok && parts.some(p => p[1] && dict.has(p[0]))) {
         let out = '';
-        let prevTranslated = false;
+        let prevTranslated = false, glued = false;
         for (let j = 0; j < parts.length; j++) {
           const [p, known] = parts[j];
           let piece = known ? show(p) : p;
+          if (known && PLURAL.test(piece)) piece = counted(piece, out); // 0 + 枚: 0 chips
           // "1" + 局 (<empty>) + "0": keep a space so the numbers don't merge
           if (known && !piece.trim() && /\d$/.test(out) && parts[j + 1] && /^\d/.test(parts[j + 1][0])) piece = ' ';
           // {n}: the number right before this piece moves into it ("0" + 本場 -> "Honba 0")
@@ -219,10 +230,12 @@
           const translated = known && dict.has(p);
           // also before an opening bracket: "Solo Este" + "(4 manos…)" -> "Solo Este (4 manos…)"
           // but never before an ordinal indicator: "1" + 位 (º) -> "1º"
-          if (spaced && out && piece && (translated || prevTranslated) && !ORDINAL.test(piece[0]) &&
+          // nor after a key ending in the Latin letter its translation ends in, which the lobby
+          // number follows as in Japanese: 大会C + "0022" -> "Torneo C0022"
+          if (spaced && out && piece && (translated || prevTranslated) && !ORDINAL.test(piece[0]) && !(glued && !translated) &&
               WORD.test(out[out.length - 1]) && (WORD.test(piece[0]) || (translated && piece[0] === '('))) out += ' ';
           out += piece;
-          if (piece) prevTranslated = translated;
+          if (piece) { prevTranslated = translated; glued = translated && /[A-Za-z]$/.test(p) && piece.endsWith(p[p.length - 1]); }
         }
         res = m[1] + out + m[3];
       }
@@ -393,6 +406,8 @@
     if (WINDS.test(v.trim()) && !/^\d/.test(adjacentText(n, true))) return;
     const ck = contextKey(p, v.trim());
     let t = ck ? v.replace(v.trim(), show(ck)) : translate(v, true);
+    // a counter alone in its element ("1" then <span>枚</span>): its form from the count before it
+    if (!ck && dict.has(v.trim()) && PLURAL.test(show(v.trim()))) t = v.replace(v.trim(), counted(show(v.trim()), adjacentText(n, false)));
     // A piece translated to nothing between two numbers ("東1" "局" "0" "本場")
     // would glue them ("10"): keep a space instead.
     if (t !== v && !t.trim() && v.trim() && /\d$/.test(adjacentText(n, false)) && /^\d/.test(adjacentText(n, true))) t = ' ';
@@ -420,7 +435,10 @@
     for (const l of root.querySelectorAll('label.tooltip[data-tooltip][for]')) {
       const input = document.getElementById(l.htmlFor);
       if (!input || !/^(tg|ug)\d/.test(input.name || '')) continue; // tg: lobby tabs, ug: settings tabs
-      const full = unquote(l.getAttribute('data-tooltip')).trim();
+      let full = unquote(l.getAttribute('data-tooltip')).trim();
+      // The first lobby tab: the game names it with string 269 (対戦), which also labels the
+      // count of players in a game ("IN GAME"): the section's own name (h:対戦, «Partidas»).
+      if (input.name === 'tg0' && input.classList.contains('tab0') && dict.has('対戦')) full = unquote(show('対戦')).trim();
       if (!full) continue;
       if (l.getAttribute('data-tooltip') !== full) l.setAttribute('data-tooltip', full);
       if (l.textContent !== full) l.textContent = full;
@@ -616,6 +634,22 @@
     /* Herramientas as on /3/: buttons centred and larger */
     .tab7 { text-align: center; }
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
+    /* tournament tab (#csmain over #csranking in one 16em box; layoutCs, fixCsRules): the
+       【】 half-width, a dot between the rules, the sections as one list with names on the
+       left, the queue apart from the games */
+    :is(#csmain, #csranking) .gray { font-feature-settings: "halt"; }
+    #csmain .tbc-sep { padding: 0 0.2em; }
+    #csmain > .tbc-dl { margin: 0.3em auto 0; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 1.2em; row-gap: 0.2em; align-items: baseline; text-align: left; line-height: 1.2; font-size: 95%; }
+    #csmain .tbc-k { white-space: nowrap; }
+    #csmain .tbc-sched { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em; }
+    #csmain .tbc-note { font-size: 85%; }
+    :is(#lnj0, #lnj1) + .gray { margin-right: 1.8em; }
+    /* the ranking beside its large rank, not over it: the list takes more height than the
+       game's two columns, and both share the 16em box */
+    #csranking { display: flex; justify-content: center; align-items: center; gap: 1.5em; font-size: 95%; }
+    #csranking > div[style*="200%"] { padding: 0 !important; }
+    div:has(> #csmain):has(> #csranking) { display: flex; flex-direction: column; justify-content: space-evenly; }
+    div:has(> #csmain):has(> #csranking) > hr { margin: 0.2em auto; }
   `;
   const HEADER_CSS = `
     /* Start screen with a saved ID: Start on a row of its own, above Change ID, the voice
@@ -667,6 +701,7 @@
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
     .fixed-select > .A[data-tbp] .tbp-sep { padding: 0 0.35em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
+    td[align=right][style*="width:4em"] { white-space: nowrap; } /* end of a chip game: "+4 chips" in its narrow column */
     tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; padding-top: 0.12em; padding-bottom: 0.12em; } /* fitYaku */
     table:has(> tbody > tr > td > table tr[id^=yaku]) { font-size: 130% !important; } /* game: 150% */
     tr[id^=yaku] > td:last-child { text-align: right; padding-left: 0.4em; }
@@ -724,6 +759,35 @@
     #a31 > div > .tbx-rest { display: block; font-size: 62%; line-height: 1.15; }
     #a31 > div > .tbx-rest > .nobr { margin: 0 0.45em; }
     #a31 > div .nobr > .gray:first-child { margin-right: 0.3em; }
+    /* tournament lobby (#csmain, #csranking): the 【】 around the section names half-width
+       (the font's halt feature), so 【RULES】 lines up with the rules under it; a dot
+       between the rules (fixCsRules) */
+    :is(#csmain, #csranking) .gray { font-feature-settings: "halt"; }
+    #csmain .tbc-sep { padding: 0 0.2em; }
+    /* the tournament panes (the game: the details in a 9em box, then the counts and the
+       button on one line, crowded at the top of the pane): the details over the pane's
+       height, centred in it, with more room between lines and columns; under them the two
+       counts apart and the button beside them, on one row */
+    #a29 > div:has(> :is(#csmain, #csranking)) { display: grid; grid-template-columns: 1fr auto auto 1fr; grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
+    #a29 > div > :is(#csmain, #csranking) { grid-area: 1 / 1 / 2 / -1; height: auto !important; line-height: 1.3; }
+    #a29 > div > #csmain { align-self: stretch; display: flex; flex-direction: column; }
+    #a29 > div > #csranking { font-size: 110%; } /* a block (its lines are bare text), centred in the pane by the grid */
+    #csmain > table { margin: auto !important; } /* the game's layout, if layoutCs left it */
+    /* layoutCs: the sections as one list, names on the left, centred in the room under the title */
+    #csmain > .tbc-dl { margin: auto; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 1.2em; row-gap: 0.4em; align-items: baseline; text-align: left; font-size: 105%; line-height: 1.3; }
+    #csmain .tbc-k { white-space: nowrap; }
+    #csmain .tbc-sched { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em; }
+    #csmain .tbc-note { font-size: 85%; }
+    #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
+    #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
+    :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 1.8em; } /* the queue apart from the games */
+    /* the tournament chat pane: the chat box, then the counts, the join button and the chat
+       button (fixCsChat) on one row */
+    #a29 > div:has(> button.tbc-chat) { display: grid; grid-template-columns: 1fr auto auto auto 1fr; grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
+    #a29 > div:has(> button.tbc-chat) > div { grid-area: 1 / 1 / 2 / -1; align-self: stretch; height: auto !important; margin-bottom: 0 !important; }
+    #a29 > div:has(> button.tbc-chat) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
+    #a29 > div:has(> button.tbc-chat) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
+    #a29 > div > button.tbc-chat { grid-area: 2 / 4; position: static !important; margin-left: 0.8em; align-self: center; font-size: 130% !important; padding: 0.2em 0.6em; }
   `;
 
   // Tag the header for GRID_CSS: the outer table (left block + ratings) .tbh-grid, the
@@ -1438,6 +1502,128 @@
     el.style.maxWidth = '';
     if (w > room && room > 0) el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
   }
+  // /3/ tournament lobby (#csmain), before the walk translates it (client3_1912.js: x()):
+  // - the rules are one string of joined words (東南戦 喰あり赤あり 速), which translated ran
+  //   together ("East + South Kuitan Red dora"): each word in a span of its own, a dot between;
+  // - the join fee, 有効期限150日分 (paid with 150 days of membership), read "Expiration date
+  //   150 Days": the number and 日分 alone ("150 days of membership").
+  const CS_RULE = /東[南風](?:戦|サンマ)|喰ナシ|喰あり|赤ナシ|赤あり|速|暗|祝/g;
+  function fixCsRules(root) {
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
+    const cs = root.id === 'csmain' || (root.closest && root.closest('#csmain')) ? root : root.querySelector('#csmain');
+    if (!cs) return;
+    const tw = document.createTreeWalker(cs, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      if (/^有効期限\d+日分$/.test(n.textContent)) n.textContent = n.textContent.slice(4);
+      else if (/】JST$/.test(n.textContent)) n.textContent = n.textContent.replace(/JST$/, ' JST'); // 【SCHEDULE】 JST
+    }
+    for (const td of cs.querySelectorAll('td[colspan="3"]')) {
+      const t = td.lastChild;
+      if (!t || t.nodeType !== Node.TEXT_NODE) continue;
+      const words = t.textContent.match(CS_RULE);
+      if (!words || words.join('') !== t.textContent.replace(/\s/g, '')) continue;
+      const parts = [];
+      words.forEach((w, i) => {
+        if (i) { const s = document.createElement('span'); s.className = 'gray tbc-sep'; s.textContent = '·'; parts.push(s); }
+        const s = document.createElement('span'); s.className = 'tbc-rule'; s.textContent = w; parts.push(s);
+      });
+      t.replaceWith(...parts);
+    }
+  }
+  // /3/ tournament ranking (#csranking): with no rank yet the game shows "- -" and the
+  // ordinal ending of its language ("- -th", in large type): the placeholder alone.
+  function fixCsRank(root) {
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
+    const cs = root.id === 'csranking' ? root : root.closest && root.closest('#csranking');
+    if (!cs) return;
+    // /3/: "- -" at 375%; /4/: "---" at 200%
+    for (const d of cs.querySelectorAll('div[style*="375%"], div[style*="200%"]')) {
+      const m = /^(-[\s-]*-)\D+$/.exec(d.textContent.trim());
+      if (m) d.textContent = m[1];
+    }
+  }
+  // /3/ tournament lobby (#csmain), once translated: the game's two columns of sections
+  // (schedule and rules | fee and conditions), which wrapped a long condition, as one list
+  // down the pane: each section's name, then its lines ("Start date", "End date"; the rules;
+  // the fee; the conditions). Built from the game's own nodes; left as it is if they differ.
+  function layoutCs(cs) {
+    if (!(T3 || T4) || lang === 'ja' || cs.querySelector(':scope > .tbc-dl')) return;
+    const outer = cs.querySelector(':scope > table');
+    const inner = outer ? outer.querySelectorAll(':scope > tbody > tr > td > table') : [];
+    if (inner.length !== 2) return;
+    const [ra, rb] = [inner[0].rows, inner[1].rows];
+    if (ra.length < 4 || rb.length < 2) return;
+    const cell = r => r && r.cells[0], date = r => r && r.cells[r.cells.length - 1];
+    const parts = [cell(ra[0]), cell(ra[1]), date(ra[1]), cell(ra[2]), date(ra[2]), cell(ra[3]), cell(rb[0]), cell(rb[1])];
+    if (parts.some(c => !c) || [parts[0], parts[5], parts[6], parts[7]].some(c => !c.firstElementChild || !c.firstElementChild.classList.contains('gray'))) return;
+    // a cell's nodes after its name, without the line breaks at either end
+    const rest = td => {
+      const ns = [...td.childNodes].slice(1);
+      while (ns.length && (ns[0].nodeName === 'BR' || (ns[0].nodeType === Node.TEXT_NODE && !ns[0].textContent.trim()))) ns.shift();
+      while (ns.length && (ns[ns.length - 1].nodeName === 'BR' || (ns[ns.length - 1].nodeType === Node.TEXT_NODE && !ns[ns.length - 1].textContent.trim()))) ns.pop();
+      return ns;
+    };
+    const el = (cls, nodes) => { const e = document.createElement('div'); e.className = cls; e.append(...nodes); return e; };
+    const dl = el('tbc-dl', []);
+    const sched = el('tbc-sched', [...parts[1].childNodes, el('', [...parts[2].childNodes]), ...parts[3].childNodes, el('', [...parts[4].childNodes])]);
+    dl.append(el('tbc-k', [...parts[0].childNodes].filter(n => n.nodeName !== 'BR')), sched);
+    for (const td of [parts[5], parts[6], parts[7]]) dl.append(el('tbc-k', [td.firstElementChild]), el('tbc-v', rest(td)));
+    // a condition's note in brackets on a line of its own: "4 invited players" / "(3 or more days…)"
+    for (const v of dl.querySelectorAll('.tbc-v')) for (const n of [...v.childNodes]) {
+      const m = n.nodeType === Node.TEXT_NODE && /^(.*\S)\s*([(（].+[)）])\s*$/.exec(n.textContent);
+      if (!m) continue;
+      const note = document.createElement('span'); note.className = 'gray tbc-note'; note.textContent = m[2];
+      n.replaceWith(m[1], document.createElement('br'), note);
+    }
+    outer.replaceWith(dl);
+  }
+  // /3/ tournament chat pane (d4): the game pins the chat button under the chat box's right
+  // corner, over the row of counts and join button, which a longer label ran into ("Fin"
+  // under "CHAT"). Moved into that row, after the join button (the game finds it by name).
+  function fixCsChat(root) {
+    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    for (const b of root.querySelectorAll('button[name=chatInput]')) {
+      const box = b.parentElement, pane = box && box.parentElement, join = pane && pane.querySelector(':scope > button[name=join]');
+      if (!join || !pane.querySelector('#lnj2')) continue; // private lobbies: another row
+      b.classList.add('tbc-chat');
+      join.after(b);
+    }
+  }
+  // Win results in chip games (/3/: AGARI): a yaku's chips follow its han, and the hand's
+  // chips its points, with nothing between ("1飜1枚", "2000-4000点∀1枚∀"), which ran
+  // together translated ("1 Han1 chip"). A dot before such a count: a number between a unit
+  // and the chip unit (枚, 枚∀), before the walk translates them.
+  function fixChipCounts(root) {
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
+    for (const u of root.querySelectorAll('span.gray')) {
+      if (u.textContent !== '枚' && u.textContent !== '枚∀') continue;
+      const num = u.previousSibling, unit = num && num.previousSibling;
+      if (!num || num.nodeType !== Node.TEXT_NODE || !/^[+-]?\d+$/.test(num.nodeValue) ||
+          !unit || unit.nodeType !== Node.ELEMENT_NODE || !unit.classList.contains('gray')) continue;
+      num.nodeValue = ' · ' + num.nodeValue;
+    }
+  }
+  // Tournament lobby conditions (/3/ and /4/): 固定 4 名 is a lobby limited to a fixed list of
+  // 4 players; 固定 alone is the settings' "Fix" ("Fix 4 Players"). It is dropped there, and
+  // 名 carries the meaning ("4 invited players").
+  function fixFixedPlayers(n) {
+    if (!(T3 || T4) || lang === 'ja' || !/^固定 \d+ 名/.test(n.textContent)) return;
+    n.textContent = n.textContent.slice(3);
+  }
+  // /3/ lobby: the name of the pane shown (#a30: «Partidas», Sala oficial, Torneo C0022…),
+  // laid over the two arrows at 300% and sized for a few Japanese characters: one line,
+  // set smaller when it is wider than the arrows, and kept centred on them.
+  function fitPaneName(el) {
+    if (!T3 || lang === 'ja' || !el.isConnected) return;
+    if (!el.dataset.tbfs) el.dataset.tbfs = el.style.fontSize || '300%';
+    el.style.fontSize = el.dataset.tbfs;
+    el.style.whiteSpace = 'nowrap';
+    el.style.height = '';
+    const h = el.offsetHeight, room = el.clientWidth * 0.94, w = el.scrollWidth;
+    if (!(w > room && room > 0)) return;
+    el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
+    if (getComputedStyle(el).position === 'absolute') { el.style.height = h + 'px'; el.style.boxSizing = 'border-box'; el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center'; }
+  }
   function fitHeadings(root) {
     if (!root.querySelectorAll) return;
     for (const h of root.matches && root.matches(HEADING) ? [root] : root.querySelectorAll(HEADING)) requestAnimationFrame(() => fitHeading(h));
@@ -1449,13 +1635,16 @@
     fixTabs(root);
     fixInputs(root);
     fixWinTotal(root); // before the walk below translates it
+    fixCsRules(root); // likewise
+    fixCsChat(root);
+    fixChipCounts(root); // likewise
     fixT4Deals(root);
     if (T4 && lang !== 'ja' && root.matches && root.matches('div[style*="font-size:40%"]') && root.parentElement && root.parentElement.matches('[style*="cwTeX-Q-Kai-T"]')) fixT4RuleName(root);
     fixT3Deals(root);
     markHeader(root);
     fixHeader(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode());) fixNode(n);
+    for (let n; (n = w.nextNode());) { fixFixedPlayers(n); fixNode(n); }
     fixRules(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixListRows(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
     fixWatchPlayers(root.nodeType === Node.DOCUMENT_NODE ? root.documentElement : root);
@@ -1479,10 +1668,13 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csmain') layoutCs(r.target);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
         if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
       if (T3 && lang !== 'ja') { spreadSwitches(); fixT3Settings(); }
+      if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'a30') requestAnimationFrame(() => fitPaneName(r.target));
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csranking') fixCsRank(r.target);
       if (T4 && lang !== 'ja') {
         orderT4Switches();
         addProFilter();

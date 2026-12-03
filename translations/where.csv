@@ -41,8 +41,8 @@ h:OK@login,T3,Login (saved ID),Start button (Empezar)
 351,T3 + T4,Login › Sala list,Its description
 h:イベントA,T3 + T4,Login › Sala list,Event A
 h:イベントB,T3 + T4,Login › Sala list,Event B
-h:個室L,T3,Login › Sala list,Private room (L + number)
-h:大会C,T3,Login › Sala list,Private tournament (C + number)
+h:個室L,T3,"Login, lobby › pane name","Private lobby; the lobby number follows it with no space (個室L1234), so end the translation with the L"
+h:大会C,T3,"Login, lobby › pane name","Tournament lobby, private or official; the lobby number follows it with no space (大会C0022), so end the translation with the C"
 218,T3 + T4,Lobby header,ID expiry label
 219,T3 + T4,Lobby header,Guests: register an ID to get a rank
 220,T3 + T4,Lobby header,Counter: players connected
@@ -56,7 +56,7 @@ h:有効期限,T3 + T4,"Lobby header, shop",Expiry
 213,T3,Lobby,Warning for old Android browsers
 215,T3,Lobby,Images still loading
 268,T3 + T4,Lobby,In queue (trailing space kept)
-269,T3 + T4,Lobby,Games (counter label)
+269,T3 + T4,"Lobby, tournaments",In game (counter label: players in a game now; next to 268 IN QUEUE)
 270,T3 + T4,Lobby,Players counter unit (left empty in Spanish)
 300,T3 + T4,Lobby,Private room label
 301,T3 + T4,Lobby,Tournament label
@@ -172,8 +172,8 @@ h:ウマ,T3,Rules over the header (Join hover),Uma (placement bonus)
 h:ナシ,T3,Rules over the header (Join hover),Off / not used
 h:先,T3,Rules over the header (Join hover),Kan dora revealed first (before the discard)
 h:和了止め,T3,Rules over the header (Join hover),Rule: agari-yame
-h:喰あり,T3 + T4,Rules over the header (Join hover),Calls allowed
-h:喰ナシ,T3 + T4,Rules over the header (Join hover),Calls not allowed
+h:喰あり,T3 + T4,"Rules over the header (Join hover), tournament lobby","Kuitan (open tanyao) allowed"
+h:喰ナシ,T3 + T4,"Rules over the header (Join hover), tournament lobby","No kuitan (open tanyao)"
 h:喰断,T3,Rules over the header (Join hover),Open tanyao
 h:後,T3,Rules over the header (Join hover),Kan dora revealed after the discard
 h:明槓ドラ,T3,Rules over the header (Join hover),Kan dora timing
@@ -271,11 +271,11 @@ h:【会員無料】,T3 + T4,Tournament lobby,Free for Premium members
 h:【無料】,T3 + T4,Tournament lobby,Free for everyone
 h:【購読中】,T3 + T4,Tournament lobby,Subscribers
 h:だれでもOK,T3 + T4,Tournament lobby,Anyone can join
-h:名,T3 + T4,Tournament lobby,Players (count unit)
-h:名(有効期限3日以上),T3 + T4,Tournament lobby,Players with 3+ days left
-h:有効期限3日以上,T3 + T4,Tournament lobby,3+ days of subscription left
-h:枚,T3 + T4,Tournament lobby,Chip count unit (left empty)
-h:枚∀,T3 + T4,Tournament lobby,Chips per opponent
+h:名,T3 + T4,Tournament lobby › conditions,"After 固定 N: the lobby is limited to a fixed list of N players (固定 itself is dropped there): '4 invited players'"
+h:名(有効期限3日以上),T3 + T4,Tournament lobby,"After 固定 N: the N players of the lobby's fixed list, each with 3 or more days of membership left (固定 itself is dropped there)"
+h:有効期限3日以上,T3 + T4,Tournament lobby,Condition: 3 or more days of membership left
+h:枚,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚, 1飜1枚). Two forms, singular|plural: chip|chips (the first after 1)"
+h:枚∀,T3 + T4,Win result in chip games,"Chips from each opponent, after the number (1枚∀, a tsumo). Two forms, singular|plural: chip per rival|chips per rival"
 h:段位R指定なし,T3 + T4,Tournament lobby,No rank or rating limit
 h:点∀,T3 + T4,Tournament lobby,points per opponent
 h:無料,T3 + T4,Tournament lobby,Free
@@ -561,18 +561,18 @@ h: 問題,T3,Trainer (Entrenador),Exercise label after the game's icon (keep 
 362,T3,Shop,Choose a product and press Buy
 363,T3,Shop,Button: buy
 h:1日間,T3 + T4,Shop,Subscription: 1 day
-h:1日間 - 有効期限7日分,T3 + T4,Shop,Product: 1-day pass
+h:1日間 - 有効期限7日分,T3 + T4,Shop,"Choice: 1 day of the subscription, priced at 7 days of membership"
 h:21日間,T3 + T4,Shop,Subscription: 21 days
-h:21日間 - 有効期限9日分,T3 + T4,Shop,Product: 21-day pass
+h:21日間 - 有効期限9日分,T3 + T4,Shop,"Choice: 21 days of the subscription, priced at 9 days of membership"
 h:7日間,T3 + T4,Shop,Subscription: 7 days
-h:7日間 - 有効期限8日分,T3 + T4,Shop,Product: 7-day pass
-h:有効期限7日分,T3 + T4,Shop,7 days of subscription
-h:有効期限8日分,T3 + T4,Shop,8 days of subscription
-h:有効期限9日分,T3 + T4,Shop,9 days of subscription
-h:購読期間と料金を選択してください。,T3 + T4,Shop,Choose a subscription period
+h:7日間 - 有効期限8日分,T3 + T4,Shop,"Choice: 7 days of the subscription, priced at 8 days of membership"
+h:有効期限7日分,T3 + T4,Shop,Price: 7 days of membership
+h:有効期限8日分,T3 + T4,Shop,Price: 8 days of membership
+h:有効期限9日分,T3 + T4,Shop,Price: 9 days of membership
+h:購読期間と料金を選択してください。,T3 + T4,Shop,"Choose a subscription period and its price (the choices below: period, then its price in days of membership)"
 h:購読終了:,T3,Shop,Subscription ends:
 h:SELECT PRODUCT,T3 + T4,Shop,Product picker
-h:日分,T3 + T4,"Shop, tournaments",Days (of subscription)
+h:日分,T3 + T4,Tournament lobby › join fee,"Days of membership, after the number: the join fee is paid with that many days of the account's membership (150日分)"
 360,T3 + T4,Promotion certificate,"4-player rank certificate ($DAN, $UNAME stay)"
 361,T3 + T4,Promotion certificate,3-player rank certificate
 h:プロ情報,T3 + T4,Profile,Professional player info
@@ -589,6 +589,8 @@ h:会費のお支払いをお願いいたします。,T3 + T4,Dialogs,Please pay
 h:詳細,T3 + T4,Dialogs,Details
 h:AGREE,T3 + T4,Dialogs,Button: agree
 h:CANCEL,T3 + T4,Dialogs,Button: cancel
+h:CHAT:,T3 + T4,"Private and tournament lobbies › chat","Label of the field for a chat message, in the dialog the chat button opens ('Message:')"
+h:···@chat,T3 + T4,"Private and tournament lobbies › chat","The button that opens the chat input; the game shows three dots ('CHAT')"
 h:CLOSE,T3 + T4,Dialogs,Button: close
 h:Caution,T3 + T4,Dialogs,Heading: caution
 h:NEXT,T3 + T4,Dialogs,Button: next

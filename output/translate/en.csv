@@ -168,7 +168,7 @@ The supported minimum Android version is 4.4. Please update your browser or use 
 266,Tournaments and events,T3 + T4,Tournament lobby,Heading: entry fee,【参加費】,【JOIN FEE】,【JOIN FEE】,【JOIN FEE】,translated,,,
 267,Tournaments and events,T3 + T4,Tournament lobby,Heading: who can enter,【参加対象】,【CONDITIONS】,【CONDITIONS】,【CONDITIONS】,translated,,,
 268,Tournaments and events,T3 + T4,Lobby,In queue (trailing space kept),予約,IN QUEUE ,IN QUEUE ,IN QUEUE ,translated,,,
-269,Tournaments and events,T3 + T4,Lobby,Games (counter label),対戦,GAMES ,GAMES ,GAMES ,translated,,,
+269,Tournaments and events,T3 + T4,"Lobby, tournaments",In game (counter label: players in a game now; next to 268 IN QUEUE),対戦,IN GAME ,IN GAME ,IN GAME ,translated,,,
 270,Tournaments and events,T3 + T4,Lobby,Players counter unit (left empty in Spanish),人,<span></span>,<span></span>,<span></span>,translated,contains HTML: <span>,,
 271,Tournaments and events,T3 + T4,Tournament lobby,Premium tournaments need an ID,有料会員向けの大会に参加するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,You need to have an ID to play Premium tournaments. You can create it in the login screen.,You need to have an ID to play Premium tournaments. You can create it in the login screen.,You need to have an ID to play Premium tournaments. You can create it in the login screen.,translated,,,
 272,Tournaments and events,T3 + T4,Tournament lobby,Paid tournaments need an ID,参加費が有料の大会に参加するにはID登録が必要です。ログイン画面の「新規ID」からIDを取得してください,You need to have an ID to play tournaments with an entry fee. You can create it in the login screen.,You need to have an ID to play tournaments with an entry fee. You can create it in the login screen.,You need to have an ID to play tournaments with an entry fee. You can create it in the login screen.,translated,,,
@@ -492,17 +492,17 @@ h:0:自家,Hardcoded: labels,T3 + T4,Replay,Player list: you,0:自家,0: You,0: 
 h:0:自家 1:下家 2:対面 3:上家,Hardcoded: labels,T3,Replay,"Player list: you, right, across, left",0:自家 1:下家 2:対面 3:上家,0: You 1: Shimocha 2: Toimen 3: Kamicha,0: You 1: Shimocha 2: Toimen 3: Kamicha,0: You 1: Shimocha 2: Toimen 3: Kamicha,translated,<empty> = show nothing,,
 h:1:下家,Hardcoded: labels,T3 + T4,Replay,Player list: player to your right,1:下家,1: Shimocha,1: Shimocha,1: Shimocha,translated,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing,,
 h:1日間,Hardcoded: labels,T3 + T4,Shop,Subscription: 1 day,1日間,1 day,1 day,1 day,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
-h:1日間 - 有効期限7日分,Hardcoded: labels,T3 + T4,Shop,Product: 1-day pass,1日間 - 有効期限7日分,1-day pass,1-day pass,1-day pass,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:1日間 - 有効期限7日分,Hardcoded: labels,T3 + T4,Shop,"Choice: 1 day of the subscription, priced at 7 days of membership",1日間 - 有効期限7日分,1 day for 7 days of membership,1 day for 7 days of membership,1 day for 7 days of membership,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
 h:1本場,Hardcoded: labels,T3,Win result,"""1 honba""",1本場,1 honba,1 honba,1 honba,translated,<empty> = show nothing,,
 h:1枚2000点,Hardcoded: labels,T3,Rules over the header (Join hover),Chips: 1 chip = 2000 points,1枚2000点,1 chip - 2000 points,1 chip - 2000 points,1 chip - 2000 points,translated,<empty> = show nothing,,
 h:1枚5000点,Hardcoded: labels,T3,Rules over the header (Join hover),Chips: 1 chip = 5000 points,1枚5000点,1 chip - 5000 points,1 chip - 5000 points,1 chip - 5000 points,translated,<empty> = show nothing,,
 h:21日間,Hardcoded: labels,T3 + T4,Shop,Subscription: 21 days,21日間,21 days,21 days,21 days,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
-h:21日間 - 有効期限9日分,Hardcoded: labels,T3 + T4,Shop,Product: 21-day pass,21日間 - 有効期限9日分,21-day pass,21-day pass,21-day pass,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:21日間 - 有効期限9日分,Hardcoded: labels,T3 + T4,Shop,"Choice: 21 days of the subscription, priced at 9 days of membership",21日間 - 有効期限9日分,21 days for 9 days of membership,21 days for 9 days of membership,21 days for 9 days of membership,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
 h:2:対面,Hardcoded: labels,T3 + T4,Replay,Player list: player across,2:対面,2: Toimen,2: Toimen,2: Toimen,translated,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing,,
 h:3:上家,Hardcoded: labels,T3 + T4,Replay,Player list: player to your left,3:上家,3: Kamicha,3: Kamicha,3: Kamicha,translated,source: 0:自家 1:下家 2:対面 3:上家; <empty> = show nothing,,
 h:7:南4局,Hardcoded: labels,T3 + T4,Replay,Hand list entry: South 4,7:南4局,7: South 4,7: South 4,7: South 4,translated,source: 0:東1局 ... 7:南4局; <empty> = show nothing,,
 h:7日間,Hardcoded: labels,T3 + T4,Shop,Subscription: 7 days,7日間,7 days,7 days,7 days,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
-h:7日間 - 有効期限8日分,Hardcoded: labels,T3 + T4,Shop,Product: 7-day pass,7日間 - 有効期限8日分,7-day pass,7-day pass,7-day pass,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:7日間 - 有効期限8日分,Hardcoded: labels,T3 + T4,Shop,"Choice: 7 days of the subscription, priced at 8 days of membership",7日間 - 有効期限8日分,7 days for 8 days of membership,7 days for 8 days of membership,7 days for 8 days of membership,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
 h:A@mesa,Hardcoded: labels,T4,T4 Settings › Mesa,Row name for the A (vignette) selector (added by the extension),A@mesa,Vignette,Vignette,Vignette,translated,"source: T4 settings, table: vignette, shade at the edges (A); <empty> = show nothing",,
 h:Aさん,Hardcoded: labels,T3 + T4,Replay (anonymised),"Player A (""Jugador A"")",Aさん,Player A,Player A,Player A,translated,"source: ""ABCD"".substr(i,1)+""さん"" (anonymised player name); <empty> = show nothing",,
 h:B@fichas,Hardcoded: labels,T4,T4 Settings › Fichas,Row name: blue,B@fichas,Blue,Blue,Blue,translated,"source: T4 settings, tiles: blue of the tile backs (B); <empty> = show nothing",,
@@ -521,6 +521,7 @@ h:R@fichas,Hardcoded: labels,T4,T4 Settings › Fichas,Row name: red,R@fichas,Re
 h:S@mesa,Hardcoded: labels,T4,T4 Settings › Mesa,Row name: S (saturation),S@mesa,Saturation,Saturation,Saturation,translated,"source: T4 settings, table: saturation of the background (S); <empty> = show nothing",,
 h:Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,Hardcoded: labels,T3 + T4,Start screen,Twitter's in-app browser can't save settings,Twitterの専用ブラウザでは、設定の保存(牌譜の記録/IDの保存/など)が行えません。メニューの「ブラウザで開く」から通常のブラウザで開いてください。,"The details of a game (logs, player ID, etc.) can’t be saved in Twitter’s inline browser. Please click “Open in browser” to open your default one.","The details of a game (logs, player ID, etc.) can’t be saved in Twitter’s inline browser. Please click “Open in browser” to open your default one.","The details of a game (logs, player ID, etc.) can’t be saved in Twitter’s inline browser. Please click “Open in browser” to open your default one.",translated,<empty> = show nothing,,
 h:V@mesa,Hardcoded: labels,T4,T4 Settings › Mesa,Row name: V (brightness),V@mesa,Brightness,Brightness,Brightness,translated,"source: T4 settings, table: brightness of the background (V); <empty> = show nothing",,
+h:···@chat,Hardcoded: labels,T3 + T4,Private and tournament lobbies › chat,The button that opens the chat input; the game shows three dots ('CHAT'),···@chat,CHAT,CHAT,CHAT,translated,"source: private and tournament lobbies, chat pane: the button that opens the chat input ; <empty> = show nothing",,
 h:※三麻上級卓,Hardcoded: labels,T3 + T4,Lobby game picker,Room: 3-player Avanzado,※三麻上級卓,3P - Advanced,3P - Advanced,3P - Advanced,translated,source: '>※三麻上級卓</div>; <empty> = show nothing,,
 h:※三麻特上卓,Hardcoded: labels,T3 + T4,Lobby game picker,Room: 3-player Experto,※三麻特上卓,3P - Expert,3P - Expert,3P - Expert,translated,source: '>※三麻特上卓</div>; <empty> = show nothing,,
 h:※三麻雀荘戦,Hardcoded: labels,T3 + T4,Lobby game picker,Room: 3-player Shugi (paid),※三麻雀荘戦,3P - Shugi,3P - Shugi,3P - Shugi,translated,source: '>※三麻雀荘戦</div>; <empty> = show nothing,,
@@ -583,7 +584,7 @@ h:位,Hardcoded: labels,T3 + T4,"Results, lists",Ordinal after a place (1º),位
 "h:例)8m,8p,r2p(リーチ2p)",Hardcoded: labels,T3 + T4,Replay editor,Example of tile notation,"例)8m,8p,r2p(リーチ2p)","e.g. 8m, 8p, r2p – riichi in 2p","e.g. 8m, 8p, r2p – riichi in 2p","e.g. 8m, 8p, r2p – riichi in 2p",translated,"source: カンマ区切 例)8m,8p,r2p(リーチ2p); <empty> = show nothing",,
 h:供託,Hardcoded: labels,T3 + T4,Game,Riichi deposits on the table,供託,Riichi sticks,Riichi sticks,Riichi sticks,translated,source: </td></tr><tr><td class=bth width=1>本場</td><td><input name=honba></td></tr><tr><; <empty> = show nothing,,
 h:個室,Hardcoded: labels,T3 + T4,Lobby,Private room,個室,Private Lobby,Private Lobby,Private Lobby,translated,same Japanese as table key 300 (en table: Private Lobby ); source: 0>個室; <empty> = show nothing,,
-h:個室L,Hardcoded: labels,T3,Login › Sala list,Private room (L + number),個室L,Private Lobby (L+#),Private Lobby (L+#),Private Lobby (L+#),translated,<empty> = show nothing,,
+h:個室L,Hardcoded: labels,T3,"Login, lobby › pane name","Private lobby; the lobby number follows it with no space (個室L1234), so end the translation with the L",個室L,Private Lobby L,Private Lobby L,Private Lobby L,translated,<empty> = show nothing,,
 h:先,Hardcoded: labels,T3,Rules over the header (Join hover),Kan dora revealed first (before the discard),先,First,First,First,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:光,Hardcoded: labels,T3 + T4,Rule names,"""Clear"" tables (no tile effects)",光,Blitz,Blitz,Blitz,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:公式ルール,Hardcoded: labels,T3 + T4,Rules,Official rules,公式ルール,Official rules,Official rules,Official rules,translated,source: '>４人打 東風戦 公式ルール</div>; <empty> = show nothing,,
@@ -594,17 +595,17 @@ h:副露,Hardcoded: labels,T3 + T4,"Stats, replay",Calls (open melds),副露,Cal
 h:卓表示,Hardcoded: labels,T3 + T4,Replay,Table view,卓表示,Table view,Table view,Table view,translated,source: </div><div class=sblink style='visibility:hidden;'>▼</div></div><hr><table width; <empty> = show nothing,,
 h:南,Hardcoded: labels,T3 + T4,"Table centre, rule names",South (round wind / rule length); trailing space kept,南,South ,South ,South ,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:同意する,Hardcoded: labels,T3,Dialog,I agree,同意する,I agree,I agree,I agree,translated,<empty> = show nothing,,
-h:名,Hardcoded: labels,T3 + T4,Tournament lobby,Players (count unit),名,Players,Players,Players,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source:  名; <empty> = show nothing",,
-h:名(有効期限3日以上),Hardcoded: labels,T3 + T4,Tournament lobby,Players with 3+ days left,名(有効期限3日以上),Players (with 3 days or more),Players (with 3 days or more),Players (with 3 days or more),translated,source:  名(有効期限3日以上); <empty> = show nothing,,
+h:名,Hardcoded: labels,T3 + T4,Tournament lobby › conditions,After 固定 N: the lobby is limited to a fixed list of N players (固定 itself is dropped there): '4 invited players',名,invited players,invited players,invited players,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; source:  名; <empty> = show nothing",,
+h:名(有効期限3日以上),Hardcoded: labels,T3 + T4,Tournament lobby,"After 固定 N: the N players of the lobby's fixed list, each with 3 or more days of membership left (固定 itself is dropped there)",名(有効期限3日以上),invited players (3 or more days of membership left),invited players (3 or more days of membership left),invited players (3 or more days of membership left),translated,source:  名(有効期限3日以上); <empty> = show nothing,,
 h:和了止め,Hardcoded: labels,T3,Rules over the header (Join hover),Rule: agari-yame,和了止め,Agariyame,Agariyame,Agariyame,translated,<empty> = show nothing,,
 h:問題,Hardcoded: labels,T3 + T4,Trainer (Entrenador),Exercise,問題,Exercise,Exercise,Exercise,translated,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing,,
 h:問題数:,Hardcoded: labels,T3,Trainer (Entrenador),Number of exercises,問題数:,Number of exercises,Number of exercises,Number of exercises,translated,<empty> = show nothing,,
 h:喰,Hardcoded: labels,T3 + T4,Rule names,Open tanyao (Kuitan) piece,喰,Kuitan,Kuitan,Kuitan,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
-h:喰あり,Hardcoded: labels,T3 + T4,Rules over the header (Join hover),Calls allowed,喰あり,Calls allowed,Calls allowed,Calls allowed,translated,<empty> = show nothing,,
+h:喰あり,Hardcoded: labels,T3 + T4,"Rules over the header (Join hover), tournament lobby",Kuitan (open tanyao) allowed,喰あり,Kuitan,Kuitan,Kuitan,translated,<empty> = show nothing,,
 h:喰アリ赤,Hardcoded: labels,T3 + T4,Rule names,"Open tanyao, red fives",喰アリ赤,"Kuitan, Aka","Kuitan, Aka","Kuitan, Aka",translated,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing",,
 h:喰アリ赤光,Hardcoded: labels,T3 + T4,Rule names,… and clear,喰アリ赤光,"Kuitan, Aka, Blitz","Kuitan, Aka, Blitz","Kuitan, Aka, Blitz",translated,source: 喰アリ赤光+|; <empty> = show nothing,,
 h:喰アリ赤速,Hardcoded: labels,T3 + T4,Rule names,… and fast,喰アリ赤速,"Kuitan, Aka, Quick","Kuitan, Aka, Quick","Kuitan, Aka, Quick",translated,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing",,
-h:喰ナシ,Hardcoded: labels,T3 + T4,Rules over the header (Join hover),Calls not allowed,喰ナシ,Calls not allowed,Calls not allowed,Calls not allowed,translated,<empty> = show nothing,,
+h:喰ナシ,Hardcoded: labels,T3 + T4,"Rules over the header (Join hover), tournament lobby",No kuitan (open tanyao),喰ナシ,No Kuitan,No Kuitan,No Kuitan,translated,<empty> = show nothing,,
 h:喰断,Hardcoded: labels,T3,Rules over the header (Join hover),Open tanyao,喰断,Kuitan,Kuitan,Kuitan,translated,<empty> = show nothing,,
 h:喰断アリ,Hardcoded: labels,T3 + T4,Rules,Open tanyao allowed,喰断アリ,Allow Kuitan,Allow Kuitan,Allow Kuitan,translated,source: <div class=desc>(４人打 東風 喰断アリ 赤アリ 速)</div></div><div class=A id='#testplay-0'>; <empty> = show nothing,,
 h:喰断ナシ,Hardcoded: labels,T4,T4 Partidas grid,"Row: no open tanyao, no red fives",喰断ナシ,No Kuitan/Aka,No Kuitan/Aka,No Kuitan/Aka,translated,"source: ,|喰断ナシ+|喰アリ赤+|喰アリ赤速+|; <empty> = show nothing",,
@@ -624,9 +625,9 @@ h:四麻:,Hardcoded: labels,T3 + T4,Lobby header,4-player label before the ratin
 h:四麻R,Hardcoded: labels,T3,Lobby header,4-player rating label,四麻R,4P R:,4P R:,4P R:,translated,<empty> = show nothing,,
 h:回答,Hardcoded: labels,T3 + T4,Trainer (Entrenador),Answer,回答,Answer,Answer,Answer,translated,source: <br><hr><br><table class=trtab width=100%><tr><td class=bth width=1>表題</td><td w; <empty> = show nothing,,
 h:固定,Hardcoded: labels,T3 + T4,Settings,Fix / lock,固定,Fix,Fix,Fix,translated,source: 固定 ; <empty> = show nothing,,
-h:大会C,Hardcoded: labels,T3,Login › Sala list,Private tournament (C + number),大会C,Private Tournament (C+#),Private Tournament (C+#),Private Tournament (C+#),translated,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing,,
+h:大会C,Hardcoded: labels,T3,"Login, lobby › pane name","Tournament lobby, private or official; the lobby number follows it with no space (大会C0022), so end the translation with the C",大会C,Tournament C,Tournament C,Tournament C,translated,source: <div data-pane=d3 style='display:none;'><span style='display:none;'>大会C; <empty> = show nothing,,
 h:天鳳トレーニング,Hardcoded: labels,T3,Trainer (Entrenador),Title: Tenhou exercises,天鳳トレーニング,Tenhou exercises,Tenhou exercises,Tenhou exercises,translated,<empty> = show nothing,,
-h:対戦,Hardcoded: labels,T3,T3 Lobby,Section title: Partidas (keep «»),対戦,«Games»,«Games»,«Games»,translated,same Japanese as table key 269 (en table: GAMES ); <empty> = show nothing,,
+h:対戦,Hardcoded: labels,T3,T3 Lobby,Section title: Partidas (keep «»),対戦,«Games»,«Games»,«Games»,translated,same Japanese as table key 269 (en table: IN GAME ); <empty> = show nothing,,
 h:対戦中,Hardcoded: labels,T3,Lobby lists,In a game,対戦中,In a game,In a game,In a game,translated,<empty> = show nothing,,
 h:対面,Hardcoded: labels,T3,"Replay, game",Player across,対面,Toimen,Toimen,Toimen,translated,<empty> = show nothing,,
 h:對局,Hardcoded: labels,T3 + T4,Replay intro,Heading: game,對局,Game,Game,Game,translated,<empty> = show nothing,,
@@ -642,14 +643,14 @@ h:拡張,Hardcoded: labels,T3 + T4,Lobby,Expand,拡張,Expand,Expand,Expand,tran
 h:放銃,Hardcoded: labels,T4,T4 replay hand list,Who dealt in,放銃,Ron,Ron,Ron,translated,<empty> = show nothing,,
 h:放銃:,Hardcoded: labels,T3,T3 replay hand list,"""Against:"" before who dealt in",放銃:,Against:,Against:,Against:,translated,<empty> = show nothing,,
 h:新人@plate,Hardcoded: labels,T3 + T4,Table plates,"Short ""no rank"" for the plate (Sin R.)",新人@plate,No R.,No R.,No R.,translated,"source: /3/ table: unranked on a player's plate, short (falls back to 新人); <empty> = show nothing",,
-h:日分,Hardcoded: labels,T3 + T4,"Shop, tournaments",Days (of subscription),日分,Days,Days,Days,translated,<empty> = show nothing,,
+h:日分,Hardcoded: labels,T3 + T4,Tournament lobby › join fee,"Days of membership, after the number: the join fee is paid with that many days of the account's membership (150日分)",日分,days of membership,days of membership,days of membership,translated,<empty> = show nothing,,
 h:明槓ドラ,Hardcoded: labels,T3,Rules over the header (Join hover),Kan dora timing,明槓ドラ,Dora after kan,Dora after kan,Dora after kan,translated,<empty> = show nothing,,
 h:暗,Hardcoded: labels,T3 + T4,"Settings, rules",Dark,暗,Darkened,Darkened,Darkened,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:有効期限,Hardcoded: labels,T3 + T4,"Lobby header, shop",Expiry,有効期限,Expiration date,Expiration date,Expiration date,translated,same Japanese as table key 218 (en table: Expires); <empty> = show nothing,,
-h:有効期限3日以上,Hardcoded: labels,T3 + T4,Tournament lobby,3+ days of subscription left,有効期限3日以上,Expiration: 3 days or longer,Expiration: 3 days or longer,Expiration: 3 days or longer,translated,<empty> = show nothing,,
-h:有効期限7日分,Hardcoded: labels,T3 + T4,Shop,7 days of subscription,有効期限7日分,Expiration: 7 days,Expiration: 7 days,Expiration: 7 days,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
-h:有効期限8日分,Hardcoded: labels,T3 + T4,Shop,8 days of subscription,有効期限8日分,Expiration: 8 days,Expiration: 8 days,Expiration: 8 days,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
-h:有効期限9日分,Hardcoded: labels,T3 + T4,Shop,9 days of subscription,有効期限9日分,Expiration: 9 days,Expiration: 9 days,Expiration: 9 days,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:有効期限3日以上,Hardcoded: labels,T3 + T4,Tournament lobby,Condition: 3 or more days of membership left,有効期限3日以上,3 or more days of membership left,3 or more days of membership left,3 or more days of membership left,translated,<empty> = show nothing,,
+h:有効期限7日分,Hardcoded: labels,T3 + T4,Shop,Price: 7 days of membership,有効期限7日分,7 days of membership,7 days of membership,7 days of membership,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:有効期限8日分,Hardcoded: labels,T3 + T4,Shop,Price: 8 days of membership,有効期限8日分,8 days of membership,8 days of membership,8 days of membership,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:有効期限9日分,Hardcoded: labels,T3 + T4,Shop,Price: 9 days of membership,有効期限9日分,9 days of membership,9 days of membership,9 days of membership,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
 h:東,Hardcoded: labels,T3 + T4,"Table centre, rule names",East (round wind / rule length); trailing space kept,東,East ,East ,East ,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:東南,Hardcoded: labels,T3 + T4,"Rule names, Partidas grid",East + South game,東南,East + South,East + South,East + South,translated,<empty> = show nothing,,
 h:東南公式ルール,Hardcoded: labels,T3,Rules,"Official rules, East + South",東南公式ルール,Official rules (East-South),Official rules (East-South),Official rules (East-South),translated,<empty> = show nothing,,
@@ -661,8 +662,8 @@ h:東西場,Hardcoded: labels,T3,Rules over the header (Join hover),West round p
 h:東風,Hardcoded: labels,T3 + T4,"Rule names, Partidas grid",East only,東風,East Only,East Only,East Only,translated,<empty> = show nothing,,
 h:東風公式ルール,Hardcoded: labels,T3,Rules,"Official rules, East only",東風公式ルール,Official rules (East),Official rules (East),Official rules (East),translated,<empty> = show nothing,,
 h:東風戦,Hardcoded: labels,T3 + T4,Rules over the header,East-only game,東風戦,East Only,East Only,East Only,translated,<empty> = show nothing,,
-h:枚,Hardcoded: labels,T3 + T4,Tournament lobby,Chip count unit (left empty),枚,<span></span>,<span></span>,<span></span>,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
-h:枚∀,Hardcoded: labels,T3 + T4,Tournament lobby,Chips per opponent,枚∀,per rival,per rival,per rival,translated,<empty> = show nothing,,
+h:枚,Hardcoded: labels,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚, 1飜1枚). Two forms, singular|plural: chip|chips (the first after 1)",枚,chip|chips,chip|chips,chip|chips,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
+h:枚∀,Hardcoded: labels,T3 + T4,Win result in chip games,"Chips from each opponent, after the number (1枚∀, a tsumo). Two forms, singular|plural: chip per rival|chips per rival",枚∀,chip per rival|chips per rival,chip per rival|chips per rival,chip per rival|chips per rival,translated,<empty> = show nothing,,
 h:段位R指定なし,Hardcoded: labels,T3 + T4,Tournament lobby,No rank or rating limit,段位R指定なし,No rank restriction,No rank restriction,No rank restriction,translated,<empty> = show nothing,,
 h:段位変動,Hardcoded: labels,T3,Results,Rank change,段位変動,Rank change,Rank change,Rank change,translated,<empty> = show nothing,,
 h:毎月２～３回更新,Hardcoded: labels,T3 + T4,Trainer (Entrenador),Updated 2–3 times a month,毎月２～３回更新,Updated 2–3 times a month,Updated 2–3 times a month,Updated 2–3 times a month,translated,source: 毎月２～３回更新 ; <empty> = show nothing,,
@@ -691,7 +692,7 @@ h:觀戰,Hardcoded: labels,T3 + T4,Watching,Heading when watching a game,觀戰,
 h:解説,Hardcoded: labels,T3 + T4,Replay,Commentary,解説,Starting,Starting,Starting,translated,source: </td></tr><tr><td class=bth width=1>解説</td><td width=100%><textarea name=explana; <empty> = show nothing,,
 h:詳細,Hardcoded: labels,T3 + T4,Dialogs,Details,詳細,Details,Details,Details,translated,source: <div data-pane=d5 class='nohdr' style='display:none;'><span style='display:none;; <empty> = show nothing,,
 h:認定,Hardcoded: labels,T4,T4 Profile,Certification,認定,Certification,Certification,Certification,translated,"source: <div style='font-family:cwTeX-Q-Kai-T,icons2,serif;font-size:400%;'>認定</div><div; <empty> = show nothing",,
-h:購読期間と料金を選択してください。,Hardcoded: labels,T3 + T4,Shop,Choose a subscription period,購読期間と料金を選択してください。,Please select a subscription length.,Please select a subscription length.,Please select a subscription length.,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
+h:購読期間と料金を選択してください。,Hardcoded: labels,T3 + T4,Shop,"Choose a subscription period and its price (the choices below: period, then its price in days of membership)",購読期間と料金を選択してください。,Choose a subscription period and its price.,Choose a subscription period and its price.,Choose a subscription period and its price.,translated,source: <div style='margin:0.5em;'>購読期間と料金を選択してください。</div><div class=A id='#trs-1'>1日間 -; <empty> = show nothing,,
 h:購読終了:,Hardcoded: labels,T3,Shop,Subscription ends:,購読終了:,End of subscription:,End of subscription:,End of subscription:,translated,<empty> = show nothing,,
 h:赤,Hardcoded: labels,T3 + T4,Rule names,Red fives (Aka) piece,赤,Aka,Aka,Aka,translated,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing",,
 h:赤あり,Hardcoded: labels,T3 + T4,Rules over the header (Join hover),Red fives on,赤あり,Red dora,Red dora,Red dora,translated,<empty> = show nothing,,
@@ -737,6 +738,7 @@ h:AGREE,Hardcoded: English labels,T3 + T4,Dialogs,Button: agree,AGREE,Agree,Agre
 h:Analyze/AI,Hardcoded: English labels,T3 + T4,Lobby › Registros,Selector: analyse with AI,Analyze/AI,Analyse with AI,Analyse with AI,Analyse with AI,translated,<empty> = show nothing,,
 h:Analyzer URL:,Hardcoded: English labels,T3 + T4,Settings,Analyser URL,Analyzer URL:,Analyser URL:,Analyser URL:,Analyser URL:,translated,<empty> = show nothing,,
 h:CANCEL,Hardcoded: English labels,T3 + T4,Dialogs,Button: cancel,CANCEL,Cancel,Cancel,Cancel,translated,<empty> = show nothing,,
+h:CHAT:,Hardcoded: English labels,T3 + T4,Private and tournament lobbies › chat,"Label of the field for a chat message, in the dialog the chat button opens ('Message:')",CHAT:,Message: ,Message: ,Message: ,translated,<empty> = show nothing,,
 h:CLOSE,Hardcoded: English labels,T3 + T4,Dialogs,Button: close,CLOSE,Close,Close,Close,translated,<empty> = show nothing,,
 h:CONNECTION CLOSED,Hardcoded: English labels,T3 + T4,Dialog,Heading: connection closed,CONNECTION CLOSED,Connection interrupted,Connection interrupted,Connection interrupted,translated,<empty> = show nothing,,
 h:Caution,Hardcoded: English labels,T3 + T4,Dialogs,Heading: caution,Caution,Caution,Caution,Caution,translated,<empty> = show nothing,,
@@ -744,25 +746,25 @@ h:Custom URL,Hardcoded: English labels,T3 + T4,Settings,Custom URL,Custom URL,Cu
 h:DOWNLOAD ERROR,Hardcoded: English labels,T3 + T4,Dialog,Download error,DOWNLOAD ERROR,Download error,Download error,Download error,translated,<empty> = show nothing,,
 h:Email:,Hardcoded: English labels,T3 + T4,Login (account),Email field,Email:,Email:,Email:,Email:,translated,<empty> = show nothing,,
 h:FullScreen on/off,Hardcoded: English labels,T3 + T4,Lobby,Full screen on/off,FullScreen on/off,Fullscreen (Yes/No),Fullscreen (Yes/No),Fullscreen (Yes/No),translated,<empty> = show nothing,,
-h:L-click/→/wheel-down ... next,Hardcoded: English labels,T4,T4 Replay help (?),Help lines (the whole help goes here),L-click/→/wheel-down ... next,"Left click - Next<br>
-Right click - Back<br>
-Hold button - Auto-advance<br>
-Click middle panel - Show score diff<br>
-You can also use the mouse wheel.","Left click - Next<br>
-Right click - Back<br>
-Hold button - Auto-advance<br>
-Click middle panel - Show score diff<br>
-You can also use the mouse wheel.","Left click - Next<br>
-Right click - Back<br>
-Hold button - Auto-advance<br>
-Click middle panel - Show score diff<br>
+h:L-click/→/wheel-down ... next,Hardcoded: English labels,T4,T4 Replay help (?),Help lines (the whole help goes here),L-click/→/wheel-down ... next,"Left click - Next
+Right click - Back
+Hold button - Auto-advance
+Click middle panel - Show score diff
+You can also use the mouse wheel.","Left click - Next
+Right click - Back
+Hold button - Auto-advance
+Click middle panel - Show score diff
+You can also use the mouse wheel.","Left click - Next
+Right click - Back
+Hold button - Auto-advance
+Click middle panel - Show score diff
 You can also use the mouse wheel.",translated,<empty> = show nothing,,
 h:LOGIN,Hardcoded: English labels,T3 + T4,Login (account),Button: log in,LOGIN,Log in,Log in,Log in,translated,<empty> = show nothing,,
 h:LOGOUT,Hardcoded: English labels,T4,T4 Lobby,Button: log out,LOGOUT,Log out,Log out,Log out,translated,<empty> = show nothing,,
 h:Loading ...,Hardcoded: English labels,T3 + T4,Screens,Loading…,Loading ...,Loading…,Loading…,Loading…,translated,<empty> = show nothing,,
 h:NEW!,Hardcoded: English labels,T3 + T4,Start notice,New! badge over the T4 link,NEW!,NEW!,NEW!,NEW!,translated,<empty> = show nothing,,
 h:NEXT,Hardcoded: English labels,T3 + T4,Dialogs,Button: next,NEXT,Next,Next,Next,translated,<empty> = show nothing,,
-h:OK,Hardcoded: English labels,T3 + T4,Dialogs,Button: OK,OK,Accept,Accept,Accept,translated,<empty> = show nothing,,
+h:OK,Hardcoded: English labels,T3 + T4,Dialogs,Button: OK,OK,OK,OK,OK,translated,<empty> = show nothing,,
 h:OpenURL,Hardcoded: English labels,T3 + T4,Lobby › Herramientas,Button: open URL,OpenURL,Open URL,Open URL,Open URL,translated,<empty> = show nothing,,
 h:Password:,Hardcoded: English labels,T3 + T4,Login (account),Password field,Password:,Password:,Password:,Password:,translated,<empty> = show nothing,,
 h:Player,Hardcoded: English labels,T4,T4 replay,Menu: player,Player,Player,Player,Player,translated,<empty> = show nothing,,

@@ -229,6 +229,7 @@ VISIBLE_ASCII = [
     "Custom URL", "Analyzer URL:", "Voice:", "Email:", "Password:", "Tools", "Player",
     "Round", "Step", "FullScreen on/off", "Analyze/AI", "OpenURL", "showPlayerInfo",
     "L-click/→/wheel-down ... next", "R-click/←/wheel-up ... prev",  # /4/ replay help (?)
+    "CHAT:",  # the label of the chat input (private and tournament lobbies)
 ]
 
 # Text the scripts build at run time rather than write as one literal: the replay
@@ -242,6 +243,7 @@ CONTEXT_KEYS = {
     "OK@login": "login screen start button (falls back to OK)",
     "LOGOUT@t3": "/3/ lobby logout button, narrow (falls back to LOGOUT)",
     "新人@plate": "/3/ table: unranked on a player's plate, short (falls back to 新人)",
+    "···@chat": "private and tournament lobbies, chat pane: the button that opens the chat input (the game shows ···)",
 }
 
 # Whole-name keys: the text is translated this way only when it is the whole name
