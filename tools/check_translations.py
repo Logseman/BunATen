@@ -22,6 +22,7 @@ translations/<lang>.hardcoded.json (text hardcoded in the game):
     it (h:\\ue800 問題)                                                    warning
   - no HTML tags: the extension writes these as text, so a tag shows as it is
     ("0<span></span>"); <empty> shows nothing, a line break is a new line     warning
+  - at most one |, between a counter's two forms (chip|chips)              warning
   - written in the format csv_to_json.py writes (sorted, indent 1)       warning
 
 Usage: python3 tools/check_translations.py [--strict] [--translations DIR] [--raw DIR] [--keys FILE]
@@ -117,6 +118,9 @@ def check_hardcoded(path, known, errors, warnings):
         if v != "<empty>" and HARD_TAG.search(v):
             warnings.append(f"{path}: h:{k!r}: HTML in the translation ({HARD_TAG.search(v).group(0)}) is shown as text "
                             "(the extension writes hardcoded text as text); use <empty> for nothing, a new line for <br>")
+        if v.count("|") > 1 or re.match(r"^\s*\||\|\s*$", v):
+            warnings.append(f"{path}: h:{k!r}: | separates a counter's two forms (singular|plural, both filled in); "
+                            f"this has {v.count('|')}: {v[:40]!r}")
         if PUA.match(k) and v != "<empty>" and not v.startswith(k[0]):
             warnings.append(f"{path}: h:{k!r}: the game's icon (U+{ord(k[0]):04X}) is missing from the start "
                             "of the translation, so the icon disappears")

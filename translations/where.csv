@@ -274,8 +274,8 @@ h:だれでもOK,T3 + T4,Tournament lobby,Anyone can join
 h:名,T3 + T4,Tournament lobby › conditions,"After 固定 N: the lobby is limited to a fixed list of N players (固定 itself is dropped there): '4 invited players'"
 h:名(有効期限3日以上),T3 + T4,Tournament lobby,"After 固定 N: the N players of the lobby's fixed list, each with 3 or more days of membership left (固定 itself is dropped there)"
 h:有効期限3日以上,T3 + T4,Tournament lobby,Condition: 3 or more days of membership left
-h:枚,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚); shown as text, so no HTML: <empty> to show nothing"
-h:枚∀,T3 + T4,Tournament lobby,Chips per opponent
+h:枚,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚, 1飜1枚). Two forms, singular|plural: chip|chips (the first after 1)"
+h:枚∀,T3 + T4,Win result in chip games,"Chips from each opponent, after the number (1枚∀, a tsumo). Two forms, singular|plural: chip per rival|chips per rival"
 h:段位R指定なし,T3 + T4,Tournament lobby,No rank or rating limit
 h:点∀,T3 + T4,Tournament lobby,points per opponent
 h:無料,T3 + T4,Tournament lobby,Free

@@ -167,6 +167,15 @@
     const t = dict.get(key);
     return t === undefined ? key : t === EMPTY ? '' : t;
   }
+  // A counter with two forms, "chip|chips" (枚): the first after a count of one (1, +1, -1),
+  // the second after any other number or none. `before`: the text before it.
+  const PLURAL = /^([^|]*)\|([^|]*)$/;
+  function counted(t, before) {
+    const m = PLURAL.exec(t);
+    if (!m) return t;
+    const n = /([+-]?\d+(?:\.\d+)?)\s*$/.exec(before || '');
+    return n && Math.abs(parseFloat(n[1])) === 1 ? m[1] : m[2];
+  }
 
   // Exact match, or (when compose is true) a string made only of known pieces
   // plus digits/punctuation, e.g. 四鳳南喰赤 or 東2局. Text with any unknown
@@ -210,6 +219,7 @@
         for (let j = 0; j < parts.length; j++) {
           const [p, known] = parts[j];
           let piece = known ? show(p) : p;
+          if (known && PLURAL.test(piece)) piece = counted(piece, out); // 0 + 枚: 0 chips
           // "1" + 局 (<empty>) + "0": keep a space so the numbers don't merge
           if (known && !piece.trim() && /\d$/.test(out) && parts[j + 1] && /^\d/.test(parts[j + 1][0])) piece = ' ';
           // {n}: the number right before this piece moves into it ("0" + 本場 -> "Honba 0")
@@ -396,6 +406,8 @@
     if (WINDS.test(v.trim()) && !/^\d/.test(adjacentText(n, true))) return;
     const ck = contextKey(p, v.trim());
     let t = ck ? v.replace(v.trim(), show(ck)) : translate(v, true);
+    // a counter alone in its element ("1" then <span>枚</span>): its form from the count before it
+    if (!ck && dict.has(v.trim()) && PLURAL.test(show(v.trim()))) t = v.replace(v.trim(), counted(show(v.trim()), adjacentText(n, false)));
     // A piece translated to nothing between two numbers ("東1" "局" "0" "本場")
     // would glue them ("10"): keep a space instead.
     if (t !== v && !t.trim() && v.trim() && /\d$/.test(adjacentText(n, false)) && /^\d/.test(adjacentText(n, true))) t = ' ';
@@ -670,6 +682,7 @@
     .fixed-select > .A[data-tbp] > * { pointer-events: none; } /* replay: player list (fixPlayerRows) */
     .fixed-select > .A[data-tbp] .tbp-sep { padding: 0 0.35em; }
     tr[id^=yaku] td > .gray { margin-left: 0.15em; } /* "1 Han" */
+    td[align=right][style*="width:4em"] { white-space: nowrap; } /* end of a chip game: "+4 chips" in its narrow column */
     tr[id^=yaku] > td { vertical-align: baseline; white-space: nowrap; padding-top: 0.12em; padding-bottom: 0.12em; } /* fitYaku */
     table:has(> tbody > tr > td > table tr[id^=yaku]) { font-size: 130% !important; } /* game: 150% */
     tr[id^=yaku] > td:last-child { text-align: right; padding-left: 0.4em; }
@@ -1553,6 +1566,20 @@
       join.after(b);
     }
   }
+  // Win results in chip games (/3/: AGARI): a yaku's chips follow its han, and the hand's
+  // chips its points, with nothing between ("1飜1枚", "2000-4000点∀1枚∀"), which ran
+  // together translated ("1 Han1 chip"). A dot before such a count: a number between a unit
+  // and the chip unit (枚, 枚∀), before the walk translates them.
+  function fixChipCounts(root) {
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
+    for (const u of root.querySelectorAll('span.gray')) {
+      if (u.textContent !== '枚' && u.textContent !== '枚∀') continue;
+      const num = u.previousSibling, unit = num && num.previousSibling;
+      if (!num || num.nodeType !== Node.TEXT_NODE || !/^[+-]?\d+$/.test(num.nodeValue) ||
+          !unit || unit.nodeType !== Node.ELEMENT_NODE || !unit.classList.contains('gray')) continue;
+      num.nodeValue = ' · ' + num.nodeValue;
+    }
+  }
   // Tournament lobby conditions (/3/ and /4/): 固定 4 名 is a lobby limited to a fixed list of
   // 4 players; 固定 alone is the settings' "Fix" ("Fix 4 Players"). It is dropped there, and
   // 名 carries the meaning ("4 invited players").
@@ -1587,6 +1614,7 @@
     fixWinTotal(root); // before the walk below translates it
     fixCsRules(root); // likewise
     fixCsChat(root);
+    fixChipCounts(root); // likewise
     fixT4Deals(root);
     if (T4 && lang !== 'ja' && root.matches && root.matches('div[style*="font-size:40%"]') && root.parentElement && root.parentElement.matches('[style*="cwTeX-Q-Kai-T"]')) fixT4RuleName(root);
     fixT3Deals(root);

@@ -798,8 +798,8 @@ h:東西場,Hardcoded: labels,T3,Rules over the header (Join hover),West round p
 h:東風,Hardcoded: labels,T3 + T4,"Rule names, Partidas grid",East only,yes,yes,東風,East Only,,,,,,Solo Este,,,,<empty> = show nothing
 h:東風公式ルール,Hardcoded: labels,T3,Rules,"Official rules, East only",yes,no,東風公式ルール,Official rules (East),,,,,,Reglas oficiales (Este),,,,<empty> = show nothing
 h:東風戦,Hardcoded: labels,T3 + T4,Rules over the header,East-only game,yes,yes,東風戦,East Only,,,,,,Solo Este,,,,<empty> = show nothing
-h:枚,Hardcoded: labels,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚); shown as text, so no HTML: <empty> to show nothing",yes,yes,枚,<empty>,,,,,,<empty>,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
-h:枚∀,Hardcoded: labels,T3 + T4,Tournament lobby,Chips per opponent,yes,yes,枚∀,per rival,,,,,,por rival,,,,<empty> = show nothing
+h:枚,Hardcoded: labels,T3 + T4,"Results, scores in chip (shugi) games","Chip count unit, after the number (0枚, +5枚, 1飜1枚). Two forms, singular|plural: chip|chips (the first after 1)",yes,yes,枚,chip|chips,,,,,,ficha|fichas,,,,"short label, may be drawn next to a number (東 + 2 + 局); a trailing space is kept; <empty> = show nothing"
+h:枚∀,Hardcoded: labels,T3 + T4,Win result in chip games,"Chips from each opponent, after the number (1枚∀, a tsumo). Two forms, singular|plural: chip per rival|chips per rival",yes,yes,枚∀,chip per rival|chips per rival,,,,,,ficha por rival|fichas por rival,,,,<empty> = show nothing
 h:段位R指定なし,Hardcoded: labels,T3 + T4,Tournament lobby,No rank or rating limit,yes,yes,段位R指定なし,No rank restriction,,,,,,Sin restricción de rango,,,,<empty> = show nothing
 h:段位変動,Hardcoded: labels,T3,Results,Rank change,yes,no,段位変動,Rank change,,,,,,Cambio de rango,,,,<empty> = show nothing
 h:毎月２～３回更新,Hardcoded: labels,T3 + T4,Trainer (Entrenador),Updated 2–3 times a month,yes,no,毎月２～３回更新,Updated 2–3 times a month,,,,,,Actualizado 2 o 3 veces al mes,,,,source: 毎月２～３回更新 ; <empty> = show nothing
