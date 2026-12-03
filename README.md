@@ -89,9 +89,11 @@ At this point BunATen needs to be installed manually on your browser.
 1. With the extension installed, open Tenhou.
 2. Turn on "Community translations".
   
-Changing the settings triggers a browser refresh. **Do not change the settings while in-game**!
+Changing the settings triggers a browser refresh. **Do not change the settings while playing**! 
+You can test any changes in the Test Play instances that Tenhou offers.
 
-Yaku and abortive draws are shown by their Japanese names, in the romaji of the WRC Rules 2025 (Tan'yao, Kyūshu Kyūhai), as the WRC and the EMA use them: there are no official translations. Chinese and Korean keep the game's own names, in Chinese characters. In the languages whose translation names them (English, Spanish), **Translated yaku names** shows those names instead.
+WRC Romaji names are used for yaku and abortive draw names.
+Some languages like English and Spanish have optional **Translated yaku names**.
 
 Under **Tiles** you can change how the tiles look:
 
