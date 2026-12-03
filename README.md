@@ -89,10 +89,10 @@ At this point BunATen needs to be installed manually on your browser.
 1. With the extension installed, open Tenhou.
 2. Turn on "Community translations".
   
-Changing the settings triggers a browser refresh. **Do not change the settings while playing**! 
+Changing the settings triggers a browser refresh. **Do not change the settings while playing**!<br>
 You can test any changes in the Test Play instances that Tenhou offers.
 
-WRC Romaji names are used for yaku and abortive draw names.
+WRC Romaji names are used for yaku and abortive draw names.<br>
 Some languages like English and Spanish have optional **Translated yaku names**.
 
 Under **Tiles** you can change how the tiles look:
