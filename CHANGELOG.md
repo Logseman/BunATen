@@ -13,6 +13,37 @@ The project was called Tenhou-Beyond until 0.6.3.
 
 ---
 
+## 0.8: EMA backs, romaji yaku and tournaments
+
+### 0.8.0 (2026-12-03)
+
+- New **Backs** option under Tiles, for the Web client. **EMA** puts the European Mahjong
+  Association's lettering on the face-down tiles, in blue on a mustard-yellow back. The
+  sides of the face-up tiles take the same yellow.
+- Yaku and abortive draws now show by their **WRC romaji** names by default (Menzen tsumo,
+  Kyūshu Kyūhai), since there are no official translations. The popup's new **Translated
+  yaku names** option shows the English or Spanish names instead; it replaces the old WRC
+  romaji option. Chinese and Korean keep the game's own names.
+- **Tournament lobbies**, in the Web client and Desktop 4K:
+  - The lobby's name fits on one line ("Tournament C0022"). It read "Private Tournament
+    (C+#)0022", spread over four lines. Private lobbies had the same problem.
+  - The details form one list: schedule, rules (with a dot between each), join fee and
+    conditions. The section names line up with their values.
+  - The join fee reads as days of membership ("150 days of membership"). Lobbies limited to
+    a list of players read "4 invited players".
+  - The queue and in-game counts are set apart, and "GAMES" now reads "IN GAME" ("EN PARTIDA").
+  - The chat button reads CHAT, and the box it opens asks for a "Message".
+  - Before any rank, the ranking shows "- -" without an ordinal ending ("- -th").
+- **Chip games**: chip counts read "1 chip" / "4 chips" ("1 ficha" / "4 fichas") under the
+  scores, after a yaku's han and at the end of the game. They showed "<span></span>".
+- Wording:
+  - Kuitan rules are named "Kuitan" (they read "Calls allowed").
+  - The shop's subscription prices read as days of membership.
+  - English dialogs say OK (they said Accept).
+  - Spanish has AutoOrdenar (it was Ordenar).
+
+---
+
 ## 0.7: Tile options
 
 ### 0.7.0 (2026-11-30)
