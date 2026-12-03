@@ -36,7 +36,7 @@
     ['#pane0 button[name=ok], .idcont button[name=c6]', 'login'], // start button on the login screen (/3/, /4/)
     ['button[name=logout]', 't3'], // /3/ lobby logout: narrow button beside the pane title (the 4K one is name=c23)
     ['div[style*="65px"][style*="cwTeX-Q-Kai-T"]', 'plate'], // /4/ table: the dan on a player's plate
-    ['button[name=chatInput]', 'chat'], // private and tournament lobbies: the button (···) that opens the chat input
+    ['button[name=chatInput], button[name=c60]', 'chat'], // private and tournament lobbies: the button (···) that opens the chat input (/3/, /4/)
   ];
   function contextKey(el, text) {
     for (const [sel, ctx] of CONTEXTS) {
@@ -435,7 +435,10 @@
     for (const l of root.querySelectorAll('label.tooltip[data-tooltip][for]')) {
       const input = document.getElementById(l.htmlFor);
       if (!input || !/^(tg|ug)\d/.test(input.name || '')) continue; // tg: lobby tabs, ug: settings tabs
-      const full = unquote(l.getAttribute('data-tooltip')).trim();
+      let full = unquote(l.getAttribute('data-tooltip')).trim();
+      // The first lobby tab: the game names it with string 269 (対戦), which also labels the
+      // count of players in a game ("IN GAME"): the section's own name (h:対戦, «Partidas»).
+      if (input.name === 'tg0' && input.classList.contains('tab0') && dict.has('対戦')) full = unquote(show('対戦')).trim();
       if (!full) continue;
       if (l.getAttribute('data-tooltip') !== full) l.setAttribute('data-tooltip', full);
       if (l.textContent !== full) l.textContent = full;
@@ -631,6 +634,22 @@
     /* Herramientas as on /3/: buttons centred and larger */
     .tab7 { text-align: center; }
     .tab7 > button.btn { font-size: 130%; margin: 0.15em; }
+    /* tournament tab (#csmain over #csranking in one 16em box; layoutCs, fixCsRules): the
+       【】 half-width, a dot between the rules, the sections as one list with names on the
+       left, the queue apart from the games */
+    :is(#csmain, #csranking) .gray { font-feature-settings: "halt"; }
+    #csmain .tbc-sep { padding: 0 0.2em; }
+    #csmain > .tbc-dl { margin: 0.3em auto 0; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 1.2em; row-gap: 0.2em; align-items: baseline; text-align: left; line-height: 1.2; font-size: 95%; }
+    #csmain .tbc-k { white-space: nowrap; }
+    #csmain .tbc-sched { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em; }
+    #csmain .tbc-note { font-size: 85%; }
+    :is(#lnj0, #lnj1) + .gray { margin-right: 1.8em; }
+    /* the ranking beside its large rank, not over it: the list takes more height than the
+       game's two columns, and both share the 16em box */
+    #csranking { display: flex; justify-content: center; align-items: center; gap: 1.5em; font-size: 95%; }
+    #csranking > div[style*="200%"] { padding: 0 !important; }
+    div:has(> #csmain):has(> #csranking) { display: flex; flex-direction: column; justify-content: space-evenly; }
+    div:has(> #csmain):has(> #csranking) > hr { margin: 0.2em auto; }
   `;
   const HEADER_CSS = `
     /* Start screen with a saved ID: Start on a row of its own, above Change ID, the voice
@@ -1490,7 +1509,7 @@
   //   150 Days": the number and 日分 alone ("150 days of membership").
   const CS_RULE = /東[南風](?:戦|サンマ)|喰ナシ|喰あり|赤ナシ|赤あり|速|暗|祝/g;
   function fixCsRules(root) {
-    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
     const cs = root.id === 'csmain' || (root.closest && root.closest('#csmain')) ? root : root.querySelector('#csmain');
     if (!cs) return;
     const tw = document.createTreeWalker(cs, NodeFilter.SHOW_TEXT);
@@ -1514,17 +1533,21 @@
   // /3/ tournament ranking (#csranking): with no rank yet the game shows "- -" and the
   // ordinal ending of its language ("- -th", in large type): the placeholder alone.
   function fixCsRank(root) {
-    if (!T3 || lang === 'ja' || !root.querySelectorAll) return;
+    if (!(T3 || T4) || lang === 'ja' || !root.querySelectorAll) return;
     const cs = root.id === 'csranking' ? root : root.closest && root.closest('#csranking');
     if (!cs) return;
-    for (const d of cs.querySelectorAll('div[style*="375%"]')) if (/^-\s*-\D+$/.test(d.textContent.trim())) d.textContent = '- -';
+    // /3/: "- -" at 375%; /4/: "---" at 200%
+    for (const d of cs.querySelectorAll('div[style*="375%"], div[style*="200%"]')) {
+      const m = /^(-[\s-]*-)\D+$/.exec(d.textContent.trim());
+      if (m) d.textContent = m[1];
+    }
   }
   // /3/ tournament lobby (#csmain), once translated: the game's two columns of sections
   // (schedule and rules | fee and conditions), which wrapped a long condition, as one list
   // down the pane: each section's name, then its lines ("Start date", "End date"; the rules;
   // the fee; the conditions). Built from the game's own nodes; left as it is if they differ.
   function layoutCs(cs) {
-    if (!T3 || lang === 'ja' || cs.querySelector(':scope > .tbc-dl')) return;
+    if (!(T3 || T4) || lang === 'ja' || cs.querySelector(':scope > .tbc-dl')) return;
     const outer = cs.querySelector(':scope > table');
     const inner = outer ? outer.querySelectorAll(':scope > tbody > tr > td > table') : [];
     if (inner.length !== 2) return;
@@ -1645,13 +1668,13 @@
         else for (const n of r.addedNodes) fixTree(n);
       }
       fixRuleInfos(records);
-      if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csmain') layoutCs(r.target);
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csmain') layoutCs(r.target);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) for (const n of r.addedNodes)
         if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'SPAN' && (n.classList.contains('tsv') || n.classList.contains('s10'))) markWinCall(n);
       if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.nodeType === Node.ELEMENT_NODE && r.target.matches(HEADING)) requestAnimationFrame(() => fitHeading(r.target));
       if (T3 && lang !== 'ja') { spreadSwitches(); fixT3Settings(); }
       if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'a30') requestAnimationFrame(() => fitPaneName(r.target));
-      if (T3 && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csranking') fixCsRank(r.target);
+      if ((T3 || T4) && lang !== 'ja') for (const r of records) if (r.type === 'childList' && r.target.id === 'csranking') fixCsRank(r.target);
       if (T4 && lang !== 'ja') {
         orderT4Switches();
         addProFilter();
