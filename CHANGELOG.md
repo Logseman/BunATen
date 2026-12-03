@@ -35,7 +35,7 @@ The project was called Tenhou-Beyond until 0.6.3.
   - The chat button reads CHAT, and the box it opens asks for a "Message".
   - Before any rank, the ranking shows "- -" without an ordinal ending ("- -th").
 - **Chip games**: chip counts read "1 chip" / "4 chips" ("1 ficha" / "4 fichas") under the
-  scores, after a yaku's han and at the end of the game. They showed "<span></span>".
+  scores, after a yaku's han and at the end of the game. They showed `<span></span>`.
 - Wording:
   - Kuitan rules are named "Kuitan" (they read "Calls allowed").
   - The shop's subscription prices read as days of membership.
