@@ -138,8 +138,7 @@ there), and to store its own settings.
 - **Fonts**: [Noto Sans and Noto Serif](https://fonts.google.com/noto) (including their CJK
   versions), under the SIL Open Font License (`fonts/OFL.txt`).
 - **Romaji**: the transcriptions of the World Riichi Championship Rules 2025.
-- **MJ tiles**: drawn by [Shizhao](https://commons.wikimedia.org/wiki/User:Shizhao) and released into the public domain
-  ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Planar_illustrations_of_Mahjong_tiles), the `MJ…` files);
-  the card behind each drawing removed, red fives added.
+- **MJ tiles**: drawn by [Shizhao](https://commons.wikimedia.org/wiki/User:Shizhao) and released into the [public domain]
+  (https://commons.wikimedia.org/wiki/Category:SVG_Planar_illustrations_of_Mahjong_tiles)
 - **EMA backs**: the lettering of the [European Mahjong Association](https://mahjong-europe.org/)'s logo.
 - **Tenhou (天鳳)** is made and run by C-EGG.
