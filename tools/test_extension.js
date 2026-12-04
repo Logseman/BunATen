@@ -360,12 +360,18 @@ async function layoutT4(ctx, name) {
   check(!!tot && /\S/.test(tot.head) && /^\d[\d-]*\D/.test(tot.pts) && !/[符飜]/.test(tot.head + tot.pts), `/4/ win: header and points: ${tot && JSON.stringify(tot)}`);
   await page.waitForTimeout(2500);
   await shot(page, `${name}_t4_win`);
-  // tiles (content/tiles4.js): the popup's Lighten and MJ faces are on for this run, so the tiles drawn were lightened
+  // tiles (content/tiles4.js): the popup's Lighten, MJ faces, EMA backs and numbers are on for this run, so the tiles drawn were lightened
   const lit = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles4 || 0));
   check(lit >= 10, `/4/ tiles: lightened as they are drawn (${lit})`);
   // and the faces are MJ's, drawn onto each tile's face
   const mjFaces = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles4Mj || 0));
   check(mjFaces >= 10, `/4/ tiles: MJ faces drawn (${mjFaces})`);
+  // and the face-down tiles (the walls, the hand across) have the EMA picture
+  const backs4 = Number(await page.evaluate(() => document.documentElement.dataset.tbBacks4 || 0));
+  check(backs4 >= 5, `/4/ tiles: EMA backs drawn (${backs4})`);
+  // and the suits and winds have their numbers
+  const numbers4 = Number(await page.evaluate(() => document.documentElement.dataset.tbNumbers4 || 0));
+  check(numbers4 >= 10, `/4/ tiles: numbers drawn (${numbers4})`);
   await exportDebug(page, '/4/');
   await page.close();
 }
