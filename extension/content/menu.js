@@ -6,7 +6,7 @@
 //
 // The features:
 //   - Game history: the hands played so far in this game, as the replay viewer lists them
-//     ("East 1 Honba 0 Tsumo: name 7900"), with each player's change in points, down the
+//     ("East 1 Honba 0", "Ron: A → B"), with each player's change in points, down the
 //     right side under the button. The results come from content/history.js.
 //
 // The button and menu take the game's own style:
@@ -73,21 +73,24 @@
     for (const r of rows) {
       const head = el('div', { style: 'white-space:nowrap;' },
         span(r.wind, `background:${r.south ? '#600' : '#008'};padding:0 0.15em;`), span(`${r.round} `), span(r.honba, 'color:#888;'));
-      // a long name is cut short; the points always show
+      // one line: "Tsumo: A", "Ron: A → B" (B dealt in). Where both names do not fit (a narrow
+      // margin), "→ B" goes to the next line; a name still too long is cut short.
       const cut = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
       const what = el('div', { style: `padding-left:0.6em;${cut}` });
       if (r.kind === 'draw') what.append(span(r.label), r.detail ? span(`: ${r.detail}`) : '');
       else {
         what.style.display = 'flex';
+        what.style.flexWrap = 'wrap';
         what.append(span(r.label, `background:${r.kind === 'tsumo' ? '#060' : '#600'};padding:0 0.15em;flex:none;`),
-          span(`: ${r.winner}`, `${cut}min-width:0;`), span(` ${r.points}`, 'flex:none;'));
+          span(': ', 'flex:none;'), span(r.winner, `${cut}min-width:0;flex:0 1 auto;`));
+        if (r.loser) what.append(el('span', { style: `${cut}min-width:0;max-width:100%;flex:0 1 auto;` },
+          span(' → ', 'color:#999;'), r.loser));
       }
-      const against = r.loser ? el('div', { style: `padding-left:0.6em;color:#ccc;${cut}` }, `${r.against} ${r.loser}`) : null;
       // each player's change whole on a line (a long name cut short), never broken inside
       const changes = r.changes.length ? el('div', { style: 'padding-left:0.6em;color:#999;font-size:85%;' },
         ...r.changes.map(([n, d], i) => el('span', { style: 'display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;' },
           `${n} ${signed(d)}${i < r.changes.length - 1 ? ' · ' : ''}`))) : null;
-      history.append(el('div', { style: 'padding:0.25em 0.5em;border-top:1px solid #333;' }, head, what, against, changes));
+      history.append(el('div', { style: 'padding:0.25em 0.5em;border-top:1px solid #333;' }, head, what, changes));
     }
     toBottom = true; // the newest hand in view, once the history is shown
   }

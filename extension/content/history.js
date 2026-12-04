@@ -4,12 +4,12 @@
 // The game's connection to its server (a WebSocket to *.mjv.jp) carries the game as JSON
 // messages, the same fields as a game log: UN (the players' names, URL-encoded), TAIKYOKU (a
 // new game), INIT and REINIT (a hand starts: seed = round, honba, riichi sticks, ...), AGARI (a
-// win: who, fromWho, ten = fu,points,limit, sc = score,change for each seat, in hundreds) and
+// win: who, fromWho, sc = score,change for each seat, in hundreds) and
 // RYUUKYOKU (a draw: type for the abortive ones, sc). Seats count from the player's own (0).
 // Only results are kept: what every player has already been shown on the table.
 //
-// Each result is translated as the game's replay viewer writes its list of hands
-// ("East 1 Honba 0 Tsumo: name 7900"), with the dictionaries of content/hardcoded.js
+// Each result is translated with the words of the game's replay viewer's list of hands
+// ("East 1 Honba 0", "Ron", "You"), with the dictionaries of content/hardcoded.js
 // (content/dicts.js), and handed over as JSON in a 'tenhou-i18n-history' event: when it
 // changes, and when content/menu.js asks ('tenhou-i18n-history-request'). Kept in
 // sessionStorage, so a reload in the middle of a game (which goes back to the game) keeps it.
@@ -57,7 +57,7 @@
       case 'INIT': case 'REINIT': { const s = nums(m.seed); seed = [s[0], s[1]]; return; }
       case 'AGARI':
         if (!seed) return;
-        game.hands.push({ seed, tag: 'AGARI', who: +m.who, from: +m.fromWho, points: nums(m.ten)[1], sc: nums(m.sc) });
+        game.hands.push({ seed, tag: 'AGARI', who: +m.who, from: +m.fromWho, sc: nums(m.sc) });
         break;
       case 'RYUUKYOKU':
         if (!seed) return;
@@ -84,8 +84,7 @@
         row.kind = h.who === h.from ? 'tsumo' : 'ron';
         row.label = t(h.who === h.from ? 'ツモ' : 'ロン');
         row.winner = name(h.who);
-        row.points = h.points;
-        if (h.who !== h.from) { row.against = t('放銃:').trim(); row.loser = name(h.from); }
+        if (h.who !== h.from) row.loser = name(h.from); // dealt in
       } else {
         row.kind = 'draw';
         row.label = t('流局');

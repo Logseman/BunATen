@@ -370,20 +370,21 @@ Clicks, taps and wheel turns in the button, the menu and the history stop there,
 takes clicks on the table as moves; a click elsewhere closes the menu.
 
 **Game history** (on by default) lists the hands played so far, as the replay viewer's list of
-hands does ("East 1 Honba 0 Tsumo: name 7900", "Against: name" for a ron, the abortive draws by
-name), with each player's change in points, down the right side under the button, the newest at
+hands does, in two lines and without the viewer's points ("East 1 Honba 0", then "Tsumo: A",
+"Ron: A → B" where B dealt in, or the draw, abortive ones by name), with each player's change in
+points below, down the right side under the button, the newest at
 the bottom. It takes the margin's width, with the text smaller when the margin is narrow (on
 `/4/` the table is 4:3, so the margin is thinner); with next to no margin it lies over the
-table's edge. A long name is cut short; the points always show.
+table's edge. A long name is cut short; the arrow always shows.
 
 The results come from `content/history.js` (page context). The game's connection to its server
 (a WebSocket to `*.mjv.jp`) carries the game as JSON messages with the fields of a game log: it
 wraps `WebSocket` with a subclass that adds a `message` listener to that connection (the game's
 own handling is left as it is) and keeps `UN` (the names), `TAIKYOKU` (a new game), `INIT` and
-`REINIT` (the round and honba of the hand in progress), `AGARI` (who, fromWho, ten, sc) and
+`REINIT` (the round and honba of the hand in progress), `AGARI` (who, fromWho, sc) and
 `RYUUKYOKU` (type, sc). Seats count from the player's own, so seat 0 is "You". The words come
 from `content/dicts.js`, as in `content/hardcoded.js` (東 = "East ", 本場 = "Honba {n}", ツモ,
-ロン, 流局, 放銃:, 私, the abortive draws); the rows go to `content/menu.js` as JSON in a
+ロン, 流局, 私, the abortive draws); the rows go to `content/menu.js` as JSON in a
 `tenhou-i18n-history` event, when a hand ends and when it asks (`tenhou-i18n-history-request`).
 They are kept in `sessionStorage`, so a reload in the middle of a game (which goes back to the
 game) keeps them. Only results are kept: what every player has already been shown. Nothing is
