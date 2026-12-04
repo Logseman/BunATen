@@ -220,9 +220,8 @@ Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug record
 
 ## Tiles
 
-The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`); on the Desktop 4K
-client, which draws its tiles another way, all but **Numbers on tiles** so far
-(`content/tiles4.js`, below):
+The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`) and the Desktop 4K
+client, which draws its tiles another way (`content/tiles4.js`, below):
 
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
   public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
@@ -326,6 +325,14 @@ area's extremes along the diagonals. The picture is upright for the player and t
 turned a quarter for the side players, as on `/3/`. The side players' standing hands show
 only a strip of their backs, which keeps the colour alone. `data-tb-backs4` counts the backs
 drawn.
+
+Numbers on `/4/`: the square of `/3/` (0.24 of the face's height, in its top right corner) in
+the face's own square, from the same per-place geometry as the MJ faces (measured for Tenhou's
+faces too). It is cleared first: the blank tile there, in the colour of the face's own ground
+(per colour, the face against the blank tile across its flat area, where it is lightest:
+Tenhou's faces are printed on a lighter ground, and a highlight tints it). An MJ face leaves
+the square out; the number (Noto Sans, bold, rasterized once) is then drawn into it like the
+faces, darkened with the face's light. `data-tb-numbers4` counts the tiles numbered.
 
 ## Yaku and abortive draws in WRC romaji
 

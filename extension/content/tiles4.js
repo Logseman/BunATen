@@ -1,8 +1,9 @@
 // Page-context script: the popup's tile options for the Desktop 4K client (/4/), as on /3/
 // (content/tiles.js): "Faces: MJ" (tiles/mj/*.svg, drawn onto each tile's face in
 // perspective), "Backs" (a picture, tiles/backs/*.png, on the face-down tiles' backs, and the
-// tiles' back layer in the picture's colour) and "Lighten tiles" (the faces and the tiles'
-// upper side lighter).
+// tiles' back layer in the picture's colour), "Lighten tiles" (the faces and the tiles'
+// upper side lighter) and "Numbers on tiles" (1-9, E S W N in a square in the face's top
+// right corner, cleared of the drawing).
 //
 // How /4/ draws tiles: not from image sheets. For the window's size it downloads atlases
 // (https://cdn.tenhou.net/4/res/9/_obj0_<w>x<h>*.dat, 2/_obj1_*.dat), binary files with an
@@ -29,6 +30,15 @@
   const SRC_W = 150, SRC_H = 190; // the MJ faces' size as rasterized (twice the set's own)
   const SS = 3; // samples per pixel, each way, as they are warped
   const BACK_W = 240, BACK_H = 272; // the back's picture as rasterized (the size it is made for)
+  // The numbers' square, as on /3/: a side of 0.24 of the face's height, in its top right
+  // corner; in the face's own square (u across, v down, 0-1). Faces are 0.85 as wide as high.
+  const NUM_SIZE = 0.24, NUM_PAD = 0.015, FACE_ASPECT = 0.85;
+  const NUM_BOX = [1 - NUM_PAD - NUM_SIZE / FACE_ASPECT, 1 - NUM_PAD, NUM_PAD, NUM_PAD + NUM_SIZE];
+  const NUM_INK = '#1e1e1e', NUM_RED = '#9c0000', GLYPH = 96; // the numbers as rasterized: GLYPH x GLYPH
+  // the index per tile: 1-9 (the red fives in red), E S W N on the winds; none on the dragons
+  const INDEX = {};
+  for (let k = 0; k < 3; k++) { INDEX[10 * k] = { text: '5', red: true }; for (let n = 1; n <= 9; n++) INDEX[10 * k + n] = { text: String(n), red: false }; }
+  'ESWN'.split('').forEach((t, k) => { INDEX[30 + k] = { text: t, red: false }; });
   // Tenhou's tile numbers -> the MJ set's names (34, White: Tenhou's own blank tile)
   const FACE_NAME = { 0: '5Man-Aka', 10: '5Pin-Aka', 20: '5Sou-Aka', 30: 'Ton', 31: 'Nan', 32: 'Sha', 33: 'Pei', 35: 'Hatsu', 36: 'Chun' };
   ['Man', 'Pin', 'Sou'].forEach((suit, k) => { for (let n = 1; n <= 9; n++) FACE_NAME[10 * k + n] = n + suit; });
@@ -41,12 +51,14 @@
     window.removeEventListener('tenhou-i18n-tiles', got); clearTimeout(timer); opts = d;
     if (d.tiles === 'mj') loadFaces(d.faces || {});
     if (d.back && d.back.image) loadBack(d.back.image);
+    if (d.numbers) loadGlyphs(d.numberFont);
   };
   const timer = setTimeout(() => { window.removeEventListener('tenhou-i18n-tiles', got); opts = { tiles: 'stock', lighten: false }; }, 8000);
   window.addEventListener('tenhou-i18n-tiles', got);
   window.dispatchEvent(new CustomEvent('tenhou-i18n-tiles-request'));
   const mj = () => !!(opts && opts.tiles === 'mj');
-  const active = () => !!(opts && (opts.lighten || opts.tiles === 'mj' || opts.back));
+  const numbers = () => !!(opts && opts.numbers);
+  const active = () => !!(opts && (opts.lighten || opts.tiles === 'mj' || opts.back || opts.numbers));
 
   // The MJ faces, rasterized once (tile number -> RGBA pixels). A tile drawn before its face
   // is ready keeps Tenhou's.
@@ -96,6 +108,34 @@
     return m;
   }
 
+  // The numbers, rasterized once each (tile number -> RGBA pixels, GLYPH x GLYPH), in the
+  // bundled Noto Sans (fonts/latin.woff2) as on /3/, once it has loaded.
+  const glyphs = new Map();
+  function loadGlyphs(font) {
+    const ready = font
+      ? new FontFace('TB Tile Index', `url("${font}")`, { weight: '400 700' }).load().then(f => { document.fonts.add(f); }).catch(() => {})
+      : Promise.resolve();
+    ready.then(() => {
+      const made = new Map(); // text + colour -> pixels
+      for (const [t, idx] of Object.entries(INDEX)) {
+        const key = idx.text + idx.red;
+        if (!made.has(key)) {
+          const cv = document.createElement('canvas');
+          cv.width = cv.height = GLYPH;
+          const g = cv.getContext('2d');
+          g.font = `700 ${Math.round(GLYPH * 0.92)}px "TB Tile Index", "Noto Sans", sans-serif`;
+          g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+          const m = g.measureText(idx.text);
+          const asc = m.actualBoundingBoxAscent || GLYPH * 0.66, desc = m.actualBoundingBoxDescent || 0;
+          g.fillStyle = idx.red ? NUM_RED : NUM_INK;
+          g.fillText(idx.text, GLYPH / 2, GLYPH / 2 + (asc - desc) / 2);
+          made.set(key, g.getImageData(0, 0, GLYPH, GLYPH).data);
+        }
+        glyphs.set(Number(t), made.get(key));
+      }
+    }).catch(() => { /* no numbers */ });
+  }
+
   // The back's picture (RGBA pixels) and its colour (the edges' average, as on /3/), once loaded.
   let back = null;
   function loadBack(src) {
@@ -131,10 +171,12 @@
     const tile = (s.id >> 16) & 255;
     if (tile === 34) pending = { id: s.id, tile, w: s.w, h: s.h, body: s };
     else if (tile < 37 && pending) {
-      pending = Object.assign({}, pending, { id: s.id, tile, geo: null });
-      if (mj() && faces.has(tile) && pending.body) {
+      pending = Object.assign({}, pending, { id: s.id, tile, geo: null, mj: false });
+      const wantMj = mj() && faces.has(tile), wantNumber = numbers() && glyphs.has(tile);
+      if ((wantMj || wantNumber) && pending.body) {
         pending.geo = geometry(pending.body, s);
-        return !!pending.geo;
+        pending.mj = wantMj && !!pending.geo;
+        return pending.mj;
       }
     } else if (tile === 37) pending = { id: s.id, tile, w: s.w, h: s.h, body: s };
     else if ((tile === 38 || tile === 39) && pending) pending.shading = s;
@@ -237,7 +279,7 @@
       if (x + y > ext[2][0]) ext[2] = [x + y, x + 0.5, y + 0.5];
       if (x - y < ext[3][0]) ext[3] = [x - y, x - 0.5, y + 0.5];
     }
-    return { quad: ext.map(e => [e[1], e[2]]), mode };
+    return { quad: ext.map(e => [e[1], e[2]]), mode, inside };
   }
   // MJ faces. Where a tile's face is, per place (the blank tile of a hand, discard, call or
   // wall position, of one seat): its flat area, grown from the blank tile's most common light
@@ -262,7 +304,7 @@
     for (let p = 0; p < n; p++) { L[p] = lum(c, p * 4); if (c[p * 4 + 3] > 200 && L[p] > 150) { ok[p] = 1; hist[Math.round(L[p])]++; } }
     const area = flatArea(L, ok, hist, w, h);
     if (!area) return null;
-    const { quad, mode } = area;
+    const { quad, mode, inside } = area;
     // Tenhou's 1 Man at this place: the blank tile with its XOR layer
     const id1 = (face.id & 0xFF00FFFF | 1 << 16) >>> 0;
     const r1 = indexOf(face.buf).byId.get(id1) || indexOf(body.buf).byId.get(id1);
@@ -289,7 +331,7 @@
     const P = [0, 1, 2, 3].map(j => quad[(j + top) % 4]); // the tile's own top left, top right, bottom right, bottom left
     const shade = new Float32Array(n); // the face's own light, to darken the drawing with it
     for (let p = 0; p < n; p++) shade[p] = Math.max(0.55, Math.min(1.1, L[p] / mode));
-    return { P, inv: invert3(squareToQuad(P)), shade };
+    return { P, inv: invert3(squareToQuad(P)), shade, blank: c, inside };
   }
   // The projective map of the unit square onto a quad (u, v = 0, 0 at its first corner, 1, 0 the
   // second, 1, 1 the third), as a 3 x 3 matrix, and the inverse of a 3 x 3 matrix.
@@ -309,7 +351,7 @@
   // A picture (src, sw x sh) into a quad: each pixel's samples mapped back to the quad's own
   // square (the inverse of its projective map), inside `box` of it, the picture darkened (or
   // lightened) with the surface's own light.
-  function drawWarped(data, w, h, geo, src, SRC_W, SRC_H, box) {
+  function drawWarped(data, w, h, geo, src, SRC_W, SRC_H, box, skip) {
     const { P, inv, shade } = geo, [u0, u1, v0, v1] = box;
     const xs = P.map(q => q[0]), ys = P.map(q => q[1]);
     const X0 = Math.max(0, Math.floor(Math.min(...xs))), X1 = Math.min(w - 1, Math.ceil(Math.max(...xs)));
@@ -318,7 +360,9 @@
       let R = 0, G = 0, B = 0, A = 0;
       for (let j = 0; j < SS; j++) for (let k = 0; k < SS; k++) {
         const px = x + (k + 0.5) / SS, py = y + (j + 0.5) / SS, W = inv[6] * px + inv[7] * py + inv[8];
-        const su = ((inv[0] * px + inv[1] * py + inv[2]) / W - u0) / (u1 - u0), sv = ((inv[3] * px + inv[4] * py + inv[5]) / W - v0) / (v1 - v0);
+        const u = (inv[0] * px + inv[1] * py + inv[2]) / W, v = (inv[3] * px + inv[4] * py + inv[5]) / W;
+        if (skip && u >= skip[0] && u < skip[1] && v >= skip[2] && v < skip[3]) continue; // the numbers' square
+        const su = (u - u0) / (u1 - u0), sv = (v - v0) / (v1 - v0);
         if (!(su >= 0 && su < 1 && sv >= 0 && sv < 1)) continue;
         const si = ((sv * SRC_H | 0) * SRC_W + (su * SRC_W | 0)) * 4, a = src[si + 3];
         if (a) { R += src[si] * a; G += src[si + 1] * a; B += src[si + 2] * a; A += a; }
@@ -328,6 +372,32 @@
       data[i] += ((R / A) * s - data[i]) * al;
       data[i + 1] += ((G / A) * s - data[i + 1]) * al;
       data[i + 2] += ((B / A) * s - data[i + 2]) * al;
+    }
+  }
+
+  // The numbers' square cleared of the drawing: the blank tile there, in the colour of the
+  // face's own ground (Tenhou's faces are printed on a lighter ground than the blank tile, and
+  // a highlight tints it), each pixel by how much of it the square covers. The ground: per
+  // colour, how the face compares with the blank tile across its flat area, where it is
+  // lightest (the drawing, darker, covers less than half of it).
+  function clearSquare(data, w, h, geo) {
+    const { P, inv, blank, inside } = geo, ratios = [[], [], []];
+    for (let p = 0; p < w * h; p++) if (inside[p]) for (let c = 0; c < 3; c++) ratios[c].push(data[p * 4 + c] / Math.max(1, blank[p * 4 + c]));
+    if (!ratios[0].length) return;
+    const k = ratios.map(r => { r.sort((a, b) => a - b); return r[Math.floor(r.length * 0.8)]; });
+    const [u0, u1, v0, v1] = NUM_BOX, xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+    const X0 = Math.max(0, Math.floor(Math.min(...xs))), X1 = Math.min(w - 1, Math.ceil(Math.max(...xs)));
+    const Y0 = Math.max(0, Math.floor(Math.min(...ys))), Y1 = Math.min(h - 1, Math.ceil(Math.max(...ys)));
+    for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
+      let in_ = 0;
+      for (let j = 0; j < SS; j++) for (let q = 0; q < SS; q++) {
+        const px = x + (q + 0.5) / SS, py = y + (j + 0.5) / SS, W = inv[6] * px + inv[7] * py + inv[8];
+        const u = (inv[0] * px + inv[1] * py + inv[2]) / W, v = (inv[3] * px + inv[4] * py + inv[5]) / W;
+        if (u >= u0 && u < u1 && v >= v0 && v < v1) in_++;
+      }
+      if (!in_) continue;
+      const i = (y * w + x) * 4, f = in_ / (SS * SS);
+      for (let c = 0; c < 3; c++) data[i + c] += (Math.min(255, blank[i + c] * k[c]) - data[i + c]) * f;
     }
   }
 
@@ -386,8 +456,11 @@
       return;
     }
     if (p.tile > 37) return;
+    const glyph = p.geo && numbers() && glyphs.get(p.tile);
+    if (glyph) clearSquare(data, w, h, p.geo);
     if (opts.lighten && lighten(data)) count('tbTiles4');
-    if (p.geo && faces.has(p.tile)) { drawWarped(data, w, h, p.geo, faces.get(p.tile), SRC_W, SRC_H, FACE_BOX); count('tbTiles4Mj'); }
+    if (p.mj && faces.has(p.tile)) { drawWarped(data, w, h, p.geo, faces.get(p.tile), SRC_W, SRC_H, FACE_BOX, glyph ? NUM_BOX : null); count('tbTiles4Mj'); }
+    if (glyph) { drawWarped(data, w, h, p.geo, glyph, GLYPH, GLYPH, NUM_BOX); count('tbNumbers4'); }
   }
 
   const NativeImageData = window.ImageData;

@@ -95,11 +95,11 @@ You can test any changes in the Test Play instances that Tenhou offers.
 WRC Romaji names are used for yaku and abortive draw names.<br>
 Some languages like English and Spanish have optional **Translated yaku names**.
 
-Under **Tiles** you can change how the tiles look:
+Under **Tiles** you can change how the tiles look, on both the web client and Desktop 4K:
 
-- **Faces** (also on Desktop 4K)
-- **Backs** (also on Desktop 4K)
-- **Lighten tiles** (also on Desktop 4K)
+- **Faces**
+- **Backs**
+- **Lighten tiles**
 - **Numbers on tiles**
 
 ## Known limitations
