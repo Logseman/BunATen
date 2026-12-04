@@ -221,7 +221,7 @@ Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug record
 ## Tiles
 
 The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`); on the Desktop 4K
-client, which draws its tiles another way, so far only **Faces** and **Lighten tiles**
+client, which draws its tiles another way, all but **Numbers on tiles** so far
 (`content/tiles4.js`, below):
 
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
@@ -315,6 +315,17 @@ mapped onto the corners with a projective map; each pixel takes 3 x 3 samples of
 (rasterized at twice the set's size), darkened with the face's own light. A tile whose face is
 not ready yet, or whose place could not be measured, keeps Tenhou's face. `data-tb-tiles4-mj`
 counts the faces drawn.
+
+Backs on `/4/`: every tile's back layer (the shading, 38 or 39, that the game composes in the
+tile-back colour: brightness x (1 - cover + cover x colour)) is composed again in the picture's
+colour (its edges' average, as on `/3/`), so the face-up tiles' back layer and the face-down
+tiles' edges take it. On a face-down tile (37) the picture is then drawn onto the back, in
+perspective as the MJ faces are: where the back is, per place, is the flat area of its back
+layer (for tiles lying down, its light top, not a wall stack's lower tile), its corners the
+area's extremes along the diagonals. The picture is upright for the player and the one across,
+turned a quarter for the side players, as on `/3/`. The side players' standing hands show
+only a strip of their backs, which keeps the colour alone. `data-tb-backs4` counts the backs
+drawn.
 
 ## Yaku and abortive draws in WRC romaji
 

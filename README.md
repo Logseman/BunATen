@@ -98,7 +98,7 @@ Some languages like English and Spanish have optional **Translated yaku names**.
 Under **Tiles** you can change how the tiles look:
 
 - **Faces** (also on Desktop 4K)
-- **Backs**
+- **Backs** (also on Desktop 4K)
 - **Lighten tiles** (also on Desktop 4K)
 - **Numbers on tiles**
 
