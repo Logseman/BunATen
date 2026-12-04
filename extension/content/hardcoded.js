@@ -1442,7 +1442,9 @@
   //   [東]1局0本場 ロン:name 5200 [放銃]:name  (red box on 放銃, the one who dealt in)
   // "ロン:" is plain text glued to the name, so it was only translated when the name
   // was Latin, and 放銃 read "Ron" too. As on /3/: Ron in a red box like Tsumo's green
-  // one, then "Contra" (放銃:, no box) and the player who dealt in.
+  // one, then "Contra" (放銃:, no box) and the player who dealt in. The round wind's box
+  // (blue for East and West, red for South and North) goes: as on /3/, only Tsumo and Ron
+  // are in colour.
   function fixT4Deals(root) {
     if (!T4 || lang === 'ja' || !root.querySelectorAll) return;
     const sel = 'button[name^="c17-"]:not([data-tbd])';
@@ -1450,7 +1452,9 @@
       b.dataset.tbd = '1';
       const box = (bg, text) => { const e = document.createElement('span'); e.style.background = bg; e.textContent = text; return e; };
       for (const n of [...b.childNodes]) {
-        if (n.nodeType === Node.TEXT_NODE && /ロン:/.test(n.nodeValue)) {
+        if (n.nodeType === Node.ELEMENT_NODE && /^[東南西北]\s*$/.test(n.textContent) && n.style.background) {
+          n.style.background = '';
+        } else if (n.nodeType === Node.TEXT_NODE && /ロン:/.test(n.nodeValue)) {
           const i = n.nodeValue.indexOf('ロン:');
           n.before(document.createTextNode(n.nodeValue.slice(0, i)), box('#600', 'ロン'));
           n.nodeValue = ': ' + n.nodeValue.slice(i + 3);

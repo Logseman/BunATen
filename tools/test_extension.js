@@ -349,6 +349,10 @@ async function layoutT4(ctx, name) {
   await page.locator('#c35').click(); await page.waitForTimeout(1200);
   const deals = await page.$$eval('button[name^="c17-"]', a => a.map(b => b.innerText.replace(/\s+/g, ' ').trim()));
   check(deals.length > 0 && !deals.some(d => /ロン|放銃/.test(d)), `/4/ deals: no untranslated ロン/放銃 (${deals.length} rows)`);
+  // only Tsumo and Ron in colour: the round wind (the row's first box) has none
+  const boxes = await page.$$eval('button[name^="c17-"]', a => a.map(b => [...b.querySelectorAll(':scope > span')]
+    .filter(s => getComputedStyle(s).backgroundColor !== 'rgba(0, 0, 0, 0)').map(s => s.textContent.trim())));
+  check(boxes.some(x => x.length === 1) && boxes.every(x => x.length <= 1), `/4/ deals: only Tsumo or Ron in colour (${JSON.stringify(boxes.slice(0, 3))})`);
   await shot(page, `${name}_t4_deals`);
   await page.mouse.click(5, 5); await page.waitForTimeout(500);
   // the first win result: header and points as on /3/

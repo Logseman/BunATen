@@ -194,7 +194,9 @@ Four mechanisms:
        their values aligned, both columns scaled down together when needed,
        yakuman names in amber;
      - replay and watch menus: the lists of deals, turns and players smaller; the
-       player list as `Dan 4 · R 1823 · Name` (the game's bold for the top dans kept).
+       player list as `Dan 4 · R 1823 · Name` (the game's bold for the top dans kept);
+       in the list of deals, only Tsumo (green) and Ron (red) in colour on both clients
+       (`/4/` also boxed the round winds, in blue and red).
 
 ## Popup
 
@@ -373,7 +375,7 @@ takes clicks on the table as moves; a click elsewhere closes the menu.
 hands does, in two lines and without the viewer's points ("East 1 Honba 0", then "Tsumo: A",
 "Ron: A → B" where B dealt in, or the draw, abortive ones by name), with each player's change in
 points below, down the right side under the button, the newest at the bottom. Only Tsumo and
-Ron are in colour, as in `/3/`'s list of hands (the `/4/` viewer also colours the round winds).
+Ron are in colour, as in the replays' list of deals.
 It takes the margin's width, with the text smaller when the margin is narrow (on `/4/` the table
 is 4:3, so the margin is thinner); with next to no margin it lies over the table's edge. Where
 both names of a ron do not fit, "→ B" goes to the next line; a name still too long is cut short.
