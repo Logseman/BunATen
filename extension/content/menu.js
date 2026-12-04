@@ -5,9 +5,9 @@
 // would leave the game). Each is switched on or off in the menu and remembered.
 //
 // The features:
-//   - Game history: the hands played so far in this game, as the replay viewer lists them
-//     ("East 1 Honba 0", "Ron: A → B"), with each player's change in points, down the
-//     right side under the button. The results come from content/history.js.
+//   - Game history: the hands played so far in this game, down the right side under the
+//     button, a line each ("East 1 Honba 0") that opens what happened ("Ron: A → B", each
+//     player's change in points). The results come from content/history.js.
 //
 // The button and menu take the game's own style:
 //   - /3/: where the lobby shows its settings button (button[name=cfg]), the same kind of
@@ -62,21 +62,29 @@
   const isOpen = () => !!menu && menu.style.display !== 'none';
   const open = on => { if (menu) menu.style.display = on ? 'block' : 'none'; };
 
-  // ---- the game history: a block per hand, the newest at the bottom
+  // ---- the game history: a line per hand ("East 2 Honba 1"), the newest at the bottom; each
+  // a button that opens what happened in it (the result, each player's change) and closes it
+  // again. All closed at first, so the side stays clear; a hand stays open as others come in.
   const signed = n => (n > 0 ? `+${n}` : `−${-n}`);
+  const opened = new Set(); // the hands open, by their place in the game
+  const HEAD = 'display:block;width:100%;height:auto;margin:0;padding:0.25em 0.5em;font:inherit;font-size:100%;' +
+    'line-height:inherit;color:inherit;background:none;border:0;border-radius:0;text-align:left;cursor:pointer;white-space:nowrap;';
   function fillHistory() {
     if (!history) return;
     const key = JSON.stringify(rows);
     if (key === shown) return;
     shown = key;
+    for (const i of [...opened]) if (i >= rows.length) opened.delete(i); // a new game
     history.textContent = '';
-    for (const r of rows) {
-      const head = el('div', { style: 'white-space:nowrap;' },
-        span(`${r.wind}${r.round} `), span(r.honba, 'color:#888;')); // only Tsumo and Ron in colour, as /3/'s list of hands
+    rows.forEach((r, i) => {
+      const mark = span(opened.has(i) ? '▾' : '▸', 'display:inline-block;width:1em;color:#999;');
+      const head = el('button', { type: 'button', style: HEAD },
+        mark, span(`${r.wind}${r.round} `), span(r.honba, 'color:#888;')); // only Tsumo and Ron in colour, as the replays' lists of deals
+      head.setAttribute('aria-expanded', String(opened.has(i)));
       // one line: "Tsumo: A", "Ron: A → B" (B dealt in). Where both names do not fit (a narrow
       // margin), "→ B" goes to the next line; a name still too long is cut short.
       const cut = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-      const what = el('div', { style: `padding-left:0.6em;${cut}` });
+      const what = el('div', { style: `padding-left:1em;${cut}` });
       if (r.kind === 'draw') what.append(span(r.label), r.detail ? span(`: ${r.detail}`) : '');
       else {
         what.style.display = 'flex';
@@ -87,11 +95,22 @@
           span(' → ', 'color:#999;'), r.loser));
       }
       // each player's change whole on a line (a long name cut short), never broken inside
-      const changes = r.changes.length ? el('div', { style: 'padding-left:0.6em;color:#999;font-size:85%;' },
-        ...r.changes.map(([n, d], i) => el('span', { style: 'display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;' },
-          `${n} ${signed(d)}${i < r.changes.length - 1 ? ' · ' : ''}`))) : null;
-      history.append(el('div', { style: 'padding:0.25em 0.5em;border-top:1px solid #333;' }, head, what, changes));
-    }
+      const changes = r.changes.length ? el('div', { style: 'padding-left:1em;color:#999;font-size:85%;' },
+        ...r.changes.map(([n, d], j) => el('span', { style: 'display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;' },
+          `${n} ${signed(d)}${j < r.changes.length - 1 ? ' \u00b7\u00a0' : ''}`))) : null;
+      const body = el('div', { style: `padding:0 0.5em 0.3em;${opened.has(i) ? '' : 'display:none;'}` }, what, changes);
+      head.addEventListener('click', () => {
+        const on = !opened.has(i);
+        if (on) opened.add(i); else opened.delete(i);
+        body.style.display = on ? '' : 'none';
+        mark.textContent = on ? '\u25be' : '\u25b8';
+        head.setAttribute('aria-expanded', String(on));
+      });
+      // the game's own menus light the row under the pointer
+      head.addEventListener('mouseenter', () => { head.style.background = '#040'; });
+      head.addEventListener('mouseleave', () => { head.style.background = 'none'; });
+      history.append(el('div', { style: 'border-top:1px solid #333;' }, head, body));
+    });
     toBottom = true; // the newest hand in view, once the history is shown
   }
 

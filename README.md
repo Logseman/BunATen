@@ -106,9 +106,9 @@ During a game, the **文** button at the window's top right (in the black margin
 table) opens BunATen's in-game menu. Everything in it takes effect at once, without a refresh,
 so it is safe to use while playing:
 
-- **Game history**: the hands played so far, much as the replay viewer lists them (East 1
-  Honba 0, then "Tsumo: A", "Ron: A → B" where B dealt in, or the draw), with each player's
-  change in points, down the right side of the window.
+- **Game history**: the hands played so far, down the right side of the window, one line each
+  (East 1 Honba 0). Click a hand to see what happened in it: "Tsumo: A", "Ron: A → B" where B
+  dealt in, or the draw, with each player's change in points. Click it again to close it.
 
 Untick **Game menu button** in the popup to hide the button altogether.
 
