@@ -221,8 +221,8 @@ Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug record
 ## Tiles
 
 The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`); on the Desktop 4K
-client, which draws its tiles another way, so far only **Lighten tiles** (`content/tiles4.js`,
-below):
+client, which draws its tiles another way, so far only **Faces** and **Lighten tiles**
+(`content/tiles4.js`, below):
 
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
   public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
@@ -303,6 +303,18 @@ them, before the game keeps it (`window.ImageData`, wrapped). Lighten: as on `/3
 pixels move up by the same amount, half the way from the face's colour (the tile's lightest
 pixels) to white; the ink and the dark back layer stay. A tile the game has tinted (a
 highlight) is left as it is. `data-tb-tiles4` counts the tiles changed.
+
+MJ faces on `/4/`: the face's XOR layer is emptied as the game decompresses it (its palette
+made all zeros), so the game composes a blank tile, and the MJ face is drawn into that
+`ImageData` in perspective. Where a tile's face is, per place (the blank tile of one hand,
+discard, call or wall position of one seat; measured once): its flat area, grown from the blank
+tile's most common light shade across neighbours whose brightness changes little, up to the
+bevels; its four corners are that area's extremes along the diagonals. Which way the tile is
+turned comes from Tenhou's 1 Man at that place (the black 一 above the red 萬). The face is
+mapped onto the corners with a projective map; each pixel takes 3 x 3 samples of the MJ face
+(rasterized at twice the set's size), darkened with the face's own light. A tile whose face is
+not ready yet, or whose place could not be measured, keeps Tenhou's face. `data-tb-tiles4-mj`
+counts the faces drawn.
 
 ## Yaku and abortive draws in WRC romaji
 

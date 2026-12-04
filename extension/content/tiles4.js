@@ -1,5 +1,6 @@
-// Page-context script: the popup's tile options for the Desktop 4K client (/4/). For now
-// "Lighten tiles": the faces and the tiles' upper side lighter, as on /3/ (content/tiles.js).
+// Page-context script: the popup's tile options for the Desktop 4K client (/4/), as on /3/
+// (content/tiles.js): "Faces: MJ" (tiles/mj/*.svg, drawn onto each tile's face in
+// perspective) and "Lighten tiles" (the faces and the tiles' upper side lighter).
 //
 // How /4/ draws tiles: not from image sheets. For the window's size it downloads atlases
 // (https://cdn.tenhou.net/4/res/9/_obj0_<w>x<h>*.dat, 2/_obj1_*.dat), binary files with an
@@ -13,11 +14,19 @@
 // then the shading, and makes the result an ImageData, which it keeps in a canvas.
 // This script watches the decompressions (window.Zlib.Inflate: each one reads from a known
 // offset of an atlas, which the atlas's own index names) and changes the ImageData made
-// right after them, before the game keeps it. Nothing else changes; Off mode and the
+// right after them, before the game keeps it. For MJ faces it also empties the face's XOR
+// layer as it is decompressed (its palette made all zeros: the blank tile stays blank), and
+// draws the MJ face into the ImageData instead. Nothing else changes; Off mode and the
 // default options leave the tiles as Tenhou serves them.
 (() => {
   if (!/^\/4\//.test(location.pathname)) return;
   const LIGHT = 0.5; // as /3/'s LIGHT_FACE: half the way from the face's colour to white
+  const FACE_BOX = [0.06, 0.94, 0.03, 0.97]; // where an MJ face goes on the face's flat area: left, right, top, bottom (0-1)
+  const SRC_W = 150, SRC_H = 190; // the MJ faces' size as rasterized (twice the set's own)
+  const SS = 3; // samples per pixel, each way, as they are warped
+  // Tenhou's tile numbers -> the MJ set's names (34, White: Tenhou's own blank tile)
+  const FACE_NAME = { 0: '5Man-Aka', 10: '5Pin-Aka', 20: '5Sou-Aka', 30: 'Ton', 31: 'Nan', 32: 'Sha', 33: 'Pei', 35: 'Hatsu', 36: 'Chun' };
+  ['Man', 'Pin', 'Sou'].forEach((suit, k) => { for (let n = 1; n <= 9; n++) FACE_NAME[10 * k + n] = n + suit; });
 
   // The options, from content/bridge.js (as content/tiles.js asks for them). No answer in
   // time: the game's own tiles.
@@ -25,21 +34,46 @@
   const got = e => {
     let d; try { d = JSON.parse(String(e.detail)); } catch (x) { return; }
     window.removeEventListener('tenhou-i18n-tiles', got); clearTimeout(timer); opts = d;
+    if (d.tiles === 'mj') loadFaces(d.faces || {});
   };
-  const timer = setTimeout(() => { window.removeEventListener('tenhou-i18n-tiles', got); opts = { lighten: false }; }, 8000);
+  const timer = setTimeout(() => { window.removeEventListener('tenhou-i18n-tiles', got); opts = { tiles: 'stock', lighten: false }; }, 8000);
   window.addEventListener('tenhou-i18n-tiles', got);
   window.dispatchEvent(new CustomEvent('tenhou-i18n-tiles-request'));
-  const active = () => !!(opts && opts.lighten);
+  const mj = () => !!(opts && opts.tiles === 'mj');
+  const active = () => !!(opts && (opts.lighten || opts.tiles === 'mj'));
 
-  // An atlas's index: the offset of each sprite's compressed pixels -> its id and size
-  // (client4_1141.js: sc.kc). Only the sprite atlases (_obj0, _obj1); the shadows (_sdw0)
-  // and the interface images (_res0) are other formats and are left alone.
+  // The MJ faces, rasterized once (tile number -> RGBA pixels). A tile drawn before its face
+  // is ready keeps Tenhou's.
+  const faces = new Map();
+  function loadFaces(svgs) {
+    for (const [t, name] of Object.entries(FACE_NAME)) {
+      let svg = svgs[name];
+      if (!svg) continue;
+      svg = svg.replace(/<svg\b([^>]*)>/, (m, a) => /\swidth=/.test(a) ? m : `<svg${a} width="75" height="95">`); // a viewBox alone: the set's size
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas');
+          cv.width = SRC_W; cv.height = SRC_H;
+          const g = cv.getContext('2d');
+          g.drawImage(img, 0, 0, SRC_W, SRC_H);
+          faces.set(Number(t), g.getImageData(0, 0, SRC_W, SRC_H).data);
+        } catch (e) { /* this face stays Tenhou's */ }
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+  }
+
+  // An atlas's index: the offset of each sprite's compressed pixels -> its record: id, place
+  // and size, where its data is (client4_1141.js: sc.kc). Only the sprite atlases (_obj0,
+  // _obj1); the shadows (_sdw0) and the interface images (_res0) are other formats and are
+  // left alone. The blank tiles (34) are in _obj1, the faces in _obj0.
   const ATLAS = new Set([812278383, 829055599, 845832815, 862610031]);
-  const indexes = new WeakMap(); // ArrayBuffer -> Map
+  const indexes = new WeakMap(); // ArrayBuffer -> { at: offset -> record, byId: id -> record }
   function indexOf(buf) {
     let m = indexes.get(buf);
     if (m) return m;
-    m = new Map();
+    m = { at: new Map(), byId: new Map() };
     indexes.set(buf, m);
     try {
       const v = new DataView(buf), magic = v.getUint32(0, true), end = v.getUint32(4, true);
@@ -47,7 +81,10 @@
       const from = magic === 829055599 || magic === 862610031 ? 24 : 12;
       for (let a = from; a < end; a += 4) {
         const p = v.getUint32(a, true);
-        if (p) m.set(p + 20, { id: v.getUint32(p + 8, true), w: v.getInt16(p + 4, true), h: v.getInt16(p + 6, true) });
+        if (!p) continue;
+        const r = { buf, id: v.getUint32(p + 8, true), x: v.getInt16(p, true), y: v.getInt16(p + 2, true), w: v.getInt16(p + 4, true), h: v.getInt16(p + 6, true), at: p + 20, size: v.getUint32(p + 16, true) };
+        m.at.set(r.at, r);
+        m.byId.set(r.id, r);
       }
     } catch (e) { /* not an atlas */ }
     return m;
@@ -55,19 +92,44 @@
 
   // The tile being drawn: set by the decompression of its blank tile (34), then by its face's
   // (0-36) or its back's (37); its ImageData is the next one made, of the blank tile's size.
+  // Returns true for a face to empty (MJ: its place's geometry is known and its face ready).
   let pending = null;
   function seen(u8) {
-    if (!active() || !u8 || !u8.buffer) return;
-    const s = indexOf(u8.buffer).get(u8.byteOffset);
-    if (!s) { if (!(u8.buffer instanceof ArrayBuffer) || !indexes.get(u8.buffer) || !indexes.get(u8.buffer).size) pending = null; return; }
+    if (!active() || !u8 || !u8.buffer) return false;
+    const s = indexOf(u8.buffer).at.get(u8.byteOffset);
+    if (!s) { if (!(u8.buffer instanceof ArrayBuffer) || !indexes.get(u8.buffer) || !indexes.get(u8.buffer).at.size) pending = null; return false; }
     const tile = (s.id >> 16) & 255;
-    if (tile === 34) pending = { id: s.id, tile, w: s.w, h: s.h };
-    else if (tile < 37 && pending) pending = Object.assign({}, pending, { id: s.id, tile });
-    else if (tile === 37) pending = { id: s.id, tile, w: s.w, h: s.h };
+    if (tile === 34) pending = { id: s.id, tile, w: s.w, h: s.h, body: s };
+    else if (tile < 37 && pending) {
+      pending = Object.assign({}, pending, { id: s.id, tile, geo: null });
+      if (mj() && faces.has(tile) && pending.body) {
+        pending.geo = geometry(pending.body, s);
+        return !!pending.geo;
+      }
+    } else if (tile === 37) pending = { id: s.id, tile, w: s.w, h: s.h };
+    return false;
   }
+  let Native = null; // the game's own Inflate, for this script's decompressions
+  const inflate = r => new Native(new Uint8Array(r.buf, r.at, r.size)).decompress();
   function wrapInflate(I) {
     if (typeof I !== 'function' || I.tbWrapped) return I;
-    const W = function (data, opt) { try { seen(data); } catch (e) { /* the game's own work goes on */ } return new I(data, opt); };
+    Native = I;
+    const W = function (data, opt) {
+      let empty = false;
+      try { empty = seen(data); } catch (e) { /* the game's own work goes on */ }
+      const inst = new I(data, opt);
+      if (empty) {
+        // the face's XOR layer: a palette of n colours (byte 0, then 4 bytes each), then a
+        // palette index per pixel; all colours 0, it changes nothing
+        const dec = inst.decompress;
+        inst.decompress = function () {
+          const d = dec.apply(this, arguments);
+          try { d.fill(0, 1, 1 + 4 * d[0]); } catch (e) { /* drawn as it is */ }
+          return d;
+        };
+      }
+      return inst;
+    };
     W.prototype = I.prototype;
     W.tbWrapped = true;
     return W;
@@ -109,14 +171,136 @@
     }
     return true;
   }
+
+  // MJ faces. Where a tile's face is, per place (the blank tile of a hand, discard, call or
+  // wall position, of one seat): its flat area, grown from the blank tile's most common light
+  // shade across neighbours whose brightness changes little (the face's own gradient), up to
+  // the bevels; its corners, the area's extremes along the diagonals. Which way the tile is
+  // turned: from Tenhou's 1 Man there, the black 一 above the red 萬. Kept per blank tile.
+  const GRAD = 3, SPAN = 30;
+  const geometries = new WeakMap(); // blank tile's record -> { P, shade } | null
+  function geometry(body, face) {
+    if (geometries.has(body)) return geometries.get(body);
+    let g = null;
+    try { g = measure(body, face); } catch (e) { /* Tenhou's face */ }
+    geometries.set(body, g);
+    return g;
+  }
+  function measure(body, face) {
+    const { w, h } = body, n = w * h;
+    const raw = inflate(body);
+    if (raw.length < n * 4) return null;
+    const c = new Uint8ClampedArray(n * 4); // as the game composes it: RGBA
+    for (let i = 0; i < n * 4; i += 4) { c[i] = raw[i + 2]; c[i + 1] = raw[i + 1]; c[i + 2] = raw[i]; c[i + 3] = raw[i + 3]; }
+    const L = new Float32Array(n), ok = new Uint8Array(n), hist = new Uint32Array(256);
+    for (let p = 0; p < n; p++) { L[p] = lum(c, p * 4); if (c[p * 4 + 3] > 200 && L[p] > 150) { ok[p] = 1; hist[Math.round(L[p])]++; } }
+    let mode = 0;
+    for (let v = 1; v < 256; v++) if (hist[v] > hist[mode]) mode = v;
+    if (!hist[mode]) return null;
+    let sx = 0, sy = 0, sn = 0;
+    for (let p = 0; p < n; p++) if (ok[p] && Math.abs(L[p] - mode) <= 2) { sx += p % w; sy += (p / w) | 0; sn++; }
+    sx /= sn; sy /= sn;
+    let seed = -1, best = Infinity;
+    for (let p = 0; p < n; p++) if (ok[p] && Math.abs(L[p] - mode) <= 2) { const e = (p % w - sx) ** 2 + ((p / w | 0) - sy) ** 2; if (e < best) { best = e; seed = p; } }
+    const inside = new Uint8Array(n), stack = [seed];
+    inside[seed] = 1;
+    let count = 1;
+    while (stack.length) {
+      const p = stack.pop(), x = p % w, y = p / w | 0;
+      for (const q of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, y > 0 ? p - w : -1, y < h - 1 ? p + w : -1]) {
+        if (q < 0 || inside[q] || !ok[q] || Math.abs(L[q] - L[p]) > GRAD || Math.abs(L[q] - mode) > SPAN) continue;
+        inside[q] = 1; count++; stack.push(q);
+      }
+    }
+    if (count < n * 0.15) return null;
+    // corners: least x+y, most x-y, most x+y, least x-y (top left, top right, bottom right, bottom left as drawn)
+    const ext = [[Infinity], [-Infinity], [-Infinity], [Infinity]];
+    for (let p = 0; p < n; p++) if (inside[p]) {
+      const x = p % w + 0.5, y = (p / w | 0) + 0.5;
+      if (x + y < ext[0][0]) ext[0] = [x + y, x - 0.5, y - 0.5];
+      if (x - y > ext[1][0]) ext[1] = [x - y, x + 0.5, y - 0.5];
+      if (x + y > ext[2][0]) ext[2] = [x + y, x + 0.5, y + 0.5];
+      if (x - y < ext[3][0]) ext[3] = [x - y, x - 0.5, y + 0.5];
+    }
+    const quad = ext.map(e => [e[1], e[2]]);
+    // Tenhou's 1 Man at this place: the blank tile with its XOR layer
+    const id1 = (face.id & 0xFF00FFFF | 1 << 16) >>> 0;
+    const r1 = indexOf(face.buf).byId.get(id1) || indexOf(body.buf).byId.get(id1);
+    if (!r1) return null;
+    const d = inflate(r1), k = d[0], ox = r1.x - body.x, oy = r1.y - body.y;
+    if (ox < 0 || oy < 0 || ox + r1.w > w || oy + r1.h > h || d.length < r1.w * r1.h + 4 * k + 1) return null;
+    let rx = 0, ry = 0, rn = 0, kx = 0, ky = 0, kn = 0;
+    for (let y = 0; y < r1.h; y++) for (let x = 0; x < r1.w; x++) {
+      const q = d[y * r1.w + x + 4 * k + 1];
+      if (!q) continue;
+      const i = 4 * ((oy + y) * w + ox + x);
+      const R = c[i] ^ d[4 * q + 3], G = c[i + 1] ^ d[4 * q + 2], B = c[i + 2] ^ d[4 * q + 1];
+      if (R > G + 60 && R > B + 60) { rx += ox + x; ry += oy + y; rn++; }
+      else if (0.299 * R + 0.587 * G + 0.114 * B < 90 && !(R > G + 30)) { kx += ox + x; ky += oy + y; kn++; }
+    }
+    if (!rn || !kn) return null;
+    const ux = kx / kn - rx / rn, uy = ky / kn - ry / rn; // towards the tile's top
+    const cx = quad.reduce((a, q) => a + q[0], 0) / 4, cy = quad.reduce((a, q) => a + q[1], 0) / 4;
+    let top = 0, most = -Infinity;
+    for (let r = 0; r < 4; r++) {
+      const a = quad[r], b = quad[(r + 1) % 4], v = ((a[0] + b[0]) / 2 - cx) * ux + ((a[1] + b[1]) / 2 - cy) * uy;
+      if (v > most) { most = v; top = r; }
+    }
+    const P = [0, 1, 2, 3].map(j => quad[(j + top) % 4]); // the tile's own top left, top right, bottom right, bottom left
+    const shade = new Float32Array(n); // the face's own light, to darken the drawing with it
+    for (let p = 0; p < n; p++) shade[p] = Math.max(0.55, Math.min(1.1, L[p] / mode));
+    return { P, inv: invert3(squareToQuad(P)), shade };
+  }
+  // The projective map of the unit square onto a quad (u, v = 0, 0 at its first corner, 1, 0 the
+  // second, 1, 1 the third), as a 3 x 3 matrix, and the inverse of a 3 x 3 matrix.
+  function squareToQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    let g = 0, h = 0;
+    if (Math.abs(dx3) > 1e-9 || Math.abs(dy3) > 1e-9) {
+      const den = dx1 * dy2 - dx2 * dy1;
+      g = (dx3 * dy2 - dx2 * dy3) / den; h = (dx1 * dy3 - dx3 * dy1) / den;
+    }
+    return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+  }
+  function invert3([a, b, c, d, e, f, g, h, i]) {
+    const A = e * i - f * h, B = f * g - d * i, C = d * h - e * g, det = a * A + b * B + c * C;
+    return [A / det, (c * h - b * i) / det, (b * f - c * e) / det, B / det, (a * i - c * g) / det, (c * d - a * f) / det, C / det, (b * g - a * h) / det, (a * e - b * d) / det];
+  }
+  // The MJ face into the tile's face: each pixel's samples mapped back to the face (the
+  // inverse of the place's projective map), the drawing darkened with the face's own light.
+  function drawFace(data, w, h, geo, src) {
+    const { P, inv, shade } = geo, [u0, u1, v0, v1] = FACE_BOX;
+    const xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+    const X0 = Math.max(0, Math.floor(Math.min(...xs))), X1 = Math.min(w - 1, Math.ceil(Math.max(...xs)));
+    const Y0 = Math.max(0, Math.floor(Math.min(...ys))), Y1 = Math.min(h - 1, Math.ceil(Math.max(...ys)));
+    for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
+      let R = 0, G = 0, B = 0, A = 0;
+      for (let j = 0; j < SS; j++) for (let k = 0; k < SS; k++) {
+        const px = x + (k + 0.5) / SS, py = y + (j + 0.5) / SS, W = inv[6] * px + inv[7] * py + inv[8];
+        const su = ((inv[0] * px + inv[1] * py + inv[2]) / W - u0) / (u1 - u0), sv = ((inv[3] * px + inv[4] * py + inv[5]) / W - v0) / (v1 - v0);
+        if (!(su >= 0 && su < 1 && sv >= 0 && sv < 1)) continue;
+        const si = ((sv * SRC_H | 0) * SRC_W + (su * SRC_W | 0)) * 4, a = src[si + 3];
+        if (a) { R += src[si] * a; G += src[si + 1] * a; B += src[si + 2] * a; A += a; }
+      }
+      if (!A) continue;
+      const i = (y * w + x) * 4, al = A / (255 * SS * SS), s = shade[y * w + x];
+      data[i] += ((R / A) * s - data[i]) * al;
+      data[i + 1] += ((G / A) * s - data[i + 1]) * al;
+      data[i + 2] += ((B / A) * s - data[i + 2]) * al;
+    }
+  }
+
+  const count = name => {
+    const html = document.documentElement; // for checks: tiles changed
+    html.dataset[name] = String((Number(html.dataset[name]) || 0) + 1);
+  };
   function change(data, w, h) {
     const p = pending;
     pending = null;
     if (!p || !active() || !data || w !== p.w || h !== p.h || data.length !== w * h * 4) return;
-    if (p.tile < 37 && opts.lighten && lighten(data)) {
-      const html = document.documentElement;
-      html.dataset.tbTiles4 = String((Number(html.dataset.tbTiles4) || 0) + 1); // for checks: tiles changed
-    }
+    if (p.tile >= 37) return;
+    if (opts.lighten && lighten(data)) count('tbTiles4');
+    if (p.geo && faces.has(p.tile)) { drawFace(data, w, h, p.geo, faces.get(p.tile)); count('tbTiles4Mj'); }
   }
 
   const NativeImageData = window.ImageData;
