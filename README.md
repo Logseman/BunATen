@@ -102,6 +102,16 @@ Under **Tiles** you can change how the tiles look, on both the web client and De
 - **Lighten tiles**
 - **Numbers on tiles**
 
+During a game, the **文** button at the window's top right (in the black margin beside the
+table) opens BunATen's in-game menu. Everything in it takes effect at once, without a refresh,
+so it is safe to use while playing:
+
+- **Game history**: the hands played so far, as the replay viewer lists them (East 1 Honba 0,
+  Tsumo or Ron, who won, the points, who dealt in), with each player's change in points, down
+  the right side of the window.
+
+Untick **Game menu button** in the popup to hide the button altogether.
+
 ## Known limitations
 
 - **Not checked yet**: custom tournament lobbies, paid lobbies (jansō).

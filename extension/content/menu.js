@@ -1,157 +1,186 @@
-// Isolated-world script: the BunATen button in the window's top right corner, during a game or
-// a replay, with a menu of BunATen options. On a wide window that corner is in the black margin
-// beside the table, which the game leaves empty during a game; the button takes the game's own
-// button style:
-//   - /3/: where the lobby shows its settings button (button[name=cfg]), the same kind of button;
-//     options as in the game's settings (input.checkboxt + label, .select-wrapper > button).
+// Isolated-world script: the BunATen button in the window's top right corner during a game,
+// with a menu of in-game features, and what those features show. On a wide window that corner
+// and the side under it are the black margin beside the table, which the game leaves empty.
+// Only features that take effect at once belong here: nothing in it reloads the page (that
+// would leave the game). Each is switched on or off in the menu and remembered.
+//
+// The features:
+//   - Game history: the hands played so far in this game, as the replay viewer lists them
+//     ("East 1 Honba 0 Tsumo: name 7900"), with each player's change in points, down the
+//     right side under the button. The results come from content/history.js.
+//
+// The button and menu take the game's own style:
+//   - /3/: where the lobby shows its settings button (button[name=cfg]), the same kind of
+//     button; options as in the game's settings (input.checkboxt + label).
 //   - /4/: a dropdown in the markup and classes of the game's own (span.dropdown >
-//     button.adr.btn + div), at the window's corner rather than beside the game's gear; options
-//     as the gear menu's checkboxes and buttons (.checkbox, .s7; the chosen one .s8.s4). The menu
-//     is opened by this script (the game closes its own dropdowns on any click).
-// For now it holds the popup's tile options (the same storage keys, so both stay in step). The
-// tiles are made when the page loads, so a change here is saved and shows from the next page
-// load: this menu never reloads the page (that would leave the game).
-// Not shown when the extension is off, nor when the popup's "Game menu button" is unticked.
-// Clicks in it stay in it: the game takes clicks on the table as moves.
+//     button.adr.btn + div), at the window's corner rather than beside the game's gear;
+//     options as the gear menu's checkboxes (.checkbox). The menu is opened by this script
+//     (the game closes its own dropdowns on any click).
+// Shown in a game only (the game's own table, without the lobby's buttons); in a replay the
+// viewer has its own list of hands. Not shown when the extension is off, nor when the popup's
+// "Game menu button" is unticked. Clicks in it stay in it: the game takes clicks as moves.
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
   const T4 = /^\/4\//.test(location.pathname);
-  const DEFAULTS = { mode: 'community', gameMenu: true, tiles: 'stock', back: 'stock', lighten: false, numbers: false };
-  // The options: a choice of values, or on/off.
-  const ITEMS = [
-    { key: 'tiles', label: 'Faces', values: [['stock', 'Stock'], ['mj', 'MJ']] },
-    { key: 'back', label: 'Backs', values: [['stock', 'Stock'], ['ema', 'EMA']] },
-    { key: 'lighten', label: 'Lighten tiles' },
-    { key: 'numbers', label: 'Numbers on tiles' },
+  const REPLAY = /[?&]log=/.test(location.search);
+  const DEFAULTS = { mode: 'community', gameMenu: true, gameHistory: true };
+  // The features: on/off, each with its storage key.
+  const FEATURES = [
+    { key: 'gameHistory', label: 'Game history' },
   ];
-  const LATER = 'Shown from the next page load.';
   const ID = 'tb-game-menu';
-  let now = null, atLoad = null, wrap = null, panel = null, drop = null;
+  const GAP = 8; // px between the history and the table, and the window's edges
+  let now = null, wrap = null, menu = null, history = null, rows = [], shown = '', toBottom = false;
 
-  const norm = (key, v) => {
-    const item = ITEMS.find(i => i.key === key);
-    if (!item.values) return !!v;
-    return item.values.some(([x]) => x === v) ? v : item.values[0][0];
-  };
   const set = (key, v) => api.storage.local.set({ [key]: v });
-
-  // Clicks, taps and wheel turns in the menu are the menu's: the game never sees them.
+  // Clicks, taps and wheel turns in the menu and the history are theirs: the game never sees them.
   const keep = el => {
     for (const t of ['mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu', 'pointerdown', 'pointerup',
       'touchstart', 'touchend', 'wheel', 'keydown']) el.addEventListener(t, e => e.stopPropagation());
   };
   const el = (tag, props, ...kids) => {
     const e = document.createElement(tag);
-    for (const [k, v] of Object.entries(props || {})) {
-      if (k === 'style') e.setAttribute('style', v); else if (k === 'class') e.className = v; else e[k] = v;
-    }
+    for (const [k, v] of Object.entries(props || {})) if (k === 'style') e.setAttribute('style', v); else e[k] = v;
     for (const k of kids) if (k != null) e.append(k);
     return e;
   };
+  const span = (text, style) => el('span', style ? { style } : {}, text);
 
-  // The menu's rows, drawn again whenever an option changes (here, in the popup, or elsewhere).
-  function fill() {
-    if (!panel) return;
-    panel.textContent = '';
-    panel.append(el('div', { style: `font-weight:bold;padding:0.3em 0.5em;white-space:nowrap;${T4 ? '' : 'font-size:175%;'}` }, 'BunATen'));
-    for (const item of ITEMS) {
-      const v = now[item.key];
-      const id = `${ID}-${item.key}`;
-      let row;
-      if (!item.values) {
-        const box = el('input', { type: 'checkbox', id, checked: !!v, className: T4 ? 'checkbox' : 'checkboxt' });
-        box.addEventListener('change', () => set(item.key, box.checked));
-        row = el('div', { style: 'padding:0.2em 0.5em;white-space:nowrap;' }, box,
-          el('label', { htmlFor: id, className: T4 ? 'checkbox' : 'bth', style: T4 ? 'width:100%;' : '' }, item.label));
-      } else if (T4) {
-        // the gear menu's own buttons (.dropdown > div > button.s7, so straight in the menu),
-        // side by side; the chosen one ticked
-        row = [el('div', { style: 'padding:0.2em 0.5em 0;' }, `${item.label}:`)].concat(item.values.map(([val, name]) => {
-          const b = el('button', { type: 'button', className: `s7 nobr${val === v ? ' s8 s4' : ''}`, style: `width:${100 / item.values.length}%;` }, name);
-          b.addEventListener('click', () => set(item.key, val));
-          return b;
-        }));
-      } else {
-        // the game's settings: "Name: [value ▾]", a click takes the next value
-        const b = el('button', { type: 'button', name: id }, item.values.find(([x]) => x === v)[1]);
-        b.addEventListener('click', () => {
-          const i = item.values.findIndex(([x]) => x === v);
-          set(item.key, item.values[(i + 1) % item.values.length][0]);
-        });
-        row = el('div', { style: 'padding:0.2em 0.5em;white-space:nowrap;' }, el('span', { className: 'bth' }, `${item.label}: `),
-          el('div', { className: 'select-wrapper' }, b));
-      }
-      panel.append(...[].concat(row));
+  // ---- the menu: one row per feature
+  function fillMenu() {
+    if (!menu) return;
+    menu.textContent = '';
+    menu.append(el('div', { style: `font-weight:bold;padding:0.3em 0.5em;white-space:nowrap;${T4 ? '' : 'font-size:175%;'}` }, 'BunATen'));
+    for (const f of FEATURES) {
+      const id = `${ID}-${f.key}`;
+      const box = el('input', { type: 'checkbox', id, checked: !!now[f.key], className: T4 ? 'checkbox' : 'checkboxt' });
+      box.addEventListener('change', () => set(f.key, box.checked));
+      menu.append(el('div', { style: 'padding:0.2em 0.5em;white-space:nowrap;' }, box,
+        el('label', { htmlFor: id, className: T4 ? 'checkbox' : 'bth', style: T4 ? 'width:100%;' : '' }, f.label)));
     }
-    const changed = ITEMS.some(i => now[i.key] !== atLoad[i.key]);
-    panel.append(el('div', { className: 'gray', style: `padding:0.3em 0.5em;white-space:nowrap;font-size:${T4 ? 80 : 125}%;${changed ? '' : 'display:none;'}` }, LATER));
+  }
+  const isOpen = () => !!menu && menu.style.display !== 'none';
+  const open = on => { if (menu) menu.style.display = on ? 'block' : 'none'; };
+
+  // ---- the game history: a block per hand, the newest at the bottom
+  const signed = n => (n > 0 ? `+${n}` : `−${-n}`);
+  function fillHistory() {
+    if (!history) return;
+    const key = JSON.stringify(rows);
+    if (key === shown) return;
+    shown = key;
+    history.textContent = '';
+    for (const r of rows) {
+      const head = el('div', { style: 'white-space:nowrap;' },
+        span(r.wind, `background:${r.south ? '#600' : '#008'};padding:0 0.15em;`), span(`${r.round} `), span(r.honba, 'color:#888;'));
+      // a long name is cut short; the points always show
+      const cut = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+      const what = el('div', { style: `padding-left:0.6em;${cut}` });
+      if (r.kind === 'draw') what.append(span(r.label), r.detail ? span(`: ${r.detail}`) : '');
+      else {
+        what.style.display = 'flex';
+        what.append(span(r.label, `background:${r.kind === 'tsumo' ? '#060' : '#600'};padding:0 0.15em;flex:none;`),
+          span(`: ${r.winner}`, `${cut}min-width:0;`), span(` ${r.points}`, 'flex:none;'));
+      }
+      const against = r.loser ? el('div', { style: `padding-left:0.6em;color:#ccc;${cut}` }, `${r.against} ${r.loser}`) : null;
+      // each player's change whole on a line (a long name cut short), never broken inside
+      const changes = r.changes.length ? el('div', { style: 'padding-left:0.6em;color:#999;font-size:85%;' },
+        ...r.changes.map(([n, d], i) => el('span', { style: 'display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;' },
+          `${n} ${signed(d)}${i < r.changes.length - 1 ? ' · ' : ''}`))) : null;
+      history.append(el('div', { style: 'padding:0.25em 0.5em;border-top:1px solid #333;' }, head, what, against, changes));
+    }
+    toBottom = true; // the newest hand in view, once the history is shown
   }
 
-  const isOpen = () => !!panel && panel.style.display !== 'none';
-  const open = on => { if (panel) panel.style.display = on ? 'block' : 'none'; };
-
   function build() {
+    let button;
     if (T4) {
       // span.dropdown > button.adr.btn + div: the gear's own markup and classes
-      panel = el('div', { style: 'display:none;width:18em;max-height:50em;right:0;' });
-      const button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, '文');
-      drop = el('span', { className: 'dropdown' }, button, panel);
-      wrap = el('div', { id: ID, style: 'position:fixed;top:0;right:0;z-index:10;' }, drop);
-      button.addEventListener('click', () => open(!isOpen()));
+      menu = el('div', { style: 'display:none;width:14em;max-height:50em;right:0;z-index:3;' });
+      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, '文');
+      wrap = el('div', { id: ID, style: 'position:fixed;top:0;right:0;z-index:10;text-align:right;' }, el('span', { className: 'dropdown' }, button, menu));
     } else {
       // the lobby gear's place and style (button[name=cfg]); the menu under it
-      const button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, '文');
-      panel = el('div', { style: 'display:none;position:absolute;top:100%;right:0;font-size:55%;text-align:left;' +
-        'background:rgba(0,0,0,0.85);border:1px solid #444;padding:0.3em 0;' });
-      wrap = el('div', { className: 'nosel', id: ID, style: 'position:absolute;top:0;right:1px;z-index:2;' }, button, panel);
-      button.addEventListener('click', () => open(!isOpen()));
+      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, '文');
+      menu = el('div', { style: 'display:none;position:absolute;top:100%;right:0;z-index:3;font-size:55%;text-align:left;' +
+        'background:rgba(0,0,0,0.9);border:1px solid #444;padding:0.3em 0;' });
+      wrap = el('div', { className: 'nosel', id: ID, style: 'position:absolute;top:0;right:1px;z-index:2;' }, button, menu);
     }
+    button.addEventListener('click', () => open(!isOpen()));
+    history = el('div', { id: `${ID}-history`, style: 'display:none;position:absolute;right:0;text-align:left;overflow-y:auto;' +
+      'background:rgba(0,0,0,0.9);border:1px solid #333;color:#fff;line-height:1.3;font-weight:normal;' });
+    wrap.append(history);
     keep(wrap);
-    fill();
+    fillMenu();
+    shown = '';
+    fillHistory();
   }
 
   const visible = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
-  // Where the button goes now, or null when it should not be shown.
+  // Where the button goes now, and where the table ends; null when it should not be shown.
   function spot() {
+    if (REPLAY) return null;
     if (T4) {
-      // In a game or a replay: the game's gear is there, a dropdown whose button is the icon
-      // font's alone (the lobby's language dropdown shows text instead). The button takes the
-      // gear's size.
+      // In a game: the game's gear is there, a dropdown whose button is the icon font's alone
+      // (the lobby's language dropdown shows text instead). The button takes the gear's size.
       const gear = [...document.querySelectorAll('span.dropdown > button.adr')].find(b => !(wrap && wrap.contains(b)) &&
         /icons2/.test(b.getAttribute('style') || '') && visible(b));
-      return gear ? { parent: document.body, before: null, fontSize: getComputedStyle(gear.parentElement).fontSize } : null;
+      return gear ? { parent: document.body, right: gear.getBoundingClientRect().right, fontSize: getComputedStyle(gear.parentElement).fontSize } : null;
     }
-    // In a game or a replay: the table is there, and none of the lobby's or the login screen's
-    // top buttons (settings, language, log out, change ID).
+    // In a game: the table is there, and none of the lobby's or the login screen's top buttons
+    // (settings, language, log out, change ID).
     if ([...document.querySelectorAll('button[name=cfg], button[name=lang], button[name=logout], button[name=clearid]')].some(visible)) return null;
     const table = [...document.querySelectorAll('div.tbl')].filter(d => d.getBoundingClientRect().width > 200)
       .sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
-    return table && table.parentElement ? { parent: table.parentElement, before: null } : null;
+    return table && table.parentElement ? { parent: table.parentElement, right: table.getBoundingClientRect().right } : null;
   }
   function place() {
-    if (!now || now.mode === 'off' || !now.gameMenu) { if (wrap) { wrap.remove(); wrap = panel = null; } return; }
+    if (!now || now.mode === 'off' || !now.gameMenu) { if (wrap) { wrap.remove(); wrap = menu = history = null; } return; }
     const s = spot();
     if (!s) { if (wrap && wrap.isConnected) { open(false); wrap.remove(); } return; }
     if (!wrap) build();
-    if (wrap.parentElement !== s.parent) s.parent.insertBefore(wrap, s.before);
+    if (wrap.parentElement !== s.parent) s.parent.append(wrap);
     if (s.fontSize && wrap.style.fontSize !== s.fontSize) wrap.style.fontSize = s.fontSize;
+    // The history: under the button, as wide as the margin beside the table (or 16em over the
+    // table's edge when the window has next to none), down to the window's bottom.
+    const on = now.gameHistory && rows.length > 0;
+    history.style.display = on ? 'block' : 'none';
+    if (on) {
+      const b = wrap.firstElementChild.getBoundingClientRect();
+      const px = Math.round(Math.max(12, Math.min(22, innerHeight / 48)));
+      // the margin beside the table, with the text smaller when it is narrow (down to 11px)
+      const margin = innerWidth - s.right - 2 * GAP;
+      const fits = margin >= 8 * 11;
+      const fs = fits ? Math.max(11, Math.min(px, Math.floor(margin / 11))) : px;
+      const st = { top: `${Math.round(b.height + GAP)}px`, right: `${T4 ? GAP : GAP - 1}px`, width: `${Math.round(fits ? margin : 16 * px)}px`,
+        maxHeight: `${Math.round(innerHeight - b.bottom - 2 * GAP)}px`, fontSize: `${fs}px` };
+      for (const [k, v] of Object.entries(st)) if (history.style[k] !== v) history.style[k] = v;
+      if (toBottom) { history.scrollTop = history.scrollHeight; toBottom = false; }
+    }
   }
 
+  // The results, from content/history.js (page context), now and whenever a hand ends.
+  window.addEventListener('tenhou-i18n-history', e => {
+    let d; try { d = JSON.parse(String(e.detail)); } catch (x) { return; }
+    rows = Array.isArray(d.rows) ? d.rows : [];
+    fillHistory();
+    place();
+  });
+
   api.storage.local.get(DEFAULTS).then(r => {
-    now = Object.fromEntries(Object.keys(DEFAULTS).map(k => [k, k === 'mode' || k === 'gameMenu' ? r[k] : norm(k, r[k])]));
-    now.gameMenu = r.gameMenu !== false;
-    atLoad = { ...now };
+    now = { mode: r.mode, gameMenu: r.gameMenu !== false, gameHistory: r.gameHistory !== false };
     setInterval(place, 700);
+    window.dispatchEvent(new CustomEvent('tenhou-i18n-history-request'));
     // a click elsewhere closes the menu
     document.addEventListener('pointerdown', e => { if (isOpen() && !wrap.contains(e.target)) open(false); }, true);
   });
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !now) return;
     for (const [k, c] of Object.entries(changes)) {
-      if (!(k in DEFAULTS)) continue;
-      now[k] = k === 'gameMenu' ? c.newValue !== false : k === 'mode' ? c.newValue : norm(k, c.newValue);
+      if (k === 'mode') now.mode = c.newValue;
+      else if (k in DEFAULTS) now[k] = c.newValue !== false;
     }
-    fill();
+    fillMenu();
     place();
   });
 })();
