@@ -54,7 +54,8 @@
         "content/recorder.js",
         "content/dicts.js",
         "content/hardcoded.js",
-        "content/tiles.js"
+        "content/tiles.js",
+        "content/tiles4.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
