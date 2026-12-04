@@ -360,6 +360,9 @@ async function layoutT4(ctx, name) {
   check(!!tot && /\S/.test(tot.head) && /^\d[\d-]*\D/.test(tot.pts) && !/[符飜]/.test(tot.head + tot.pts), `/4/ win: header and points: ${tot && JSON.stringify(tot)}`);
   await page.waitForTimeout(2500);
   await shot(page, `${name}_t4_win`);
+  // tiles (content/tiles4.js): the popup's Lighten is on for this run, so the tiles drawn were lightened
+  const lit = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles4 || 0));
+  check(lit >= 10, `/4/ tiles: lightened as they are drawn (${lit})`);
   await exportDebug(page, '/4/');
   await page.close();
 }

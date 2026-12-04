@@ -220,8 +220,9 @@ Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug record
 
 ## Tiles
 
-The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`; the Desktop 4K
-client draws its tiles another way and is left as it is):
+The popup's **Tiles** options, for the `/3/` client (`content/tiles.js`); on the Desktop 4K
+client, which draws its tiles another way, so far only **Lighten tiles** (`content/tiles4.js`,
+below):
 
 - **Faces: Stock / MJ**: Tenhou's own faces, or the MJ set (`extension/tiles/mj/*.svg`,
   public domain, by Shizhao on Wikimedia Commons, with the card behind each drawing removed;
@@ -230,7 +231,7 @@ client draws its tiles another way and is left as it is):
   (`extension/tiles/backs/ema.png`, 480×544: the back of an upright tile, edge to edge, at twice
   the largest size the game draws it; the EMA's lettering in blue on mustard yellow). `content/bridge.js` hands it to the page as a `data:` URL,
   so the page's canvas can still be read back.
-- **Lighten tiles**: the faces and the tiles' upper side lighter, with either set.
+- **Lighten tiles**: the faces and the tiles' upper side lighter, with either set; on both clients.
 - **Numbers on tiles**: 1–9 in the top right corner of the suit tiles (the red fives in red)
   and E/S/W/N on the winds, with either set, in bold Noto Sans (the bundled `fonts/latin.woff2`,
   loaded by the page). Each number sits in a square cleared of the drawing: the square is cut
@@ -284,6 +285,24 @@ ready, so the game waits as for a slow download), fetches Tenhou's sheet and reb
 
 The rebuilt sheet is handed to the game as a `blob:` URL; `data-tb-tiles` on `<html>`
 counts the sheets rebuilt and `data-tb-backs` the backs drawn (used by `tools/test_extension.js`).
+
+How the Desktop 4K client draws tiles: not from image sheets. For the window's size it
+downloads atlases (`https://cdn.tenhou.net/4/res/9/_obj0_<w>x<h>*.dat` and `2/_obj1_*.dat`,
+named in answers from `wss://b-wk.mjv.jp`): binary files with an index of sprites, one per tile
+in every place it can be drawn, already in perspective. A sprite's id packs kind, slot, tile
+and seat: kind 116 the hand, 107 the discards, 121 the wall, 110 the calls; the tile numbered
+as on `/3/`'s sheets (0, 10, 20 the red fives, 1–9 man, 11–19 pin, 21–29 sou, 30–33 the winds,
+34 White, 35 Green, 36 Red), 37 a back, 38 and 39 the shading that the tile-back colour tints.
+Each sprite's pixels are zlib-compressed. To draw a tile the game (`client4_1141.js`: `Ac.zb`)
+decompresses the blank tile of its place (34), the face drawn over it (an XOR layer with a
+small palette) and the shading, and makes the result an `ImageData`, which it keeps.
+
+`content/tiles4.js` watches those decompressions (`window.Zlib.Inflate`, wrapped: each reads
+from an offset that the atlas's own index names) and changes the `ImageData` made right after
+them, before the game keeps it (`window.ImageData`, wrapped). Lighten: as on `/3/`, the light
+pixels move up by the same amount, half the way from the face's colour (the tile's lightest
+pixels) to white; the ink and the dark back layer stay. A tile the game has tinted (a
+highlight) is left as it is. `data-tb-tiles4` counts the tiles changed.
 
 ## Yaku and abortive draws in WRC romaji
 
