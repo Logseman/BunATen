@@ -56,7 +56,8 @@
         "content/hardcoded.js",
         "content/tiles.js",
         "content/tiles4.js",
-        "content/history.js"
+        "content/history.js",
+        "content/anon.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"

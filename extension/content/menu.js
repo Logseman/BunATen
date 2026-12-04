@@ -8,6 +8,8 @@
 //   - Game history: the hands played so far in this game, down the right side under the
 //     button, a line each ("East 1 Honba 0") that opens what happened ("Ron: A → B", each
 //     player's change in points). The results come from content/history.js.
+//   - Hide names: the other players shown as their seat (Shimocha, Toimen, Kamicha), on the
+//     table and in the history (content/anon.js). Off at first.
 //
 // The button and menu take the game's own style:
 //   - /3/: where the lobby shows its settings button (button[name=cfg]), the same kind of
@@ -23,13 +25,15 @@
   const api = globalThis.browser ?? globalThis.chrome;
   const T4 = /^\/4\//.test(location.pathname);
   const REPLAY = /[?&]log=/.test(location.search);
-  const DEFAULTS = { mode: 'community', gameMenu: true, gameHistory: true };
+  const DEFAULTS = { mode: 'community', gameMenu: true, gameHistory: true, hideNames: false };
   // The features: on/off, each with its storage key.
   const FEATURES = [
     { key: 'gameHistory', label: 'Game history' },
+    { key: 'hideNames', label: 'Hide names' },
   ];
   const ID = 'tb-game-menu';
   const GAP = 8; // px between the history and the table, and the window's edges
+  let inGame = false;
   let now = null, wrap = null, menu = null, history = null, rows = [], shown = '', toBottom = false;
 
   const set = (key, v) => api.storage.local.set({ [key]: v });
@@ -159,6 +163,11 @@
   function place() {
     if (!now || now.mode === 'off' || !now.gameMenu) { if (wrap) { wrap.remove(); wrap = menu = history = null; } return; }
     const s = spot();
+    // Back in the lobby: the last game's players are forgotten, so their names show again
+    // there (Hide names is for the game's table; the next game brings its own).
+    // On the table again, they are asked for (content/history.js keeps them for the game).
+    if (!s !== !inGame) window.dispatchEvent(new CustomEvent(s ? 'tenhou-i18n-players-request' : 'tenhou-i18n-players-forget'));
+    inGame = !!s;
     if (!s) { if (wrap && wrap.isConnected) { open(false); wrap.remove(); } return; }
     if (!wrap) build();
     if (wrap.parentElement !== s.parent) s.parent.append(wrap);
@@ -189,8 +198,15 @@
     place();
   });
 
+  // Hide names: content/anon.js and content/history.js (page context) do it, told here. Only
+  // with the menu button there to switch it off again.
+  const tellAnon = () => window.dispatchEvent(new CustomEvent('tenhou-i18n-anon',
+    { detail: JSON.stringify({ on: now.mode !== 'off' && now.gameMenu && now.hideNames }) }));
+  const bool = (k, v) => (typeof v === 'boolean' ? v : DEFAULTS[k]);
+
   api.storage.local.get(DEFAULTS).then(r => {
-    now = { mode: r.mode, gameMenu: r.gameMenu !== false, gameHistory: r.gameHistory !== false };
+    now = { mode: r.mode, gameMenu: bool('gameMenu', r.gameMenu), gameHistory: bool('gameHistory', r.gameHistory), hideNames: bool('hideNames', r.hideNames) };
+    tellAnon();
     setInterval(place, 700);
     window.dispatchEvent(new CustomEvent('tenhou-i18n-history-request'));
     // a click elsewhere closes the menu
@@ -200,8 +216,9 @@
     if (area !== 'local' || !now) return;
     for (const [k, c] of Object.entries(changes)) {
       if (k === 'mode') now.mode = c.newValue;
-      else if (k in DEFAULTS) now[k] = c.newValue !== false;
+      else if (k in DEFAULTS) now[k] = bool(k, c.newValue);
     }
+    tellAnon();
     fillMenu();
     place();
   });

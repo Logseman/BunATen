@@ -395,7 +395,31 @@ They are kept in `sessionStorage`, so a reload in the middle of a game (which go
 game) keeps them. Only results are kept: what every player has already been shown. Nothing is
 read in Off mode.
 
-The menu's own labels ("Game history") are in English, as the popup is.
+**Hide names** (off by default) shows the other players by their seat as seen from the
+player's own: Shimocha (seat 1, on the right), Toimen (2, across), Kamicha (3, on the left; with
+three players, seat 2 is the left one), or 下家, 対面, 上家 when the game is in Japanese.
+`content/history.js` hands over each name with its seat (`tenhou-i18n-players`) as soon as `UN`
+comes in, before the game draws the names; left out are the player's own, guests (NoName) and a
+name two players share, which would say nothing of a seat. `content/anon.js` (page context, after
+`content/hardcoded.js`) puts the seat in place of each such name wherever it stands as a word of
+its own (the whole text, or next to a space or a punctuation mark: ": A 7900", "Against:A"):
+
+- canvas text (the `/3/` plates): it wraps `fillText`, `strokeText` and `measureText` outside
+  `content/hardcoded.js`'s wrappers, so the game measures and lays out the seat as it would the
+  name. When the option changes, a `resize` event has the game draw the table again.
+- page text (the `/4/` plates, the results and end of the game): text nodes, now and as they
+  come (a `MutationObserver`), each remembered with the game's text so it can be put back when
+  the option is switched off (unless the game has changed it since).
+
+The history (`content/history.js`) names them by seat too while it is on. `content/menu.js`
+switches it (`tenhou-i18n-anon`), only with the menu button there to switch it off again. When the
+game's screen goes (back to the lobby), it has `content/anon.js` put the names back and forget them
+(`tenhou-i18n-players-forget`); when a game's screen comes up it asks for them again
+(`tenhou-i18n-players-request`; `content/history.js` keeps them for the game). A name inside a
+longer word is left alone; a name that is also one of the game's words ("Ron") would be replaced
+there too.
+
+The menu's own labels ("Game history", "Hide names") are in English, as the popup is.
 
 ## Debug recorder
 

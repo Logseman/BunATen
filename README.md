@@ -109,6 +109,11 @@ so it is safe to use while playing:
 - **Game history**: the hands played so far, down the right side of the window, one line each
   (East 1 Honba 0). Click a hand to see what happened in it: "Tsumo: A", "Ron: A → B" where B
   dealt in, or the draw, with each player's change in points. Click it again to close it.
+- **Hide names** (off by default): the other players are shown by their seat instead of their
+  name, on the table, in the results and in the history: **Shimocha** (on your right),
+  **Toimen** (across) and **Kamicha** (on your left); 下家, 対面 and 上家 when the game is in
+  Japanese. For streaming, or screenshots to share. Guests (NoName) keep theirs, and so does a
+  name two players share. Back in the lobby, the names show again.
 
 Untick **Game menu button** in the popup to hide the button altogether.
 

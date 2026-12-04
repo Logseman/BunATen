@@ -14,6 +14,11 @@
 // changes, and when content/menu.js asks ('tenhou-i18n-history-request'). Kept in
 // sessionStorage, so a reload in the middle of a game (which goes back to the game) keeps it.
 // Nothing is kept or read when the extension is off.
+//
+// For "Hide names" (content/anon.js, switched in content/menu.js): the other players' names
+// with their seat as seen from the player's own (Shimocha on the right, Toimen across, Kamicha
+// on the left; 下家, 対面, 上家 in Japanese), in a 'tenhou-i18n-players' event; and with it on
+// ('tenhou-i18n-anon'), the history names them by those seats too.
 (() => {
   'use strict';
   if (!/^\/[34]\//.test(location.pathname)) return;
@@ -53,6 +58,7 @@
       case 'UN':
         if (m.n0 === undefined) return; // a player coming back: no names
         game.names = [0, 1, 2, 3].map(i => { try { return decodeURIComponent(m[`n${i}`] || ''); } catch (e) { return m[`n${i}`] || ''; } });
+        players(); // before the game draws them: its own handler comes after this one
         break;
       case 'INIT': case 'REINIT': { const s = nums(m.seed); seed = [s[0], s[1]]; return; }
       case 'AGARI':
@@ -69,8 +75,32 @@
     send();
   }
 
+  // ---- Hide names: the other players by their seat
+  let anon = false;
+  const SEATS = lang === 'ja' ? { s: '下家', t: '対面', k: '上家' } : { s: 'Shimocha', t: 'Toimen', k: 'Kamicha' };
+  // seats count from the player's own, counterclockwise: 1 on the right, then across, then the
+  // left (with three players, 2 is on the left)
+  const seatName = seat => (game.names[3] ? [null, SEATS.s, SEATS.t, SEATS.k] : [null, SEATS.s, SEATS.k])[seat] || '?';
+  // Each name the game shows for another player, with the seat that replaces it. Left out: the
+  // player's own name, guests (NoName), and a name two players share (it says nothing of a seat).
+  function players() {
+    const own = game.names[0];
+    const others = game.names.slice(1).filter(Boolean);
+    const map = [];
+    game.names.forEach((n, seat) => {
+      if (seat === 0 || !n || n === own || n === 'NoName' || others.filter(x => x === n).length > 1) return;
+      map.push([n, seatName(seat)]);
+    });
+    window.dispatchEvent(new CustomEvent('tenhou-i18n-players', { detail: JSON.stringify({ map }) }));
+  }
+  window.addEventListener('tenhou-i18n-players-request', players);
+  window.addEventListener('tenhou-i18n-anon', e => {
+    let on; try { on = !!JSON.parse(String(e.detail)).on; } catch (x) { return; }
+    if (on !== anon) { anon = on; send(); }
+  });
+
   // ---- the rows, translated
-  const name = seat => (seat === 0 ? t('私') : game.names[seat] || '?');
+  const name = seat => (seat === 0 ? t('私') : anon ? seatName(seat) : game.names[seat] || '?');
   function rows() {
     return game.hands.map(h => {
       const [r, honba] = h.seed;
