@@ -366,10 +366,11 @@ page, which would leave the game. The button takes the game's own style on each 
   its own dropdowns on any click).
 
 It shows only in a game: on `/3/`, while the table is up and none of the lobby's or the login
-screen's top buttons are; on `/4/`, while the game's gear is. Not in replays (the viewer lists
-the hands itself), not in Off mode, and not when the popup's **Game menu button** is unticked.
-Clicks, taps and wheel turns in the button, the menu and the history stop there, since the game
-takes clicks on the table as moves; a click elsewhere closes the menu.
+screen's top buttons are; on `/4/`, while the game's gear is and the lobby's tabs are not (the
+lobby shows the gear too once logged in). Not in replays (the viewer lists the hands itself),
+not in Off mode, and not when the popup's **Game menu button** is unticked. Clicks, taps and
+wheel turns in the button, the menu and the history stop there, since the game takes clicks on
+the table as moves; a click elsewhere closes the menu.
 
 **Game history** (on by default) lists the hands played so far down the right side under the
 button, the newest at the bottom, one line each ("East 1 Honba 0"), so the side stays clear.

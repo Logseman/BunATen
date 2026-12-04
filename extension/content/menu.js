@@ -148,7 +148,10 @@
     if (REPLAY) return null;
     if (T4) {
       // In a game: the game's gear is there, a dropdown whose button is the icon font's alone
-      // (the lobby's language dropdown shows text instead). The button takes the gear's size.
+      // (the lobby's language dropdown shows text instead), and the lobby's tabs (Games,
+      // Monthly Stats, ...) are not: once logged in, the lobby has the gear too. The button
+      // takes the gear's size.
+      if ([...document.querySelectorAll('div.tabs')].some(visible)) return null;
       const gear = [...document.querySelectorAll('span.dropdown > button.adr')].find(b => !(wrap && wrap.contains(b)) &&
         /icons2/.test(b.getAttribute('style') || '') && visible(b));
       return gear ? { parent: document.body, right: gear.getBoundingClientRect().right, fontSize: getComputedStyle(gear.parentElement).fontSize } : null;
