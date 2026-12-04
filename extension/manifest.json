@@ -67,7 +67,8 @@
       ],
       "js": [
         "content/fonts.js",
-        "content/bridge.js"
+        "content/bridge.js",
+        "content/menu.js"
       ],
       "run_at": "document_start"
     }
