@@ -372,10 +372,11 @@ takes clicks on the table as moves; a click elsewhere closes the menu.
 **Game history** (on by default) lists the hands played so far, as the replay viewer's list of
 hands does, in two lines and without the viewer's points ("East 1 Honba 0", then "Tsumo: A",
 "Ron: A → B" where B dealt in, or the draw, abortive ones by name), with each player's change in
-points below, down the right side under the button, the newest at
-the bottom. It takes the margin's width, with the text smaller when the margin is narrow (on
-`/4/` the table is 4:3, so the margin is thinner); with next to no margin it lies over the
-table's edge. A long name is cut short; the arrow always shows.
+points below, down the right side under the button, the newest at the bottom. Only Tsumo and
+Ron are in colour, as in `/3/`'s list of hands (the `/4/` viewer also colours the round winds).
+It takes the margin's width, with the text smaller when the margin is narrow (on `/4/` the table
+is 4:3, so the margin is thinner); with next to no margin it lies over the table's edge. Where
+both names of a ron do not fit, "→ B" goes to the next line; a name still too long is cut short.
 
 The results come from `content/history.js` (page context). The game's connection to its server
 (a WebSocket to `*.mjv.jp`) carries the game as JSON messages with the fields of a game log: it

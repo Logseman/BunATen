@@ -75,7 +75,7 @@
     return game.hands.map(h => {
       const [r, honba] = h.seed;
       const row = {
-        wind: t('東南西北'[Math.floor(r / 4) % 4]), south: !!(r & 4), // the viewer's colours: East and West blue, South and North red
+        wind: t('東南西北'[Math.floor(r / 4) % 4]),
         round: `${r % 4 + 1}${t('局')}`, honba: withN('本場', honba),
         changes: [],
       };

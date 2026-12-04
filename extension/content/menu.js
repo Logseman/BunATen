@@ -72,7 +72,7 @@
     history.textContent = '';
     for (const r of rows) {
       const head = el('div', { style: 'white-space:nowrap;' },
-        span(r.wind, `background:${r.south ? '#600' : '#008'};padding:0 0.15em;`), span(`${r.round} `), span(r.honba, 'color:#888;'));
+        span(`${r.wind}${r.round} `), span(r.honba, 'color:#888;')); // only Tsumo and Ron in colour, as /3/'s list of hands
       // one line: "Tsumo: A", "Ron: A → B" (B dealt in). Where both names do not fit (a narrow
       // margin), "→ B" goes to the next line; a name still too long is cut short.
       const cut = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
