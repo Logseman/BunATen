@@ -245,11 +245,13 @@
     return true;
   }
 
-  const GRAD = 3, SPAN = 30;
+  const GRAD = 3, SPAN = 30, OPEN = 2;
   // A flat area of a sprite (values V, where ok): grown from the most common value (hist: per
-  // value, where ok), from its middle, across neighbours that change little, up to the bevels;
-  // its corners, the area's extremes along the diagonals (least x+y, most x-y, most x+y, least
-  // x-y: top left, top right, bottom right, bottom left as drawn). Too small an area: null.
+  // value, where ok), from its middle, across neighbours that change little, up to the bevels.
+  // Then opened (shrunk by OPEN pixels and grown back): where a bevel changes gently, the area
+  // can leak along it in a thin line, and one such pixel would set a corner. The corners: the
+  // area's extremes along the diagonals (least x+y, most x-y, most x+y, least x-y: top left,
+  // top right, bottom right, bottom left as drawn). Too small an area: null.
   function flatArea(V, ok, hist, w, h) {
     const n = w * h;
     let mode = 0;
@@ -271,15 +273,34 @@
       }
     }
     if (count < n * 0.15) return null;
+    const opened = open(inside, w, h);
     const ext = [[Infinity], [-Infinity], [-Infinity], [Infinity]];
-    for (let p = 0; p < n; p++) if (inside[p]) {
+    for (let p = 0; p < n; p++) if (opened[p]) {
       const x = p % w + 0.5, y = (p / w | 0) + 0.5;
       if (x + y < ext[0][0]) ext[0] = [x + y, x - 0.5, y - 0.5];
       if (x - y > ext[1][0]) ext[1] = [x - y, x + 0.5, y - 0.5];
       if (x + y > ext[2][0]) ext[2] = [x + y, x + 0.5, y + 0.5];
       if (x - y < ext[3][0]) ext[3] = [x - y, x - 0.5, y + 0.5];
     }
+    if (!isFinite(ext[0][0])) return null;
     return { quad: ext.map(e => [e[1], e[2]]), mode, inside };
+  }
+  // A mask opened: shrunk by OPEN pixels (all neighbours within OPEN steps inside), grown back.
+  function open(m, w, h) {
+    const near = [];
+    for (let dy = -OPEN; dy <= OPEN; dy++) for (let dx = -OPEN; dx <= OPEN; dx++) if (Math.abs(dx) + Math.abs(dy) <= OPEN) near.push([dx, dy]);
+    const core = new Uint8Array(w * h), out = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!m[y * w + x]) continue;
+      let all = 1;
+      for (const [dx, dy] of near) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h || !m[Y * w + X]) { all = 0; break; } }
+      core[y * w + x] = all;
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (!core[y * w + x]) continue;
+      for (const [dx, dy] of near) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < w && Y < h) out[Y * w + X] = 1; }
+    }
+    return out;
   }
   // MJ faces. Where a tile's face is, per place (the blank tile of a hand, discard, call or
   // wall position, of one seat): its flat area, grown from the blank tile's most common light
