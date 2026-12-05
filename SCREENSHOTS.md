@@ -1,6 +1,6 @@
 # BunATen screenshots
 
-Tenhou with and without BunATen, side by side. Back to the [README](README.md).
+Tenhou with and without BunATen, side by side.
 
 ## In-game screenshots
 
