@@ -57,6 +57,8 @@ At this point BunATen needs to be installed manually on your browser.
 3. Settings → Extensions → enable *BunATen*. Make sure it is allowed on `tenhou.net` and
    `cdn.tenhou.net`.
 4. Safari turns this setting off each time it quits, so turn it back on after a restart.
+
+   **Note**: other Webkit flavors like Orion may be compatible but are not tested.
 </details>
 
 ## Using BunATen
