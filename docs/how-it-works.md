@@ -375,10 +375,11 @@ the table as moves; a click elsewhere closes the menu.
 **Game history** (on by default) lists the hands played so far down the right side under the
 button, the newest at the bottom, one line each ("East 1 Honba 0"), so the side stays clear.
 Each line is a button that opens what happened in that hand, and closes it again: the result as
-the replay viewer's list of hands gives it, without the viewer's points ("Tsumo: A", "Ron: A → B"
-where B dealt in, or the draw, abortive ones by name), and each player's change in points. All
-are closed at first; an open hand stays open as the next ones come in. Only Tsumo and
-Ron are in colour, as in the replays' list of deals.
+the replay viewer's list of hands gives it, without the viewer's points ("Tsumo: A", "Ron: A →
+B" where B dealt in, or the draw, abortive ones by name), and each player's change in points, a
+line each, gains in cyan and losses in red (`#0FF`, `#F00`: the game's own result screen). All
+are closed at first; an open hand stays open as the next ones come in. Of the result, only Tsumo
+and Ron are in colour, as in the replays' list of deals.
 It takes the margin's width, with the text smaller when the margin is narrow (on `/4/` the table
 is 4:3, so the margin is thinner); with next to no margin it lies over the table's edge. Where
 both names of a ron do not fit, "→ B" goes to the next line; a name still too long is cut short.

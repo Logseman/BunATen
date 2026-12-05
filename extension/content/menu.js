@@ -98,11 +98,13 @@
         if (r.loser) what.append(el('span', { style: `${cut}min-width:0;max-width:100%;flex:0 1 auto;` },
           span(' → ', 'color:#999;'), r.loser));
       }
-      // each player's change whole on a line (a long name cut short), never broken inside
-      const changes = r.changes.length ? el('div', { style: 'padding-left:1em;color:#999;font-size:85%;' },
-        ...r.changes.map(([n, d], j) => el('span', { style: 'display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;' },
-          `${n} ${signed(d)}${j < r.changes.length - 1 ? ' \u00b7\u00a0' : ''}`))) : null;
-      const body = el('div', { style: `padding:0 0.5em 0.3em;${opened.has(i) ? '' : 'display:none;'}` }, what, changes);
+      // each player's change on a line of its own: the name (cut short when too long), and the
+      // change at the right, in the colours of the game's own result screen (#0FF up, #F00 down)
+      const changes = r.changes.length ? el('div', { style: 'padding-left:1em;margin-top:0.25em;font-size:90%;' },
+        ...r.changes.map(([n, d]) => el('div', { style: 'display:flex;gap:0.75em;padding:0.1em 0;' },
+          span(n, `${cut}min-width:0;flex:1 1 auto;color:#ccc;`),
+          span(signed(d), `flex:none;font-variant-numeric:tabular-nums;color:${d > 0 ? '#0FF' : '#F00'};`)))) : null;
+      const body = el('div', { style: `padding:0.15em 0.75em 0.5em 0.5em;${opened.has(i) ? '' : 'display:none;'}` }, what, changes);
       head.addEventListener('click', () => {
         const on = !opened.has(i);
         if (on) opened.add(i); else opened.delete(i);
