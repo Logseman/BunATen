@@ -100,7 +100,7 @@ BunATen needs access to `tenhou.net` and `cdn.tenhou.net` only.
 ## Reporting a problem
 
 [Open an issue](../../issues/new) with your browser, the language, and a screenshot. <br> 
-You should also attach a **Debug recorder** report: enable the option, reacy the problem screen, and click on "Export".<br>
+You should also attach a **Debug recorder** report: enable the option, reach the problem screen, and click on "Export".<br>
 A JSON file will be generated with some relevant data for debugging.
 
 ## For developers
