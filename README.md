@@ -21,7 +21,7 @@ See [SCREENSHOTS.md](SCREENSHOTS.md) for Tenhou with and without BunATen, side b
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English.<br> You can [contribute a translation](#help-translate). |
+| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English.<br> You can [contribute a translation](docs/translating.md). |
 
 ## Install
 
@@ -86,6 +86,12 @@ If it is active, it allows the following options:
 - **Hide names**: show the other players' seat instead of their name (Shimocha, Toimen, Kamicha).<br>
 **Note**: guest players (who are shown in game as NoName) and bots (COM) are not impacted by this.
 
+## Privacy and permissions
+
+BunATen sends nothing anywhere: no account IDs or analytics. <br>
+The debug recorder runs on your browser and its output is a local file. <br>
+BunATen needs access to `tenhou.net` and `cdn.tenhou.net` only.
+
 ## Known limitations
 
 - A chat message made up only of game terms (for example "立直") may be translated.
@@ -96,16 +102,6 @@ If it is active, it allows the following options:
 [Open an issue](../../issues/new) with your browser, the language, and a screenshot. <br> 
 You should also attach a **Debug recorder** report: enable the option, reacy the problem screen, and click on "Export".<br>
 A JSON file will be generated with some relevant data for debugging.
-
-## Help translate
-
-A spreadsheet is provided for each language, taking English as the reference. Follow the [translators' guide](docs/translating.md).
-
-## Privacy and permissions
-
-BunATen sends nothing anywhere: no account IDs or analytics. <br>
-The debug recorder runs on your browser and its output is a local file. <br>
-BunATen needs access to `tenhou.net` and `cdn.tenhou.net` only.
 
 ## For developers
 
