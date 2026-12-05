@@ -2,7 +2,6 @@
 @media (prefers-color-scheme: dark) { :root { --bg: #1e1e20; --fg: #f2f2f2; --muted: #a1a1a6; } }
 body { margin: 0; padding: 12px 14px; width: 270px; background: var(--bg); color: var(--fg);
        font: 13px/1.4 system-ui, sans-serif; }
-h1 { font-size: 14px; margin: 0 0 8px; }
 label { display: block; padding: 4px 0; cursor: pointer; }
 label.menu { margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
 label.debug { margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
