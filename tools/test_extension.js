@@ -446,6 +446,12 @@ async function layoutT4(ctx, name) {
     new MutationObserver(rs => { for (const r of rs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.tagName === 'SPAN' && n.classList.contains('tsv'))
       setTimeout(() => { if (calls.length < 50) calls.push([n.textContent.trim(), getComputedStyle(n).fontFamily]); }, 200); })
       .observe(document, { subtree: true, childList: true });
+    // a game history as content/history.js keeps it in a game: one hand, East 1 Honba 1, a ron
+    // by the player (seat 0) on seat 1
+    try {
+      sessionStorage.setItem('tb-history', JSON.stringify({ names: ['', 'B', 'C', 'D'],
+        hands: [{ seed: [0, 1], tag: 'AGARI', who: 0, from: 1, sc: [250, 29, 250, -29, 250, 0, 250, 0] }] }));
+    } catch (e) { /* storage blocked */ }
   });
   page.on('pageerror', e => check(false, `page error: ${e.message} @ ${(e.stack || '').split('\n').slice(1, 3).map(l => l.trim().replace(/\(.*\//, '(')).join(' < ')}`));
   const table = watchTable(page);
@@ -490,6 +496,16 @@ async function layoutT4(ctx, name) {
   }
 
   const r = await replay(page, `community_${lang}`);
+  // The game history's words (content/history.js), from the dictionaries: none left in Japanese
+  // for the page's translation to guess at ("1本場" read "1 honba" there, from the lobby's rules)
+  const hist = await page.evaluate(() => new Promise(done => {
+    window.addEventListener('tenhou-i18n-history', e => done(JSON.parse(e.detail).rows), { once: true });
+    window.dispatchEvent(new CustomEvent('tenhou-i18n-history-request'));
+    setTimeout(() => done(null), 3000);
+  }));
+  const h0 = hist && hist[0], words = h0 ? [h0.wind, h0.round, h0.honba, h0.label, h0.winner].join('|') : '';
+  check(!!h0 && (lang === 'ja' || !/[\u3040-\u9fff]/.test(words)) && /1/.test(h0.honba),
+    `game history in ${lang} from the dictionaries (${words || JSON.stringify(hist)})`);
   // the tile sheets the game loaded, rebuilt by content/tiles.js (faces and their tint sheets)
   const rebuilt = Number(await page.evaluate(() => document.documentElement.dataset.tbTiles || 0));
   check(rebuilt >= 5, `/3/ tiles: sheets rebuilt for MJ faces, lightening and numbers (${rebuilt})`);

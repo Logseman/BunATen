@@ -10,7 +10,8 @@
 //
 // Each result is translated with the words of the game's replay viewer's list of hands
 // ("East 1 Honba 0", "Ron", "You"), with the dictionaries of content/hardcoded.js
-// (content/dicts.js), and handed over as JSON in a 'tenhou-i18n-history' event: when it
+// (content/dicts.js; this script runs before content/hardcoded.js, which takes them away from
+// the page), and handed over as JSON in a 'tenhou-i18n-history' event: when it
 // changes, and when content/menu.js asks ('tenhou-i18n-history-request'). Kept in
 // sessionStorage, so a reload in the middle of a game (which goes back to the game) keeps it.
 // Nothing is kept or read when the extension is off.

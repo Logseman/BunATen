@@ -20,7 +20,7 @@
 //     (the game closes its own dropdowns on any click).
 // Shown in a game only (the game's own table, without the lobby's buttons); in a replay the
 // viewer has its own list of hands. Not shown when the extension is off, nor when the popup's
-// "Game menu button" is unticked. Clicks in it stay in it: the game takes clicks as moves.
+// "In-game extras" is unticked. Clicks in it stay in it: the game takes clicks as moves.
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
   const T4 = /^\/4\//.test(location.pathname);
@@ -54,7 +54,6 @@
   function fillMenu() {
     if (!menu) return;
     menu.textContent = '';
-    menu.append(el('div', { style: `font-weight:bold;padding:0.3em 0.5em;white-space:nowrap;${T4 ? '' : 'font-size:175%;'}` }, 'BunATen'));
     for (const f of FEATURES) {
       const id = `${ID}-${f.key}`;
       const box = el('input', { type: 'checkbox', id, checked: !!now[f.key], className: T4 ? 'checkbox' : 'checkboxt' });
@@ -98,11 +97,13 @@
         if (r.loser) what.append(el('span', { style: `${cut}min-width:0;max-width:100%;flex:0 1 auto;` },
           span(' → ', 'color:#999;'), r.loser));
       }
-      // each player's change whole on a line (a long name cut short), never broken inside
-      const changes = r.changes.length ? el('div', { style: 'padding-left:1em;color:#999;font-size:85%;' },
-        ...r.changes.map(([n, d], j) => el('span', { style: 'display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;' },
-          `${n} ${signed(d)}${j < r.changes.length - 1 ? ' \u00b7\u00a0' : ''}`))) : null;
-      const body = el('div', { style: `padding:0 0.5em 0.3em;${opened.has(i) ? '' : 'display:none;'}` }, what, changes);
+      // each player's change on a line of its own: the name (cut short when too long), and the
+      // change at the right, in the colours of the game's own result screen (#0FF up, #F00 down)
+      const changes = r.changes.length ? el('div', { style: 'padding-left:1em;margin-top:0.25em;font-size:90%;' },
+        ...r.changes.map(([n, d]) => el('div', { style: 'display:flex;gap:0.75em;padding:0.1em 0;' },
+          span(n, `${cut}min-width:0;flex:1 1 auto;color:#ccc;`),
+          span(signed(d), `flex:none;font-variant-numeric:tabular-nums;color:${d > 0 ? '#0FF' : '#F00'};`)))) : null;
+      const body = el('div', { style: `padding:0.15em 0.75em 0.5em 0.5em;${opened.has(i) ? '' : 'display:none;'}` }, what, changes);
       head.addEventListener('click', () => {
         const on = !opened.has(i);
         if (on) opened.add(i); else opened.delete(i);
@@ -123,11 +124,11 @@
     if (T4) {
       // span.dropdown > button.adr.btn + div: the gear's own markup and classes
       menu = el('div', { style: 'display:none;width:14em;max-height:50em;right:0;z-index:3;' });
-      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, '文');
+      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, 'Extras');
       wrap = el('div', { id: ID, style: 'position:fixed;top:0;right:0;z-index:10;text-align:right;' }, el('span', { className: 'dropdown' }, button, menu));
     } else {
       // the lobby gear's place and style (button[name=cfg]); the menu under it
-      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, '文');
+      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, 'Extras');
       menu = el('div', { style: 'display:none;position:absolute;top:100%;right:0;z-index:3;font-size:55%;text-align:left;' +
         'background:rgba(0,0,0,0.9);border:1px solid #444;padding:0.3em 0;' });
       wrap = el('div', { className: 'nosel', id: ID, style: 'position:absolute;top:0;right:1px;z-index:2;' }, button, menu);
