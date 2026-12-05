@@ -102,8 +102,8 @@ Under **Tiles** you can change how the tiles look, on both the web client and De
 - **Lighten tiles**
 - **Numbers on tiles**
 
-During a game, the **文** button at the window's top right (in the black margin beside the
-table) opens BunATen's **Extras** menu. Everything in it takes effect at once, without a refresh,
+During a game, the **Extras** button at the window's top right (in the black margin beside the
+table) opens BunATen's in-game menu. Everything in it takes effect at once, without a refresh,
 so it is safe to use while playing:
 
 - **Game history**: the hands played so far, down the right side of the window, one line each

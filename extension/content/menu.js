@@ -54,7 +54,6 @@
   function fillMenu() {
     if (!menu) return;
     menu.textContent = '';
-    menu.append(el('div', { style: `font-weight:bold;padding:0.3em 0.5em;white-space:nowrap;${T4 ? '' : 'font-size:175%;'}` }, 'Extras'));
     for (const f of FEATURES) {
       const id = `${ID}-${f.key}`;
       const box = el('input', { type: 'checkbox', id, checked: !!now[f.key], className: T4 ? 'checkbox' : 'checkboxt' });
@@ -125,11 +124,11 @@
     if (T4) {
       // span.dropdown > button.adr.btn + div: the gear's own markup and classes
       menu = el('div', { style: 'display:none;width:14em;max-height:50em;right:0;z-index:3;' });
-      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, '文');
+      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, 'Extras');
       wrap = el('div', { id: ID, style: 'position:fixed;top:0;right:0;z-index:10;text-align:right;' }, el('span', { className: 'dropdown' }, button, menu));
     } else {
       // the lobby gear's place and style (button[name=cfg]); the menu under it
-      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, '文');
+      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, 'Extras');
       menu = el('div', { style: 'display:none;position:absolute;top:100%;right:0;z-index:3;font-size:55%;text-align:left;' +
         'background:rgba(0,0,0,0.9);border:1px solid #444;padding:0.3em 0;' });
       wrap = el('div', { className: 'nosel', id: ID, style: 'position:absolute;top:0;right:1px;z-index:2;' }, button, menu);

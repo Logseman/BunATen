@@ -352,9 +352,9 @@ effect in the other languages. Open Tenhou tabs reload when it is switched.
 
 ## Game menu and game history
 
-During a game, `content/menu.js` (isolated world) puts a **文** button in the window's top right
+During a game, `content/menu.js` (isolated world) puts an **Extras** button in the window's top right
 corner: on a wide window, the black margin beside the table, which the game leaves empty during
-a game. Its menu ("Extras") lists in-game features, each switched on or off there and kept in
+a game. Its menu lists in-game features, each switched on or off there and kept in
 `storage.local`. Only features that take effect at once belong in it: nothing in it reloads the
 page, which would leave the game. The button takes the game's own style on each client:
 
