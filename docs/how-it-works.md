@@ -106,7 +106,7 @@ Four mechanisms:
    The touch is
    deliberately light:
    - **Japanese players see no change at all**, nor do languages without community
-     translations in the build, nor anyone in Off mode;
+     translations in the build, nor anyone with BunATen disabled;
    - only the font family changes, never weights or layout, and sizes with one
      exception: text the game sets in its calligraphy font (cwTeX-Q-Kai-T: the
      table centre, the dan on the plates; canvas on `/3/`, page elements on `/4/`,
@@ -202,9 +202,9 @@ Four mechanisms:
 
 Popup modes (open Tenhou tabs reload automatically):
 
-- **Community translations**: as above, for every language with files in `translations/`.
-  The language is picked with the game's own language button.
-- **Off**: Tenhou's own text.
+- **Enable** (stored as `community`): as above, for every language with files in
+  `translations/`. The language is picked with the game's own language button.
+- **Disable** (stored as `off`): Tenhou's own text, and none of BunATen's other changes.
 
 The mode is kept in two places: in `storage.local`, which the content scripts read, and
 in the enabled rulesets, which redirect the string tables. Browsers set a manifest's
@@ -346,7 +346,7 @@ are in `translations/romaji/wrc.json`; the few Tenhou has and WRC doesn't (yakuh
 wind, the double-yakuman variants, the dora) follow the same style.
 
 A language whose community translation names them (its `translations/<lang>.hardcoded.json`:
-English and Spanish) can show those names instead: under **Community translations** the popup
+English and Spanish) can show those names instead: under **Enable** the popup
 offers **Translated yaku names**, listing those languages (from `build-info.json`). It has no
 effect in the other languages. Open Tenhou tabs reload when it is switched.
 
@@ -368,9 +368,9 @@ page, which would leave the game. The button takes the game's own style on each 
 It shows only in a game: on `/3/`, while the table is up and none of the lobby's or the login
 screen's top buttons are; on `/4/`, while the game's gear is and the lobby's tabs are not (the
 lobby shows the gear too once logged in). Not in replays (the viewer lists the hands itself),
-not in Off mode, and not when the popup's **In-game extras** is unticked. Clicks, taps and
-wheel turns in the button, the menu and the history stop there, since the game takes clicks on
-the table as moves; a click elsewhere closes the menu.
+not when BunATen is disabled, and not when the popup's **In-game extras** is unticked. Clicks,
+taps and wheel turns in the button, the menu and the history stop there, since the game takes
+clicks on the table as moves; a click elsewhere closes the menu.
 
 **Game history** (on by default) lists the hands played so far down the right side under the
 button, the newest at the bottom, one line each ("East 1 Honba 0"), so the side stays clear.
@@ -398,7 +398,7 @@ already and hold players' names. The rows go to `content/menu.js` as JSON in a
 `tenhou-i18n-history` event, when a hand ends and when it asks (`tenhou-i18n-history-request`).
 They are kept in `sessionStorage`, so a reload in the middle of a game (which goes back to the
 game) keeps them. Only results are kept: what every player has already been shown. Nothing is
-read in Off mode.
+read while BunATen is disabled.
 
 **Hide names** (off by default) shows the other players by their seat as seen from the
 player's own: Shimocha (seat 1, on the right), Toimen (2, across), Kamicha (3, on the left; with
