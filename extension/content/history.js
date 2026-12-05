@@ -92,7 +92,8 @@
       if (seat === 0 || !n || n === own || n === 'NoName' || others.filter(x => x === n).length > 1) return;
       map.push([n, seatName(seat)]);
     });
-    window.dispatchEvent(new CustomEvent('tenhou-i18n-players', { detail: JSON.stringify({ map }) }));
+    // names: all four, the player's own too, for the debug recorder to leave out of its report
+    window.dispatchEvent(new CustomEvent('tenhou-i18n-players', { detail: JSON.stringify({ map, names: game.names.filter(Boolean) }) }));
   }
   window.addEventListener('tenhou-i18n-players-request', players);
   window.addEventListener('tenhou-i18n-anon', e => {

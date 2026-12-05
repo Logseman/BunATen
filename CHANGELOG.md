@@ -5,7 +5,7 @@ brings something new, the last one for fixes and polish. Each section below is o
 version, newest first, with the fix versions that followed it.
 
 Dates are when each version number was set on `main`. Downloads are on the [Releases](../../releases)
-page from v1.0.0 onwards; the earlier versions have none.
+page from v1.0.1 onwards; the earlier versions have none.
 
 The project was called Tenhou-Beyond until 0.6.3.
 
@@ -14,6 +14,15 @@ The project was called Tenhou-Beyond until 0.6.3.
 ---
 
 ## 1.0: First stable release
+
+### 1.0.1 (2026-12-05)
+
+- The popup and the in-game Extras menu follow the game's language. Spanish is translated
+  ("Activar", "Historial de la partida"…); other languages show English until translated.
+  Their words are in the translation sheets with the rest.
+- The toolbar button's tooltip reads "BunATen".
+- Debug reports leave out players' names (yours and the other players', now "[player]") and
+  the chat of private and tournament lobbies, so they can be attached to a public issue.
 
 ### 1.0.0 (2026-12-05)
 

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BunATen",
   "short_name": "BunATen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Provides translation and UI enhancements to Tenhou's Web and Desktop 4K clients",
   "icons": {
     "16": "icons/icon16.png",

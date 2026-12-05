@@ -21,6 +21,12 @@
 // page and on a canvas, and the fonts the plates and round name were really drawn with.
 // A small counter at the bottom left shows the counts (clicks go through it); the popup's
 // Export saves it all as JSON (from this page, as a download) and Clear starts afresh.
+//
+// Players' names and chat belong to them, not to the game, and a report may be posted in
+// public: chat is never read, and every name the recorder learns is "[player]" in the export.
+// Names are learned as they show: the game's player list (content/history.js, all four seats,
+// the player's own too) and any text in an element that holds a name (NAMES: the header's
+// username, the player popups, the watch list).
 (() => {
   'use strict';
   const CJK = /[぀-ヿ㐀-鿿豈-﫿ｦ-ﾟ]/; // kana, kanji, half-width kana (not the icon font's U+E8xx)
@@ -28,9 +34,12 @@
   const PANEL = 'tb-debug';
   const SCAN_MS = 1500;
   const LIMITS = { missed: 500, canvas: 300, alerts: 100, overflow: 300, screens: 80, els: 400 };
-  // Never read: what players type, the page's own code, and BunATen's own game menu and
-  // history (content/menu.js), which are in the player's language already.
-  const SKIP = 'input,textarea,script,style,noscript,[contenteditable],#tb-game-menu';
+  // Never read: what players type, the page's own code, BunATen's own game menu and history
+  // (content/menu.js), which are in the player's language already, and the chat of private and
+  // tournament lobbies (the box with the chat button; content/hardcoded.js moves that button out
+  // of it on /3/'s tournament pane).
+  const CHAT = 'div:has(> button[name=chatInput]), div:has(> button[name=c60]), #a29 > div:has(> button.tbc-chat) > div';
+  const SKIP = `input,textarea,script,style,noscript,[contenteditable],#tb-game-menu,${CHAT}`;
   // Text that belongs to players, not to the game: kept, but marked, so the report
   // can put it apart (content/hardcoded.js leaves these alone on purpose).
   const NAMES = '[class^="popup_un"],[class*=" popup_un"],#iddisp,.tbw-name,.s12';
@@ -57,6 +66,23 @@
   const now = () => new Date().toISOString();
   const clip = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
   const norm = s => s.replace(/\s+/g, ' ').trim();
+
+  // ---- players' names: learned as they show, "[player]" in the export
+  const names = new Set();
+  const learn = n => { n = norm(String(n || '')); if (n.length >= 2 && n !== 'NoName' && names.size < 1000) names.add(n); };
+  window.addEventListener('tenhou-i18n-players', e => {
+    try { const d = JSON.parse(String(e.detail)); for (const n of d.names || []) learn(n); for (const [n] of d.map || []) learn(n); } catch (x) { /* not ours */ }
+  });
+  const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // every string in the report, values and keys, with each name (the longest first) replaced
+  function redact(v) {
+    if (!names.size) return v;
+    const re = new RegExp([...names].sort((a, b) => b.length - a.length).map(escape).join('|'), 'g');
+    const r = x => (typeof x === 'string' ? x.replace(re, '[player]')
+      : Array.isArray(x) ? x.map(r)
+        : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k.replace(re, '[player]'), r(y)])) : x);
+    return r(v);
+  }
 
   function blank() {
     return { format: 1, started: now(), missed: [], canvas: [], alerts: [], overflow: [], screens: {} };
@@ -183,8 +209,10 @@
       if (!v || !v.trim()) continue;
       const p = n.parentElement;
       if (!p || p.closest(SKIP) || p.closest('#' + PANEL) || !visible(p)) continue;
+      const name = !!p.closest(NAMES);
+      if (name) learn(v);
       if (CJK.test(v)) {
-        const where = path(p), text = clip(norm(v), 160), name = !!p.closest(NAMES);
+        const where = path(p), text = clip(norm(v), 160);
         note('missed', `${where}|${text}`, () => ({ text, where, name, expected: SEAT_WIND.test(text) ? 'seat wind' : undefined }));
       }
       const b = box(p);
@@ -302,7 +330,7 @@
   function exportJson() {
     let lang = null;
     try { lang = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
-    const out = Object.assign({}, rec, {
+    const out = Object.assign({}, redact(rec), {
       exported: now(), browser: browserName(), userAgent: navigator.userAgent,
       clients: [...new Set(Object.values(rec.screens).map(x => x.client).concat(['/' + client + '/']))].sort(),
       lang: lang || navigator.language, mode: info.mode, version: info.version, fonts: fontCheck(),
@@ -326,6 +354,7 @@
     on = v;
     if (on) {
       load();
+      window.dispatchEvent(new CustomEvent('tenhou-i18n-players-request')); // the names of the game in progress
       if (!timer) timer = setInterval(scan, SCAN_MS);
       scan();
     } else {

@@ -473,6 +473,15 @@ text as shown, after translation. Every 1.5 s it notes:
   visible piece of text, its position and size relative to the window, and how many
   lines it takes.
 
+Players' names and chat are left out of the export, since a report may be posted in public:
+the chat of private and tournament lobbies is never read, and every name the recorder has seen
+is `[player]` in every string of the export (values and keys). It learns them from the game's
+player list (`content/history.js`, all four seats, the player's own too) and from any text in an
+element that holds a name: the header's username (`#iddisp`), the player popups, the watch list,
+a replay's player menu. Until the export they stay in the tab's `sessionStorage`, as the page
+itself shows them. A replay's anonymous labels in translation ("Player B" for Bさん) can remain:
+they are nobody's name.
+
 Comparing exports between browsers, and the layout tests built on the recorder, are
 in [development.md](development.md#debug-recorder-and-layout-tests).
 
