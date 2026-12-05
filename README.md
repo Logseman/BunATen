@@ -21,7 +21,7 @@ See [SCREENSHOTS.md](SCREENSHOTS.md) for Tenhou with and without BunATen, side b
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English. You can [contribute a translation](#help-translate). |
+| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English.<br> You can [contribute a translation](#help-translate). |
 
 ## Install
 
