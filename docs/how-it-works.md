@@ -390,8 +390,11 @@ wraps `WebSocket` with a subclass that adds a `message` listener to that connect
 own handling is left as it is) and keeps `UN` (the names), `TAIKYOKU` (a new game), `INIT` and
 `REINIT` (the round and honba of the hand in progress), `AGARI` (who, fromWho, sc) and
 `RYUUKYOKU` (type, sc). Seats count from the player's own, so seat 0 is "You". The words come
-from `content/dicts.js`, as in `content/hardcoded.js` (東 = "East ", 本場 = "Honba {n}", ツモ,
-ロン, 流局, 私, the abortive draws); the rows go to `content/menu.js` as JSON in a
+from `content/dicts.js`, as in `content/hardcoded.js` (東 = "East ", 本場 = "Honba {n}", ツモ, ロン,
+流局, 私, the abortive draws). It runs before `content/hardcoded.js`, which takes the dictionaries
+away from the page once it has read them; the page's translation leaves the menu and the history
+alone (`#tb-game-menu`), as the debug recorder does, since they are in the player's language
+already and hold players' names. The rows go to `content/menu.js` as JSON in a
 `tenhou-i18n-history` event, when a hand ends and when it asks (`tenhou-i18n-history-request`).
 They are kept in `sessionStorage`, so a reload in the middle of a game (which goes back to the
 game) keeps them. Only results are kept: what every player has already been shown. Nothing is

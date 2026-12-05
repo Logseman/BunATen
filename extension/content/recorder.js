@@ -28,8 +28,9 @@
   const PANEL = 'tb-debug';
   const SCAN_MS = 1500;
   const LIMITS = { missed: 500, canvas: 300, alerts: 100, overflow: 300, screens: 80, els: 400 };
-  // Never read: what players type and the page's own code.
-  const SKIP = 'input,textarea,script,style,noscript,[contenteditable]';
+  // Never read: what players type, the page's own code, and BunATen's own game menu and
+  // history (content/menu.js), which are in the player's language already.
+  const SKIP = 'input,textarea,script,style,noscript,[contenteditable],#tb-game-menu';
   // Text that belongs to players, not to the game: kept, but marked, so the report
   // can put it apart (content/hardcoded.js leaves these alone on purpose).
   const NAMES = '[class^="popup_un"],[class*=" popup_un"],#iddisp,.tbw-name,.s12';
@@ -152,7 +153,7 @@
   function screenOf() {
     const ids = new Set();
     for (const el of document.querySelectorAll('[id]')) {
-      if (!goodId(el.id) || el.closest('#' + PANEL)) continue;
+      if (!goodId(el.id) || el.closest('#' + PANEL) || el.closest('#tb-game-menu')) continue; // not the game's
       // checked tabs are hidden radios: name them by what is checked
       if (el.matches('input[type=radio]')) { if (el.checked && /^(tg|ug)\d/.test(el.name)) ids.add('tab=' + el.id); continue; }
       if (visible(el)) ids.add(el.id);
