@@ -11,6 +11,6 @@ label.sub { padding-left: 22px; font-size: 12px; } label.sub.off { opacity: .45;
 label .note { color: var(--muted); }
 #yaku-langs { display: block; margin-left: 21px; }
 fieldset { margin: 10px 0 0; padding: 8px 0 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
-legend { padding: 0; font-weight: 600; } legend .note { font-weight: 400; color: var(--muted); font-size: 12px; }
+legend { padding: 0; font-weight: 600; }
 fieldset.off, label.menu.off { opacity: .45; }
 label.row select { margin-left: 6px; font: inherit; }

@@ -116,7 +116,7 @@ so it is safe to use while playing:
   Japanese. For streaming, or screenshots to share. Guests (NoName) keep theirs, and so does a
   name two players share. Back in the lobby, the names show again.
 
-Untick **Game menu button** in the popup to hide the button altogether.
+Untick **In-game menu** in the popup to hide the button altogether.
 
 ## Known limitations
 

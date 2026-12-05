@@ -20,7 +20,7 @@
 //     (the game closes its own dropdowns on any click).
 // Shown in a game only (the game's own table, without the lobby's buttons); in a replay the
 // viewer has its own list of hands. Not shown when the extension is off, nor when the popup's
-// "Game menu button" is unticked. Clicks in it stay in it: the game takes clicks as moves.
+// "In-game menu" is unticked. Clicks in it stay in it: the game takes clicks as moves.
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
   const T4 = /^\/4\//.test(location.pathname);

@@ -368,7 +368,7 @@ page, which would leave the game. The button takes the game's own style on each 
 It shows only in a game: on `/3/`, while the table is up and none of the lobby's or the login
 screen's top buttons are; on `/4/`, while the game's gear is and the lobby's tabs are not (the
 lobby shows the gear too once logged in). Not in replays (the viewer lists the hands itself),
-not in Off mode, and not when the popup's **Game menu button** is unticked. Clicks, taps and
+not in Off mode, and not when the popup's **In-game menu** is unticked. Clicks, taps and
 wheel turns in the button, the menu and the history stop there, since the game takes clicks on
 the table as moves; a click elsewhere closes the menu.
 
