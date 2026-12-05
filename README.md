@@ -29,7 +29,7 @@ Download the latest version from the [Releases](../../releases) page; what each 
 At this point BunATen needs to be installed manually on your browser.
 
 <details><summary><b>Chrome/Chromium flavours</b></summary>
-<br>
+  
 1. Make sure to remove any older version first.<br>
 2. Download `Bunaten-Chromium-<version>.zip` and unzip it.<br>
 3. Open `chrome://extensions` (or `edge://extensions`) and turn on <b>Developer mode</b>.<br>
@@ -37,7 +37,7 @@ At this point BunATen needs to be installed manually on your browser.
    </details>
 
 <details><summary><b>Firefox/Gecko flavours</b></summary>
-<br>
+  
 1. Download `Bunaten-Gecko-<version>.zip` and unzip it.<br>
 2. Open `about:debugging` → *This Firefox* → **Load Temporary Add-on** and choose
    `manifest.json` in the unzipped folder.<br>
@@ -48,8 +48,8 @@ At this point BunATen needs to be installed manually on your browser.
 
 <details>
 <summary><b>Safari</b></summary>
-
-  1. Download `Bunaten-Webkit-<version>.zip`, unzip it, move *BunATen* to Applications and
+  
+1. Download `Bunaten-Webkit-<version>.zip`, unzip it, move *BunATen* to Applications and
    open it once. If macOS refuses to open it, go to the Privacy and Security menu and allow it to run, or write
    `xattr -dr com.apple.quarantine "/Applications/BunATen.app"` in the Terminal app.
 2. In Safari: Settings → Advanced → turn on *Show features for web developers*; then
