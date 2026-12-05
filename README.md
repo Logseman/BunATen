@@ -21,7 +21,7 @@ See [SCREENSHOTS.md](SCREENSHOTS.md) for Tenhou with and without BunATen, side b
 |---|---|
 | English | Complete |
 | Spanish | Complete |
-| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English. [Help translate](#help-translate). |
+| Portuguese, Chinese, Korean, Russian, French, Italian, Vietnamese, German | Not yet. Hardcoded text falls back to English. You can [contribute a translation](#help-translate). |
 
 ## Install
 
@@ -59,7 +59,7 @@ At this point BunATen needs to be installed manually on your browser.
 4. Safari turns this setting off each time it quits, so turn it back on after a restart.
 </details>
 
-## Using it
+## Using BunATen
 
 1. With the extension installed, open Tenhou.
 2. In the BunATen popup, choose **Enable**.
@@ -70,39 +70,30 @@ You can test any changes in the Test Play instances that Tenhou offers.
 WRC Romaji names are used for yaku and abortive draw names.<br>
 Some languages like English and Spanish have optional **Translated yaku names**.
 
-Under **Tiles** you can change how the tiles look, on both the web client and Desktop 4K:
+Under **Tiles** you can change how the tiles look:
 
-- **Faces**
-- **Backs**
-- **Lighten tiles**
-- **Numbers on tiles**
+- **Faces**: An alternative, thinner MJ on top of the stock tiles from Tenhou.
+- **Backs**: You can still change it in the game's settings as usual, but we offer a pre-loaded EMA tile back.
+- You can also make the tiles **lighter** and add **numbers on top** of both stock and MJ tiles.
 
-During a game, the **Extras** button at the window's top right (in the black margin beside the
-table) opens BunATen's in-game menu. Everything in it takes effect at once, without a refresh,
-so it is safe to use while playing:
+An **Extras** button that you can toggle during games. <br>
+If it is active, it allows the following options:
 
 - **Game history**: the hands played so far, down the right side of the window, one line each
-  (East 1 Honba 0). Click a hand to see what happened in it: "Tsumo: A", "Ron: A → B" where B
-  dealt in, or the draw, with each player's change in points on a line of its own (gains in
-  cyan, losses in red, as on the game's result screen). Click it again to close it.
-- **Hide names** (off by default): the other players are shown by their seat instead of their
-  name, on the table, in the results and in the history: **Shimocha** (on your right),
-  **Toimen** (across) and **Kamicha** (on your left); 下家, 対面 and 上家 when the game is in
-  Japanese. For streaming, or screenshots to share. Guests (NoName) keep theirs, and so does a
-  name two players share. Back in the lobby, the names show again.
-
-Untick **In-game extras** in the popup to hide the button altogether.
+  Click a hand to see what happened in it.
+- **Hide names**: show the other players' seat instead of their name (Shimocha, Toimen, Kamicha).<br>
+**Note**: guest players (who are shown in game as NoName) and bots (COM) are not impacted by this.
 
 ## Known limitations
 
-- **Not checked yet**: custom tournament lobbies, paid lobbies (jansō).
 - A chat message made up only of game terms (for example "立直") may be translated.
 - A player whose name is exactly a game term (for example a player called "東") may have their name translated.
 
 ## Reporting a problem
 
-[Open an issue](../../issues/new) with your browser, the language, and a screenshot. <br>
-Ideally you should attach a **Debug recorder** report.
+[Open an issue](../../issues/new) with your browser, the language, and a screenshot. <br> 
+You should also attach a **Debug recorder** report: enable the option, reacy the problem screen, and click on "Export".<br>
+A JSON file will be generated with some relevant data for debugging.
 
 ## Help translate
 
