@@ -15,6 +15,18 @@ The project was called Tenhou-Beyond until 0.6.3.
 
 ## 0.9: Desktop 4K tiles and the in-game menu
 
+### 0.9.1 (2026-12-05)
+
+- The in-game menu's button reads **Extras** (it showed 文), and the menu opens without a
+  title. The popup's option for it is now **In-game extras**.
+- Game history: an opened hand lists each player's change on a line of its own, gains in
+  cyan and losses in red, as on the game's result screen.
+- Game history: the hands with one honba read "Honba 1", like the others (they read
+  "1 honba"). The debug recorder no longer reports the menu as untranslated text.
+- Desktop 4K: the switches under the table are in the Web client's order again (AutoSort,
+  AutoWin, AutoDrop, NoCall). A change on Tenhou's side had undone it.
+- Popup: the Tiles heading no longer says "(web client and Desktop 4K)".
+
 ### 0.9.0 (2026-12-05)
 
 - The **Tiles** options now work in Desktop 4K too: MJ faces, EMA backs, lighter tiles and
