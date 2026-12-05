@@ -267,6 +267,31 @@ LABEL_KEYS = {
     "B@fichas": "T4 settings, tiles: blue of the tile backs (B)",
 }
 
+# BunATen's own words, which the extension shows itself: the popup ("popup") and the in-game
+# Extras menu ("extras"). Keys of their own, "<English>@bunaten", translated like the hardcoded
+# text (translations/<lang>.hardcoded.json); a key with no translation shows its English.
+BUNATEN = "@bunaten"
+BUNATEN_KEYS = {k + BUNATEN: v for k, v in {
+    "Enable": ("popup", "popup: the choice that turns BunATen on"),
+    "Disable": ("popup", "popup: the choice that turns BunATen off (Tenhou as it is)"),
+    "Translated yaku names": ("popup", "popup: option under Enable, the language's own yaku names instead of romaji"),
+    "Tiles": ("popup", "popup: heading of the tile options"),
+    "Faces": ("popup", "popup, Tiles: the tile faces selector"),
+    "Backs": ("popup", "popup, Tiles: the tile backs selector"),
+    "Stock": ("popup", "popup, Tiles: Faces and Backs choice, Tenhou's own tiles"),
+    "Lighten tiles": ("popup", "popup, Tiles: option, lighter tile faces"),
+    "Numbers on tiles": ("popup", "popup, Tiles: option, a number or wind letter in each tile's corner"),
+    "In-game extras": ("popup", "popup: option that shows the Extras button in games"),
+    "Debug recorder": ("popup", "popup: option that records untranslated text for bug reports"),
+    "Export": ("popup", "popup, Debug recorder: button that saves the report"),
+    "Clear": ("popup", "popup, Debug recorder: button that empties the report"),
+    "Click again to clear": ("popup", "popup, Debug recorder: the Clear button after one click"),
+    "Cleared": ("popup", "popup, Debug recorder: the Clear button once done"),
+    "Extras": ("extras", "in game, top right: the button that opens BunATen's menu"),
+    "Game history": ("extras", "in game, Extras menu: option, the hands played so far down the right side"),
+    "Hide names": ("extras", "in game, Extras menu: option, the other players shown by their seat"),
+}.items()}
+
 HTML_TAG = re.compile(r"<[^>]*>")
 
 
@@ -479,6 +504,8 @@ def main():
         atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 0, "client4": 1})
     for a, note in WHOLE_KEYS.items():
         atoms.setdefault(a, {"kind": "label", "literal": note, "client3": 1, "client4": 1})
+    for a, (kind, note) in BUNATEN_KEYS.items():
+        atoms.setdefault(a, {"kind": kind, "literal": note, "client3": 1, "client4": 1})
     for a in COMPOSED_LABELS:
         d = atoms.setdefault(a, {"kind": "label", "literal": '"ABCD".substr(i,1)+"さん" (anonymised player name)',
                                  "client3": 0, "client4": 0})
@@ -505,7 +532,8 @@ def main():
                 return "Hardcoded: hand values"
             return "Hardcoded: lists"
         return {"character": "Hardcoded: single characters", "message": "Hardcoded: alert messages",
-                "english": "Hardcoded: English labels"}.get(e["kind"], "Hardcoded: labels")
+                "english": "Hardcoded: English labels", "popup": "BunATen: popup",
+                "extras": "BunATen: in-game Extras"}.get(e["kind"], "Hardcoded: labels")
 
     def hard_notes(a, l=None):
         n = []
@@ -517,6 +545,9 @@ def main():
             k = ja_value_key[a]
             sugg = flat[l].get(k) if l and id_of(k) in tables[l] else None
             n.append(f"same Japanese as table key {k}" + (f" ({l} table: {sugg})" if sugg else ""))
+        if atoms[a]["kind"] in ("popup", "extras"):
+            n.append("BunATen's own text, " + atoms[a]["literal"] + "; untranslated, it shows in English")
+            return "; ".join(n)
         if atoms[a]["literal"] != a:
             n.append("source: " + atoms[a]["literal"].replace("\n", " ")[:80])
         n.append("<empty> = show nothing")
@@ -524,7 +555,7 @@ def main():
 
     area_order = ["Hardcoded: yaku and dora", "Hardcoded: hand values", "Hardcoded: ranks", "Hardcoded: labels",
                   "Hardcoded: lists", "Hardcoded: single characters", "Hardcoded: English labels",
-                  "Hardcoded: alert messages"]
+                  "Hardcoded: alert messages", "BunATen: popup", "BunATen: in-game Extras"]
     hard_keys = sorted(atoms, key=lambda a: (area_order.index(hard_area(a)), atoms[a]["literal"].find(a)
                                              if atoms[a]["kind"] == "list" else 0, a))
 

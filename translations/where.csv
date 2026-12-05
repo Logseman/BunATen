@@ -662,3 +662,21 @@ h:なし,T3 + T4,"Rules, settings",None / off
 h:Loading ...,T3 + T4,Screens,Loading…
 h:雀,T3,T3 Observar,Watch-list filter: paid (Shugi) games
 h:喰断ナシ,T4,T4 Partidas grid,"Row: no open tanyao, no red fives"
+h:Enable@bunaten,T3 + T4,Popup,Choice that turns BunATen on
+h:Disable@bunaten,T3 + T4,Popup,Choice that turns BunATen off: Tenhou as it is
+h:Translated yaku names@bunaten,T3 + T4,Popup,Option under Enable: the language's own yaku names instead of romaji
+h:Tiles@bunaten,T3 + T4,Popup,Heading of the tile options
+h:Faces@bunaten,T3 + T4,Popup › Tiles,Selector: the tile faces
+h:Backs@bunaten,T3 + T4,Popup › Tiles,Selector: the tile backs
+h:Stock@bunaten,T3 + T4,Popup › Tiles,Faces and Backs choice: Tenhou's own tiles
+h:Lighten tiles@bunaten,T3 + T4,Popup › Tiles,Option: lighter tile faces
+h:Numbers on tiles@bunaten,T3 + T4,Popup › Tiles,Option: a number or wind letter in each tile's corner
+h:In-game extras@bunaten,T3 + T4,Popup,Option: the Extras button in games
+h:Debug recorder@bunaten,T3 + T4,Popup,Option: records untranslated text for bug reports
+h:Export@bunaten,T3 + T4,Popup › Debug recorder,Button: saves the report
+h:Clear@bunaten,T3 + T4,Popup › Debug recorder,Button: empties the report
+h:Click again to clear@bunaten,T3 + T4,Popup › Debug recorder,The Clear button after one click
+h:Cleared@bunaten,T3 + T4,Popup › Debug recorder,The Clear button once done
+h:Extras@bunaten,T3 + T4,In game,Button at the window's top right that opens BunATen's menu
+h:Game history@bunaten,T3 + T4,In game › Extras,"Option: the hands played so far, down the right side"
+h:Hide names@bunaten,T3 + T4,In game › Extras,"Option: the other players shown by their seat (Shimocha, Toimen, Kamicha)"

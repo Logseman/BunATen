@@ -31,6 +31,20 @@
     { key: 'gameHistory', label: 'Game history' },
     { key: 'hideNames', label: 'Hide names' },
   ];
+  // BunATen's own words in the game's language (localStorage.lang, its language button; else
+  // the browser's), from content/words.js (generated: the dictionaries' keys "<English>@bunaten"),
+  // English where a language has none. The language is kept in
+  // storage.local for the popup, which can't read the game's.
+  const LANG = (() => {
+    let l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
+    l = String(l || navigator.language || 'ja').split('-')[0];
+    return l === 'JP' ? 'ja' : l === 'EN' ? 'en' : l;
+  })();
+  const OWN = globalThis.__BUNATEN_WORDS__ || {};
+  const WORDS = Object.assign({}, LANG !== 'ja' ? OWN.en || {} : {}, LANG !== 'ja' && LANG !== 'en' ? OWN[LANG] || {} : {});
+  const ui = w => { const v = WORDS[`${w}@bunaten`]; return v && v !== '<empty>' ? v : w; };
+  api.storage.local.get({ gameLang: '' }).then(r => { if (r.gameLang !== LANG) api.storage.local.set({ gameLang: LANG }); }).catch(() => {});
   const ID = 'tb-game-menu';
   const GAP = 8; // px between the history and the table, and the window's edges
   let inGame = false;
@@ -59,7 +73,7 @@
       const box = el('input', { type: 'checkbox', id, checked: !!now[f.key], className: T4 ? 'checkbox' : 'checkboxt' });
       box.addEventListener('change', () => set(f.key, box.checked));
       menu.append(el('div', { style: 'padding:0.2em 0.5em;white-space:nowrap;' }, box,
-        el('label', { htmlFor: id, className: T4 ? 'checkbox' : 'bth' }, f.label)));
+        el('label', { htmlFor: id, className: T4 ? 'checkbox' : 'bth' }, ui(f.label))));
     }
   }
   const isOpen = () => !!menu && menu.style.display !== 'none';
@@ -124,13 +138,13 @@
     if (T4) {
       // span.dropdown > button.adr.btn + div: the gear's own markup and classes
       menu = el('div', { style: 'display:none;width:max-content;max-height:50em;right:0;z-index:3;text-align:left;' }); // as wide as its options
-      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, 'Extras');
+      button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, ui('Extras'));
       wrap = el('div', { id: ID, style: 'position:fixed;top:0;right:0;z-index:10;text-align:right;' }, el('span', { className: 'dropdown' }, button, menu));
     } else {
       // the lobby gear's place and style (button[name=cfg]); the menu under it
       // the size of /4/'s button (the game's own buttons here are twice as large): its text at
       // 0.86 of the root size, which follows the window as /4/'s does; /4/'s proportions
-      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen', style: 'font-size:0.86rem;height:2.5em;padding:0 0.8em;' }, 'Extras');
+      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen', style: 'font-size:0.86rem;height:2.5em;padding:0 0.8em;' }, ui('Extras'));
       // its options' text (the game's buttons: 175%) at the button's size, 0.86rem
       menu = el('div', { style: 'display:none;position:absolute;top:100%;right:0;z-index:3;font-size:0.49rem;text-align:left;' +
         'background:rgba(0,0,0,0.9);border:1px solid #444;padding:0.3em 0;' });

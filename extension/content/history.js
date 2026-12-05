@@ -78,7 +78,7 @@
 
   // ---- Hide names: the other players by their seat
   let anon = false;
-  const SEATS = lang === 'ja' ? { s: '下家', t: '対面', k: '上家' } : { s: 'Shimocha', t: 'Toimen', k: 'Kamicha' };
+  const SEATS = { s: t('下家'), t: t('対面'), k: t('上家') }; // the game's own keys (ja: as they are)
   // seats count from the player's own, counterclockwise: 1 on the right, then across, then the
   // left (with three players, 2 is on the left)
   const seatName = seat => (game.names[3] ? [null, SEATS.s, SEATS.t, SEATS.k] : [null, SEATS.s, SEATS.k])[seat] || '?';

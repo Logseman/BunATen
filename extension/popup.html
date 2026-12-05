@@ -6,20 +6,21 @@
 </head>
 <body>
   <form id="mode">
-    <label><input type="radio" name="mode" value="community"> Enable</label>
-    <label class="sub" id="yaku-row"><input type="checkbox" id="local-yaku"> Translated yaku names <span class="note" id="yaku-langs"></span></label>
-    <label><input type="radio" name="mode" value="off"> Disable</label>
+    <label><input type="radio" name="mode" value="community"> <span data-ui="Enable">Enable</span></label>
+    <label class="sub" id="yaku-row"><input type="checkbox" id="local-yaku"> <span data-ui="Translated yaku names">Translated yaku names</span> <span class="note" id="yaku-langs"></span></label>
+    <label><input type="radio" name="mode" value="off"> <span data-ui="Disable">Disable</span></label>
   </form>
   <fieldset id="tile-opts">
-    <legend>Tiles</legend>
-    <label class="row">Faces <select id="tiles"><option value="stock">Stock</option><option value="mj">MJ</option></select></label>
-    <label class="row">Backs <select id="back"><option value="stock">Stock</option><option value="ema">EMA</option></select></label>
-    <label><input type="checkbox" id="lighten"> Lighten tiles</label>
-    <label><input type="checkbox" id="numbers"> Numbers on tiles</label>
+    <legend data-ui="Tiles">Tiles</legend>
+    <label class="row"><span data-ui="Faces">Faces</span> <select id="tiles"><option value="stock" data-ui="Stock">Stock</option><option value="mj">MJ</option></select></label>
+    <label class="row"><span data-ui="Backs">Backs</span> <select id="back"><option value="stock" data-ui="Stock">Stock</option><option value="ema">EMA</option></select></label>
+    <label><input type="checkbox" id="lighten"> <span data-ui="Lighten tiles">Lighten tiles</span></label>
+    <label><input type="checkbox" id="numbers"> <span data-ui="Numbers on tiles">Numbers on tiles</span></label>
   </fieldset>
-  <label class="menu"><input type="checkbox" id="game-menu"> In-game extras</label>
-  <label class="debug"><input type="checkbox" id="debug"> Debug recorder</label>
-  <p id="debug-actions"><button type="button" id="debug-export">Export</button> <button type="button" id="debug-clear">Clear</button></p>
+  <label class="menu"><input type="checkbox" id="game-menu"> <span data-ui="In-game extras">In-game extras</span></label>
+  <label class="debug"><input type="checkbox" id="debug"> <span data-ui="Debug recorder">Debug recorder</span></label>
+  <p id="debug-actions"><button type="button" id="debug-export" data-ui="Export">Export</button> <button type="button" id="debug-clear" data-ui="Clear">Clear</button></p>
+  <script src="content/words.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

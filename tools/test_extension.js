@@ -496,6 +496,19 @@ async function layoutT4(ctx, name) {
   }
 
   const r = await replay(page, `community_${lang}`);
+  // BunATen's own words follow the game's language: content/menu.js keeps it in storage.local,
+  // the popup reads it; the build's words (content/words.js) for that language, else English
+  {
+    let words = {};
+    try { const s = fs.readFileSync(path.join(extDir, 'content', 'words.js'), 'utf8'); words = JSON.parse(s.slice(s.indexOf('=') + 1).trim().replace(/;$/, '')); } catch (e) { /* none */ }
+    const want = ((words[lang] || {})['Enable@bunaten']) || ((words.en || {})['Enable@bunaten']) || 'Enable';
+    const pp = await ctx.newPage();
+    await pp.goto(`chrome-extension://${id}/popup.html`);
+    await pp.waitForTimeout(600);
+    const got = (await pp.locator('[data-ui="Enable"]').innerText()).trim();
+    await pp.close();
+    check(got === want, `popup in the game's language (${lang}): "${got}"`);
+  }
   // The game history's words (content/history.js), from the dictionaries: none left in Japanese
   // for the page's translation to guess at ("1本場" read "1 honba" there, from the lobby's rules)
   const hist = await page.evaluate(() => new Promise(done => {

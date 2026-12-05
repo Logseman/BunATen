@@ -25,7 +25,23 @@ async function setMode(mode) {
   for (const tab of await api.tabs.query({ url: TENHOU_TABS })) api.tabs.reload(tab.id);
 }
 
+// BunATen's own words in the game's language (content/menu.js keeps it in storage.local; before
+// the game has been opened, the browser's), from content/words.js (generated: the keys
+// "<English>@bunaten"), English where a language has none. Each element with data-ui="<English>"
+// gets its word.
+const OWN = globalThis.__BUNATEN_WORDS__ || {};
+let LANG = 'en', WORDS = {};
+const ui = w => { const v = WORDS[`${w}@bunaten`]; return v && v !== '<empty>' ? v : w; };
+async function translatePopup() {
+  const { gameLang } = await api.storage.local.get({ gameLang: '' });
+  LANG = String(gameLang || navigator.language || 'en').split('-')[0];
+  WORDS = Object.assign({}, LANG !== 'ja' ? OWN.en || {} : {}, LANG !== 'ja' && LANG !== 'en' ? OWN[LANG] || {} : {});
+  document.documentElement.lang = LANG;
+  for (const e of document.querySelectorAll('[data-ui]')) e.textContent = ui(e.dataset.ui);
+}
+
 (async () => {
+  await translatePopup();
   const form = document.getElementById('mode');
   form.elements.mode.value = await currentMode();
   // Yaku and abortive draws are in WRC romaji (there are no official translations); the
@@ -38,7 +54,9 @@ async function setMode(mode) {
   const showYaku = () => { const on = form.elements.mode.value === 'community'; localYaku.disabled = !on; yakuRow.classList.toggle('off', !on); };
   showYaku();
   fetch('build-info.json').then(r => r.json()).then(info => {
-    const names = new Intl.DisplayNames(['en'], { type: 'language' });
+    // the languages named in the popup's language: the game's when its words are translated, else English
+    const own = !!OWN[LANG];
+    let names; try { names = new Intl.DisplayNames([own ? LANG : 'en'], { type: 'language' }); } catch (e) { names = new Intl.DisplayNames(['en'], { type: 'language' }); }
     const langs = (info.hardcoded || []).map(l => names.of(l));
     if (langs.length) document.getElementById('yaku-langs').textContent = `(${langs.join(', ')})`;
   }).catch(() => {});
@@ -92,7 +110,7 @@ async function setMode(mode) {
   const clear = document.getElementById('debug-clear');
   clear.addEventListener('click', () => {
     // twice, to be sure (a popup can't always show confirm())
-    if (clear.dataset.armed) { send('clear'); clear.textContent = 'Cleared'; delete clear.dataset.armed; return; }
-    clear.dataset.armed = '1'; clear.textContent = 'Click again to clear';
+    if (clear.dataset.armed) { send('clear'); clear.textContent = ui('Cleared'); delete clear.dataset.armed; return; }
+    clear.dataset.armed = '1'; clear.textContent = ui('Click again to clear');
   });
 })();
