@@ -175,6 +175,13 @@ Four mechanisms:
      light grey background;
    - message dialogs (text only: Conexión cerrada, room requirements…) in a
      narrower box at 120% instead of 150%; lists and forms keep their size;
+   - the lobby's name over its buttons («Partidas», "Private Lobby L6448"): made
+     smaller when it is longer than the room between the button's rounded ends;
+   - tournament lobbies (`#csmain`): the name on one line ("Tournament C4664"); the
+     details as one list of names and values (schedule, the rules with a dot between
+     each, join fee, conditions; at 95%, so they and the row under them fit the
+     pane); in that row, the queue and in-game counts at 130% (the game's 150%) with
+     room at both ends, and the join button's label ("NOT ALLOWED") on one line;
    - Mensuales/Totales tables: labels at 85%, on one line;
    - Registros/Observar lists: the section name no longer repeated on each row;
      the date or time, then the rule, smaller and grey; watch-list players as
@@ -182,7 +189,10 @@ Four mechanisms:
      the log-pane link, the AI selector and the watch filters smaller;
    - the table (`/3/`), while playing, watching or replaying:
      - bottom bar: AutoGanar, AutoDescarte and NoLlamar share the four slots on
-       the right, so their labels don't run into each other;
+       the right, so their labels don't run into each other; on `/4/` the four
+       switches in `/3/`'s order (AutoSort, AutoWin, AutoDrop, NoCall), taken by
+       their place in the box rather than by id, since the game's ids for them
+       change between its versions;
      - plates: a dan wider than its plate is drawn smaller; unranked reads
        `新人@plate` (es "Sin R.");
      - centre: the tiles left spaced from the honba count with an amber glow, the
@@ -214,8 +224,10 @@ rulesets to match the saved mode whenever the extension or the browser starts. W
 it, Off would serve the community tables again after an update, with the popup still
 showing Off. `tools/test_extension.js` checks this (Off, then the browser restarted).
 
-The popup itself carries no explanations; the [README](../README.md#using-it) and this
-page are where they live.
+The popup itself carries no heading and no explanations; the [README](../README.md#using-it)
+and this page are where they live. The extension is named "BunATen" (the manifest's
+description: translation and UI enhancements to Tenhou's Web and Desktop 4K clients), and its
+toolbar button reads "BunATen: Tenhou translation and UI enhancements" on hover.
 
 Permissions: `declarativeNetRequest`, `storage` (the popup mode and options, and the game menu's), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
@@ -350,7 +362,7 @@ English and Spanish) can show those names instead: under **Enable** the popup
 offers **Translated yaku names**, listing those languages (from `build-info.json`). It has no
 effect in the other languages. Open Tenhou tabs reload when it is switched.
 
-## Game menu and game history
+## In-game extras: game history and Hide names
 
 During a game, `content/menu.js` (isolated world) puts an **Extras** button in the window's top right
 corner: on a wide window, the black margin beside the table, which the game leaves empty during

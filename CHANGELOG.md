@@ -5,11 +5,24 @@ brings something new, the last one for fixes and polish. Each section below is o
 version, newest first, with the fix versions that followed it.
 
 Dates are when each version number was set on `main`. Downloads are on the [Releases](../../releases)
-page from v0.9.2 onwards; the earlier versions have none.
+page from v1.0.0 onwards; the earlier versions have none.
 
 The project was called Tenhou-Beyond until 0.6.3.
 
 "Web client" is [tenhou.net/3/](https://tenhou.net/3/). "Desktop 4K" is [tenhou.net/4/](https://tenhou.net/4/).
+
+---
+
+## 1.0: First stable release
+
+### 1.0.0 (2026-12-05)
+
+- BunATen is no longer a pre-release.
+- Web client tournament lobby:
+  - "NOT ALLOWED" stays on one line; it wrapped and was cut short.
+  - The details and the row of counts under them fit the lobby; the row ran over the lobby
+    buttons below.
+  - IN QUEUE and IN GAME sit closer together, with room at both ends of the row.
 
 ---
 
