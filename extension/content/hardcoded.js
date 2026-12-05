@@ -1039,20 +1039,24 @@
     const w = Math.floor(4 * k / 3), px = n => n + 'px';
     boxes.forEach((b, i) => { b.style.width = px(w); b.style.left = px(right - w * (i + 1)); b.dataset.tbw = px(w); });
   }
-  // /4/ table, the switches under it: the game floats them right in the order NoLlamar,
-  // AutoGanar, Ordenar, AutoDescarte (shown right to left, with a gap after Ordenar). Put in
-  // /3/'s order, left to right Ordenar, AutoGanar, AutoDescarte, NoLlamar, evenly spaced.
-  const T4_SWITCHES = ['c39', 'c38', 'c37', 'c40']; // rightmost first, as the game floats them
+  // /4/ table, the switches under it (in the box with the Exit button): the game floats them
+  // right, so the first in its markup shows rightmost: NoCall, AutoWin, AutoSort, AutoDrop
+  // (shown right to left, with a gap after AutoSort). Put in /3/'s order, left to right
+  // AutoSort, AutoWin, AutoDrop, NoCall, evenly spaced. Found by their place in the box, not
+  // by id: the game's ids for the box and the switches change between its versions (the box
+  // was #c33, now div.c33; the switches' c37-c40 were reshuffled).
+  const T4_SWITCH_ORDER = [0, 3, 1, 2]; // the game's switches, rightmost first, in /3/'s order
   function orderT4Switches() {
-    const box = document.getElementById('c33');
+    const box = document.querySelector('#c33, div.c33');
     if (!box || box.dataset.tbOrder) return;
-    const pairs = T4_SWITCHES.map(id => { const i = document.getElementById(id), l = i && box.querySelector(`label[for=${id}]`); return i && l && i.parentElement === box ? [i, l] : null; });
-    if (pairs.some(p => !p)) return;
+    const pairs = [...box.children].filter(e => e.tagName === 'INPUT')
+      .map(i => { const l = i.id && box.querySelector(`label[for="${CSS.escape(i.id)}"]`); return l ? [i, l] : null; });
+    if (pairs.length !== T4_SWITCH_ORDER.length || pairs.some(p => !p)) return;
     box.dataset.tbOrder = '1';
     const mark = document.createComment('tb-switches');
     pairs[0][0].before(mark);
     const right = pairs[0][1].style.marginRight; // the game's margin on the rightmost one
-    for (const [i, l] of pairs) { l.style.marginRight = ''; mark.before(i, l); }
+    for (const [i, l] of T4_SWITCH_ORDER.map(k => pairs[k])) { l.style.marginRight = ''; mark.before(i, l); }
     pairs[0][1].style.marginRight = right;
     mark.remove();
   }
