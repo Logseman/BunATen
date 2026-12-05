@@ -81,8 +81,7 @@ Under **Tiles** you can change how the tiles look:
 An **Extras** button that you can toggle during games. <br>
 If it is active, it allows the following options:
 
-- **Game history**: the hands played so far, down the right side of the window, one line each
-  Click a hand to see what happened in it.
+- **Game history**: the deals played so far, down the right side of the window.
 - **Hide names**: show the other players' seat instead of their name (Shimocha, Toimen, Kamicha).<br>
 **Note**: guest players (who are shown in game as NoName) and bots (COM) are not impacted by this.
 
