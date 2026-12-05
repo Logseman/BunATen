@@ -1630,7 +1630,10 @@
     el.style.fontSize = el.dataset.tbfs;
     el.style.whiteSpace = 'nowrap';
     el.style.height = '';
-    const h = el.offsetHeight, room = el.clientWidth * 0.94, w = el.scrollWidth;
+    // the room between the button's rounded ends (each a half circle as wide as the button is
+    // high), with a little margin: a name as wide as the whole button runs over its curves
+    const b = el.parentElement && el.parentElement.querySelector('button');
+    const h = el.offsetHeight, room = (el.clientWidth - (b ? b.offsetHeight : 0)) * 0.94, w = el.scrollWidth;
     if (!(w > room && room > 0)) return;
     el.style.fontSize = (parseFloat(el.dataset.tbfs) * room / w).toFixed(0) + '%';
     if (getComputedStyle(el).position === 'absolute') { el.style.height = h + 'px'; el.style.boxSizing = 'border-box'; el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center'; }
