@@ -59,7 +59,7 @@
       const box = el('input', { type: 'checkbox', id, checked: !!now[f.key], className: T4 ? 'checkbox' : 'checkboxt' });
       box.addEventListener('change', () => set(f.key, box.checked));
       menu.append(el('div', { style: 'padding:0.2em 0.5em;white-space:nowrap;' }, box,
-        el('label', { htmlFor: id, className: T4 ? 'checkbox' : 'bth', style: T4 ? 'width:100%;' : '' }, f.label)));
+        el('label', { htmlFor: id, className: T4 ? 'checkbox' : 'bth' }, f.label)));
     }
   }
   const isOpen = () => !!menu && menu.style.display !== 'none';
@@ -82,7 +82,7 @@
     rows.forEach((r, i) => {
       const mark = span(opened.has(i) ? '▾' : '▸', 'display:inline-block;width:1em;color:#999;');
       const head = el('button', { type: 'button', style: HEAD },
-        mark, span(`${r.wind}${r.round} `), span(r.honba, 'color:#888;')); // only Tsumo and Ron in colour, as the replays' lists of deals
+        mark, span(`${r.wind}${r.round}`), r.honba ? span(` ${r.honba}`, 'color:#888;') : null); // only Tsumo and Ron in colour, as the replays' lists of deals
       head.setAttribute('aria-expanded', String(opened.has(i)));
       // one line: "Tsumo: A", "Ron: A → B" (B dealt in). Where both names do not fit (a narrow
       // margin), "→ B" goes to the next line; a name still too long is cut short.
@@ -123,13 +123,16 @@
     let button;
     if (T4) {
       // span.dropdown > button.adr.btn + div: the gear's own markup and classes
-      menu = el('div', { style: 'display:none;width:14em;max-height:50em;right:0;z-index:3;' });
+      menu = el('div', { style: 'display:none;width:max-content;max-height:50em;right:0;z-index:3;text-align:left;' }); // as wide as its options
       button = el('button', { type: 'button', className: 'adr btn', title: 'BunATen' }, 'Extras');
       wrap = el('div', { id: ID, style: 'position:fixed;top:0;right:0;z-index:10;text-align:right;' }, el('span', { className: 'dropdown' }, button, menu));
     } else {
       // the lobby gear's place and style (button[name=cfg]); the menu under it
-      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen' }, 'Extras');
-      menu = el('div', { style: 'display:none;position:absolute;top:100%;right:0;z-index:3;font-size:55%;text-align:left;' +
+      // the size of /4/'s button (the game's own buttons here are twice as large): its text at
+      // 0.86 of the root size, which follows the window as /4/'s does; /4/'s proportions
+      button = el('button', { type: 'button', name: 'tbmenu', title: 'BunATen', style: 'font-size:0.86rem;height:2.5em;padding:0 0.8em;' }, 'Extras');
+      // its options' text (the game's buttons: 175%) at the button's size, 0.86rem
+      menu = el('div', { style: 'display:none;position:absolute;top:100%;right:0;z-index:3;font-size:0.49rem;text-align:left;' +
         'background:rgba(0,0,0,0.9);border:1px solid #444;padding:0.3em 0;' });
       wrap = el('div', { className: 'nosel', id: ID, style: 'position:absolute;top:0;right:1px;z-index:2;' }, button, menu);
     }

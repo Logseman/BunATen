@@ -359,7 +359,9 @@ a game. Its menu lists in-game features, each switched on or off there and kept 
 page, which would leave the game. The button takes the game's own style on each client:
 
 - `/3/`: a plain `button` where the lobby keeps its settings button (`button[name=cfg]`, which
-  the game hides during a game); the menu uses the settings' checkboxes (`input.checkboxt`).
+  the game hides during a game), at the size of `/4/`'s rather than the game's (its buttons
+  are twice as large): text at 0.86rem, which follows the window as `/4/`'s does. The menu
+  uses the settings' checkboxes (`input.checkboxt`).
 - `/4/`: the markup and classes of the game's own dropdowns (`span.dropdown >
   button.adr.btn + div`, the gear menu's `.checkbox`), at the window's corner rather than beside
   the gear, with the gear's font size. The script opens and closes it itself (the game closes
@@ -373,13 +375,14 @@ taps and wheel turns in the button, the menu and the history stop there, since t
 clicks on the table as moves; a click elsewhere closes the menu.
 
 **Game history** (on by default) lists the hands played so far down the right side under the
-button, the newest at the bottom, one line each ("East 1 Honba 0"), so the side stays clear.
-Each line is a button that opens what happened in that hand, and closes it again: the result as
-the replay viewer's list of hands gives it, without the viewer's points ("Tsumo: A", "Ron: A →
-B" where B dealt in, or the draw, abortive ones by name), and each player's change in points, a
-line each, gains in cyan and losses in red (`#0FF`, `#F00`: the game's own result screen). All
-are closed at first; an open hand stays open as the next ones come in. Of the result, only Tsumo
-and Ron are in colour, as in the replays' list of deals.
+button, the newest at the bottom, one line each ("East 1", with the honba when there is one:
+"East 1 Honba 1"), so the side stays clear. Each line is a button that opens what happened in
+that hand, and closes it again: the result as the replay viewer's list of hands gives it,
+without the viewer's points ("Tsumo: A", "Ron: A → B" where B dealt in, or the draw, abortive
+ones by name), and each player's change in points, a line each, gains in cyan and losses in red
+(`#0FF`, `#F00`: the game's own result screen). All are closed at first; an open hand stays open
+as the next ones come in. Of the result, only Tsumo and Ron are in colour, as in the replays'
+list of deals.
 It takes the margin's width, with the text smaller when the margin is narrow (on `/4/` the table
 is 4:3, so the margin is thinner); with next to no margin it lies over the table's edge. Where
 both names of a ron do not fit, "→ B" goes to the next line; a name still too long is cut short.
