@@ -771,20 +771,19 @@
        button on one line, crowded at the top of the pane): the details over the pane's
        height, centred in it, with more room between lines and columns; under them the two
        counts apart and the button beside them, on one row */
-    #a29 > div:has(> :is(#csmain, #csranking)) { display: grid; grid-template-columns: minmax(1em, 1fr) auto auto minmax(1em, 1fr); grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
+    #a29 > div:has(> :is(#csmain, #csranking)) { display: grid; grid-template-columns: 1fr auto auto 1fr; grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
     #a29 > div > :is(#csmain, #csranking) { grid-area: 1 / 1 / 2 / -1; height: auto !important; line-height: 1.3; }
     #a29 > div > #csmain { align-self: stretch; display: flex; flex-direction: column; }
     #a29 > div > #csranking { font-size: 110%; } /* a block (its lines are bare text), centred in the pane by the grid */
     #csmain > table { margin: auto !important; } /* the game's layout, if layoutCs left it */
     /* layoutCs: the sections as one list, names on the left, centred in the room under the title */
-    /* at 95%, tight: the details and the row of counts under them fit the pane (larger, the row ran over the lobby buttons) */
-    #csmain > .tbc-dl { margin: auto; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 1.2em; row-gap: 0.25em; align-items: baseline; text-align: left; font-size: 95%; line-height: 1.2; }
+    #csmain > .tbc-dl { margin: auto; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 1.2em; row-gap: 0.4em; align-items: baseline; text-align: left; font-size: 105%; line-height: 1.3; }
     #csmain .tbc-k { white-space: nowrap; }
     #csmain .tbc-sched { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.6em; }
     #csmain .tbc-note { font-size: 85%; }
-    #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; font-size: 130% !important; } /* the game's 150%: the row filled the pane, the counts against its left edge */
-    #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; white-space: nowrap; } /* "NOT ALLOWED" on one line: it wrapped and was cut short */
-    :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 0.9em; } /* the queue apart from the games */
+    #a29 > div:has(> :is(#csmain, #csranking)) > span:not([style*="none"]) { grid-area: 2 / 2; white-space: nowrap; padding: 0 !important; }
+    #a29 > div:has(> :is(#csmain, #csranking)) > button[name=join] { grid-area: 2 / 3; margin-left: 2em; }
+    :is(#lnj0, #lnj1, #lnj2) + .gray { margin-right: 1.8em; } /* the queue apart from the games */
     /* the tournament chat pane: the chat box, then the counts, the join button and the chat
        button (fixCsChat) on one row */
     #a29 > div:has(> button.tbc-chat) { display: grid; grid-template-columns: 1fr auto auto auto 1fr; grid-template-rows: 1fr auto; row-gap: 0.5em; align-items: center; height: 100%; box-sizing: border-box; padding-bottom: 0.4em; }
