@@ -68,6 +68,13 @@ async function setMode(mode) {
   lighten.addEventListener('change', saveTiles);
   numbers.addEventListener('change', saveTiles);
   form.addEventListener('change', e => { if (e.target.name !== 'mode') return; setMode(e.target.value); showYaku(); showTiles(); });
+  // The game menu button (content/menu.js), shown and hidden without a reload.
+  const gameMenu = document.getElementById('game-menu');
+  gameMenu.checked = (await api.storage.local.get({ gameMenu: true })).gameMenu !== false;
+  const showMenu = () => { gameMenu.disabled = form.elements.mode.value !== 'community'; gameMenu.parentElement.classList.toggle('off', gameMenu.disabled); };
+  showMenu();
+  form.addEventListener('change', e => { if (e.target.name === 'mode') showMenu(); });
+  gameMenu.addEventListener('change', e => { e.stopPropagation(); api.storage.local.set({ gameMenu: gameMenu.checked }); });
   // Debug recorder (content/recorder.js): content/bridge.js passes changes on, no reload.
   const debug = document.getElementById('debug');
   debug.checked = !!(await api.storage.local.get({ debug: false })).debug;

@@ -13,6 +13,28 @@ The project was called Tenhou-Beyond until 0.6.3.
 
 ---
 
+## 0.9: Desktop 4K tiles and the in-game menu
+
+### 0.9.0 (2026-12-05)
+
+- The **Tiles** options now work in Desktop 4K too: MJ faces, EMA backs, lighter tiles and
+  numbers on tiles.
+- New in-game menu: during a game, a **文** button in the window's top right corner (in the
+  black margin beside the table) opens it. Its options take effect at once, without a refresh,
+  so they are safe to change while playing. The popup's new **Game menu button** option hides
+  the button.
+  - **Game history** (on by default): the hands played so far, down the right side of the
+    window, one line each ("East 1 Honba 0"). Click a hand to see what happened: "Tsumo: A",
+    "Ron: A → B" where B dealt in, or the draw, with each player's change in points.
+  - **Hide names** (off by default): the other players show as **Shimocha** (on your right),
+    **Toimen** (across) and **Kamicha** (on your left), or 下家, 対面 and 上家 in Japanese. This
+    covers the table, the start and result screens and the game history. For streaming, or
+    screenshots to share. The names show again in the lobby.
+- Desktop 4K replays: the list of deals no longer colours the round winds. Only Tsumo and Ron
+  keep their colour, as in the Web client.
+
+---
+
 ## 0.8: EMA backs, romaji yaku and tournaments
 
 ### 0.8.0 (2026-12-03)

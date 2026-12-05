@@ -194,7 +194,9 @@ Four mechanisms:
        their values aligned, both columns scaled down together when needed,
        yakuman names in amber;
      - replay and watch menus: the lists of deals, turns and players smaller; the
-       player list as `Dan 4 · R 1823 · Name` (the game's bold for the top dans kept).
+       player list as `Dan 4 · R 1823 · Name` (the game's bold for the top dans kept);
+       in the list of deals, only Tsumo (green) and Ron (red) in colour on both clients
+       (`/4/` also boxed the round winds, in blue and red).
 
 ## Popup
 
@@ -215,7 +217,7 @@ showing Off. `tools/test_extension.js` checks this (Off, then the browser restar
 The popup itself carries no explanations; the [README](../README.md#using-it) and this
 page are where they live.
 
-Permissions: `declarativeNetRequest`, `storage` (the popup mode and debug recorder setting), host access to
+Permissions: `declarativeNetRequest`, `storage` (the popup mode and options, and the game menu's), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
 
 ## Tiles
@@ -347,6 +349,78 @@ A language whose community translation names them (its `translations/<lang>.hard
 English and Spanish) can show those names instead: under **Community translations** the popup
 offers **Translated yaku names**, listing those languages (from `build-info.json`). It has no
 effect in the other languages. Open Tenhou tabs reload when it is switched.
+
+## Game menu and game history
+
+During a game, `content/menu.js` (isolated world) puts a **文** button in the window's top right
+corner: on a wide window, the black margin beside the table, which the game leaves empty during
+a game. Its menu lists in-game features, each switched on or off there and kept in
+`storage.local`. Only features that take effect at once belong in it: nothing in it reloads the
+page, which would leave the game. The button takes the game's own style on each client:
+
+- `/3/`: a plain `button` where the lobby keeps its settings button (`button[name=cfg]`, which
+  the game hides during a game); the menu uses the settings' checkboxes (`input.checkboxt`).
+- `/4/`: the markup and classes of the game's own dropdowns (`span.dropdown >
+  button.adr.btn + div`, the gear menu's `.checkbox`), at the window's corner rather than beside
+  the gear, with the gear's font size. The script opens and closes it itself (the game closes
+  its own dropdowns on any click).
+
+It shows only in a game: on `/3/`, while the table is up and none of the lobby's or the login
+screen's top buttons are; on `/4/`, while the game's gear is and the lobby's tabs are not (the
+lobby shows the gear too once logged in). Not in replays (the viewer lists the hands itself),
+not in Off mode, and not when the popup's **Game menu button** is unticked. Clicks, taps and
+wheel turns in the button, the menu and the history stop there, since the game takes clicks on
+the table as moves; a click elsewhere closes the menu.
+
+**Game history** (on by default) lists the hands played so far down the right side under the
+button, the newest at the bottom, one line each ("East 1 Honba 0"), so the side stays clear.
+Each line is a button that opens what happened in that hand, and closes it again: the result as
+the replay viewer's list of hands gives it, without the viewer's points ("Tsumo: A", "Ron: A → B"
+where B dealt in, or the draw, abortive ones by name), and each player's change in points. All
+are closed at first; an open hand stays open as the next ones come in. Only Tsumo and
+Ron are in colour, as in the replays' list of deals.
+It takes the margin's width, with the text smaller when the margin is narrow (on `/4/` the table
+is 4:3, so the margin is thinner); with next to no margin it lies over the table's edge. Where
+both names of a ron do not fit, "→ B" goes to the next line; a name still too long is cut short.
+
+The results come from `content/history.js` (page context). The game's connection to its server
+(a WebSocket to `*.mjv.jp`) carries the game as JSON messages with the fields of a game log: it
+wraps `WebSocket` with a subclass that adds a `message` listener to that connection (the game's
+own handling is left as it is) and keeps `UN` (the names), `TAIKYOKU` (a new game), `INIT` and
+`REINIT` (the round and honba of the hand in progress), `AGARI` (who, fromWho, sc) and
+`RYUUKYOKU` (type, sc). Seats count from the player's own, so seat 0 is "You". The words come
+from `content/dicts.js`, as in `content/hardcoded.js` (東 = "East ", 本場 = "Honba {n}", ツモ,
+ロン, 流局, 私, the abortive draws); the rows go to `content/menu.js` as JSON in a
+`tenhou-i18n-history` event, when a hand ends and when it asks (`tenhou-i18n-history-request`).
+They are kept in `sessionStorage`, so a reload in the middle of a game (which goes back to the
+game) keeps them. Only results are kept: what every player has already been shown. Nothing is
+read in Off mode.
+
+**Hide names** (off by default) shows the other players by their seat as seen from the
+player's own: Shimocha (seat 1, on the right), Toimen (2, across), Kamicha (3, on the left; with
+three players, seat 2 is the left one), or 下家, 対面, 上家 when the game is in Japanese.
+`content/history.js` hands over each name with its seat (`tenhou-i18n-players`) as soon as `UN`
+comes in, before the game draws the names; left out are the player's own, guests (NoName) and a
+name two players share, which would say nothing of a seat. `content/anon.js` (page context, after
+`content/hardcoded.js`) puts the seat in place of each such name wherever it stands as a word of
+its own (the whole text, or next to a space or a punctuation mark: ": A 7900", "Against:A"):
+
+- canvas text (the `/3/` plates): it wraps `fillText`, `strokeText` and `measureText` outside
+  `content/hardcoded.js`'s wrappers, so the game measures and lays out the seat as it would the
+  name. When the option changes, a `resize` event has the game draw the table again.
+- page text (the `/4/` plates, the results and end of the game): text nodes, now and as they
+  come (a `MutationObserver`), each remembered with the game's text so it can be put back when
+  the option is switched off (unless the game has changed it since).
+
+The history (`content/history.js`) names them by seat too while it is on. `content/menu.js`
+switches it (`tenhou-i18n-anon`), only with the menu button there to switch it off again. When the
+game's screen goes (back to the lobby), it has `content/anon.js` put the names back and forget them
+(`tenhou-i18n-players-forget`); when a game's screen comes up it asks for them again
+(`tenhou-i18n-players-request`; `content/history.js` keeps them for the game). A name inside a
+longer word is left alone; a name that is also one of the game's words ("Ron") would be replaced
+there too.
+
+The menu's own labels ("Game history", "Hide names") are in English, as the popup is.
 
 ## Debug recorder
 
