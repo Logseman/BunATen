@@ -13,6 +13,19 @@ The project was called Tenhou-Beyond until 0.6.3.
 
 ---
 
+## 1.0: First stable release
+
+### 1.0.0 (2026-12-05)
+
+- BunATen is no longer a pre-release.
+- Web client tournament lobby:
+  - "NOT ALLOWED" stays on one line; it wrapped and was cut short.
+  - The details and the row of counts under them fit the lobby; the row ran over the lobby
+    buttons below.
+  - IN QUEUE and IN GAME sit closer together, with room at both ends of the row.
+
+---
+
 ## 0.9: Desktop 4K tiles and the in-game menu
 
 ### 0.9.2 (2026-12-05)
