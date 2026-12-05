@@ -20,7 +20,7 @@
 //     (the game closes its own dropdowns on any click).
 // Shown in a game only (the game's own table, without the lobby's buttons); in a replay the
 // viewer has its own list of hands. Not shown when the extension is off, nor when the popup's
-// "In-game menu" is unticked. Clicks in it stay in it: the game takes clicks as moves.
+// "In-game extras" is unticked. Clicks in it stay in it: the game takes clicks as moves.
 (() => {
   const api = globalThis.browser ?? globalThis.chrome;
   const T4 = /^\/4\//.test(location.pathname);
@@ -54,7 +54,7 @@
   function fillMenu() {
     if (!menu) return;
     menu.textContent = '';
-    menu.append(el('div', { style: `font-weight:bold;padding:0.3em 0.5em;white-space:nowrap;${T4 ? '' : 'font-size:175%;'}` }, 'BunATen'));
+    menu.append(el('div', { style: `font-weight:bold;padding:0.3em 0.5em;white-space:nowrap;${T4 ? '' : 'font-size:175%;'}` }, 'Extras'));
     for (const f of FEATURES) {
       const id = `${ID}-${f.key}`;
       const box = el('input', { type: 'checkbox', id, checked: !!now[f.key], className: T4 ? 'checkbox' : 'checkboxt' });

@@ -103,7 +103,7 @@ Under **Tiles** you can change how the tiles look, on both the web client and De
 - **Numbers on tiles**
 
 During a game, the **文** button at the window's top right (in the black margin beside the
-table) opens BunATen's in-game menu. Everything in it takes effect at once, without a refresh,
+table) opens BunATen's **Extras** menu. Everything in it takes effect at once, without a refresh,
 so it is safe to use while playing:
 
 - **Game history**: the hands played so far, down the right side of the window, one line each
@@ -116,7 +116,7 @@ so it is safe to use while playing:
   Japanese. For streaming, or screenshots to share. Guests (NoName) keep theirs, and so does a
   name two players share. Back in the lobby, the names show again.
 
-Untick **In-game menu** in the popup to hide the button altogether.
+Untick **In-game extras** in the popup to hide the button altogether.
 
 ## Known limitations
 

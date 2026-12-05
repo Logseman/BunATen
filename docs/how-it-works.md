@@ -354,7 +354,7 @@ effect in the other languages. Open Tenhou tabs reload when it is switched.
 
 During a game, `content/menu.js` (isolated world) puts a **文** button in the window's top right
 corner: on a wide window, the black margin beside the table, which the game leaves empty during
-a game. Its menu lists in-game features, each switched on or off there and kept in
+a game. Its menu ("Extras") lists in-game features, each switched on or off there and kept in
 `storage.local`. Only features that take effect at once belong in it: nothing in it reloads the
 page, which would leave the game. The button takes the game's own style on each client:
 
@@ -368,7 +368,7 @@ page, which would leave the game. The button takes the game's own style on each 
 It shows only in a game: on `/3/`, while the table is up and none of the lobby's or the login
 screen's top buttons are; on `/4/`, while the game's gear is and the lobby's tabs are not (the
 lobby shows the gear too once logged in). Not in replays (the viewer lists the hands itself),
-not in Off mode, and not when the popup's **In-game menu** is unticked. Clicks, taps and
+not in Off mode, and not when the popup's **In-game extras** is unticked. Clicks, taps and
 wheel turns in the button, the menu and the history stop there, since the game takes clicks on
 the table as moves; a click elsewhere closes the menu.
 
@@ -424,7 +424,7 @@ game's screen goes (back to the lobby), it has `content/anon.js` put the names b
 longer word is left alone; a name that is also one of the game's words ("Ron") would be replaced
 there too.
 
-The menu's own labels ("Game history", "Hide names") are in English, as the popup is.
+The menu's own labels ("Extras", "Game history", "Hide names") are in English, as the popup is.
 
 ## Debug recorder
 
