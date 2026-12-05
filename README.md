@@ -62,7 +62,7 @@ At this point BunATen needs to be installed manually on your browser.
 ## Using it
 
 1. With the extension installed, open Tenhou.
-2. Turn on "Community translations".
+2. In the BunATen popup, choose **Enable**.
   
 Changing the settings triggers a browser refresh. **Do not change the settings while playing**!<br>
 You can test any changes in the Test Play instances that Tenhou offers.

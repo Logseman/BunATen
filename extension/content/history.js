@@ -107,7 +107,7 @@
       const [r, honba] = h.seed;
       const row = {
         wind: t('東南西北'[Math.floor(r / 4) % 4]),
-        round: `${r % 4 + 1}${t('局')}`, honba: withN('本場', honba),
+        round: `${r % 4 + 1}${t('局')}`, honba: honba ? withN('本場', honba) : '', // only when there is one
         changes: [],
       };
       for (let i = 0; i * 2 + 1 < h.sc.length; i++) if (h.sc[i * 2 + 1]) row.changes.push([name(i), h.sc[i * 2 + 1] * 100]);

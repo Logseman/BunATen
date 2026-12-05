@@ -5,7 +5,7 @@ brings something new, the last one for fixes and polish. Each section below is o
 version, newest first, with the fix versions that followed it.
 
 Dates are when each version number was set on `main`. Downloads are on the [Releases](../../releases)
-page for v0.6.3 and for v0.7.0 onwards; the other versions have none.
+page from v0.9.2 onwards; the earlier versions have none.
 
 The project was called Tenhou-Beyond until 0.6.3.
 
@@ -14,6 +14,19 @@ The project was called Tenhou-Beyond until 0.6.3.
 ---
 
 ## 0.9: Desktop 4K tiles and the in-game menu
+
+### 0.9.2 (2026-12-05)
+
+- The extension is now called **BunATen**, described as providing translation and UI
+  enhancements to Tenhou's Web and Desktop 4K clients. The toolbar button's tooltip reads
+  "BunATen: Tenhou translation and UI enhancements".
+- Popup: the two modes read **Enable** and **Disable** (they were "Community translations" and
+  "Off"; your setting carries over), and the popup no longer opens under a "BunATen" heading.
+- Web client: the **Extras** button is as small as Desktop 4K's (it had the game's own, twice
+  the size), and so are its options. Desktop 4K: the Extras menu is as wide as its options.
+- Game history: a hand without honba reads "East 1"; "Honba 1" and up still show.
+- Web client lobby: a long lobby name ("Private Lobby L6448") no longer runs over the ends of
+  its button.
 
 ### 0.9.1 (2026-12-05)
 
