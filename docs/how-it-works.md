@@ -238,8 +238,8 @@ and `content/menu.js`: a script listed for both worlds is put in a page once, so
 (isolated world) can't share `content/dicts.js` (page world). The languages named in the popup
 ("(English, Spanish)") are named in its language. The seat names of Hide names are the game's own
 keys (下家, 対面, 上家). The debug recorder's counter on the page stays in English. The extension is named "BunATen" (the manifest's
-description: translation and UI enhancements to Tenhou's Web and Desktop 4K clients), and its
-toolbar button reads "BunATen: Tenhou translation and UI enhancements" on hover.
+description: translation and UI enhancements to Tenhou's Web and Desktop 4K clients), as is its
+toolbar button on hover.
 
 Permissions: `declarativeNetRequest`, `storage` (the popup mode and options, and the game menu's), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
