@@ -11,9 +11,12 @@ We provide [CSV files](/output/translate) for each of the untranslated languages
 There are two kinds of rows:
 
 - **Numeric keys** (`10`, `15[0]`…, 277 rows): the game's string table.
-- **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 384 rows): text hardcoded in the game. Yaku come
+- **`h:` keys** (`h:立直`, `h:七段`, `h:OK`…, 404 rows): text hardcoded in the game. Yaku come
   first in the game's own order, then hand values, ranks, labels, single characters,
   English labels and alert messages. Only players with the extension see these translations.
+  Last come BunATen's own words, keys ending in `@bunaten` (`h:Enable@bunaten`…, area
+  "BunATen: popup" and "BunATen: in-game Extras"): the popup and the in-game Extras menu.
+  The English reference is the text; untranslated, they show in English.
 
 | Column | Meaning |
 |---|---|

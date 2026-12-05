@@ -225,9 +225,21 @@ it, Off would serve the community tables again after an update, with the popup s
 showing Off. `tools/test_extension.js` checks this (Off, then the browser restarted).
 
 The popup itself carries no heading and no explanations; the [README](../README.md#using-it)
-and this page are where they live. The extension is named "BunATen" (the manifest's
-description: translation and UI enhancements to Tenhou's Web and Desktop 4K clients), and its
-toolbar button reads "BunATen: Tenhou translation and UI enhancements" on hover.
+and this page are where they live.
+
+BunATen's own words (the popup's, and the in-game menu's: Extras, Game history, Hide names) are
+keys of their own, `<English>@bunaten`, in `translations/<lang>.hardcoded.json`, so they are
+translated in the same sheets as the game's hardcoded text (the "BunATen" areas); a language
+without them shows the English. They follow the game's language: `content/menu.js` reads it as
+the game does (`localStorage.lang`, its language button; else the browser's) and keeps it in
+`storage.local` (`gameLang`) for the popup, which can't read the game's; before Tenhou has been
+opened, the popup takes the browser's. The build writes them to `content/words.js` for the popup
+and `content/menu.js`: a script listed for both worlds is put in a page once, so `content/menu.js`
+(isolated world) can't share `content/dicts.js` (page world). The languages named in the popup
+("(English, Spanish)") are named in its language. The seat names of Hide names are the game's own
+keys (下家, 対面, 上家). The debug recorder's counter on the page stays in English. The extension is named "BunATen" (the manifest's
+description: translation and UI enhancements to Tenhou's Web and Desktop 4K clients), as is its
+toolbar button on hover.
 
 Permissions: `declarativeNetRequest`, `storage` (the popup mode and options, and the game menu's), host access to
 `tenhou.net` and `cdn.tenhou.net`. Content scripts run only on `tenhou.net/3/*` and `/4/*`.
@@ -439,7 +451,8 @@ game's screen goes (back to the lobby), it has `content/anon.js` put the names b
 longer word is left alone; a name that is also one of the game's words ("Ron") would be replaced
 there too.
 
-The menu's own labels ("Extras", "Game history", "Hide names") are in English, as the popup is.
+The menu's own words ("Extras", "Game history", "Hide names"), like the popup's, are BunATen's
+own text: see [the popup](#popup) for where they come from.
 
 ## Debug recorder
 
