@@ -12,6 +12,7 @@ BunATen is a browser extension for the [Tenhou](https://tenhou.net/3/) riichi ma
 - It makes settings and toggles more consistent and easier to understand.
 - It provides improvements on both the [Web client](https://tenhou.net/3/) and the [Desktop 4K one](https://tenhou.net/4/).
 - It follows the language settings in Tenhou itself, providing a native experience.
+- It does **not** provide any playing assistance features like dora/tsumogiri highlighting, or shanten calculation.
 
 See [SCREENSHOTS.md](SCREENSHOTS.md) for Tenhou with and without BunATen, side by side.
 
