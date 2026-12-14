@@ -18,6 +18,7 @@
   "minimum_chrome_version": "121",
   "permissions": [
     "declarativeNetRequest",
+    "offscreen",
     "storage"
   ],
   "host_permissions": [
