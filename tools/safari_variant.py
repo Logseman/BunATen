@@ -18,6 +18,9 @@ redirects to extension files), so in this copy content/hardcoded.js answers the
 game's request for its table itself, with the community table that
 content/bridge.js reads from the extension.
 
+The offscreen permission and page (theme.html, which matches the toolbar icon to
+the theme in Chrome) are left out: Safari has no offscreen documents.
+
 Everything else is unchanged. content/hardcoded.js already talks to
 content/bridge.js through DOM events, which cross the two worlds.
 
@@ -76,6 +79,12 @@ def main():
     if not moved:
         sys.exit("error: no main-world content scripts found; nothing to do")
     manifest["content_scripts"] = scripts
+    # Safari has no offscreen documents: no page to match the toolbar icon to the theme
+    # (background.js checks for the API), so no permission for one.
+    manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
+    for f in ("theme.html", "theme.js"):
+        if os.path.exists(os.path.join(dst, f)):
+            os.remove(os.path.join(dst, f))
     # content/page.js is loaded by the page, so the page must be allowed to fetch it.
     # (Match patterns here may only have the path /*.)
     pages = sorted({re.sub(r"^(\w+://[^/]+)/.*$", r"\1/*", m) for cs in scripts for m in cs["matches"]})
