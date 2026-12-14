@@ -15,6 +15,13 @@ The project was called Tenhou-Beyond until 0.6.3.
 
 ## 1.0: First stable release
 
+### 1.0.2 (2026-12-14)
+
+- A new icon: an A tile and a 文 tile with arrows between them, in place of the placeholder.
+- On a light toolbar the button shows a version with red arrows on yellow tiles, which is
+  easier to see. Chrome and Edge switch between the two with their light or dark mode,
+  Firefox with its theme; Safari keeps the usual icon.
+
 ### 1.0.1 (2026-12-05)
 
 - The popup and the in-game Extras menu follow the game's language. Spanish is translated
