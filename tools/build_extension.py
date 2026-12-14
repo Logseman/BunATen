@@ -17,7 +17,7 @@ Output:
   dist/Bunaten-Gecko-<version>.zip
 
 extension/manifest.json declares the background script both ways; each build keeps its
-browser's: Chrome a service worker (and no Firefox settings), Firefox a background script
+browser's: Chrome a service worker (and no Firefox settings or toolbar theme_icons), Firefox a background script
 (Firefox has no service workers in extensions; and no Chrome minimum version). The Safari
 app is made from the Chrome build (tools/safari_variant.py, tools/build_safari.sh).
 
@@ -178,6 +178,8 @@ def main():
     bg = manifest.get("background", {})
     chrome = {k: v for k, v in manifest.items() if k != "browser_specific_settings"}
     firefox = {k: v for k, v in manifest.items() if k != "minimum_chrome_version"}
+    if "theme_icons" in chrome.get("action", {}):  # Firefox's light/dark toolbar icons
+        chrome["action"] = {k: v for k, v in chrome["action"].items() if k != "theme_icons"}
     if bg:
         worker = bg.get("service_worker") or (bg.get("scripts") or [None])[0]
         chrome["background"] = {"service_worker": worker}
